@@ -1,12 +1,12 @@
 // Scenario s12: the public site (site/), served the way Cloudflare Pages will serve it: over http with the response
 // headers from site/_headers, so the Content-Security-Policy is live. openrouter.ai is a stand-in (DevTools interception).
-// Checks: no wiki screenshots and no map in the public copy, the fan-work notice and footer, the chat working under
-// the CSP, the CSP blocking any other AI host, and no other CSP violations.
+// Checks: the map (built from the game files) and no wiki screenshots in the public copy, the fan-work notice and footer,
+// the map and chat working under the CSP, the CSP blocking any other AI host, and no other CSP violations.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
-export const meta = { title: "Public site: no wiki shots or map, fan notice, chat under the CSP", viewport: { width: 1440, height: 900 } };
+export const meta = { title: "Public site: game-file map, no wiki shots, fan notice, map and chat under the CSP", viewport: { width: 1440, height: 900 } };
 
 const SITE = path.resolve(import.meta.dirname, "../../../site");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -21,7 +21,7 @@ function readHeaders() {        // Cloudflare's _headers format: a path line, th
   return out;
 }
 
-export default async function ({ page, shot, check, note }) {
+export default async function ({ page, shot, check, note, state }) {
   const headers = readHeaders();
   check("_headers has a CSP with a script hash", /script-src 'sha256-[A-Za-z0-9+/=]+'/.test(headers["Content-Security-Policy"] || ""), headers["Content-Security-Policy"]);
   const html = fs.readFileSync(path.join(SITE, "index.html"));
@@ -59,14 +59,14 @@ export default async function ({ page, shot, check, note }) {
   try {
     await page.goto(ORIGIN + "/");
     skippy = await page.eval(`WEAPONS.find(w => w.name === "Skippy").id`);
-    const base = await page.eval(`({ map: MAP, viewRow: $("#viewRow").hidden, shots: WEAPONS.filter(w => w.loc && w.loc.shot).length,
+    const base = await page.eval(`({ vec: !!(MAP && MAP.vec), layers: MAP && MAP.vec ? MAP.vec.layers.length : 0, labels: MAP ? (MAP.labels || []).length : 0, viewRow: $("#viewRow").hidden, shots: WEAPONS.filter(w => w.loc && w.loc.shot).length,
       notice: document.querySelector(".brand .unofficial").textContent, foot: document.querySelector(".sitefoot").textContent })`);
-    check("no map in the public copy", base.map === null && base.viewRow === true, base.map === null);
+    check("map in the public copy, with game-file labels", base.vec && base.layers === 12 && base.labels > 150 && base.viewRow === false, { layers: base.layers, labels: base.labels });
     check("no wiki screenshots in the data", base.shots === 0, base.shots);
     check("fan-work notice under the title", /unofficial fan work and is not approved or endorsed by CD PROJEKT RED/.test(base.notice), base.notice);
     check("footer: fan notice, credits, privacy", /CD PROJEKT S\.A\./.test(base.foot) && /Cyberpunk Wiki/.test(base.foot) && /never uploaded/.test(base.foot));
 
-    // every card: no screenshots, no map buttons
+    // every card: no screenshots, Show on map buttons
     await page.click("#statusChips .chip", "All");
     await page.frames(400);
     const cards = await page.eval(`({ shots: document.querySelectorAll(".wshot").length, cards: document.querySelectorAll("#cards .card").length,
@@ -74,10 +74,15 @@ export default async function ({ page, shot, check, note }) {
     note("cards " + JSON.stringify(cards));
     check("all cards render, with weapon pictures", cards.cards === 115 && cards.pics > 100, cards);
     check("cards show no screenshots", cards.shots === 0, cards.shots);
-    check("no Show on map buttons without a map", cards.mapBtns === 0, cards.mapBtns);
+    check("cards have Show on map buttons", cards.mapBtns > 80, cards.mapBtns);
     await page.eval(`document.querySelector("#cards .card").scrollIntoView({block: "start"})`);
     await page.frames(300);
     await shot("cards");
+    await page.clickInCard("Yinglong");
+    await page.frames(1200);
+    const ms = await state("show Yinglong on map");
+    check("map draws with WebGL and selects the pin", /webgl/.test(ms.renderer) && ms.selName === "Yinglong" && ms.selectedPinInView, { renderer: ms.renderer, sel: ms.selName });
+    await shot("map");
     await page.eval(`document.querySelector(".sitefoot").scrollIntoView({block: "end"})`);
     await page.frames(300);
     await shot("footer");
