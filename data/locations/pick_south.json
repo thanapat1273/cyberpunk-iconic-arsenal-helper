@@ -119,15 +119,15 @@
  {
   "name": "Comrade's Hammer",
   "place": "",
-  "x": -681.625,
-  "y": -1253.22,
-  "z": 8.972,
-  "precision": "street",
-  "pointName": "Hargreaves St",
-  "pointSource": "locations.json",
+  "x": -614.9,
+  "y": -1040.6,
+  "z": 8.2,
+  "precision": "building",
+  "pointName": "The Sixth Street gang's spot where Darius Miles is, Arroyo",
+  "pointSource": "Stealthrunner (mod 7616) map_character_location: centre of the 5 enemies tied to QuestRewards.ma_std_arr_03_completion (Character.ma_std_arr_03_darius); the game journal's map pin for ma_std_arr_03 is 21 m away (data/gamefiles/journal_pins.json)",
   "sameSpotAs": [],
-  "confidence": "medium",
-  "notes": "The activity is on Hargreaves Street, and the Hargreaves St fast travel point is on that street. No point for the gang hideout itself. In-game activity name (shown as 'Suspected Organized Crime Activity' in Arroyo) not confirmed."
+  "confidence": "high",
+  "notes": "Darius Miles (who drops the Comrade's Hammer spec) is Character.ma_std_arr_03_darius, so the job is ma_std_arr_03. Two game sources agree within 21 m. The old Hargreaves St pin was ~220 m off; the Fextralife-shot reading (zoomed out, ~10 m/px) was ~150 m off and is rejected in data/wiki/fextralife/review.json."
  },
  {
   "name": "Problem Solver",

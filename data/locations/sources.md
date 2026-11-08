@@ -54,3 +54,9 @@ Decoded from the Malgalad/cyberpunk-2077-map-editor meshes and district textures
   - Results are in `data/wiki/fextralife/found/*.json`. Each has a verdict (same, moved or no-info), the new position, a confidence level, text differences and evidence.
   - `build.py` applies only moves rated high or medium confidence.
 - **`data/wiki/fextralife/shots.json`:** per-weapon decisions on screenshots: `null` hides a shot that doesn't show the weapon's place, and a text value adds a caption. Shots a page reuses from another weapon (byte-identical files) are dropped automatically.
+
+## Game files (2026-11-09)
+- **What:** pins taken from the game's own data, read with WolvenKit 10 nightly plus our own TweakDB reader, game 2.31 with Phantom Liberty.
+- **Inputs:** the world sectors, the item database (`tweakdb.bin`), the quest journal, the quest scripts and the scenes.
+- **Where:** pipeline and source order in `tools/gamefiles/README.md`; results per weapon, with the chain of game records behind each, in `data/gamefiles/game_pins.json`.
+- **Status:** read-only on game files; private use.

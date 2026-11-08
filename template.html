@@ -200,6 +200,7 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 .wshot figcaption{font-size:11.5px;color:var(--faint);margin-top:3px;line-height:1.4}
 .wshot a{color:var(--muted)}
 .wshot img{cursor:zoom-in}
+.src{color:var(--ok)}
 .lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .lightbox[hidden]{display:none}
 .lightbox img{width:min(100%,960px);height:auto;image-rendering:auto;border:1px solid var(--cyan)}
@@ -608,6 +609,7 @@ function whereHTML(w){
   const cr = crumbs(w); let h = cr.length ? `<b class="locline">${esc(cr.join(" › "))}</b>` : "";
   if(l.spot) h += `<div class="sm">${esc(cut(l.spot, 220))}</div>`;
   if(l.ft) h += `<div class="sm">Nearest fast travel: ${esc(l.ft)}</div>`;
+  if(l.game) h += `<div class="sm src">Pin from the game files: ${esc(l.game.source)}</div>`;
   if(jobLine(w)) h += `<div class="sm">Job line: ${esc(jobLine(w))}</div>`;
   if(MAP && l.x != null) h += `<button class="btn small maplink" type="button" data-map="${esc(w.id)}">Show on map${l.approx ? " (rough area)" : ""}</button>`;
   h += shotHTML(w);
@@ -1117,6 +1119,7 @@ function popHTML(id){
     ${l.spot ?`<div class="sm">${esc(cut(l.spot, 260))}</div>` : ""}
     ${l.ft ? `<div class="sm">Nearest fast travel: <b class="c">${esc(l.ft)}</b></div>` : ""}
     <div class="sm">Pin: ${esc(pinText(l))}</div>
+    ${l.game ? `<div class="sm src">From the game files: ${esc(l.game.source)}</div>` : ""}
     ${shotHTML(w)}
     ${note ? `<div class="sm note">${esc(note)}</div>` : ""}${nav}
     ${route ? `<div class="sm"><b class="c">Route:</b> ${esc(route)}</div>` : ""}
