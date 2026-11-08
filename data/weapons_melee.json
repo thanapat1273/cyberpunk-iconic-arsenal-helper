@@ -1,0 +1,624 @@
+[
+ {
+  "name": "Satori",
+  "category": "Blade",
+  "type": "Katana",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Katana",
+  "effect": "Hits for lower base damage but a very high critical damage multiplier.",
+  "stats": "Crit-focused katana",
+  "howToGet": "In The Heist, take the optional trip to the rooftop landing pad and loot Saburo's AV for the katana.",
+  "location": "Konpeki Plaza, Japantown (Westbrook)",
+  "requires": [
+   {
+    "id": "q005_heist",
+    "name": "The Heist",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During The Heist (Prologue)",
+  "phase": "Prologue",
+  "missable": true,
+  "missableNote": "Optional objective in The Heist; if skipped it is lost for that playthrough (a source suggests a Dogtown vendor may sell it with PL, unverified).",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Crit-build katana for burst hits on single targets.",
+  "build": "Reflexes (Blades) + Cool crit perks",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Nehan",
+  "category": "Blade",
+  "type": "Knife",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Knife",
+  "effect": "Throwable knife; thrown hits apply bleeding, large headshot multiplier, and extra hemorrhage damage with health restore on targets bleeding from Satori.",
+  "stats": "+150% headshot, ~17% bleed",
+  "howToGet": "In The Heist, loot Saburo's corpse in Yorinobu's penthouse after Yorinobu kills him. Also sold by Herold's black market in Dogtown (needs PL).",
+  "location": "Konpeki Plaza, Japantown (Westbrook)",
+  "requires": [
+   {
+    "id": "q005_heist",
+    "name": "The Heist",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During The Heist (Prologue)",
+  "phase": "Prologue",
+  "missable": true,
+  "missableNote": "Taken from Saburo's body during the heist; missable if skipped (Dogtown vendor fallback with PL).",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Throw-and-headshot knife.",
+  "build": "Reflexes (Blades throwing perks) / Cool for headshots",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Cocktail Stick",
+  "category": "Blade",
+  "type": "Katana",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Katana",
+  "effect": "Greatly increases dismemberment chance on hits.",
+  "stats": "High base damage; +25% bleed",
+  "howToGet": "Pick it up in Evelyn Parker's dressing room at Clouds during Automatic Love.",
+  "location": "Clouds, Watson",
+  "requires": [
+   {
+    "id": "q105_dollhouse",
+    "name": "Automatic Love",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Automatic Love (Act 1)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Must be taken during the job.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Dismemberment-focused katana.",
+  "build": "Reflexes (Blades) + dismember perks",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Cottonmouth",
+  "category": "Blunt",
+  "type": "Club",
+  "tech": "Power",
+  "damageType": "Electrical",
+  "manufacturer": "Militech",
+  "baseWeapon": "Electric baton (Gamma)",
+  "effect": "Adds electrical and chemical damage with small chances of poison and shock.",
+  "stats": "+15% stun, +20% shock, +20% poison",
+  "howToGet": "Take it from the coffee table in Fingers' clinic during The Space in Between.",
+  "location": "Kabuki, Watson",
+  "requires": [
+   {
+    "id": "q105_02_jigjig",
+    "name": "The Space in Between",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During The Space in Between (Act 1)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Take during the job.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Status-effect baton.",
+  "build": "Reflexes (Blunt) / Technical Ability",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Jinchu-Maru",
+  "category": "Blade",
+  "type": "Katana",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Katana",
+  "effect": "While Kerenzikov is active crit chance becomes certain; the final combo hit deals extra damage, more against healthier targets.",
+  "stats": "+25% armor pen, +20% bleed",
+  "howToGet": "Dropped by Oda during Play It Safe.",
+  "location": "Japantown, Westbrook",
+  "requires": [
+   {
+    "id": "q112_03_dashi_parade",
+    "name": "Play It Safe",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Play It Safe (Act 2)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Obtained from Oda in the quest.",
+  "choiceDependent": "Oda encounter outcome",
+  "dlc": "Base",
+  "playstyle": "Kerenzikov crit katana.",
+  "build": "Reflexes (Blades, Kerenzikov)",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Sir John Phallustiff",
+  "category": "Blunt",
+  "type": "Club",
+  "tech": "Power",
+  "damageType": "Electrical",
+  "manufacturer": "Militech",
+  "baseWeapon": "Electric baton (Gamma)",
+  "effect": "Extra physical and electrical damage with higher bleed or shock chance.",
+  "stats": "High damage baton",
+  "howToGet": "Meredith Stout leaves it on the bed after the Venus in Furs night together.",
+  "location": "Meredith Stout's apartment, Watson",
+  "requires": [
+   {
+    "id": "q003_stout",
+    "name": "Venus in Furs",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Venus in Furs (Act 1)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Requires accepting Meredith's offer.",
+  "choiceDependent": "Choice: spend the night with Meredith",
+  "dlc": "Base",
+  "playstyle": "Brute electric baton.",
+  "build": "Reflexes (Blunt) / Body",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Scalpel",
+  "category": "Blade",
+  "type": "Katana",
+  "tech": "Power",
+  "damageType": "Electrical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Katana",
+  "effect": "Electrical damage with shock chance; extra crit and bleed chance while Sandevistan is active.",
+  "stats": "+25% armor pen, +30% shock",
+  "howToGet": "Given by Dennis Cranmer or found by barrels nearby during Big in Japan.",
+  "location": "Kabuki, Watson",
+  "requires": [
+   {
+    "id": "mq038_neweridentity",
+    "name": "Big in Japan",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Big in Japan (Act 2)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Must be taken in the quest.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Sandevistan crit katana.",
+  "build": "Reflexes + Sandevistan perks",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Stinger",
+  "category": "Blade",
+  "type": "Knife",
+  "tech": "Power",
+  "damageType": "Chemical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Knife",
+  "effect": "Adds chemical damage and may poison; big headshot bonus.",
+  "stats": "+150% headshot, +25% bleed, +25% poison",
+  "howToGet": "Given by Mitch in I'll Fly Away.",
+  "location": "Kabuki, Watson",
+  "requires": [
+   {
+    "id": "mq001_scorpion",
+    "name": "I'll Fly Away",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During I'll Fly Away (Act 2)",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Poison dagger.",
+  "build": "Reflexes/Cool (Blades headshot perks)",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Tsumetogi",
+  "category": "Blade",
+  "type": "Katana",
+  "tech": "Power",
+  "damageType": "Electrical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Katana",
+  "effect": "Electrical katana with higher shock chance and bonus damage when attacking while blocking, sprinting, jumping, or crouching.",
+  "stats": "+25% armor pen, +25% shock",
+  "howToGet": "Taken from Hiromi Sato or her display stand in Pisces.",
+  "location": "Charter Hill, Westbrook",
+  "requires": [
+   {
+    "id": "sq026_04_hiromi",
+    "name": "Pisces",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Pisces (Act 2)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Must be taken in the quest.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Versatile shock katana.",
+  "build": "Reflexes (Blades)",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Gold-Plated Baseball Bat",
+  "category": "Blunt",
+  "type": "Bat",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Militech",
+  "baseWeapon": "Baseball bat",
+  "effect": "High bleed chance and a chance to stun.",
+  "stats": "+100% bleed, +25% stun",
+  "howToGet": "Loot it from the pool after Denny throws it in during Second Conflict.",
+  "location": "Denny's mansion, Westbrook",
+  "requires": [
+   {
+    "id": "sq011_johnny",
+    "name": "Second Conflict",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Second Conflict (Act 2)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Must be looted during the quest.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Bleed bat.",
+  "build": "Body (Blunt) / Reflexes",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Tinker Bell",
+  "category": "Blunt",
+  "type": "Club",
+  "tech": "Power",
+  "damageType": "Electrical",
+  "manufacturer": "Militech",
+  "baseWeapon": "Electric baton (Gamma)",
+  "effect": "Lower damage but strong attacks stun and shock more often.",
+  "stats": "Charge 1s; +20% stun, +30% shock; speed 1.29",
+  "howToGet": "Find it in a hidden room of Peter Pan's farmhouse during The Hunt.",
+  "location": "Edgewood Farm, Badlands",
+  "requires": [
+   {
+    "id": "sq021_sick_dreams",
+    "name": "The Hunt",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During The Hunt (Act 2)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "House is sealed by cops after that part of the quest.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Crowd control baton.",
+  "build": "Reflexes (Blunt)",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Caretaker's Spade",
+  "category": "Blunt",
+  "type": "Hammer",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Hammer",
+  "effect": "Restores health when you hit enemies.",
+  "stats": "Attack speed ~1.2; +25% stun",
+  "howToGet": "Pick it up on the jungle floor near the conference table in Knockin' on Heaven's Door.",
+  "location": "Arasaka Tower",
+  "requires": [
+   {
+    "id": "q115_rogues_last_flight",
+    "name": "Knockin' on Heaven's Door",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Knockin' on Heaven's Door (Act 3)",
+  "phase": "Act 3",
+  "missable": true,
+  "missableNote": "Must be taken during the mission.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Sustain hammer.",
+  "build": "Body (Blunt) perks",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Butcher's Cleaver",
+  "category": "Blade",
+  "type": "Knife",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Knife",
+  "effect": "Boosts bleed chance; bleeding targets let you attack faster for less stamina.",
+  "stats": "Attack speed ~1.79; +40% bleed",
+  "howToGet": "Take it from the table by Placide in Rolland's Butcher Shop during M'ap Tann P\u00e8len.",
+  "location": "Little China, Watson",
+  "requires": [
+   {
+    "id": "q110_01_voodooboys",
+    "name": "M'ap Tann P\u00e8len",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During M'ap Tann P\u00e8len (Act 2)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Must be taken in the quest.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Bleed cleaver.",
+  "build": "Reflexes (Blades bleed perks)",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Byakko",
+  "category": "Blade",
+  "type": "Katana",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Katana",
+  "effect": "Longer reach, more bleed chance and a leaping special attack.",
+  "stats": "Attack speed 2.12; +30% bleed",
+  "howToGet": "Finish all of Wakako Okada's gigs and collect it from your apartment stash.",
+  "location": "Japantown, Westbrook (stash)",
+  "requires": [
+   {
+    "id": "sts_wbr_jpn_12",
+    "name": "Gig: Greed Never Pays",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After completing all Wakako gigs (Westbrook reward Professional Widow, westbrook_reward)",
+  "phase": "Post-game",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Reach and leap katana.",
+  "build": "Reflexes (Blades)",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "low"
+ },
+ {
+  "name": "Blue Fang",
+  "category": "Blade",
+  "type": "Knife",
+  "tech": "Power",
+  "damageType": "Chemical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Knife",
+  "effect": "Stuns on hit, adds chemical damage, may poison.",
+  "stats": "+150% headshot, +50% poison",
+  "howToGet": "Buy from the melee vendor in Jackson Plains.",
+  "location": "Jackson Plains, Badlands",
+  "requires": [],
+  "unlockSummary": "Open world, Badlands vendor",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Poison stun knife.",
+  "build": "Reflexes/Cool headshot perks",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Headhunter",
+  "category": "Blade",
+  "type": "Knife",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Knife",
+  "effect": "Marks targets so they take more headshot damage.",
+  "stats": "Attack speed 3.08; +150% headshot, +20% bleed",
+  "howToGet": "Buy from the melee vendor in West Wind Estate.",
+  "location": "West Wind Estate, Pacifica",
+  "requires": [],
+  "unlockSummary": "Open world, Pacifica vendor",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Fast headshot knife.",
+  "build": "Cool + Reflexes",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Sasquatch's Hammer",
+  "category": "Blunt",
+  "type": "Hammer",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Hammer",
+  "effect": "Very heavy hammer with huge armor penetration and stun, but high stamina cost; sprint, dodge and dash are disabled while held.",
+  "stats": "+75% armor pen, +20% stun",
+  "howToGet": "Loot from Sasquatch in the boss fight during I Walk the Line; get it when she throws it, as incapacitating her prevents it.",
+  "location": "Pacifica",
+  "requires": [
+   {
+    "id": "q110_voodoo",
+    "name": "I Walk the Line",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During I Walk the Line (Act 2)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Won't be obtainable if you incapacitate her first.",
+  "choiceDependent": "Boss fight approach",
+  "dlc": "Base",
+  "playstyle": "Slow, huge hits.",
+  "build": "Body (Blunt) + brawling perks",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Errata",
+  "category": "Blade",
+  "type": "Katana",
+  "tech": "Power",
+  "damageType": "Thermal",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Katana",
+  "effect": "Chance to burn; burning enemies always take critical hits.",
+  "stats": "+25% armor pen, +17% burn",
+  "howToGet": "Loot from a furnace in a building in open world (guides disagree: Santo Domingo/Republic East vs Longshore South); also sold in Dogtown with PL.",
+  "location": "Santo Domingo (disputed)",
+  "requires": [],
+  "unlockSummary": "Open world, Act 2",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Thermal katana.",
+  "build": "Reflexes + Technical Ability",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "low"
+ },
+ {
+  "name": "Black Unicorn",
+  "category": "Blade",
+  "type": "Axe",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Witcher sword",
+  "effect": "Witcher homage blade with armor penetration and bleed.",
+  "stats": "Attack speed 2.12; +25% armor pen, +20% bleed",
+  "howToGet": "Unlocked automatically in stash by owning/linking GOG.",
+  "location": "Stash",
+  "requires": [],
+  "unlockSummary": "GOG reward (no quest)",
+  "phase": "Prologue",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "General sword.",
+  "build": "Reflexes (Blades)",
+  "sources": [
+   "https://vulkk.com/2025/05/29/cyberpunk-2077-iconic-weapons-list-and-locations-base-game",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-iconic-weapons-list/",
+   "https://cyberpunk2077.wiki.fextralife.com/Iconic+Weapons"
+  ],
+  "confidence": "low"
+ }
+]

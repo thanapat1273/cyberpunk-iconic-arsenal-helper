@@ -1,0 +1,110 @@
+# Iconic Arsenal
+
+A standalone page that reads your Cyberpunk 2077 saves and shows which iconic weapons your current story progress has unlocked. No mod, CET or game needed.
+
+- **Open it:** double-click `index.html` (Chrome or Edge). Or use the online copy: https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK. The online copy remembers your ticks across devices; the local file remembers them in that browser only.
+- **Load saves:** click **Load saves folder** and pick `%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077`, or drag that folder onto the page. Only each save's `metadata.9.json` is read, inside the page. The newest save is picked automatically, and the dropdown switches saves or playthroughs.
+- **Statuses:**
+
+  | Status | Meaning |
+  |---|---|
+  | Available now | Requirements met; get it during an open quest or from the world/vendor. |
+  | Locked | Shows the next quest you need. |
+  | Quest passed | Missable, and its quest is finished. Check your stash. |
+  | Owned | You ticked "I have it". |
+
+- **Quest log:** ticks come from the save automatically. Tick anything the save doesn't record. The "Finish next" list shows which quests unlock the most iconics.
+- **Where:** every card has a **Where** row:
+  - the subdistrict and district (e.g. *Kabuki, Watson*), the exact spot and the nearest fast travel point;
+  - the job line, for weapons that come at the end of several jobs;
+  - a **Show on map** button.
+- **Map** (View → Map): pins for the weapons your filters show, with an icon per activity type:
+
+  | Icon | Activity |
+  |---|---|
+  | M | Main Job |
+  | S | Side Job |
+  | G | Gig |
+  | N | NCPD Scanner / Increased Criminal Activity |
+  | Ψ | Cyberpsycho Sighting |
+  | $ | Vendor |
+  | L | Loot spot |
+  | A | Airdrop |
+  | H | Stash reward |
+
+  - **Status:** the border colour shows your status. A dashed border means only the rough area is known.
+  - **Moving around:** drag to pan; scroll, pinch or double-click to zoom. A scale bar shows distance. District, subdistrict and fast travel labels appear as you zoom in.
+  - **Sharp at any zoom:** the map is drawn with WebGL from the game's own map meshes (roads, buildings, water, metro), so it stays sharp at every zoom. Pins and labels are drawn on top and are never scaled.
+  - **Round pin with a number:** several weapons close together at this zoom. Click it to zoom in until they separate.
+  - **Pin with a red number:** several weapons on the same map point. Click it to fan them out with name tags. The popup says whether they're truly picked up in the same spot or only share the nearest known point.
+  - **Selected pin:** bigger, cyan, with a pulsing ring; other pins dim. **Show on map** (cards and chat) jumps there and selects it the same way.
+  - **Popup:** what the weapon does first (its **iconic effect** and weapon type), then where it is, the pin precision and your route. The off-map list shows the effect too.
+  - **Off the map:** weapons with no single spot are listed under the map. These are random airdrops, V's stash rewards, promo items, and job lines.
+- **Ask the fixer** (button, bottom right): ask for a weapon by name or by style, e.g. "silenced pistols I can get now", "best for stealth" or "where do I get Satori?".
+  - The answer includes weapon cards with how to get each one and its **route**: the quests you still need from your current progress.
+  - In the online copy, Claude answers using your own Claude usage (it asks permission the first time).
+  - In the local `index.html` there's no Claude, so it switches to an offline keyword finder with the same cards and routes.
+
+## Files
+| File | What |
+|---|---|
+| `index.html` | The built page (data embedded) |
+| `template.html` | Page code with data placeholders |
+| `build.py` | Merges `data/` into `template.html` → `index.html` and `weapons.json` |
+| `data/weapons_*.json` | First-pass research (5 groups, 99 weapons) |
+| `data/verified.json` | Wiki-checked corrections and the 17 added iconics (applied on top) |
+| `img/` | Weapon pictures from the wiki (embedded into `index.html` at build) |
+| `data/quest_prereqs.json` | Quest unlock graph (219 quest keys) |
+| `data/quest-ids.md` | Journal ID → quest name list (modding wiki) |
+| `data/locations/result_1..5.json` | Per-weapon location research: activity type, job, district, subdistrict, spot, nearest fast travel, job line |
+| `data/locations/locations.json`, `dogtown.json` | World coordinates of fast travel points and landmarks (Night City/Badlands; Dogtown). Sources and licenses in `sources.md` |
+| `data/locations/pick_north.json`, `pick_south.json`, `pick_dogtown.json` | Hand-picked position per weapon (precision spot/building/street/area, venue, which weapons truly share a spot), applied over the research results |
+| `img/_mapvec.json` | Vector map: 2D triangle layers from the game's map meshes (WebGL). Rebuild with `tools/mapvec/` |
+| `img/_map.webp` | Fallback picture if WebGL is unavailable (Malgalad flat map, 1536 px) |
+| `tools/mapvec/` | Scripts that turned the map meshes into `_mapvec.json` (decode, place, merge, simplify, preview) |
+
+Rebuild after editing data: `python -I build.py data`
+
+## Accuracy
+- **115 iconics.** On 2026-11-08, 114 were checked page by page against the Cyberpunk Wiki (Fandom) and are marked **Wiki-checked**. The only exception is Yasha, an ended Twitch drop.
+- **Card data:** stats (damage per hit, attacks/s, magazine, pellets), manufacturer, type, how to get it and the quest gates come from the wiki. Effects are in my own words.
+- **Pictures** are the wiki's infobox images (`img/`, 400 px WebP). They're embedded in `index.html`, so the page is one self-contained file.
+- **Herold Lowe backup:** 34 weapons can be bought from Herold Lowe (EBM Petrochem Stadium, Dogtown) if you missed them. The page counts them as available again once *Dog Eat Dog* is done.
+- **Fixes from the check:**
+  - Removed a non-existent entry.
+  - Added 17 iconics the first pass missed: Coronation, Sihil, BFC 9000, the Dogtown x-MOD2s, Rook, Order, the level-40 Barghest airdrop chain, and the GOG promo items.
+  - Nehan, Stinger, Blue Fang, Headhunter, Fang, Agaou and Claw are throwing weapons.
+- **Still estimates:** side-quest and gig *unlock* order (in `quest_prereqs.json`). The main story chain is solid.
+- **Map pins:** 102 of 115 weapons have a pin. Every coordinate comes from a dataset (AMM teleport points, quest-NPC positions, fast travel points); none were typed in by hand.
+
+  | Pin precision | Weapons |
+  |---|---|
+  | Exact spot | 30 |
+  | Building | 43 |
+  | Nearby street | 19 |
+  | Rough area | 10 |
+
+  The other 13 have no single spot: V's stash, promo items, and random airdrops.
+- **Fixed by the spot pass (2026-11-08):**
+  - Konpeki Plaza is in Watson (Arasaka Waterfront).
+  - Carmen is in Dogtown (Paco and Babs' tent by the Black Sapphire).
+  - Sasquatch's Hammer comes from Main Job: I Walk the Line (Grand Imperial Mall, Pacifica).
+  - Prototype: Shingen Mark V is at the Arasaka Industrial Park (Santo Domingo).
+  - Chaos and Doom Doom are in Northside.
+  - Riskit and Ol' Reliable are in Bree's hideout lab (Dogtown).
+  - Job types: Automatic Love and We Gotta Live Together are Main Jobs; Riders on the Storm and I'll Fly Away are Side Jobs.
+- **Still doubtful:**
+  - Fenrir: the wiki says Sacrum Profanum, the coordinate data says Losing My Religion.
+  - Genjiroh's job.
+  - The Brave Atlas (Alabai, Borzaya) and Los Osos Motel aren't in any dataset.
+  - Details are in each weapon's `notes` in `pick_*.json`.
+- **Editing:** correct entries in `data/verified.json` and run `python -I build.py data`.
+
+## Tests
+`tests/` drives the page in a background Chrome and saves screenshots: `node tests/e2e/run.mjs tests/e2e/scenarios/smoke.mjs`. See `tests/README.md`.
+
+## Licence
+- The MIT licence in `LICENSE` covers this project's own code and write-ups only.
+- Cyberpunk 2077, its weapon images and its map belong to CD PROJEKT RED.
+- The vector map (`img/_mapvec.json`) and the fallback map picture are derived from the Malgalad/cyberpunk-2077-map-editor files, which have no licence. Keep this repo private while it holds them.
+- The data sources and their licences are listed in `data/locations/sources.md`.

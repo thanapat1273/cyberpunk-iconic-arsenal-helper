@@ -1,0 +1,44 @@
+# Page tests
+
+These scripts drive a real Chrome (or Edge) in the background, click through `index.html` like a user would, and save screenshots. They need Node 22 or later and no npm packages. WebGL runs in software (SwiftShader), so results look the same on any machine.
+
+## Run one scenario
+
+```
+node tests/e2e/run.mjs tests/e2e/scenarios/smoke.mjs [results-folder]
+```
+
+- Run it from the `Iconic-Arsenal` folder.
+- Rebuild `index.html` first (`python -I build.py data`) if you changed the template or data.
+- **Output:**
+  - numbered screenshots (`01_….png`) and `result.json` in the results folder (default `tests/results/<date>_<time>_<scenario>/`);
+  - the checks, any page console errors, and a map-state snapshot after each `state()` call;
+  - exit code 0 means every check passed and the page logged no errors.
+
+## Write a scenario
+
+Copy `tests/e2e/scenarios/smoke.mjs`. A scenario exports:
+- `meta = {title, viewport: {width, height, dpr, mobile}}`.
+- A default async function that receives these helpers:
+
+| Helper | What it does |
+|---|---|
+| `page.goto()` | Opens `index.html` and waits until it has rendered. |
+| `page.click(selector, text?)` | Real mouse click on the first visible element matching `selector` (optionally containing `text`), or on a point `{x, y}`. |
+| `page.clickInCard(name, buttonSel = "[data-map]")` | Clicks a button inside the card titled `name`. The default button is Show on map. |
+| `page.type(text)`, `page.key("Enter")` | Typing and keys. |
+| `page.wheel(x, y, dy)` | Mouse wheel. |
+| `page.setFiles("#fileInput", newestSaves(1))` | Loads save metadata files as if picked in the file dialog (`newestSaves` comes from `driver.mjs`). |
+| `page.eval(js)` | Runs JS in the page and returns the value. The page's globals (`MV`, `S`, `WEAPONS`, `MAP`) are reachable. |
+| `page.waitFor(js)`, `page.frames(ms)` | Waits for a condition, or for the page to draw. |
+| `shot(label, {full})` | Saves a numbered screenshot. |
+| `check(label, ok, detail)` | Records a pass/fail check. |
+| `note(text)` | Records a note. |
+| `state(label)` | Returns and records the map state. |
+
+`state()` returns:
+- the view and renderer (`webgl2`, `webgl1` or `2d picture`) and the zoom `k`;
+- the selected weapon (`sel` / `selName`);
+- the popup name, note and chips;
+- how many pins are selected, dimmed and fanned out;
+- whether the selected pin is in view and not covered by the popup.

@@ -1,0 +1,1341 @@
+[
+ {
+  "name": "Hawk",
+  "category": "Assault Rifle",
+  "type": "Assault Rifle",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Headshots slow and weaken enemies, suppressing their special abilities and cutting their damage.",
+  "stats": "Full-auto; +175% headshot damage, +25% armor penetration.",
+  "howToGet": "Delivered to V's Dogtown apartment after Reed and Myers leave.",
+  "location": "Dogtown apartment",
+  "requires": [
+   {
+    "id": "q302_reed",
+    "name": "Lucretia My Reflection",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Lucretia My Reflection",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Precision headshot rifle that debuffs targets.",
+  "build": "Reflexes: assault rifle perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Gris-Gris",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Tech",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Becomes full-auto when fully charged.",
+  "stats": "Charged revolver; +150% headshot damage, +50% armor penetration.",
+  "howToGet": "Open Slider's hideout storage room at Luxor High Wellness Spa; the keycard comes from the Voodoo Boys' office during Treating Symptoms.",
+  "location": "Dogtown, Luxor High Wellness Spa",
+  "requires": [
+   {
+    "id": "q303_baron",
+    "name": "The Damned",
+    "state": "active"
+   },
+   {
+    "id": "sts_ep1_12",
+    "name": "Gig: Treating Symptoms",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During The Damned / Treating Symptoms keycard",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Charge-and-dump revolver.",
+  "build": "Cool or Reflexes: revolver and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Her Majesty",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Silenced pistol that triggers Optical Camo; while camo is active shots are guaranteed headshots and crits.",
+  "stats": "+150% headshot damage; silenced.",
+  "howToGet": "Presented by Alex at The Moth nightclub.",
+  "location": "Dogtown, The Moth",
+  "requires": [
+   {
+    "id": "q303_hands",
+    "name": "Get It Together",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "Reward during Get It Together",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Stealth pistol.",
+  "build": "Cool: headshot/crit perks (handgun and Deadeye-style perks).",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Rasetsu",
+  "category": "Sniper Rifle",
+  "type": "Sniper Rifle",
+  "tech": "Tech",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Charged shots bend through enemies to hit several targets.",
+  "stats": "+300% headshot damage, +50% armor pen, 1.5s ability cooldown.",
+  "howToGet": "Given to you during the mission.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "q303_songbird",
+    "name": "You Know My Name",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During You Know My Name",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Piercing charged sniper.",
+  "build": "Cool: sniper and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "NDI Osprey",
+  "category": "Sniper Rifle",
+  "type": "Sniper Rifle",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Explosive rounds that grow stronger with each kill; kill streaks speed up reload.",
+  "stats": "+200% headshot damage; bonus on hip-fire headshots.",
+  "howToGet": "Large green crate in the upstairs armory of Alex's safehouse.",
+  "location": "Dogtown, Alex's safehouse",
+  "requires": [
+   {
+    "id": "q304_stadium",
+    "name": "Birds with Broken Wings",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Birds with Broken Wings",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Only obtainable during the mission; skipping the armory loses it.",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Kill-streak explosive sniper.",
+  "build": "Cool: sniper and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Wild Dog",
+  "category": "LMG",
+  "type": "LMG",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Fire rate and crit chance climb with consecutive hits; strong bash when empty.",
+  "stats": "Power LMG.",
+  "howToGet": "Loot from Kurt Hansen after killing him on the Reed route.",
+  "location": "Dogtown, Hansen's base",
+  "requires": [
+   {
+    "id": "q304_deal",
+    "name": "Firestarter",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Firestarter (Reed path)",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Only if you side with Reed and kill Hansen.",
+  "choiceDependent": "Siding with Reed (kill Hansen) in Firestarter",
+  "dlc": "PL",
+  "playstyle": "Sustained-fire LMG.",
+  "build": "Body: LMG/heavy weapon perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Bald Eagle",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Explosive rounds; shooting a leg pinned by Fang shatters it and returns the knife.",
+  "stats": "+250% headshot damage, +75% armor pen.",
+  "howToGet": "Loot from Kurt Hansen on the Reed route.",
+  "location": "Dogtown, Hansen's base",
+  "requires": [
+   {
+    "id": "q304_deal",
+    "name": "Firestarter",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Firestarter (Reed path)",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Only if Hansen is killed (Reed route).",
+  "choiceDependent": "Siding with Reed in Firestarter",
+  "dlc": "PL",
+  "playstyle": "Combo with Fang for shattering legs.",
+  "build": "Cool or Reflexes: revolver and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Fang",
+  "category": "Blade",
+  "type": "Knife",
+  "tech": "n/a",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Throw to cripple and immobilize; melee damage builds with attacks.",
+  "stats": "Throwing knife.",
+  "howToGet": "On Kurt Hansen's body on the Reed route.",
+  "location": "Dogtown, Hansen's base",
+  "requires": [
+   {
+    "id": "q304_deal",
+    "name": "Firestarter",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Firestarter (Reed path)",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Only if Hansen is killed (Reed route).",
+  "choiceDependent": "Siding with Reed in Firestarter",
+  "dlc": "PL",
+  "playstyle": "Utility knife pairing with Bald Eagle.",
+  "build": "Body for blunt, Reflexes for blades and throwing; melee perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Murphy's Law",
+  "category": "Blunt",
+  "type": "One-Handed Club",
+  "tech": "n/a",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Attack speed rises on hits against downed enemies; strong attacks hit harder.",
+  "stats": "+50% armor pen, +20% bleed/stun/shock chance.",
+  "howToGet": "Reported as dropped by one of Hansen's men in Firestarter, or reward at the Songbird conclusion (sources disagree).",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "q304_deal",
+    "name": "Firestarter",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Firestarter (sources disagree)",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Source disagreement; may depend on path.",
+  "choiceDependent": "Possibly Songbird/Reed path (sources conflict)",
+  "dlc": "PL",
+  "playstyle": "Fast melee finisher.",
+  "build": "Body for blunt, Reflexes for blades and throwing; melee perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "low"
+ },
+ {
+  "name": "Pariah",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Tech",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Headshots reduce charge and reload times.",
+  "stats": "+150% headshot damage, +50% armor pen.",
+  "howToGet": "Presented by Reed in the Songbird-side ending.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "q306_devils_bargain",
+    "name": "The Killing Moon",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After the Phantom Liberty ending (sources disagree on path)",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Ending-dependent.",
+  "choiceDependent": "Reported tied to Songbird/Reed epilogue; sources conflict",
+  "dlc": "PL",
+  "playstyle": "Headshot pistol.",
+  "build": "Cool: headshot/crit perks (handgun and Deadeye-style perks).",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "low"
+ },
+ {
+  "name": "Erebus",
+  "category": "SMG",
+  "type": "SMG",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Blackwall-infused rounds strong against low-health enemies; can auto-apply the Blackwall Gateway quickhack.",
+  "stats": "+100% damage, +25% armor pen.",
+  "howToGet": "Craft after finding the spec in Somewhat Damaged (Reed route, 20 Tech to fix a door), then give the Cerberus component to Yoko in This Corrosion. Exclusive with Militech Canto cyberdeck.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "q305_bunker",
+    "name": "Somewhat Damaged",
+    "state": "active"
+   },
+   {
+    "id": "q305_postcontent",
+    "name": "This Corrosion",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "Spec in Somewhat Damaged, craft after This Corrosion",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Component yields either Erebus or Canto deck, not both.",
+  "choiceDependent": "Reed route; Erebus vs Canto deck",
+  "dlc": "PL",
+  "playstyle": "Quickhack-synergy SMG.",
+  "build": "Reflexes: SMG and mobility perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://gamers.wiki/en/games/cyberpunk-2077/lists/cyberpunk-2077-phantom-liberty-iconic-weapons-guide"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Crowbar",
+  "category": "Blunt",
+  "type": "One-Handed Club",
+  "tech": "n/a",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Iconic variant attacks much faster but deals less damage (one source says 100% faster, 40% less damage).",
+  "stats": "+25% armor pen, +20% stun (one source).",
+  "howToGet": "Behind a gate needing 20 Body before the stalker mech section in Somewhat Damaged (Reed route).",
+  "location": "Dogtown, Cerberus bunker",
+  "requires": [
+   {
+    "id": "q305_bunker",
+    "name": "Somewhat Damaged",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Somewhat Damaged (Reed route)",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Only during the mission.",
+  "choiceDependent": "Reed route",
+  "dlc": "PL",
+  "playstyle": "Fast melee.",
+  "build": "Body for blunt, Reflexes for blades and throwing; melee perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://gamers.wiki/en/games/cyberpunk-2077/lists/cyberpunk-2077-phantom-liberty-iconic-weapons-guide"
+  ],
+  "confidence": "low"
+ },
+ {
+  "name": "Cheetah",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Damage, crit and bleed rise at closer range.",
+  "stats": "+150% headshot damage, +50% crit chance, +20% bleed; two open mod slots.",
+  "howToGet": "Loot Angie's body if you kill her.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "mq306_dumpster",
+    "name": "No Easy Way Out",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During No Easy Way Out",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Requires killing Angie.",
+  "choiceDependent": "Kill Angie",
+  "dlc": "PL",
+  "playstyle": "Close-range pistol.",
+  "build": "Cool: headshot/crit perks (handgun and Deadeye-style perks).",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Volkodav",
+  "category": "Blade",
+  "type": "Machete",
+  "tech": "n/a",
+  "damageType": "Thermal",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Can ignite targets; shooting burning enemies deals crits scaling with burning enemy count.",
+  "stats": "+25% armor pen.",
+  "howToGet": "Loot a large crate at the back of the warehouse/basement storage.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "sts_ep1_10",
+    "name": "Gig: Waiting for Dodger",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Gig: Waiting for Dodger",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Easy to miss if you skip the crate.",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Burn-and-shoot hybrid.",
+  "build": "Body for blunt, Reflexes for blades and throwing; melee perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Rosco",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Leg shot followed by head shot neutralizes enemies; extra crit on downed foes.",
+  "stats": "+150% headshot damage, +25% armor pen, +50% crit damage.",
+  "howToGet": "Loot from Dodger at the end of the gig.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "sts_ep1_10",
+    "name": "Gig: Waiting for Dodger",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Gig: Waiting for Dodger",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Precision revolver.",
+  "build": "Cool or Reflexes: revolver and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Ambition",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Tech",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Fast handling and reloads; hits can blind enemies, adding headshot damage.",
+  "stats": "+150% headshot damage.",
+  "howToGet": "Hasan gives it to you later after rescuing him.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "wst_ep1_05",
+    "name": "Go Your Own Way",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Go Your Own Way",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Agile pistol with blind synergy.",
+  "build": "Cool: headshot/crit perks (handgun and Deadeye-style perks).",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Ogou",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Smart",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Explosive rounds with high dismemberment chance; each dismemberment raises crit chance.",
+  "stats": "+50% headshot damage, +50% crit damage, +25% armor pen.",
+  "howToGet": "Looted from the Robot R Mk 2 boss in the Voodoo Boys hideout.",
+  "location": "Dogtown, Luxor High Wellness Spa",
+  "requires": [
+   {
+    "id": "sts_ep1_12",
+    "name": "Gig: Treating Symptoms",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Gig: Treating Symptoms",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Explosive smart pistol.",
+  "build": "Intelligence or Cool with Smart Link cyberware; smart weapon perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Riskit",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Improves handling and crit damage at low health.",
+  "stats": "+150% headshot damage, +25% armor pen.",
+  "howToGet": "Loot from Brie if you let Dante kill her.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "mq305_combat_zone_report",
+    "name": "Shot by Both Sides",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Shot by Both Sides",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Mutually exclusive with Ol' Reliable.",
+  "choiceDependent": "Let Dante kill Brie",
+  "dlc": "PL",
+  "playstyle": "Risky low-health play.",
+  "build": "Cool: headshot/crit perks (handgun and Deadeye-style perks).",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Ol' Reliable",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Crit chance rises with headshot distance.",
+  "stats": "+200% headshot damage, +50% crit damage, +25% armor pen.",
+  "howToGet": "Loot from Dante if you kill him.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "mq305_combat_zone_report",
+    "name": "Shot by Both Sides",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Shot by Both Sides",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Mutually exclusive with Riskit.",
+  "choiceDependent": "Kill Dante",
+  "dlc": "PL",
+  "playstyle": "Long-range revolver.",
+  "build": "Cool or Reflexes: revolver and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Crimestopper",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Smart",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Extra damage to cybernetic limbs; slows enemies and boosts crit chance.",
+  "stats": "+85% headshot damage, +50% crit damage.",
+  "howToGet": "Suitcase in the upper-floor VIP suite (Booth 6) of Heavy Hearts.",
+  "location": "Dogtown, Heavy Hearts",
+  "requires": [
+   {
+    "id": "sts_ep1_06",
+    "name": "Gig: Heaviest of Hearts",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Gig: Heaviest of Hearts",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Anti-cyborg smart pistol.",
+  "build": "Intelligence or Cool with Smart Link cyberware; smart weapon perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Mancinella",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Power",
+  "damageType": "Chemical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Headshots can poison; keeps stealth damage bonus when combat starts.",
+  "stats": "+200% headshot damage, +25% armor pen.",
+  "howToGet": "Given by Mr. Hands for Run This Town.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "mq304_succession",
+    "name": "Run This Town",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Run This Town",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Stealth-opening revolver.",
+  "build": "Cool or Reflexes: revolver and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Sparky",
+  "category": "Sniper Rifle",
+  "type": "Sniper Rifle",
+  "tech": "Power",
+  "damageType": "Electrical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Headshots fire electric rounds.",
+  "stats": "+250% headshot damage, +50% armor pen.",
+  "howToGet": "Case in the far room after clearing the Increased Criminal Activity site in southern Dogtown.",
+  "location": "Dogtown, south",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, Dogtown",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Event-based, one-time loot.",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Electric sniper.",
+  "build": "Cool: sniper and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Agaou",
+  "category": "Blunt",
+  "type": "Axe",
+  "tech": "n/a",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Critical throws cause a shockwave hitting multiple enemies.",
+  "stats": "+125% headshot damage, +25% armor pen, +30% shockwave chance.",
+  "howToGet": "Loot the boss (Ayo Zarin) at the Luxor High Wellness Spa Increased Criminal Activity site.",
+  "location": "Dogtown, Luxor High Wellness Spa",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, Dogtown",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Event-based.",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Throwable axe.",
+  "build": "Body for blunt, Reflexes for blades and throwing; melee perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "low"
+ },
+ {
+  "name": "Raiju",
+  "category": "SMG",
+  "type": "SMG",
+  "tech": "Tech",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Penetrates obstacles with higher crit chance.",
+  "stats": "+100% headshot damage, +33% crit damage.",
+  "howToGet": "Reward for clearing the Increased Criminal Activity site near Kress Street.",
+  "location": "Dogtown, Kress Street",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, Dogtown",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Event-based.",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Wall-piercing SMG.",
+  "build": "Reflexes: SMG and mobility perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Kyubi X-MOD2",
+  "category": "Assault Rifle",
+  "type": "Assault Rifle",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Improved handling and extra mod slots.",
+  "stats": "+150% headshot damage, +25% armor pen.",
+  "howToGet": "At the bottom of the pool across from Golden Pacific (Roar of Eden area).",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, Dogtown",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Flexible moddable AR.",
+  "build": "Reflexes: assault rifle perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Umbra X-MOD2",
+  "category": "Assault Rifle",
+  "type": "Assault Rifle",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Improved handling and extra mod slots.",
+  "stats": "Power AR.",
+  "howToGet": "Construction site near Terra Cognita; sheet metal can block access, use a vehicle.",
+  "location": "Dogtown, Terra Cognita",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, Dogtown",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Moddable AR.",
+  "build": "Reflexes: assault rifle perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Guillotine X-MOD2",
+  "category": "SMG",
+  "type": "SMG",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Boosted headshot damage and range plus extra mod slots.",
+  "stats": "Power SMG.",
+  "howToGet": "Container south of Kress Street behind a 20 Body door (reachable via a nearby window).",
+  "location": "Dogtown, Kress Street",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, Dogtown",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Range SMG.",
+  "build": "Reflexes: SMG and mobility perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Pozhar X-MOD2",
+  "category": "Shotgun",
+  "type": "Shotgun",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Improved handling and extra mod slots.",
+  "stats": "+85% headshot damage, +25% armor pen, 6 pellets.",
+  "howToGet": "Climb the crane near Kress Street; a door to a hidden party opens in the early morning (about 4-5 AM).",
+  "location": "Dogtown, Kress Street",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, Dogtown",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "Timed secret room.",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Moddable shotgun.",
+  "build": "Body: shotgun perks (point-blank damage).",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Baseball Bat X-MOD2",
+  "category": "Blunt",
+  "type": "Two-Handed Club",
+  "tech": "n/a",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Extra mod slots.",
+  "stats": "Two-handed bat.",
+  "howToGet": "Out in the open on an upper walkway across from Heavy Hearts.",
+  "location": "Dogtown, Heavy Hearts",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, Dogtown",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Basic bat with slots.",
+  "build": "Body for blunt, Reflexes for blades and throwing; melee perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Cut-o-Matic X-MOD2",
+  "category": "Blade",
+  "type": "Chainsword",
+  "tech": "n/a",
+  "damageType": "Thermal",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Can panic enemies.",
+  "stats": "+30% burn chance, +20% bleed, +50% armor pen.",
+  "howToGet": "Behind the spaceship monument in Terra Cognita, south Dogtown.",
+  "location": "Dogtown, Terra Cognita",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, Dogtown",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Chainsword melee.",
+  "build": "Body for blunt, Reflexes for blades and throwing; melee perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Alabai",
+  "category": "Shotgun",
+  "type": "Shotgun",
+  "tech": "Power",
+  "damageType": "Thermal",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Burn effect that multiplies with each affected enemy.",
+  "stats": "10-round mag, +85% headshot, +25% armor pen, +10% burn.",
+  "howToGet": "Random Dogtown airdrop crates.",
+  "location": "Dogtown airdrops",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, airdrops",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Burn shotgun.",
+  "build": "Body: shotgun perks (point-blank damage).",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Taigan",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Power",
+  "damageType": "Thermal",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Inflicts burns.",
+  "stats": "+150% headshot, +50% armor pen, +40% burn chance.",
+  "howToGet": "Random Dogtown airdrop crates.",
+  "location": "Dogtown airdrops",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, airdrops",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Burn revolver.",
+  "build": "Cool or Reflexes: revolver and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Laika",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Tech",
+  "damageType": "Thermal",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Burn effect with very high damage.",
+  "stats": "+150% headshot, +50% armor pen, +66% burn chance.",
+  "howToGet": "Random Dogtown airdrop crates.",
+  "location": "Dogtown airdrops",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, airdrops",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "High-damage burn revolver.",
+  "build": "Cool or Reflexes: revolver and headshot perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Borzaya",
+  "category": "Sniper Rifle",
+  "type": "Sniper Rifle",
+  "tech": "Power",
+  "damageType": "Thermal",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Burn interaction boosts critical potential.",
+  "stats": "+300% headshot, +50% armor pen (one source).",
+  "howToGet": "Rare Dogtown airdrop loot; added to the Black Market vendor in 2.1.",
+  "location": "Dogtown airdrops / Black Market vendor",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, airdrops or vendor",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Burn sniper.",
+  "build": "Cool: sniper and headshot perks.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://gamers.wiki/en/games/cyberpunk-2077/lists/cyberpunk-2077-phantom-liberty-iconic-weapons-guide"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Order",
+  "category": "Shotgun",
+  "type": "Shotgun",
+  "tech": "Tech",
+  "damageType": "Electrical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Vaporizes enemies when charged above about two thirds; slow to fire.",
+  "stats": "Double-barrel; +50% headshot, +100% armor pen, +10% shock.",
+  "howToGet": "Buy from the Black Market vendor at Petrochem Station.",
+  "location": "Dogtown, Petrochem Station",
+  "requires": [
+   {
+    "id": "q301_crash",
+    "name": "Dog Eat Dog",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Dog Eat Dog, vendor",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Charged shotgun.",
+  "build": "Body: shotgun perks (point-blank damage).",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Pizdets",
+  "category": "SMG",
+  "type": "SMG",
+  "tech": "Smart",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Silenced; crit chance rises with sustained fire; supports smart targeting with linked cyberware.",
+  "stats": "+85% headshot, 1.2s lock-on.",
+  "howToGet": "Loot Boris Ribakov.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "sts_ep1_08",
+    "name": "Gig: Spy in the Jungle",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Gig: Spy in the Jungle",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Silenced smart SMG.",
+  "build": "Intelligence or Cool with Smart Link cyberware; smart weapon perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Dezerter",
+  "category": "Shotgun",
+  "type": "Shotgun",
+  "tech": "Power",
+  "damageType": "Thermal",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Fires explosive rounds; a kill can engulf you in flames at high health, giving speed and mitigation.",
+  "stats": "Double-barrel, +85% headshot, +75% armor pen.",
+  "howToGet": "Hold Rinder at gunpoint for the stash key and take it from the garage stash.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "sts_ep1_03",
+    "name": "Gig: The Man Who Killed Jason Foreman",
+    "state": "active"
+   },
+   {
+    "id": "wst_ep1_04",
+    "name": "Addicted To Chaos",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Gig: The Man Who Killed Jason Foreman",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Needs sparing or intimidating Rinder.",
+  "choiceDependent": "Do not just kill Rinder",
+  "dlc": "PL",
+  "playstyle": "Explosive close-range shotgun.",
+  "build": "Body: shotgun perks (point-blank damage).",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://gamers.wiki/en/games/cyberpunk-2077/lists/cyberpunk-2077-phantom-liberty-iconic-weapons-guide"
+  ],
+  "confidence": "low"
+ },
+ {
+  "name": "Baby Boomer",
+  "category": "Blunt",
+  "type": "Two-Handed Club",
+  "tech": "n/a",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Crit chance rises with each consecutive hit.",
+  "stats": "+25% armor pen, +11% bleed/stun.",
+  "howToGet": "Reward for convincing Tool he is a clone.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "mq303_addict",
+    "name": "Dazed and Confused",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Dazed and Confused",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Dialogue choice.",
+  "choiceDependent": "Tell Lina to convince Tool he is a clone",
+  "dlc": "PL",
+  "playstyle": "Combo bat.",
+  "build": "Body for blunt, Reflexes for blades and throwing; melee perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Hercules 3AX",
+  "category": "Assault Rifle",
+  "type": "Assault Rifle",
+  "tech": "Smart",
+  "damageType": "Chemical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Can poison; kills may burst into acid damaging nearby enemies.",
+  "stats": "+50% headshot, +25% armor pen, +20% poison.",
+  "howToGet": "Armory near the bomb in the gig.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "sts_ep1_07",
+    "name": "Gig: Roads to Redemption",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Gig: Roads to Redemption",
+  "phase": "Phantom Liberty",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "PL",
+  "playstyle": "Poison smart AR.",
+  "build": "Intelligence or Cool with Smart Link cyberware; smart weapon perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Carmen",
+  "category": "Assault Rifle",
+  "type": "Assault Rifle",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "",
+  "baseWeapon": "",
+  "effect": "Bonus limb damage; better damage, bleed and handling while moving.",
+  "stats": "100% headshot, 50% armor pen.",
+  "howToGet": "Given by Paco after convincing him to leave.",
+  "location": "Dogtown",
+  "requires": [
+   {
+    "id": "mq301_bomb",
+    "name": "Balls to the Wall",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Balls to the Wall",
+  "phase": "Phantom Liberty",
+  "missable": true,
+  "missableNote": "Dialogue choice.",
+  "choiceDependent": "Convince Paco to leave",
+  "dlc": "PL",
+  "playstyle": "Mobile limb-shredder.",
+  "build": "Reflexes: assault rifle perks.",
+  "sources": [
+   "https://cyberpunk.puredmg.com/gameinfo/phantom-liberty-iconic-weapons/",
+   "https://gamerant.com/cyberpunk-2077-phantom-liberty-all-iconic-weapon-locations-how-to-get/"
+  ],
+  "confidence": "medium"
+ }
+]

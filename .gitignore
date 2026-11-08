@@ -1,0 +1,14 @@
+# Test output: screenshots can show your save name, level and progress
+tests/results/
+
+# Python and Node leftovers
+__pycache__/
+*.pyc
+node_modules/
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
