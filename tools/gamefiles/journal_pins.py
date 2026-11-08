@@ -1,6 +1,10 @@
 """Every job's map pins with world positions, read from the game's own files.
 
-usage: python -I tools/gamefiles/journal_pins.py <extract_dir> <refindex.json> <out.json>
+usage: python -I tools/gamefiles/journal_pins.py <extract_dir> <world_index_dir> <out.json>
+
+(2026-11-09: positions now come from the full world index of sector_index.py. The earlier quest-sector
+refindex paired nodeRefs[i] with nodeData[i], which is wrong for game 2.31: a node's globalNodeId is the
+FNV-1a 64 hash of its ref without '#'. The text below describes the old approach.)
 
 <extract_dir> holds what WolvenKit unbundled and converted to JSON (see tools/gamefiles/README.md):
   base/journal/cooked_journal.journal.json, ep1/journal/cooked_journal.journal.json
@@ -45,18 +49,23 @@ def text(v):
     return TXT.get(m.group(1), "") if m else (v or "")
 
 
-idx = json.load(open(refpath, encoding="utf-8"))
-by_tail = defaultdict(list)
-for full, ps in idx.items():
-    by_tail[full.rsplit("/", 1)[-1]].append(ps[0])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from worldpos import World, centre   # noqa: E402  (world index from sector_index.py; refpath = its folder)
+
+W = World(refpath if os.path.isdir(refpath) else os.environ.get("WORLD_INDEX", r"D:\Tools\cp77_extract\world\index"), load_ids=False)
 
 
 def position(ref):
-    if not ref or ref == "0":
+    """Position of the node a pin names. A community (story NPC) can have several spots: use their median and
+    keep how many there were, so callers can treat it as less exact."""
+    hits = W.ref(ref)
+    if not hits:
         return None
-    hits = idx.get(ref) or by_tail.get(ref.rsplit("/", 1)[-1]) or []
-    hits = [h[0] if isinstance(h[0], list) else h for h in hits]
-    return hits[0][:3] if len(hits) == 1 or ref in idx else (hits[0][:3] if hits else None)
+    if len(hits) == 1 or hits[0][3] in ("ref", "tail"):
+        h = hits[0]
+        return [round(h[0], 2), round(h[1], 2), round(h[2], 2)]
+    c, spread = centre(hits)
+    return [round(c[0], 2), round(c[1], 2), round(c[2], 2)]
 
 
 jobs = {}

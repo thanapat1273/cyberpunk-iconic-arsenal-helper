@@ -17,16 +17,17 @@ export default async function ({ page, shot, check, note, state }) {
   check("selName is Wild Dog", s.selName === "Wild Dog", s.selName);
   check("exactly 1 selected pin", s.selectedPins === 1, s.selectedPins);
   check("popupName is Wild Dog", s.popupName === "Wild Dog", s.popupName);
-  check("fanPins === 5", s.fanPins === 5, s.fanPins);
+  // Game data (2026-11-09): Wild Dog, Bald Eagle and Fang all come from Kurt Hansen at his boss-fight spawn;
+  // Murphy's Law and Order used to share this point only because no closer position was known.
+  check("fanPins === 3 (Kurt Hansen's three weapons)", s.fanPins === 3, s.fanPins);
   const n = s.popupNote || "";
   note("popupNote: " + n);
   check("note has 'Same spot as' + Bald Eagle + Fang",
     /Same spot as/i.test(n) && n.includes("Bald Eagle") && n.includes("Fang"), n);
-  check("note says Murphy's Law and Order only share the point",
-    n.includes("Murphy's Law") && n.includes("Order") && /share/i.test(n), n);
+  check("Murphy's Law and Order are no longer on this point", !n.includes("Murphy's Law") && !n.includes("Order"), n);
   const chips = s.popupChips || [];
   note("popupChips: " + JSON.stringify(chips));
-  check("popupChips has 5 entries", chips.length === 5, chips.length);
+  check("popupChips has 3 entries", chips.length === 3, chips.length);
   check("chips include 'Wild Dog [pressed]'", chips.some(c => c.includes("Wild Dog [pressed]")), JSON.stringify(chips));
   check("selected pin in view and not under popup", s.selectedPinInView && !s.selectedPinCoveredByPopup);
 }

@@ -25,9 +25,9 @@ export default async function ({ page, shot, check, note, state }) {
   const pop = await page.eval(`!!document.querySelector("#mapPop .wshot img")`);
   check("popup shows the shot too", pop);
   check(`${name} selected`, s.selName === name, s.selName);
-  // game data (Stealthrunner enemy spawns for ma_hey_spr_11) centre: -2039, -1296
-  const d = await page.eval(`(() => { const l = WEAPONS.find(w => w.name === ${JSON.stringify(name)}).loc; return Math.round(Math.hypot(l.x + 2039.2, l.y + 1296.5)); })()`);
-  check("pin is on the job's game-data position (within 30 m)", d <= 30, d + " m");
+  // game data: Denzel Cryer (Character.ma_hey_spr_11_outpost_miniboss, drops the Yinglong spec) spawns at -2056.1, -1325.4
+  const d = await page.eval(`(() => { const l = WEAPONS.find(w => w.name === ${JSON.stringify(name)}).loc; return Math.round(Math.hypot(l.x + 2056.1, l.y + 1325.4)); })()`);
+  check("pin is on the boss's game-data spawn point (within 30 m)", d <= 30, d + " m");
   const ph = await page.eval(`Math.round(document.querySelector("#mapPop .wshot img").getBoundingClientRect().height)`);
   check("popup shot is full size, not squeezed", ph >= 120, ph);
   await shot("popup-with-map-shot");
