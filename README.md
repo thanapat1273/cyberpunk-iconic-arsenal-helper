@@ -2,8 +2,10 @@
 
 A standalone page that reads your Cyberpunk 2077 saves and shows which iconic weapons your current story progress has unlocked. No mod, CET or game needed.
 
-- **Open it:** double-click `index.html` (Chrome or Edge). Or use the online copy: https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK. The online copy remembers your ticks across devices; the local file remembers them in that browser only.
+- **Open it:** https://iconic-arsenal.pages.dev (the public site, see Public site below). You can also double-click `index.html` (Chrome or Edge), or use the Claude edition (https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK, the owner's organization only). The Claude edition remembers your ticks across devices; the site and the local file remember them in that browser only.
+- **First visit:** every iconic shows as **available** until you give the page some progress. The four no one can get any more (ended Twitch drops and the like) stay locked.
 - **Load saves:** click **Load saves folder** and pick `%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077`, or drag that folder onto the page. Only each save's `metadata.9.json` is read, inside the page. The newest save is picked automatically, and the dropdown switches saves or playthroughs.
+  - **How to load your saves?** (next to the buttons) opens a step-by-step guide with drawn pictures of the folder window and the browser's "upload" question. The pictures use made-up names and dates.
 - **Statuses:**
 
   | Status | Meaning |
@@ -13,7 +15,8 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   | Quest passed | Missable, and its quest is finished. Check your stash. |
   | Owned | You ticked "I have it". |
 
-- **Quest log:** ticks come from the save automatically. Tick anything the save doesn't record. The "Finish next" list shows which quests unlock the most iconics.
+- **Journal (quest log):** ticks come from the save automatically. Tick anything the save doesn't record. The "Finish next" list shows which quests unlock the most iconics.
+  - **Without a save,** the Journal is greyed out under **Custom progression search**. That button turns on ticking by hand, and the page remembers it. **Show everything again** turns it off; your ticks are kept.
 - **Where:** every card has a **Where** row:
   - the subdistrict and district (e.g. *Kabuki, Watson*), the exact spot and the nearest fast travel point;
   - the job line, for weapons that come at the end of several jobs;
@@ -46,7 +49,9 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   - **Off the map:** weapons with no single spot are listed under the map. These are random airdrops, V's stash rewards, promo items, and job lines.
 - **Ask the fixer** (button, bottom right): ask for a weapon by name or by style, e.g. "silenced pistols I can get now", "best for stealth" or "where do I get Satori?".
   - The answer includes weapon cards with how to get each one and its **route**: the quests you still need from your current progress.
-  - **Which AI answers** (the line under the chat title opens the menu). Every question runs on the visitor's own account; the site has no AI key of its own.
+  - **Which AI answers.** Every question runs on the visitor's own account; the site has no AI key of its own.
+    - While the chat is the offline finder, a bar at the top of the chat panel says so and holds the **Connect OpenRouter** button.
+    - The line under the chat title opens the full menu: the model choice, Disconnect, and the switched-off key slot.
     - **Your OpenRouter account:** Connect OpenRouter opens OpenRouter's own sign-in (OAuth with PKCE) and brings back a key for that visitor, kept in their browser. The default model is OpenRouter's free router (a free account gets about 50 questions a day); with credits you can pick Claude, GPT or Gemini. Works on a web address (the hosted site, or `localhost`), not on a file opened from disk. Disconnect forgets the key here; deleting it under Keys on OpenRouter cancels it.
     - **Your Claude account:** the Claude edition on claude.ai answers with the viewer's own Claude usage (it asks permission the first time). It can only be shared inside the owner's organization, so the website doesn't link it. `CLAUDE_EDITION` in `template.html` is `null`; a public claude.ai link there would bring the slot back.
     - **Paste your own API key:** built (OpenAI, Anthropic, Gemini, Groq), but switched off by the site owner because asking people to paste keys into a web page isn't trustworthy enough. `PASTE_KEYS_ENABLED` in `template.html` keeps it off.

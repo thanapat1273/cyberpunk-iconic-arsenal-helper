@@ -75,6 +75,9 @@ export default async function ({ page, shot, check, note }) {
     await page.click("#askOpen");
     await settle(`ASK.mode !== "pending"`);
     check("starts as the offline finder", (await page.eval(`$("#askMode").textContent`)).includes("Offline finder"), await page.eval(`$("#askMode").textContent`));
+    const bar = await page.eval(`({ shown: !$("#connectBar").hidden, btn: !!document.querySelector("#connectBar [data-orconnect]"), text: $("#connectBar").textContent })`);
+    check("Connect OpenRouter button right in the chat panel", bar.shown && bar.btn, bar);
+    await shot("chat-connect-bar");
 
     // ---- the AI menu ----
     await page.click("#askMode");
@@ -96,7 +99,7 @@ export default async function ({ page, shot, check, note }) {
 
     // ---- connect (same-tab sign-in: no popup allowed) ----
     await page.eval(`window.open = () => null`);
-    await page.click("#orConnect");
+    await page.click("#connectBar [data-orconnect]");
     await settle(`location.search === "" && typeof ASK !== "undefined" && ASK.mode === "openrouter" && document.querySelector("#count") && $("#count").textContent.includes(" of ")`);
     await page.frames(300);
     const a = seen.auth, k = seen.keys[0] || {};
@@ -108,10 +111,11 @@ export default async function ({ page, shot, check, note }) {
         && b64url(crypto.createHash("sha256").update(k.code_verifier || "").digest()) === a.searchParams.get("code_challenge"), { k: Object.keys(k) });
     }
     const after = await page.eval(`({ stored: localStorage.getItem("iconic-arsenal:or-key"), pkce: localStorage.getItem("iconic-arsenal:or-pkce"),
-      chat: !$("#chat").hidden, msg: ${lastBot}.textContent, mode: $("#askMode").textContent })`);
+      chat: !$("#chat").hidden, bar: $("#connectBar").hidden, msg: ${lastBot}.textContent, mode: $("#askMode").textContent })`);
     check("key stored in this browser", after.stored === JSON.stringify("sk-or-v1-test"));
     check("PKCE verifier cleaned up", after.pkce === null);
     check("chat reopens with a connected message", after.chat && /Connected to your OpenRouter account/.test(after.msg), after.msg);
+    check("connect bar goes away once connected", after.bar === true);
     note("mode line: " + after.mode);
     await shot("connected");
 
