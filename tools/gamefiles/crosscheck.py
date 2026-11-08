@@ -40,7 +40,9 @@ for line in open(os.path.join(ROOT, "data", "quest-ids.md"), encoding="utf-8"):
 
 rows = []
 for w in W:
-    l = w.get("loc") or {}
+    l = dict(w.get("loc") or {})
+    if l.get("drop"):                       # pinned at the quest start: compare the weapon's own spot
+        l["x"], l["y"] = l["drop"]["x"], l["drop"]["y"]
     if l.get("x") is None:
         continue
     keys = sorted(titles.get(norm(l.get("job")), set())) if l.get("job") else []

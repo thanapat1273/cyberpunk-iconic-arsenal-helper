@@ -38,6 +38,10 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   - **Round pin with a number:** several weapons close together at this zoom. Click it to zoom in until they separate.
   - **Pin with a red number:** several weapons on the same map point. Click it to fan them out with name tags. The popup says whether they're truly picked up in the same spot or only share the nearest known point.
   - **Selected pin:** bigger, cyan, with a pulsing ring; other pins dim. **Show on map** (cards and chat) jumps there and selects it the same way.
+  - **Quest weapons are pinned where their quest starts.** That's the job's first place, or the first place a call or message sends you; the popup says who calls.
+    - **Can't be missed** (handed to you): the pin at the quest start is all there is.
+    - **Can be missed** (found, looted, a boss or NPC drop, a choice or an optional challenge): selecting it also shows a gold ◆ where you get it, linked by a dashed line. The note says when in the job it happens and what to do. If Herold Lowe sells it as a backup, the note links to his stall.
+    - **No quest** (world loot, NCPD activities, airdrops): one pin at the item.
   - **Popup:** what the weapon does first (its **iconic effect** and weapon type), then where it is, the pin precision and your route. The off-map list shows the effect too.
   - **In-game map shot:** for 37 weapons the card's Where section and the popup show the Fextralife wiki's screenshot of the in-game map at that spot. Click it to see it larger.
   - **Off the map:** weapons with no single spot are listed under the map. These are random airdrops, V's stash rewards, promo items, and job lines.

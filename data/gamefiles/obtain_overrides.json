@@ -1,0 +1,17 @@
+{
+  "_about": "Hand decisions on top of quest_starts.json and obtain_notes/*.json, each with the game evidence behind it. Applied by build.py.",
+  "o-five": {
+    "show_start": false,
+    "why": "The job's first located step is 'Go to the final fight.' in Pacifica, which comes after the Arroyo fight where Buck bets the rifle; the weapon's own spot is the right single pin."
+  },
+  "divided-we-stand": {
+    "drop": [503.0, -2120.0],
+    "precision": "spot",
+    "why": "Game journal mq008_party (Stadium Love), objective 17_pick_up_the_reward 'Collect your reward.' and 02a_take_gun 'Take the gun.' pins; our earlier pin was 168 m east of them."
+  },
+  "errata": {
+    "district": "Westbrook",
+    "subdistrict": "Charter Hill",
+    "why": "The job's own objective text: 'Ride with Judy to the old power plant in Charter Hill.' The plant sits on the Arroyo/Charter Hill border."
+  }
+}

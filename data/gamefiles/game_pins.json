@@ -34,7 +34,7 @@
    -730.7,
    2169.7
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "boss": true,
    "npc": true
@@ -193,8 +193,8 @@
   "name": "La Chingona Dorada",
   "job": "Main Job: Heroes",
   "current": [
-   -1259.2,
-   -991.6
+   -1389.2,
+   1270.2
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -205,8 +205,8 @@
   "name": "Lizzie",
   "job": "Main Job: Automatic Love",
   "current": [
-   -1188.9,
-   1566.2
+   -908.5,
+   1852.9
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -270,8 +270,8 @@
   "moved_m": 67,
   "others": {
    "npc": [
-    -1445.9,
-    1013.7
+    -1450.9,
+    110.6
    ]
   },
   "pointName": "Where the game places it (q115 take equipment)",
@@ -545,7 +545,7 @@
    -246.0,
    -1367.0
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -596,8 +596,8 @@
   "name": "Divided We Stand",
   "job": "Side Job: Stadium Love",
   "current": [
-   670.0,
-   -2140.0
+   495.7,
+   -2143.4
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -796,7 +796,7 @@
   "z": 20.14,
   "precision": "spot",
   "label": "weapon case medium holding LootTables.q116_smasher_room_lt",
-  "note": "nearest of 1 to the job's own pins (1472 m)",
+  "note": "nearest of 1 to the job's own pins (1872 m)",
   "spread_m": 0,
   "moved_m": 18,
   "others": {},
@@ -863,8 +863,8 @@
   "name": "O'Five",
   "job": "Side Job: Beat on the Brat",
   "current": [
-   -972.0,
-   -1590.0
+   -2274.9,
+   -2103.4
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -878,7 +878,7 @@
    3444.6,
    -365.6
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "pickup": true,
    "npc": true
@@ -895,8 +895,8 @@
   "moved_m": 1743,
   "others": {
    "npc": [
-    1817.8,
-    -1072.9
+    3455.7,
+    -377.0
    ]
   },
   "pointName": "The loot container or pickup the job uses",
@@ -1001,7 +1001,7 @@
    -661.2,
    766.6
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -1051,7 +1051,7 @@
   "z": 153.02,
   "precision": "building",
   "label": "Sandayu Oda (Character.Cyberninja_Oda), boss drop",
-  "note": "nearest of 10 to the job's own pins (0 m)",
+  "note": "nearest of 10 to the job's own pins (1 m)",
   "spread_m": 22,
   "moved_m": 14,
   "others": {},
@@ -1102,7 +1102,7 @@
   "z": 134.34,
   "precision": "building",
   "label": "scene mq001_03_cliff.scene (I'll Fly Away: Talk to Mitch.)",
-  "note": "nearest of 1 to the job's own pins (18 m)",
+  "note": "nearest of 1 to the job's own pins (2 m)",
   "spread_m": 0,
   "moved_m": 1330,
   "others": {},
@@ -1127,8 +1127,8 @@
   "name": "Gold-Plated Baseball Bat",
   "job": "Side Job: Second Conflict",
   "current": [
-   511.8,
-   1248.0
+   -865.8,
+   2208.5
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -1139,8 +1139,8 @@
   "name": "Tinker Bell",
   "job": "Side Job: The Hunt",
   "current": [
-   2411.3,
-   -1360.9
+   -1530.7,
+   -594.6
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -1192,7 +1192,7 @@
   "z": 52.31,
   "precision": "spot",
   "label": "general single item token holding Items.Preset_Butchers_Knife_Iconic",
-  "note": "nearest of 1 to the job's own pins (7 m)",
+  "note": "nearest of 1 to the job's own pins (4 m)",
   "spread_m": 0,
   "moved_m": 23,
   "others": {},
@@ -1271,7 +1271,7 @@
    -2342.5,
    -2031.9
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -1369,7 +1369,7 @@
   "z": 9.88,
   "precision": "building",
   "label": "scene q303_05_safehouse.scene (Get It Together: Meet with Reed at The Moth.)",
-  "note": "nearest of 3 to the job's own pins (2 m)",
+  "note": "nearest of 3 to the job's own pins (7 m)",
   "spread_m": 0,
   "moved_m": 10,
   "others": {},
@@ -1382,10 +1382,10 @@
   "name": "Rasetsu",
   "job": "Main Job: You Know My Name",
   "current": [
-   -1851.0,
-   -2315.5
+   -1726.7,
+   -2742.2
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {},
   "ambiguous": []
  },
@@ -1394,10 +1394,10 @@
   "name": "NDI Osprey",
   "job": "Main Job: Birds with Broken Wings",
   "current": [
-   -2439.0,
-   -2661.5
+   -1697.3,
+   -2649.0
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {},
   "ambiguous": []
  },
@@ -1409,7 +1409,7 @@
    -1411.1,
    -1999.7
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "boss": true,
    "npc": true
@@ -1442,7 +1442,7 @@
    -1411.1,
    -1999.7
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "boss": true,
    "npc": true
@@ -1475,7 +1475,7 @@
    -1411.1,
    -1999.7
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "npc": true
   },
@@ -1529,7 +1529,7 @@
    -3560.7,
    393.0
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true,
    "npc": true
@@ -1589,7 +1589,7 @@
    -2073.7,
    -2203.7
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -1757,7 +1757,7 @@
    -2137.8,
    -2596.6
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "pickup": true,
    "npc": true
@@ -1807,8 +1807,8 @@
   "moved_m": 18,
   "others": {
    "npc": [
-    -2328.3,
-    -174.8
+    -2147.8,
+    -2610.9
    ]
   },
   "pointName": "Where the hand-over scene plays (Kill Dante.)",
@@ -1823,7 +1823,7 @@
    -1668.2,
    -2318.9
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -2321,7 +2321,7 @@
    -1711.2,
    -2427.6
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -2375,7 +2375,7 @@
    -1760.1,
    -2315.7
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "pickup": true,
    "scene": true,
@@ -2397,8 +2397,8 @@
     -2398.8
    ],
    "npc": [
-    -1482.9,
-    1065.4
+    -1823.8,
+    -2398.7
    ]
   },
   "pointName": "The loot container or pickup the job uses",

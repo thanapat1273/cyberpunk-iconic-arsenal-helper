@@ -22,8 +22,8 @@ export default async function ({ page, shot, check, note, state }) {
   check("fanPins === 3 (Kurt Hansen's three weapons)", s.fanPins === 3, s.fanPins);
   const n = s.popupNote || "";
   note("popupNote: " + n);
-  check("note has 'Same spot as' + Bald Eagle + Fang",
-    /Same spot as/i.test(n) && n.includes("Bald Eagle") && n.includes("Fang"), n);
+  // they also share Firestarter's quest start, where their pins now sit; each links to Kurt Hansen's fight
+  check("note names Bald Eagle + Fang as the same quest", /same quest/i.test(n) && n.includes("Bald Eagle") && n.includes("Fang"), n);
   check("Murphy's Law and Order are no longer on this point", !n.includes("Murphy's Law") && !n.includes("Order"), n);
   const chips = s.popupChips || [];
   note("popupChips: " + JSON.stringify(chips));
