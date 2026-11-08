@@ -338,49 +338,15 @@ for w in out:
 print(f"precise picks applied: {n_pick}")
 
 # wiki pass (data/wiki/<site>/found/*.json): positions read off the wikis' in-game map shots, checked by hand;
-# only high/medium-confidence moves are applied. The map shots themselves go on the cards (private use, credited).
+# only high/medium-confidence moves are applied. The map shots themselves are no longer kept.
 WIKIDIR = os.path.join(HERE, "data", "wiki")
-wiki, shots = {}, {}
+wiki = {}
 for site in sorted(os.listdir(WIKIDIR)) if os.path.isdir(WIKIDIR) else []:
     fd = os.path.join(WIKIDIR, site, "found")
     for f in sorted(os.listdir(fd)) if os.path.isdir(fd) else []:
         if f.endswith(".json"):
             for r in json.load(open(os.path.join(fd, f), encoding="utf-8")):
                 wiki.setdefault(r["id"], []).append(dict(r, _site=site))
-    ex = os.path.join(WIKIDIR, site, "extract.json")
-    # shots.json: per-weapon judgement on a page's map shot: {"id": null} = don't show it, {"id": "caption"} = show with this note
-    so = os.path.join(WIKIDIR, site, "shots.json")
-    shot_rules = json.load(open(so, encoding="utf-8")) if os.path.exists(so) else {}
-    site_shots = {}
-    shotdir = os.path.join(HERE, "img", "wiki", site)        # small WebP copies kept in git; raw downloads are not
-    os.makedirs(shotdir, exist_ok=True)
-    for wid, e in (json.load(open(ex, encoding="utf-8")).items() if os.path.exists(ex) else []):
-        for im in e.get("images", []):
-            if im.get("file") and any(k in (im["src"] + im["alt"]).lower() for k in ("map", "location")):
-                raw, small = os.path.join(WIKIDIR, site, "img", im["file"]), os.path.join(shotdir, wid + ".webp")
-                if os.path.exists(raw) and (not os.path.exists(small) or os.path.getmtime(raw) > os.path.getmtime(small)):
-                    from PIL import Image
-                    Image.open(raw).convert("RGB").save(small, "WEBP", quality=82, method=6)
-                if os.path.exists(small):
-                    site_shots[wid] = (site, small, e["url"], shot_rules.get(wid, ""), im["src"])
-                break
-    # a page that reuses another weapon's shot (byte-identical) doesn't show where *this* weapon is:
-    # keep the shot only for the weapon named in the image's file name
-    import hashlib
-    squash = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
-    by_hash = {}
-    for wid, v in site_shots.items():
-        by_hash.setdefault(hashlib.sha1(open(v[1], "rb").read()).hexdigest(), []).append(wid)
-    for ids in by_hash.values():
-        if len(ids) > 1:
-            for i in ids:
-                if squash(i) not in squash(os.path.basename(site_shots[i][4])): shot_rules[i] = None
-    for wid, v in site_shots.items():
-        if wid in shot_rules and shot_rules[wid] is None: continue
-        shots.setdefault(wid, v[:4])
-
-def shot_uri(path):
-    return "data:image/webp;base64," + base64.b64encode(open(path, "rb").read()).decode("ascii")
 
 SITE_NAME = {"fextralife": "Fextralife"}
 RANK = {"spot": 0, "building": 1, "street": 2, "area": 3, "": 4}
@@ -391,7 +357,7 @@ for site in sorted(os.listdir(WIKIDIR)) if os.path.isdir(WIKIDIR) else []:
     if os.path.exists(rp):
         for k, v in json.load(open(rp, encoding="utf-8")).items():
             if isinstance(v, list): review.setdefault(k, []).extend(v)
-n_wiki = n_shot = 0
+n_wiki = 0
 skipped = []
 for w in out:
     loc = w.get("loc")
@@ -417,13 +383,9 @@ for w in out:
             loc["wikiFix"] = SITE_NAME.get(r["_site"], r["_site"])
             n_wiki += 1
             break
-    if w["id"] in shots:
-        site, path, url, note = shots[w["id"]]
-        loc["shot"] = {"img": shot_uri(path), "url": url, "site": SITE_NAME.get(site, site), "note": clean(note or "")}
-        n_shot += 1
     if loc["subdistrict"] or loc["district"]:
         w["location"] = ", ".join(x for x in (loc["place"], loc["subdistrict"], loc["district"]) if x)
-print(f"wiki moves applied: {n_wiki} | wiki map shots: {n_shot} | moves not applied (vaguer or low confidence): {', '.join(skipped) or 'none'}")
+print(f"wiki moves applied: {n_wiki} | moves not applied (vaguer or low confidence): {', '.join(skipped) or 'none'}")
 
 # game-data pass (data/gamefiles/game_pins.json, from tools/gamefiles/resolve_pins.py): positions read from the game's
 # own files (where the item is placed, the container or boss that has it, the scene that hands it over). It wins over
