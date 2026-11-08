@@ -528,3 +528,32 @@ open(os.path.join(HERE, "index.html"), "w", encoding="utf-8", newline="\n").writ
 json.dump(out, open(os.path.join(HERE, "weapons.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"verified {sum(1 for w in out if w.get('verified'))} | images {sum(1 for w in out if w.get('img'))} | lowe {sum(1 for w in out if w.get('lowe'))} |")
 print(f"weapons {len(out)} | quests {len(quests)} | main {len(MAIN_ORDER)} | pl {len(PL_ORDER)} | prereqs file {'yes' if os.path.exists(pre_path) else 'NO (fallback)'} | html {len(html)//1024} KB")
+
+# ---- public site (site/): the copy that may go on the open web (Cloudflare Pages serves this folder) ----
+# Left out of it: the map, which is decoded from Malgalad's map-editor files (no licence); it comes back once it's
+# rebuilt from the game files.
+import hashlib
+SITE = os.path.join(HERE, "site")
+PUB_MAP = None
+site_html = (tpl.replace("/*__WEAPONS__*/[]", js(out)).replace("/*__QUESTS__*/{}", js(quests))
+                .replace("/*__MAIN_ORDER__*/[]", js(MAIN_ORDER)).replace("/*__PL_ORDER__*/[]", js(PL_ORDER))
+                .replace("/*__MAP__*/null", js(PUB_MAP)))
+scripts = re.findall(r"<script>([\s\S]*?)</script>", site_html)
+assert len(scripts) == 1, "the CSP below allows exactly one inline script"
+script_sha = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode("ascii")
+os.makedirs(SITE, exist_ok=True)
+open(os.path.join(SITE, "index.html"), "w", encoding="utf-8", newline="\n").write(site_html)
+# Response headers for Cloudflare Pages. The page may only run its own script (by hash), load Google Fonts, show
+# data: images, and talk to OpenRouter (the visitor's own AI account). Any other host, e.g. a pasted-key provider, is blocked.
+CSP = "; ".join([
+    "default-src 'none'", f"script-src 'sha256-{script_sha}'", "style-src 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com", "img-src data:", "connect-src https://openrouter.ai",
+    "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'"])
+open(os.path.join(SITE, "_headers"), "w", encoding="utf-8", newline="\n").write(
+    "# Written by build.py: Cloudflare Pages response headers for the public site. Don't edit by hand.\n"
+    "/*\n"
+    f"  Content-Security-Policy: {CSP}\n"
+    "  X-Content-Type-Options: nosniff\n"
+    "  Referrer-Policy: strict-origin-when-cross-origin\n"
+    "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n")
+print(f"public site: site/index.html {len(site_html)//1024} KB | map {'yes' if PUB_MAP else 'left out'} | site/_headers with the script hash")
