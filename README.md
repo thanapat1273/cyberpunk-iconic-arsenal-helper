@@ -94,8 +94,11 @@ Rebuild after editing data: `python -I build.py data`
   - Chaos and Doom Doom are in Northside.
   - Riskit and Ol' Reliable are in Bree's hideout lab (Dogtown).
   - Job types: Automatic Love and We Gotta Live Together are Main Jobs; Riders on the Storm and I'll Fly Away are Side Jobs.
+- **Checked against the game files (2026-11-08):**
+  - The game's quest journal and quest sectors give positions for 694 job map pins (`tools/gamefiles/`).
+  - 15 of our pins sit within 100 m of a pin from their own job, including the wiki-based moves for Widow Maker and Problem Solver. None needed moving.
+  - Fenrir's job is Sacrum Profanum: that's its in-game title, and no job is called Losing My Religion.
 - **Still doubtful:**
-  - Fenrir: the wiki says Sacrum Profanum, the coordinate data says Losing My Religion.
   - Genjiroh's job.
   - The Brave Atlas (Alabai, Borzaya) and Los Osos Motel aren't in any dataset.
   - Details are in each weapon's `notes` in `pick_*.json`.

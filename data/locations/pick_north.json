@@ -142,11 +142,11 @@
   "y": 2770.988,
   "z": 7.205,
   "precision": "spot",
-  "pointName": "JOB Losing My Religion",
+  "pointName": "Northside docks warehouse where the monk is held (Sacrum Profanum)",
   "pointSource": "https://github.com/rfuzzo/cyberpunk-nexus-script-dump/blob/HEAD/mods/11996/UALC%20AMM%20Shares%20%28json%20files%29-11996-1-1-1704227206/JOB%20Losing%20My%20Religion.json",
   "sameSpotAs": [],
   "confidence": "medium",
-  "notes": "Table next to the captive monk at the Northside docks. UALC names this job point 'Losing My Religion'; guides and the checklist mod call the job 'Losing My Religion' / 'Sacrum Profanum' (weapons.json uses Sacrum Profanum). Check which name the journal shows. NID: Docks fast travel is ~90 m away."
+  "notes": "Table next to the captive monk at the Northside docks. UALC names this job point 'Losing My Religion'; guides and the checklist mod call the job 'Losing My Religion' / 'Sacrum Profanum' (weapons.json uses Sacrum Profanum). Check which name the journal shows. NID: Docks fast travel is ~90 m away. | Game files (2026-11-08): the journal's job mq032_sacrum is titled 'Sacrum Profanum' and no job is called 'Losing My Religion' (that name came from the UALC teleport label); our pin is 11 m from its 'Defeat the gangoons' map pin."
  },
  {
   "name": "Prototype: Shingen Mark V",
