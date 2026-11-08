@@ -42,3 +42,15 @@ Every x/y was copied from a dataset; none were averaged or offset. Per-weapon re
 
 ## Vector map (img/_mapvec.json)
 Decoded from the Malgalad/cyberpunk-2077-map-editor meshes and district textures. No licence: private use only. The pipeline is in tools/mapvec/.
+
+## Wiki pass (2026-11-08): Fextralife
+- **Fetched** with `tools/wiki/fxl_fetch.py`: one request at a time, a pause between requests, an honest client name.
+- **Coverage:**
+  - 87 of our 115 iconics have a Fextralife page.
+  - 38 of those pages have an in-game map screenshot.
+- **Licence:** "Contributions to Fextralife Wikis are licensed under a Custom License". The screenshots are credited and linked on each card. Private use only.
+- **Pin checks:**
+  - Subagents compared each screenshot with our vector map using `tools/wiki/locate.py view`. They used the street layout, coastline and fast travel icons, and also compared Fextralife's how-to-get text with ours.
+  - Results are in `data/wiki/fextralife/found/*.json`. Each has a verdict (same, moved or no-info), the new position, a confidence level, text differences and evidence.
+  - `build.py` applies only moves rated high or medium confidence.
+- **`data/wiki/fextralife/shots.json`:** per-weapon decisions on screenshots: `null` hides a shot that doesn't show the weapon's place, and a text value adds a caption. Shots a page reuses from another weapon (byte-identical files) are dropped automatically.
