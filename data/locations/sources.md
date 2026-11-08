@@ -40,8 +40,10 @@ One hand-checked position per weapon, chosen from these datasets (read as text t
 
 Every x/y was copied from a dataset; none were averaged or offset. Per-weapon reasoning is in each pick's `notes`. The extracted point lists (amm_north.json, amm_south.json, simplemenu_points_south.json, sr_charloc.json) were working files and are not kept here.
 
-## Vector map (img/_mapvec.json)
-Decoded from the Malgalad/cyberpunk-2077-map-editor meshes and district textures. No licence: private use only. The pipeline is in tools/mapvec/.
+## Vector map (img/_mapvec.json) and its labels
+- **Since 2026-11-09:** built from the game's own 3D map files (meshes, `3dmap_view.ent`, district box textures), extracted with `tools/mapvec/fromgame.py`. The map labels (districts, subdistricts, fast travel points with their in-game names) come from `data/gamefiles/fast_travel.json` (`tools/gamefiles/fast_travel.py`: world index + TweakDB).
+- **Before that:** decoded from the Malgalad/cyberpunk-2077-map-editor copies of the same files (no licence), with labels from `locations.json`.
+- `locations.json` and `dogtown.json` are still used to research pins (anchors for weapons without a game-data pin), but not drawn on the map.
 
 ## Wiki pass (2026-11-08): Fextralife
 - **Fetched** with `tools/wiki/fxl_fetch.py`: one request at a time, a pause between requests, an honest client name.

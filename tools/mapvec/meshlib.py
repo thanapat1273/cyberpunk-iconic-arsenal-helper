@@ -1,14 +1,15 @@
-"""Shared helpers: load decoded Draco meshes and convert to world coordinates.
+"""Shared helpers: load the decoded map meshes and convert to world coordinates.
 
 Mesh (glTF-style, Y-up) -> three.js scene -> world (CET X east, Y north, Z up).
 three.js scene = game frame with axes (X, Z, -Y)  (utils.ts rotateCoordinates [x, z, -y, w]).
 So world X = threeX, world Y = -threeZ, world Z = threeY.
+The work folder is $MAPVEC_DIR (fromgame.py's <workDir>), else the folder above these scripts.
 """
 import json, os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.environ.get('MAPVEC_DIR') or os.path.dirname(HERE)
 DEC = os.path.join(ROOT, 'decoded')
 
 # Per-mesh placement from 3dmap_view.json (see mapdata.py):

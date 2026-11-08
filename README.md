@@ -48,7 +48,7 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   - The answer includes weapon cards with how to get each one and its **route**: the quests you still need from your current progress.
   - **Which AI answers** (the line under the chat title opens the menu). Every question runs on the visitor's own account; the site has no AI key of its own.
     - **Your OpenRouter account:** Connect OpenRouter opens OpenRouter's own sign-in (OAuth with PKCE) and brings back a key for that visitor, kept in their browser. The default model is OpenRouter's free router (a free account gets about 50 questions a day); with credits you can pick Claude, GPT or Gemini. Works on a web address (the hosted site, or `localhost`), not on a file opened from disk. Disconnect forgets the key here; deleting it under Keys on OpenRouter cancels it.
-    - **Your Claude account:** the Claude edition on claude.ai answers with the viewer's own Claude usage, on any Claude plan (it asks permission the first time).
+    - **Your Claude account:** the Claude edition on claude.ai answers with the viewer's own Claude usage (it asks permission the first time). It can only be shared inside the owner's organization, so the website doesn't link it. `CLAUDE_EDITION` in `template.html` is `null`; a public claude.ai link there would bring the slot back.
     - **Paste your own API key:** built (OpenAI, Anthropic, Gemini, Groq), but switched off by the site owner because asking people to paste keys into a web page isn't trustworthy enough. `PASTE_KEYS_ENABLED` in `template.html` keeps it off.
     - **Offline finder:** with no AI connected, a keyword finder answers with the same cards and routes.
   - The prompt sent to OpenRouter is trimmed: full lines only for the weapons the question is about (plus the last answer's and what's available now), short lines for the rest. That's about 14 K characters instead of 86 K.
@@ -68,9 +68,10 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 | `data/locations/result_1..5.json` | Per-weapon location research: activity type, job, district, subdistrict, spot, nearest fast travel, job line |
 | `data/locations/locations.json`, `dogtown.json` | World coordinates of fast travel points and landmarks (Night City/Badlands; Dogtown). Sources and licenses in `sources.md` |
 | `data/locations/pick_north.json`, `pick_south.json`, `pick_dogtown.json` | Hand-picked position per weapon (precision spot/building/street/area, venue, which weapons truly share a spot), applied over the research results |
-| `img/_mapvec.json` | Vector map: 2D triangle layers from the game's map meshes (WebGL). Rebuild with `tools/mapvec/` |
-| `img/_map.webp` | Fallback picture if WebGL is unavailable (Malgalad flat map, 1536 px) |
-| `tools/mapvec/` | Scripts that turned the map meshes into `_mapvec.json` (decode, place, merge, simplify, preview) |
+| `img/_mapvec.json` | Vector map: 2D triangle layers from the game's own 3D map files (WebGL). Rebuild with `tools/mapvec/` |
+| `img/_map.webp` | Fallback picture if WebGL is unavailable: a 1536 px render of `_mapvec.json` |
+| `tools/mapvec/` | Scripts that pull the map out of the game and turn it into `_mapvec.json` (extract, place, merge, simplify, preview) |
+| `data/gamefiles/fast_travel.json` | The game's fast travel points (position, in-game name, district): the map's labels |
 
 Rebuild after editing data: `python -I build.py data`
 
@@ -126,13 +127,11 @@ Rebuild after editing data: `python -I build.py data`
 - **Editing:** correct entries in `data/verified.json` and run `python -I build.py data`.
 
 ## Public site (Cloudflare Pages)
-`python -I build.py data` writes two copies:
-- **`index.html`:** the full copy, for this private repo and the Claude edition.
-- **`site/index.html`:** the copy that may go on the open web. Cloudflare Pages serves the `site/` folder as it is, with no build step on their side.
+`python -I build.py data` writes the page twice: `index.html` and `site/index.html`. Cloudflare Pages serves the `site/` folder as it is, with no build step on their side.
 
-**What the public copy leaves out:** the map. It is decoded from Malgalad's map-editor files, which have no licence, so it stays out until it's rebuilt from the game files. The page hides the Map view when there is no map.
+**Both copies are the same page.** The map, its labels and the pins come from the game files, and no third-party screenshots are kept.
 
-**What it adds:** CD PROJEKT RED's fan-content rules ask for an "unofficial fan work" line in an obvious place. It is under the title and in the footer, along with credits and a privacy note.
+**What the page adds for the open web:** CD PROJEKT RED's fan-content rules ask for an "unofficial fan work" line in an obvious place. It is under the title and in the footer, along with credits and a privacy note.
 
 **`site/_headers`:** written by the build. It holds the Content-Security-Policy, which:
 - lets the page run only its own script (by its SHA-256 hash, so the header changes with every build);
@@ -152,7 +151,7 @@ Any other AI host, such as the switched-off pasted-key providers, is blocked. En
    - Build output directory `site`.
 5. **Save and Deploy.** From then on, every merge to `main` goes live. Every pull request gets its own preview address.
 
-**Before the first deploy:** the Claude edition link in the chat points at the claude.ai artifact. Republish it from `site/index.html` and turn on its public sharing, or visitors who click it will see a private page.
+**Merging stacked PRs:** use GitHub's normal **Merge pull request** button, not Squash. Squashing rewrites the commits, and the next PR in the stack then conflicts.
 
 ## Tests
 `tests/` drives the page in a background Chrome and saves screenshots: `node tests/e2e/run.mjs tests/e2e/scenarios/smoke.mjs`. See `tests/README.md`.
@@ -160,7 +159,7 @@ Any other AI host, such as the switched-off pasted-key providers, is blocked. En
 ## Licence
 - The MIT licence in `LICENSE` covers this project's own code and write-ups only.
 - Cyberpunk 2077, its weapon images and its map belong to CD PROJEKT RED.
-- The vector map (`img/_mapvec.json`) and the fallback map picture are derived from the Malgalad/cyberpunk-2077-map-editor files, which have no licence. Keep this repo private while it holds them. The public copy in `site/` leaves them out.
+- The map (`img/_mapvec.json`, `img/_map.webp`) and its labels are built from the game's own files with `tools/mapvec/` and `tools/gamefiles/fast_travel.py`. Until 2026-11-09 the map was decoded from the Malgalad/cyberpunk-2077-map-editor files (no licence); none of those are used any more.
 - The public site follows CD PROJEKT RED's fan content guidelines: free, no ads or paywall, the "unofficial fan work" notice under the title and in the footer, and no game or company name in the domain.
 - The data sources and their licences are listed in `data/locations/sources.md`.
 - Some pins were once checked against the in-game map screenshots on the Fextralife Cyberpunk 2077 wiki (cyberpunk2077.wiki.fextralife.com, custom licence). Those screenshots are no longer kept or shown; the pins now come mostly from the game's own files.

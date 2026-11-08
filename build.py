@@ -483,14 +483,22 @@ if os.path.exists(mp):
     import base64
     MAP = {"img": "data:image/webp;base64," + base64.b64encode(open(mp, "rb").read()).decode("ascii"), "size": 1536, "world": 16000}
     MAP["lowe"] = [-1400.66, -2007.36]   # Herold Lowe's stall: spawn of Character.cz_stadium_black_market_01 (world index)
-    # labels drawn on the map: districts, subdistricts and fast travel points
-    def lname(n): return re.sub(r"\s*\(.*?\)", "", n).replace("WestBrook", "Westbrook").strip()
-    labels = [{"n": lname(p["name"]), "t": "d", "x": round(p["x"]), "y": round(p["y"])} for p in places
-              if p.get("kind") == "district-center" and not lname(p["name"]).startswith("Kabuki")]
-    if "dogtown" in dist_c: labels.append({"n": "Dogtown", "t": "d", "x": round(dist_c["dogtown"]["x"]), "y": round(dist_c["dogtown"]["y"])})
-    labels += [{"n": lname(p["name"]), "t": "s", "x": round(p["x"]), "y": round(p["y"])} for p in places if p.get("kind") == "subdistrict-center"]
-    labels += [{"n": pretty(p["name"]), "t": "ft", "x": round(p["x"], 1), "y": round(p["y"], 1)} for p in places if p.get("kind") == "fast-travel"]
+    # labels drawn on the map, all from the game files (data/gamefiles/fast_travel.json, tools/gamefiles/fast_travel.py):
+    # every fast travel point the in-game map shows, with its in-game name; subdistrict and district names sit at the
+    # median of their fast travel points (Dogtown and the Badlands get district-size labels, as on the in-game map).
+    gft = [g for g in json.load(open(os.path.join(HERE, "data", "gamefiles", "fast_travel.json"), encoding="utf-8")) if g["onMap"] and g["name"]]
+    def med(ps): xs = sorted(p["x"] for p in ps); ys = sorted(p["y"] for p in ps); return xs[len(xs) // 2], ys[len(ys) // 2]
+    groups_d, groups_s = {}, {}
+    for g in gft:
+        d = g["district"] or ("Badlands" if "Badlands" in (g["subdistrict"] or "") else g["subdistrict"])
+        if d: groups_d.setdefault(d, []).append(g)
+        if g["district"] and g["subdistrict"] and g["subdistrict"] != g["district"]: groups_s.setdefault(g["subdistrict"], []).append(g)
+        elif "Badlands" in (g["subdistrict"] or ""): groups_s.setdefault(g["subdistrict"], []).append(g)
+    labels = [{"n": n, "t": "d", "x": round(med(ps)[0]), "y": round(med(ps)[1])} for n, ps in sorted(groups_d.items())]
+    labels += [{"n": n, "t": "s", "x": round(med(ps)[0]), "y": round(med(ps)[1])} for n, ps in sorted(groups_s.items())]
+    labels += [{"n": g["name"], "t": "ft", "x": round(g["x"], 1), "y": round(g["y"], 1)} for g in gft]
     MAP["labels"] = labels
+    print(f"map labels from the game files: {len(groups_d)} districts, {len(groups_s)} subdistricts, {len(gft)} fast travel points")
     # vector map (img/_mapvec.json): drawn with WebGL so it stays sharp at any zoom
     vp = os.path.join(HERE, "img", "_mapvec.json")
     if os.path.exists(vp):
@@ -530,14 +538,12 @@ print(f"verified {sum(1 for w in out if w.get('verified'))} | images {sum(1 for 
 print(f"weapons {len(out)} | quests {len(quests)} | main {len(MAIN_ORDER)} | pl {len(PL_ORDER)} | prereqs file {'yes' if os.path.exists(pre_path) else 'NO (fallback)'} | html {len(html)//1024} KB")
 
 # ---- public site (site/): the copy that may go on the open web (Cloudflare Pages serves this folder) ----
-# Left out of it: the map, which is decoded from Malgalad's map-editor files (no licence); it comes back once it's
-# rebuilt from the game files.
+# Same page as index.html: the map, its labels and the pins all come from the game files now (tools/mapvec/fromgame.py,
+# tools/gamefiles/), and no wiki screenshots are kept. What the public copy adds is site/_headers.
 import hashlib
 SITE = os.path.join(HERE, "site")
-PUB_MAP = None
-site_html = (tpl.replace("/*__WEAPONS__*/[]", js(out)).replace("/*__QUESTS__*/{}", js(quests))
-                .replace("/*__MAIN_ORDER__*/[]", js(MAIN_ORDER)).replace("/*__PL_ORDER__*/[]", js(PL_ORDER))
-                .replace("/*__MAP__*/null", js(PUB_MAP)))
+PUB_MAP = MAP
+site_html = html
 scripts = re.findall(r"<script>([\s\S]*?)</script>", site_html)
 assert len(scripts) == 1, "the CSP below allows exactly one inline script"
 script_sha = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode("ascii")

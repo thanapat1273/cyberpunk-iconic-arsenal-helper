@@ -16,7 +16,6 @@ const MODELS = [
   { id: "google/gemini-nano-banana-2.1", name: "Google: Nano Banana 2.1", created: 6, context_length: 32000, architecture: { input_modalities: ["text"], output_modalities: ["image", "text"] } },
   { id: "openai/gpt-6.1-terra", name: "OpenAI: GPT-6.1 Terra", created: 4, context_length: 400000, architecture: { input_modalities: ["text"], output_modalities: ["text"] } },
 ];
-const ARTIFACT = "https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const b64url = buf => buf.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
@@ -81,12 +80,12 @@ export default async function ({ page, shot, check, note }) {
     await page.click("#askMode");
     await page.frames(200);
     const menu = await page.eval(`({
-      open: !$("#askSetup").hidden, connect: !$("#orConnect").disabled, claude: $("#claudeLink").href,
+      open: !$("#askSetup").hidden, connect: !$("#orConnect").disabled, claudeSlot: $("#optClaude").hidden,
       keyBox: $("#keyBox").disabled, keyFields: [...document.querySelectorAll("#keyBox select,#keyBox input,#keyBox button")].map(e => e.matches(":disabled")),
       why: $("#optKey .why").textContent, providers: $("#keyProvider").options.length })`);
     check("AI menu opens", menu.open);
     check("Connect OpenRouter is enabled on a web address", menu.connect);
-    check("Claude edition link", menu.claude === ARTIFACT, menu.claude);
+    check("no Claude edition slot on the website (it can't be shared publicly)", menu.claudeSlot === true, menu.claudeSlot);
     check("own-key slot is switched off", menu.keyBox && menu.keyFields.length === 4 && menu.keyFields.every(Boolean), menu.keyFields);
     check("own-key slot says the site owner turned it off", /site owner/.test(menu.why) && /isn't trustworthy enough/.test(menu.why), menu.why);
     check("own-key code is built (providers listed)", menu.providers === 4, menu.providers);
