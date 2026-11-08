@@ -12,3 +12,7 @@ node_modules/
 Thumbs.db
 desktop.ini
 .DS_Store
+data/wiki/*/pages/
+data/wiki/*/checks/
+data/wiki/*/img/
+data/wiki/*/fetch.log
