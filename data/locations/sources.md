@@ -48,12 +48,12 @@ Decoded from the Malgalad/cyberpunk-2077-map-editor meshes and district textures
 - **Coverage:**
   - 87 of our 115 iconics have a Fextralife page.
   - 38 of those pages have an in-game map screenshot.
-- **Licence:** "Contributions to Fextralife Wikis are licensed under a Custom License". The screenshots are credited and linked on each card. Private use only.
+- **Licence:** "Contributions to Fextralife Wikis are licensed under a Custom License". The screenshots used to be shown, credited, on the cards; they're no longer kept (see below).
 - **Pin checks:**
   - Subagents compared each screenshot with our vector map using `tools/wiki/locate.py view`. They used the street layout, coastline and fast travel icons, and also compared Fextralife's how-to-get text with ours.
   - Results are in `data/wiki/fextralife/found/*.json`. Each has a verdict (same, moved or no-info), the new position, a confidence level, text differences and evidence.
   - `build.py` applies only moves rated high or medium confidence.
-- **`data/wiki/fextralife/shots.json`:** per-weapon decisions on screenshots: `null` hides a shot that doesn't show the weapon's place, and a text value adds a caption. Shots a page reuses from another weapon (byte-identical files) are dropped automatically.
+- **Screenshots removed (2026-11-09):** the pins now come mostly from the game's own files, so the screenshots are no longer kept: not on the cards, not in `img/wiki/`, and the raw downloads and check images are deleted (the `check_image` paths in `found/*.json` no longer exist). `shots.json`, which hid or captioned individual shots, is gone too. The position moves in `found/*.json` and `review.json` still apply.
 
 ## Game files (2026-11-09)
 - **What:** pins taken from the game's own data, read with WolvenKit 10 nightly plus our own TweakDB reader, game 2.31 with Phantom Liberty.
