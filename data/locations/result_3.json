@@ -1,0 +1,460 @@
+[
+ {
+  "name": "Buzzsaw",
+  "actionType": "Crafting Spec drop",
+  "jobName": "Suspected Organized Crime Activity: Vice Control",
+  "oneAndDone": true,
+  "district": "Watson",
+  "subdistrict": "Northside",
+  "spot": "Underground area of the Ross Street parking garage in west Northside; the boss Yelena Sidorova drops the Buzzsaw crafting spec, which you then craft.",
+  "nearestFastTravel": "Pershing St",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://www.gameskinny.com/tips/cyberpunk-2077-how-to-get-the-buzzsaw/",
+   "https://gamepur.com/guides/how-to-get-the-buzzsaw-submachine-gun-in-cyberpunk-2077-iconic-weapon",
+   "https://cyberpunk.fandom.com/wiki/Buzzsaw"
+  ],
+  "confidence": "medium",
+  "notes": "Guides disagree on the exact fast travel point (Pershing St is the one named). Crafting needs a perk."
+ },
+ {
+  "name": "Fenrir",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Sacrum Profanum",
+  "oneAndDone": true,
+  "district": "Watson",
+  "subdistrict": "Northside",
+  "spot": "Warehouse near the Northside docks where the monk Bhikkhu is held; the SMG lies on a table next to him.",
+  "nearestFastTravel": "Unverified (Northside docks area)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://segmentnext.com/cyberpunk-2077-sacrum-profanum-bhikku",
+   "https://gamesatlas.com/cyberpunk-2077/weapons/fenrir"
+  ],
+  "confidence": "medium",
+  "notes": "Job starts by talking to the monk in Northside; leaving the area fails it. Exact FT name not verified."
+ },
+ {
+  "name": "Butcher's Cleaver",
+  "actionType": "Main Job",
+  "jobName": "Main Job: M'ap Tann Pèlen",
+  "oneAndDone": true,
+  "district": "Pacifica",
+  "subdistrict": "Coastview",
+  "spot": "Butcher shop in Coastview; take the cleaver from the table after Placide finishes with the chicken, before leaving.",
+  "nearestFastTravel": "Unverified (Coastview)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk2077.wiki.fextralife.com/Butcher's+Cleaver",
+   "https://www.gamepressure.com/cyberpunk-2077/map-tann-pelen/zfdfa4"
+  ],
+  "confidence": "medium",
+  "notes": "Story-gated Act 2 main job; window closes when you leave the shop. Subdistrict from one guide only."
+ },
+ {
+  "name": "Doom Doom",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Second Conflict",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Northside",
+  "spot": "Dropped by Dum Dum during the job.",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: A Like Supreme",
+    "startsAt": "Unverified (Santo Domingo)"
+   },
+   {
+    "job": "Side Job: Second Conflict",
+    "startsAt": "Continues from A Like Supreme (Rancho Coronado)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Doom_Doom"
+  ],
+  "confidence": "low",
+  "notes": "Not confirmed by my searches; based on the provided text. Verify job names and start points. Corrected 2026-11-08 from the precise-spot pass: Second Conflict sends V to the Totentanz in Northside, Watson."
+ },
+ {
+  "name": "Divided We Stand",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Stadium Love",
+  "oneAndDone": true,
+  "district": "Santo Domingo",
+  "subdistrict": "Rancho Coronado",
+  "spot": "Stadium at the south end of Rancho Coronado: win the shooting game against the 6th Street members (44 points) or kill them and loot the rifle.",
+  "nearestFastTravel": "Rancho Coronado East",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://www.powerpyx.com/cyberpunk-2077-stadium-love-walkthrough/",
+   "https://segmentnext.com/cyberpunk-2077-divided-we-stand"
+  ],
+  "confidence": "medium",
+  "notes": "Job only appears when you get close. Target score is 44 in most guides, 46 in one."
+ },
+ {
+  "name": "BFC 9000",
+  "actionType": "World loot",
+  "jobName": "World loot",
+  "oneAndDone": true,
+  "district": "Santo Domingo",
+  "subdistrict": "Rancho Coronado",
+  "spot": "On the body of Hugo Selvig beside a crashed AV below the Dam Viewpoint; cross the dam and look over the edge.",
+  "nearestFastTravel": "Unverified (near Dam Viewpoint)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/BFC_9000"
+  ],
+  "confidence": "low",
+  "notes": "From provided text only; subdistrict and FT unverified."
+ },
+ {
+  "name": "Yasha",
+  "actionType": "Promo",
+  "jobName": "Promo: Twitch Drops (gift 2 subs, Sept-Oct 2023)",
+  "oneAndDone": true,
+  "district": "Watson",
+  "subdistrict": "Little China",
+  "spot": "Delivered to V's stash, usable at any apartment; Megabuilding H10 is V's starting apartment.",
+  "nearestFastTravel": "Megabuilding H10",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/yasha"
+  ],
+  "confidence": "medium",
+  "notes": "Campaign ended. No map point; the stash is the location."
+ },
+ {
+  "name": "Black Unicorn",
+  "actionType": "Promo",
+  "jobName": "Promo: GOG ownership or account link",
+  "oneAndDone": true,
+  "district": "Watson",
+  "subdistrict": "Little China",
+  "spot": "Added to V's stash for GOG owners; stash at any apartment.",
+  "nearestFastTravel": "Megabuilding H10",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Black_Unicorn"
+  ],
+  "confidence": "medium",
+  "notes": "No map point."
+ },
+ {
+  "name": "Sihil",
+  "actionType": "Stash reward",
+  "jobName": "Ariadne messages (formal job name unverified)",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Little China",
+  "spot": "Appears in V's apartment after the Ariadne message series.",
+  "nearestFastTravel": "Megabuilding H10",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Ariadne message series",
+    "startsAt": "Phone messages from Ariadne (unverified)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Sihil"
+  ],
+  "confidence": "low",
+  "notes": "Trigger and job name not verified; may not be a formal job."
+ },
+ {
+  "name": "Seraph",
+  "actionType": "Stash reward",
+  "jobName": "Gig: God Bless This Mess",
+  "oneAndDone": false,
+  "district": "Heywood",
+  "subdistrict": "Wellsprings",
+  "spot": "Delivered to V's stash after the last Padre gig.",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Gig: first of Padre's Heywood gigs",
+    "startsAt": "Padre, Heywood (unverified)"
+   },
+   {
+    "job": "Gig: God Bless This Mess",
+    "startsAt": "Padre, after all his Heywood gigs"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Seraph"
+  ],
+  "confidence": "low",
+  "notes": "Full gig list not verified; subdistrict assumed."
+ },
+ {
+  "name": "Bloody Maria",
+  "actionType": "Stash reward",
+  "jobName": "Gig: Ride Captain Ride",
+  "oneAndDone": false,
+  "district": "Santo Domingo",
+  "subdistrict": "Arroyo",
+  "spot": "Delivered to V's stash after the final Santo Domingo gig.",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Gig: first of El Capitan/Dino's Santo Domingo gigs",
+    "startsAt": "El Capitan / Dino, Santo Domingo"
+   },
+   {
+    "job": "Gig: Ride Captain Ride",
+    "startsAt": "Fixer, after all Santo Domingo gigs"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Bloody_Maria"
+  ],
+  "confidence": "low",
+  "notes": "Gig list and subdistrict not verified."
+ },
+ {
+  "name": "Byakko",
+  "actionType": "Stash reward",
+  "jobName": "Gig: Professional Widow",
+  "oneAndDone": false,
+  "district": "Westbrook",
+  "subdistrict": "Japantown",
+  "spot": "Delivered to V's stash after the final Wakako Westbrook gig.",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Gig: first of Wakako's Westbrook gigs",
+    "startsAt": "Wakako Okada, Japantown"
+   },
+   {
+    "job": "Gig: Professional Widow",
+    "startsAt": "Wakako, after all Westbrook gigs"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Byakko"
+  ],
+  "confidence": "low",
+  "notes": "Gig list not verified."
+ },
+ {
+  "name": "Skippy",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Machine Gun",
+  "oneAndDone": true,
+  "district": "Heywood",
+  "subdistrict": "Vista del Rey",
+  "spot": "Alley beside a dead body; climb boxes and a fence to reach it.",
+  "nearestFastTravel": "College St",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://www.rpgsite.net/feature/10589-cyberpunk-2077-skippy-quest-where-to-get-skippy-the-chatty-gun-and-how-to-complete-its-side-job",
+   "https://cyberpunk.fandom.com/wiki/Skippy"
+  ],
+  "confidence": "medium",
+  "notes": "One guide puts the marker between the College St and Shooting Range FT points."
+ },
+ {
+  "name": "Moron Labe",
+  "actionType": "Crafting Spec drop",
+  "jobName": "Suspected Organized Crime Activity: West Wind Estate (exact name unverified)",
+  "oneAndDone": true,
+  "district": "Pacifica",
+  "subdistrict": "West Wind Estate",
+  "spot": "Area southwest of the West Wind Apartments FT, around the El Dorado Pawn Shop; the boss drops the spec.",
+  "nearestFastTravel": "West Wind Apartments",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://venatus.gamerguides.com/cyberpunk-2077/guide/ncpd-scanner-hustles/west-wind-estate/suspected-organized-crime-activity"
+  ],
+  "confidence": "low",
+  "notes": "Boss name Anton Kolev not confirmed."
+ },
+ {
+  "name": "Headhunter",
+  "actionType": "Vendor",
+  "jobName": "Vendor: West Wind Estate melee weapon vendor",
+  "oneAndDone": true,
+  "district": "Pacifica",
+  "subdistrict": "West Wind Estate",
+  "spot": "Melee weapon vendor in West Wind Estate.",
+  "nearestFastTravel": "West Wind Apartments",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Headhunter"
+  ],
+  "confidence": "low",
+  "notes": "Vendor name and position not verified."
+ },
+ {
+  "name": "Problem Solver",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Riders on the Storm",
+  "oneAndDone": false,
+  "district": "Badlands",
+  "subdistrict": "Rocky Ridge",
+  "spot": "Dropped by the Wraiths boss near the camp entrance.",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Life During Wartime",
+    "startsAt": "Panam Palmer, Badlands"
+   },
+   {
+    "job": "Side Job: Riders on the Storm",
+    "startsAt": "Panam, after Life During Wartime"
+   }
+  ],
+  "sources": [
+   "https://segmentnext.com/cyberpunk-2077-problem-solver",
+   "https://cyberpunk2077.wiki.fextralife.com/Riders+on+the+Storm"
+  ],
+  "confidence": "low",
+  "notes": "Subdistrict is a guess; sources describe the carrier differently."
+ },
+ {
+  "name": "Rasetsu",
+  "actionType": "Main Job",
+  "jobName": "Main Job: You Know My Name",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Longshore Stacks",
+  "spot": "Taken automatically after the fight on top of the Black Sapphire.",
+  "nearestFastTravel": "Black Sapphire",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20"
+  ],
+  "confidence": "low",
+  "notes": "Sources disagree on the trigger; subdistrict unverified."
+ },
+ {
+  "name": "Baseball Bat X-MOD2",
+  "actionType": "World loot",
+  "jobName": "World loot",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Golden Pacific",
+  "spot": "On a walkway beside the Heavy Hearts Club pyramid, behind bedrolls past the NPCs.",
+  "nearestFastTravel": "Golden Pacific",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/"
+  ],
+  "confidence": "low",
+  "notes": "The wiki ties it to the Black Sapphire; guides mention the pyramid. Verify."
+ },
+ {
+  "name": "Achilles x-MOD2",
+  "actionType": "World loot",
+  "jobName": "World loot",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Golden Pacific",
+  "spot": "Hidden room reached over beams or a rotten walkway; a bunk-bed house.",
+  "nearestFastTravel": "Golden Pacific",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/",
+   "https://gamesfuze.com/guides/cyberpunk-2077-how-to-get-rifle-achilles-x-mod2-secret-iconic-location-update-2-1/"
+  ],
+  "confidence": "low",
+  "notes": "Sources split between Black Sapphire and the pyramid building."
+ },
+ {
+  "name": "Erebus",
+  "actionType": "Crafting Spec drop",
+  "jobName": "Main Job: Somewhat Damaged",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Terra Cognita",
+  "spot": "Cynosure maintenance room (Sector 2); needs the Cerberus component and the job This Corrosion.",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: This Corrosion",
+    "startsAt": "Dogtown (unverified)"
+   },
+   {
+    "job": "Main Job: Somewhat Damaged",
+    "startsAt": "Dogtown (unverified)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Erebus"
+  ],
+  "confidence": "low",
+  "notes": "Searches could not confirm; subdistrict is a guess."
+ },
+ {
+  "name": "Crowbar",
+  "actionType": "World loot",
+  "jobName": "Main Job: Somewhat Damaged",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Terra Cognita",
+  "spot": "Box behind one of two Body 20 doors before the jump to Cynosure.",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Crowbar_(iconic)"
+  ],
+  "confidence": "low",
+  "notes": "Searches did not confirm."
+ },
+ {
+  "name": "Gris-Gris",
+  "actionType": "Gig",
+  "jobName": "Gig: Treating Symptoms",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Longshore Stacks",
+  "spot": "Slider's hideout storage room (graffiti room), opened with the key from the gig; missable.",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://www.pcgamer.com/cyberpunk-2077-phantom-liberty-gris-gris-location"
+  ],
+  "confidence": "low",
+  "notes": "Sources conflict on base position; subdistrict is a guess."
+ },
+ {
+  "name": "Her Majesty",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Get It Together",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Longshore Stacks",
+  "spot": "Weapon case on the table by the diving gear at the end.",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Her_Majesty"
+  ],
+  "confidence": "low",
+  "notes": "Other sources claim different jobs; subdistrict is a guess."
+ }
+]

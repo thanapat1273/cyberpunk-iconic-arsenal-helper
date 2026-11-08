@@ -1,0 +1,1370 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iconic Arsenal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a Night City "inventory terminal". Save strip on top, quest log on the left, iconic cards on the right; stacks on phones.
+   Deliberately single dark theme, like the in-game UI. */
+:root{
+  --ground:#0b1014; --panel:#111a20; --panel-2:#16222a; --line:#24343e; --line-2:#2f4450;
+  --ink:#e4ecef; --muted:#8fa2ac; --faint:#5f727c;
+  --signal:#ff5249; --cyan:#53e1e6; --gold:#f0c35a; --ok:#63dd8f; --warn:#f2a24c;
+  --display:"Chakra Petch","Bahnschrift","Segoe UI",system-ui,sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--ground);color:var(--ink)}
+body{font-family:var(--body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+a{color:var(--cyan)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1400px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- header / save strip ---------- */
+header.top{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between;padding-block:22px 18px;border-bottom:1px solid var(--line)}
+.brand h1{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.brand h1 span{color:var(--signal)}
+.brand p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.savebox{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 420px;max-width:640px}
+.saveline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--panel-2);padding:8px 14px;cursor:pointer;
+  font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:13px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:#160606}
+.btn.primary:hover{background:#ff6a62;color:#160606}
+.btn.small{padding:5px 10px;font-size:11px}
+select#saveSelect{background:var(--panel-2);border:1px solid var(--line-2);padding:7px 10px;max-width:100%;min-width:0;flex:1 1 260px}
+.savechip{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.savechip b{color:var(--ink);font-weight:600}
+.hint{font-size:12.5px;color:var(--faint)}
+.pathcopy{display:inline-flex;gap:6px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:3px 4px 3px 8px;max-width:100%;overflow-wrap:anywhere}
+.dropzone.drag{outline:2px dashed var(--cyan);outline-offset:6px}
+.notice{border-left:3px solid var(--warn);background:var(--panel);padding:8px 12px;color:var(--ink);font-size:13.5px}
+.notice[hidden]{display:none!important}
+
+/* ---------- summary tiles ---------- */
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-block:18px}
+.tile{background:var(--panel);border:1px solid var(--line);padding:10px 14px;cursor:pointer;text-align:left}
+.tile:hover,.tile.on{border-color:var(--cyan)}
+.tile .n{font-family:var(--display);font-size:28px;font-weight:700;line-height:1.1}
+.tile .l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tile.avail .n{color:var(--ok)} .tile.locked .n{color:var(--muted)} .tile.passed .n{color:var(--warn)} .tile.owned .n{color:var(--gold)}
+
+/* ---------- main grid ---------- */
+.grid{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+aside.log{background:var(--panel);border:1px solid var(--line);min-width:0}
+aside.log>details>summary{list-style:none;cursor:pointer;padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+aside.log>details>summary::-webkit-details-marker{display:none}
+aside.log h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.next{padding:12px 14px;border-bottom:1px solid var(--line)}
+.next h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.next ol{margin:0;padding-left:20px;display:grid;gap:5px;font-size:13.5px}
+.next li span{color:var(--muted)}
+.qgroup{padding:10px 14px;border-bottom:1px solid var(--line)}
+.qgroup:last-child{border-bottom:0}
+.qgroup h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-bottom:6px}
+.qrow{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:4px 0;font-size:13.5px}
+.qrow input{margin:2px 0 0;accent-color:var(--cyan);width:15px;height:15px}
+.qrow label{min-width:0;cursor:pointer}
+.qrow .qname{display:block}
+.qrow .qsub{display:block;font-size:11.5px;color:var(--faint)}
+.tag{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap;align-self:start}
+.tag.save{color:var(--cyan);border-color:#2b5c60}
+.tag.active{color:var(--warn);border-color:#6a4a26}
+.tag.open{color:var(--ok);border-color:#2c5a3c}
+.qrow.done .qname{color:var(--muted)}
+.showall{padding:10px 14px}
+
+/* ---------- filters ---------- */
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;min-width:0}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chiprow .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-right:4px;min-width:52px}
+.chip{border:1px solid var(--line-2);background:transparent;padding:4px 10px;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#041214;font-weight:600}
+.chip:hover{border-color:var(--cyan)}
+input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 10px;flex:1 1 220px;min-width:0}
+.count{font-size:13px;color:var(--muted)}
+
+/* ---------- cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0;position:relative}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--line-2)}
+.card.available::before{background:var(--ok)} .card.passed::before{background:var(--warn)} .card.owned::before{background:var(--gold)}
+.card .head{padding:12px 14px 8px 16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--gold);line-height:1.15}
+.card .kind{font-size:12.5px;color:var(--muted);margin-top:3px}
+.pill{font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;white-space:nowrap;border:1px solid}
+.pill.available{color:var(--ok);border-color:#2c5a3c} .pill.locked{color:var(--muted);border-color:var(--line-2)}
+.pill.passed{color:var(--warn);border-color:#6a4a26} .pill.owned{color:var(--gold);border-color:#6b5524}
+.card .body{padding:0 14px 12px 16px;display:flex;flex-direction:column;gap:9px;font-size:14px;flex:1}
+.effect{color:var(--ink)}
+.stats{font-family:var(--mono);font-size:12px;color:var(--cyan);overflow-wrap:anywhere}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.badge{font-size:11px;padding:1px 7px;border:1px solid var(--line-2);color:var(--muted)}
+.badge.fit{color:var(--ok);border-color:#2c5a3c}
+.badge.fit.strong{background:#173222}
+.badge.miss{color:var(--signal);border-color:#6a2a26}
+.badge.pl{color:#c9a6ff;border-color:#4b3a6e}
+.badge.low{color:var(--warn);border-color:#6a4a26}
+.badge.ok{color:var(--cyan);border-color:#2b5c60}
+.badge.lowe{color:var(--gold);border-color:#6b5524}
+.shot{height:132px;display:grid;place-items:center;padding:10px 14px 4px 16px;
+  background:radial-gradient(ellipse at 50% 60%,var(--panel-2),var(--panel) 70%);border-bottom:1px solid var(--line)}
+.shot img{max-width:100%;max-height:118px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.shot.none span{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.kv{display:grid;grid-template-columns:72px minmax(0,1fr);gap:3px 10px;font-size:13.5px}
+.kv dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:2px}
+.kv dd{margin:0;min-width:0}
+.reqs{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.reqs li{display:flex;gap:6px;align-items:baseline}
+.reqs .ic{font-family:var(--mono);width:14px;flex:none}
+.reqs .done .ic{color:var(--ok)} .reqs .active .ic,.reqs .open .ic{color:var(--warn)} .reqs .locked .ic{color:var(--faint)}
+.why{font-size:13px;color:var(--muted)}
+.why b{color:var(--ink);font-weight:600}
+.card .foot{border-top:1px solid var(--line);padding:8px 14px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.own{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:13px}
+.own input{accent-color:var(--gold);width:15px;height:15px}
+.src{font-size:12px;color:var(--faint)}
+.empty{border:1px dashed var(--line-2);padding:28px;text-align:center;color:var(--muted)}
+.store-note{font-size:12px;color:var(--faint);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--line-2)}}
+
+/* ---------- Map ---------- */
+.mapview{position:relative;height:min(72vh,760px);min-height:360px;overflow:hidden;background:#020a16;border:1px solid var(--line);
+  touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mapview.drag{cursor:grabbing}
+.mapview canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.maplabels,.pins{position:absolute;inset:0;pointer-events:none}
+.legs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.legs line{stroke:var(--cyan);stroke-width:1.5;stroke-opacity:.8}
+.maplabels .lab{position:absolute;left:0;top:0;width:0;height:0}
+.maplabels .lab span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--display);text-transform:uppercase;
+  letter-spacing:.16em;font-size:11px;color:rgba(205,228,236,.55);text-shadow:0 1px 3px #000,0 0 6px #000}
+.maplabels .lab.d span{font-size:14px;letter-spacing:.22em;color:rgba(240,195,90,.62)}
+.maplabels .lab.ft i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;transform:rotate(45deg);background:#0a2a33;border:1.5px solid var(--cyan)}
+.maplabels .lab.ft span{transform:translate(9px,-50%);text-transform:none;letter-spacing:.02em;font-family:inherit;font-size:11.5px;color:rgba(160,236,240,.9);display:none}
+.maplabels .lab.ft.named span{display:block}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;width:28px;height:28px;margin:-14px 0 0 -14px;padding:0;
+  display:grid;place-items:center;border-radius:7px;border:2px solid var(--muted);background:rgba(4,14,26,.94);cursor:pointer;
+  font-family:var(--display);font-weight:700;font-size:14px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.7);transition:opacity .15s}
+.pin.available{border-color:var(--ok)} .pin.passed{border-color:var(--warn)} .pin.owned{border-color:var(--gold)} .pin.locked{border-color:#56707c}
+.pin.approx{border-style:dashed}
+.pin i{position:absolute;right:-9px;top:-9px;font-style:normal;font-size:10.5px;min-width:17px;height:17px;border-radius:9px;background:var(--signal);
+  color:#160606;display:grid;place-items:center;padding:0 4px;font-family:inherit}
+.pin.cluster{border-radius:50%;width:32px;height:32px;margin:-16px 0 0 -16px;color:var(--ink);font-size:13px;background:rgba(10,32,44,.95);
+  box-shadow:0 0 0 4px rgba(83,225,230,.16),0 2px 8px rgba(0,0,0,.7)}
+.pin.stack{box-shadow:3px 3px 0 -1px rgba(4,14,26,.94),3px 3px 0 1px var(--line-2),0 2px 8px rgba(0,0,0,.7)}
+.pin:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.pins.has-sel .pin:not(.sel){opacity:.5}
+.pins.has-sel .pin.fan:not(.sel){opacity:.85}
+.pin.sel{width:38px;height:38px;margin:-19px 0 0 -19px;font-size:18px;z-index:6;border-width:3px;border-color:var(--cyan);border-style:solid;
+  background:#06222b;box-shadow:0 0 0 4px rgba(83,225,230,.28),0 0 22px rgba(83,225,230,.75)}
+.pin.sel::after{content:"";position:absolute;inset:-12px;border:2px solid var(--cyan);border-radius:12px;animation:pinpulse 1.5s ease-out infinite;pointer-events:none}
+@keyframes pinpulse{from{opacity:.95;transform:scale(.75)}to{opacity:0;transform:scale(1.55)}}
+@media (prefers-reduced-motion:reduce){.pin.sel::after{animation:none;opacity:.7}}
+.pin em{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:7px;white-space:nowrap;font-style:normal;font-family:var(--body,inherit);
+  font-weight:600;font-size:11.5px;color:var(--ink);background:rgba(2,10,22,.88);border:1px solid var(--line-2);padding:1px 6px;pointer-events:none}
+.pin em.lft{left:auto;right:100%;margin:0 7px 0 0}
+.pin.sel em{border-color:var(--cyan);color:var(--cyan)}
+.hub{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(83,225,230,.3)}
+.mapctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:8}
+.mapctl .btn{min-width:38px;justify-content:center}
+.scale{position:absolute;left:10px;bottom:10px;z-index:7;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;
+  background:rgba(2,10,22,.7);padding:3px 6px;pointer-events:none}
+.scale i{display:block;height:6px;border:1.5px solid var(--muted);border-top:0}
+.popup{position:absolute;z-index:9;width:min(330px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--panel);
+  border:1px solid var(--cyan);box-shadow:0 10px 30px rgba(0,0,0,.65);padding:10px 12px;cursor:auto;font-size:13.5px}
+.popup.dock{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:55%}
+.popup .pw{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;margin-bottom:6px}
+.popup img{max-width:72px;max-height:56px;object-fit:contain}
+.popup b{font-family:var(--display);color:var(--gold)}
+.popup .c{color:var(--cyan);font-family:inherit}
+.popup .sm{font-size:12.5px;color:var(--muted);margin-top:4px}
+.popup .note{color:var(--ink);border-left:2px solid var(--warn);padding-left:8px}
+.quirk{margin:8px 0 6px;padding:7px 9px;background:rgba(83,225,230,.07);border-left:2px solid var(--cyan);color:var(--ink);font-size:13px;line-height:1.45}
+.quirk span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:2px}
+.offmap .quirk{margin:6px 0 2px;font-size:12.5px}
+.popup .popnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.popup .popnav .chip{font-size:12px;padding:4px 8px}
+.popup .btn{margin-top:8px}
+.popup .x{float:right;background:none;border:1px solid var(--line-2);color:var(--muted);cursor:pointer;width:26px;height:26px;margin:0 0 4px 8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);padding:8px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .g{display:inline-grid;place-items:center;width:20px;height:20px;border:2px solid var(--muted);border-radius:5px;font-family:var(--display);font-weight:700;font-size:11px}
+.offmap{display:grid;gap:8px;margin-top:4px}
+.offmap h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);margin:6px 0 2px}
+.offmap .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border:1px solid var(--line);background:var(--panel);padding:8px 10px;font-size:13.5px}
+.offmap .row .sm{font-size:12.5px;color:var(--muted)}
+.locline{font-size:13px;color:var(--cyan)}
+.kv .maplink{display:inline-flex;margin-top:6px}
+.kv dd .sm{font-size:12.5px;color:var(--muted);margin-top:2px}
+.mini .acts{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---------- Ask the fixer (chat) ---------- */
+.askbtn{position:fixed;z-index:40;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.chat{position:fixed;z-index:50;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  width:min(440px,calc(100vw - 32px));height:min(680px,calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));
+  background:var(--panel);border:1px solid var(--line-2);display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+@media (max-width:600px){.chat{right:0;bottom:0;width:100vw;height:100%;border:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}}
+.chat header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.chat header h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.chat header .mode{font-size:11.5px;color:var(--faint)}
+.chat .x{background:none;border:1px solid var(--line-2);width:30px;height:30px;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.msg{max-width:100%;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--panel-2);border:1px solid var(--line-2);padding:8px 12px;max-width:85%}
+.msg.bot .txt{white-space:normal}
+.msg.bot .txt p{margin:0 0 6px}
+.msg.bot .txt ul{margin:0 0 6px;padding-left:18px}
+.msg.bot .txt b{color:var(--gold);font-weight:600}
+.msg.bot .note{font-size:12px;color:var(--faint);margin-top:4px}
+.msg.bot.thinking .txt{color:var(--muted)}
+.minis{display:grid;gap:8px;margin-top:8px}
+.mini{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;border:1px solid var(--line);background:var(--ground);padding:8px}
+.mini .pic{display:grid;place-items:center;background:var(--panel-2);height:64px}
+.mini .pic img{max-width:80px;max-height:60px;object-fit:contain}
+.mini .t{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.mini .t b{font-family:var(--display);color:var(--gold);font-size:15px}
+.mini .sm{font-size:12.5px;color:var(--muted)}
+.mini .route{font-size:12.5px;margin-top:3px}
+.mini .route b{color:var(--cyan);font-weight:600}
+.mini button{margin-top:5px}
+.starters{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.composer{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.composer textarea{flex:1;min-width:0;resize:none;height:44px;background:var(--ground);border:1px solid var(--line-2);padding:8px 10px;font:inherit;color:inherit}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="eyebrow">Cyberpunk 2077 · 2.x · Phantom Liberty</div>
+      <h1>Iconic <span>Arsenal</span></h1>
+      <p>Every iconic weapon, checked against your story progress. Load your saves folder and it reads where you are.</p>
+    </div>
+    <div class="savebox dropzone" id="dropzone">
+      <div class="saveline">
+        <label class="btn primary" for="folderInput">Load saves folder</label>
+        <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+        <label class="btn" for="fileInput">Pick metadata files</label>
+        <input type="file" id="fileInput" accept=".json,application/json" multiple hidden>
+      </div>
+      <div class="saveline" id="selectLine" hidden>
+        <select id="saveSelect" aria-label="Choose save"></select>
+      </div>
+      <div class="savechip" id="saveChip"></div>
+      <div class="hint">Folder: <span class="pathcopy"><span id="pathText">%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077</span><button class="btn small" id="copyPath" type="button">Copy</button></span>
+        <br>Only each save's small <span class="mono">metadata.9.json</span> is read, inside this page. Your browser may say “upload”; nothing leaves your computer. You can also drag the folder here.</div>
+      <div class="notice" id="notice" hidden></div>
+    </div>
+  </header>
+
+  <section class="tally" aria-label="Summary">
+    <button class="tile avail" data-status="available" type="button"><div class="n" id="nAvail">–</div><div class="l">Available now</div></button>
+    <button class="tile locked" data-status="locked" type="button"><div class="n" id="nLocked">–</div><div class="l">Locked</div></button>
+    <button class="tile passed" data-status="passed" type="button"><div class="n" id="nPassed">–</div><div class="l">Job done</div></button>
+    <button class="tile owned" data-status="owned" type="button"><div class="n" id="nOwned">–</div><div class="l">Owned</div></button>
+  </section>
+
+  <div class="grid">
+    <aside class="log" aria-label="Quest progress">
+      <details id="logDetails" open>
+        <summary><h2>Journal</h2><span class="hint" id="logCount"></span></summary>
+        <div class="next" id="nextBox" hidden><h3>Finish next to unlock most</h3><ol id="nextList"></ol></div>
+        <div id="questGroups"></div>
+        <div class="showall"><button class="btn small" id="toggleAllQuests" type="button">Show every quest</button>
+          <div class="store-note" id="storeNote"></div></div>
+      </details>
+    </aside>
+
+    <main>
+      <div class="filters">
+        <div class="chiprow" id="statusChips"><span class="lab">Show</span></div>
+        <div class="chiprow" id="classChips"><span class="lab">Class</span></div>
+        <div class="chiprow" id="techChips"><span class="lab">Kind</span></div>
+        <div class="chiprow">
+          <span class="lab">Find</span>
+          <input id="search" type="search" placeholder="Name, effect, quest, district…" aria-label="Search weapons">
+          <button class="chip" id="fitChip" type="button" aria-pressed="false">Fits my build</button>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="chiprow" id="viewRow"><span class="lab">View</span>
+          <button class="chip" type="button" data-view="cards" aria-pressed="true">Cards</button>
+          <button class="chip" type="button" data-view="map" aria-pressed="false">Map</button>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+      <section id="mapWrap" hidden aria-label="Map of iconic weapon locations">
+        <div class="mapview" id="mapView">
+          <canvas id="mapCanvas" aria-hidden="true"></canvas>
+          <div class="maplabels" id="mapLabels" aria-hidden="true"></div>
+          <svg class="legs" id="mapLegs" aria-hidden="true"></svg>
+          <div class="pins" id="pins"></div>
+          <div class="mapctl"><button class="btn small" id="zIn" type="button" aria-label="Zoom in">+</button><button class="btn small" id="zOut" type="button" aria-label="Zoom out">−</button><button class="btn small" id="zFit" type="button">Fit</button></div>
+          <div class="scale" id="mapScale" aria-hidden="true"></div>
+          <div class="popup" id="mapPop" hidden role="dialog" aria-label="Weapon location"></div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="offmap" id="offmap"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<button class="btn primary askbtn" id="askOpen" type="button">Ask the fixer</button>
+<section class="chat" id="chat" hidden aria-label="Ask about iconic weapons">
+  <header><div><h2>Ask the fixer</h2><div class="mode" id="askMode">Connecting…</div></div>
+    <button class="x" id="askClose" type="button" aria-label="Close">×</button></header>
+  <div class="msgs" id="msgs" aria-live="polite">
+    <div class="msg bot"><div class="txt"><p>Ask me for any iconic: a name (“where do I get Satori?”) or a style (“silenced pistols”, “best for stealth”, “shotgun I can get now”). I answer from your loaded save and show the weapons with the jobs you still need.</p></div></div>
+  </div>
+  <div class="starters" id="starters"></div>
+  <form class="composer" id="askForm">
+    <textarea id="askInput" placeholder="Ask about a weapon or a playstyle…" aria-label="Your question"></textarea>
+    <button class="btn primary" id="askSend" type="submit">Send</button>
+  </form>
+</section>
+
+<script>
+/* ===== Data (generated) ===== */
+const WEAPONS = /*__WEAPONS__*/[];
+const QUESTS = /*__QUESTS__*/{};
+const MAIN_ORDER = /*__MAIN_ORDER__*/[];
+const PL_ORDER = /*__PL_ORDER__*/[];
+const MAP = /*__MAP__*/null;
+
+/* ===== Helpers ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function keyOf(id){
+  const seg = String(id||"").split("/").pop();
+  const m = seg.match(/^(q\d{3}|sq\d{3}|mq\d{3})/);
+  return m ? m[1] : seg;
+}
+const ATTR_BY_CAT = {"Handgun":"Cool","SMG":"Reflexes","Assault Rifle":"Reflexes","Shotgun":"Body","LMG":"Body","HMG":"Body",
+  "Precision Rifle":"Cool","Sniper Rifle":"Cool","Blade":"Reflexes","Blunt":"Body","Throwable":"Cool"};
+const ATTR_BY_TECH = {"Tech":"Technical","Smart":"Intelligence"};
+const CLASS_GROUPS = [["Handguns",["Handgun"]],["SMGs",["SMG"]],["Rifles",["Assault Rifle"]],["Shotguns",["Shotgun"]],
+  ["Heavy",["LMG","HMG"]],["Precision & sniper",["Precision Rifle","Sniper Rifle"]],["Blades",["Blade"]],["Blunt",["Blunt"]],["Throwables",["Throwable"]]];
+const STATUS_LABEL = {available:"Available now",locked:"Locked",passed:"Job done",owned:"Owned"};
+
+/* ===== Save parsing ===== */
+function parseTs(s){ // "16:16:21, 8.11.2026"
+  const m = String(s||"").match(/(\d+):(\d+):(\d+),\s*(\d+)\.(\d+)\.(\d+)/);
+  return m ? new Date(+m[6], +m[5]-1, +m[4], +m[1], +m[2], +m[3]).getTime() : 0;
+}
+function parseMetadata(text, fallbackName, fileTime){
+  const j = JSON.parse(text);
+  const m = j?.Data?.metadata || j?.metadata || j;
+  if(!m || typeof m.finishedQuests !== "string") throw new Error("not a Cyberpunk save metadata file");
+  const facts = {};
+  (m.facts||[]).forEach(f => { const [k,v] = String(f).split("="); facts[k] = Number(v); });
+  const active = new Set();
+  String(m.trackedQuestEntry||"").split("/").forEach(seg => { if(/^(q|sq|mq)\d{3}|^sts_|^sq_|^wst_/.test(seg)) active.add(keyOf(seg)); });
+  Object.keys(facts).forEach(k => { const mm = k.match(/^((?:q|sq|mq)\d{3})_active$/); if(mm && facts[k]) active.add(mm[1]); });
+  return {
+    name: m.name || fallbackName || "Save",
+    ts: parseTs(m.timestampString) || fileTime || 0,
+    tsString: m.timestampString || "",
+    playthroughID: m.playthroughID || "unknown",
+    lifePath: m.lifePath || "", gender: m.bodyGender || "", difficulty: m.difficulty || "",
+    level: Math.round(m.level||0), streetCred: Math.round(m.streetCred||0),
+    attrs: {Body: m.strength||0, Reflexes: m.reflexes||0, Technical: m.technicalAbility||0, Intelligence: m.intelligence||0, Cool: m.cool||0},
+    finished: String(m.finishedQuests).trim().split(/\s+/).filter(Boolean),
+    active: [...active],
+    tracked: m.trackedQuestEntry || "",
+    pl: (m.additionalContentIds||[]).includes("EP1") || !!facts.ep1_active,
+    endGame: !!m.isEndGameSave, pointOfNoReturn: !!m.isPointOfNoReturn
+  };
+}
+
+/* ===== Persistent store (db when inside Claude, else this browser) ===== */
+const Store = {
+  mode: "local", db: null,
+  async init(){
+    if(window.claude && typeof window.claude.use === "function"){
+      try{ const db = await window.claude.use("db"); if(db){ this.db = db; this.mode = "db"; } }catch(e){}
+    }
+  },
+  lsGet(k){ try{ return JSON.parse(localStorage.getItem("iconic-arsenal:"+k)); }catch(e){ return null; } },
+  lsSet(k,v){ try{ localStorage.setItem("iconic-arsenal:"+k, JSON.stringify(v)); }catch(e){} },
+  async get(path){
+    if(this.mode === "db"){ try{ const s = await this.db.doc(path).get(); return s.exists ? s.data() : null; }catch(e){ return this.lsGet(path); } }
+    return this.lsGet(path);
+  },
+  chains: {}, pending: {}, timers: {},
+  set(path, body){
+    this.lsSet(path, body);
+    if(this.mode !== "db") return;
+    this.pending[path] = body;
+    clearTimeout(this.timers[path]);
+    this.timers[path] = setTimeout(() => {
+      this.chains[path] = (this.chains[path] || Promise.resolve()).then(async () => {
+        const b = this.pending[path]; if(!b) return; this.pending[path] = null;
+        try{ await this.db.doc(path).set(JSON.parse(JSON.stringify(b))); }
+        catch(e){ showNotice("Couldn't save to your tracker (" + (e && e.code || "error") + "). Changes are kept in this browser for now."); }
+      });
+    }, 400);
+  }
+};
+
+/* ===== State ===== */
+const S = {
+  saves: [],            // parsed saves from a loaded folder (this visit)
+  pid: null,            // current playthrough id
+  save: null,           // current save summary (parsed or stored)
+  prog: {manual:{}, owned:{}},
+  filter: {status:"available", classes:new Set(), techs:new Set(), q:"", fit:false},
+  showAllQuests:false
+};
+
+function finishedSet(){
+  const F = new Set(S.save ? S.save.finished.map(keyOf) : []);
+  Object.entries(S.prog.manual||{}).forEach(([k,v]) => { if(v) F.add(k); });
+  return F;
+}
+function activeSet(){ return new Set(S.save ? S.save.active : []); }
+function hasPL(){ return S.save ? S.save.pl : true; }
+
+function unlocked(key, F, A, seen){
+  if(F.has(key) || A.has(key)) return true;
+  seen = seen || new Set(); if(seen.has(key)) return false; seen.add(key);
+  const q = QUESTS[key];
+  if(q && (q.act === "PL" || String(q.type).startsWith("ep1")) && !hasPL()) return false;
+  if(!q || !q.prereqs) return F.has("q101");
+  return q.prereqs.every(p => F.has(p));
+}
+function questState(key, F, A){
+  if(F.has(key)) return "done";
+  if(A.has(key)) return "active";
+  return unlocked(key, F, A) ? "open" : "locked";
+}
+function qName(key){ const q = QUESTS[key]; return q ? q.names.join(" · ") : key; }
+/* the job's in-game type, as the journal names it */
+function qType(key){
+  const t = String((QUESTS[key] || {}).type || "");
+  if(/main/.test(t)) return "Main Job";
+  if(/side|minor/.test(t)) return "Side Job";
+  return "";
+}
+function qLabel(key, name){
+  const n = name || qName(key); const t = qType(key);
+  if(!t || /^(Gig|Cyberpsycho Sighting|Main Job|Side Job)\b/.test(n)) return n;
+  return `${t}: ${n}`;
+}
+
+function weaponStatus(w, F, A){
+  if(S.prog.owned && S.prog.owned[w.id]) return {status:"owned", reqs: w.requires.map(r => ({...r, st: questState(keyOf(r.id),F,A)}))};
+  const reqs = w.requires.map(r => ({...r, key: keyOf(r.id), st: questState(keyOf(r.id), F, A)}));
+  if(w.gate) return {status:"locked", reqs, why:w.gate};
+  if(w.dlc === "PL" && !hasPL()) return {status:"locked", reqs, why:"Needs Phantom Liberty"};
+  if(w.minLevel && S.save && S.save.level < w.minLevel) return {status:"locked", reqs, why:`Needs level ${w.minLevel} (you're ${S.save.level})`};
+  let ok = true, passed = false, firstMiss = null;
+  for(const r of reqs){
+    if(r.state === "active"){
+      if(r.st === "open" || r.st === "active") continue;
+      if(r.st === "done"){ if(w.missable) passed = true; continue; }
+      ok = false; firstMiss = firstMiss || r;
+    }else{
+      if(r.st === "done") continue;
+      ok = false; firstMiss = firstMiss || r;
+    }
+  }
+  if(!ok) return {status:"locked", reqs, firstMiss};
+  if(passed && w.lowe){
+    if(hasPL() && F.has("q301")) return {status:"available", reqs, viaLowe:true};
+    return {status:"passed", reqs, loweLater:hasPL()};
+  }
+  if(passed) return {status:"passed", reqs};
+  return {status:"available", reqs};
+}
+
+/* walk from a blocking quest to the first quest the player can actually start */
+function frontier(key, F, A, seen){
+  seen = seen || new Set(); if(seen.has(key)) return null; seen.add(key);
+  const st = questState(key, F, A);
+  if(st === "open" || st === "active") return key;
+  if(st === "done") return null;
+  const q = QUESTS[key];
+  const pre = q && q.prereqs && q.prereqs.length ? q.prereqs : (key === "q101" ? [] : ["q101"]);
+  for(const p of pre){ if(!F.has(p)){ const f = frontier(p, F, A, seen); if(f) return f; } }
+  return null;
+}
+
+/* ===== Rendering ===== */
+function buildFit(w){
+  if(!S.save) return null;
+  const a1 = ATTR_BY_CAT[w.category]; const a2 = ATTR_BY_TECH[w.tech];
+  const cand = [a1, a2].filter(Boolean).map(a => [a, S.save.attrs[a]||0]).sort((x,y) => y[1]-x[1]);
+  if(!cand.length) return null;
+  const [attr, val] = cand[0];
+  if(val >= 15) return {attr, val, strong:true};
+  if(val >= 9) return {attr, val, strong:false};
+  return null;
+}
+
+function renderSaveChip(){
+  const el = $("#saveChip");
+  if(!S.save){ el.innerHTML = '<span>No save loaded yet. Ticks in the quest log still work.</span>'; return; }
+  const s = S.save, when = s.ts ? new Date(s.ts).toLocaleString([], {dateStyle:"medium", timeStyle:"short"}) : s.tsString;
+  const a = s.attrs;
+  el.innerHTML = `<span><b>${esc(s.name)}</b> · ${esc(when)}</span><span>${esc(s.lifePath)} V · level <b>${s.level}</b> · Street Cred <b>${s.streetCred}</b></span>`+
+    `<span class="mono">BOD ${a.Body} · REF ${a.Reflexes} · TECH ${a.Technical} · INT ${a.Intelligence} · COOL ${a.Cool}</span>`+
+    `<span>${s.pl ? "Phantom Liberty active" : "No Phantom Liberty"}${s.tracked ? " · tracking <b>"+esc(qName(keyOf(s.tracked.split("/").find(x=>/^(q|sq|mq)\d{3}/.test(x))||"")))+"</b>" : ""}</span>`;
+}
+
+function referencedKeys(){
+  const set = new Set();
+  WEAPONS.forEach(w => w.requires.forEach(r => set.add(keyOf(r.id))));
+  return set;
+}
+
+function renderQuests(){
+  const F = finishedSet(), A = activeSet();
+  const saveF = new Set(S.save ? S.save.finished.map(keyOf) : []);
+  const ref = referencedKeys();
+  const groups = [];
+  groups.push(["Main Jobs", MAIN_ORDER]);
+  if(hasPL()) groups.push(["Main Jobs · Phantom Liberty", PL_ORDER]);
+  const shown = new Set([...MAIN_ORDER, ...PL_ORDER]);
+  const sideKeys = [...(S.showAllQuests ? Object.keys(QUESTS) : ref)].filter(k => !shown.has(k) && QUESTS[k]);
+  const byType = {};
+  sideKeys.forEach(k => { const t = QUESTS[k].type || "other"; const n = qName(k);
+    const g = /^Gig:/.test(n) ? "Gigs" : /side|minor/.test(t) ? "Side Jobs" : /^Cyberpsycho Sighting/.test(n) ? "Cyberpsycho Sightings" : "Other jobs"; (byType[g] = byType[g] || []).push(k); });
+  ["Side Jobs","Gigs","Cyberpsycho Sightings","Other jobs"].forEach(g => { if(byType[g]) groups.push([g + (S.showAllQuests ? "" : " that unlock iconics"), byType[g].sort((a,b) => qName(a).localeCompare(qName(b)))]); });
+  let done = 0, total = 0;
+  $("#questGroups").innerHTML = groups.map(([title, keys]) => `<div class="qgroup"><h3>${esc(title)}</h3>` + keys.filter(k => QUESTS[k]).map(k => {
+    total++; const st = questState(k, F, A); if(st === "done") done++;
+    const fromSave = saveF.has(k);
+    const tag = fromSave ? '<span class="tag save">save</span>' : st === "active" ? '<span class="tag active">in progress</span>' : st === "open" ? '<span class="tag open">can start</span>' : (S.prog.manual[k] ? '<span class="tag">ticked</span>' : '');
+    const sub = QUESTS[k].act && !/^Main/.test(title) ? `<span class="qsub">${esc(QUESTS[k].act === "PL" ? "Phantom Liberty" : QUESTS[k].act)}</span>` : "";
+    return `<div class="qrow ${st === "done" ? "done" : ""}"><input type="checkbox" id="q_${esc(k)}" data-key="${esc(k)}" ${st === "done" ? "checked" : ""} ${fromSave ? "disabled" : ""}>`+
+      `<label for="q_${esc(k)}"><span class="qname">${esc(qName(k))}</span>${sub}</label>${tag}</div>`;
+  }).join("") + `</div>`).join("");
+  $("#logCount").textContent = `${done} / ${total} done`;
+  $("#toggleAllQuests").textContent = S.showAllQuests ? "Only jobs that unlock iconics" : "Show every job";
+}
+
+function renderNext(statuses){
+  const F = finishedSet(), A = activeSet();
+  const counts = {};
+  statuses.forEach(({w, st}) => {
+    if(st.status !== "locked" || !st.firstMiss) return;
+    const f = frontier(st.firstMiss.key, F, A); if(!f) return;
+    (counts[f] = counts[f] || []).push(w.name);
+  });
+  const top = Object.entries(counts).sort((a,b) => b[1].length - a[1].length).slice(0, 6);
+  $("#nextBox").hidden = !top.length;
+  $("#nextList").innerHTML = top.map(([k, names]) => `<li><b>${esc(qLabel(k))}</b> <span>→ ${names.length} iconic${names.length > 1 ? "s" : ""}: ${esc(names.slice(0,3).join(", "))}${names.length > 3 ? "…" : ""}</span></li>`).join("");
+}
+
+function matches(w, st){
+  const f = S.filter;
+  if(f.status !== "all" && st.status !== f.status) return false;
+  if(f.classes.size){ const ok = CLASS_GROUPS.some(([g, cats]) => f.classes.has(g) && cats.includes(w.category)); if(!ok) return false; }
+  if(f.techs.size && !f.techs.has(w.tech)) return false;
+  if(f.fit && !buildFit(w)) return false;
+  if(f.q){
+    const hay = [w.name, w.type, w.category, w.tech, w.effect, w.howToGet, w.location, w.unlockSummary, w.playstyle, ...w.requires.map(r => qName(keyOf(r.id)))].join(" ").toLowerCase();
+    if(!f.q.split(/\s+/).every(t => hay.includes(t))) return false;
+  }
+  return true;
+}
+
+function reqLine(r){
+  const ic = {done:"✓", active:"◐", open:"○", locked:"·"}[r.st] || "·";
+  const verb = r.state === "active" ? "during" : "finish";
+  const stTxt = {done:"done", active:"in progress", open:"can start", locked:"locked"}[r.st];
+  return `<li class="${r.st}"><span class="ic">${ic}</span><span>${verb} <b>${esc(qLabel(keyOf(r.id), r.name))}</b> <span class="hint">(${stTxt})</span></span></li>`;
+}
+
+function jobLine(w){
+  const l = w.loc; if(!l || !l.line || l.line.length < 2) return "";
+  return l.line.map(s => s.split(" — ")[0]).join(" → ");
+}
+function whereHTML(w){
+  const l = w.loc; if(!l) return w.location ? `<dt>Where</dt><dd>${esc(w.location)}</dd>` : "";
+  const cr = crumbs(w); let h = cr.length ? `<b class="locline">${esc(cr.join(" › "))}</b>` : "";
+  if(l.spot) h += `<div class="sm">${esc(cut(l.spot, 220))}</div>`;
+  if(l.ft) h += `<div class="sm">Nearest fast travel: ${esc(l.ft)}</div>`;
+  if(jobLine(w)) h += `<div class="sm">Job line: ${esc(jobLine(w))}</div>`;
+  if(MAP && l.x != null) h += `<button class="btn small maplink" type="button" data-map="${esc(w.id)}">Show on map${l.approx ? " (rough area)" : ""}</button>`;
+  return h ? `<dt>Where</dt><dd>${h}</dd>` : "";
+}
+function whereText(w){
+  const l = w.loc; if(!l) return w.location || "";
+  return [locLine(w), l.spot ? cut(l.spot, 120) : "", l.ft ? "fast travel: " + l.ft : "", jobLine(w) ? "job line: " + jobLine(w) : "",
+    "map pin: " + pinText(l)].filter(Boolean).join("; ");
+}
+function card(w, st){
+  const fit = buildFit(w);
+  const badges = [];
+  if(fit) badges.push(`<span class="badge fit ${fit.strong ? "strong" : ""}">Fits build · ${esc(fit.attr)} ${fit.val}</span>`);
+  if(w.verified) badges.push(`<span class="badge ok" title="Checked against the Cyberpunk Wiki">Wiki-checked</span>`);
+  if(w.missable && !w.lowe) badges.push(`<span class="badge miss" title="${esc(w.missableNote||"")}">Missable</span>`);
+  if(w.lowe) badges.push(`<span class="badge lowe" title="Herold Lowe at EBM Petrochem Stadium (Dogtown) sells it if you missed it">Herold Lowe backup</span>`);
+  if(w.minLevel) badges.push(`<span class="badge">Level ${w.minLevel}+</span>`);
+  if(w.dlc === "PL") badges.push(`<span class="badge pl">Phantom Liberty</span>`);
+  if(w.confidence === "low") badges.push(`<span class="badge low" title="Details not fully verified">Unverified</span>`);
+  if(w.choiceDependent) badges.push(`<span class="badge" title="${esc(w.choiceDependent)}">Choice-dependent</span>`);
+  let why = "";
+  if(st.status === "locked") why = st.why ? `<div class="why"><b>${esc(st.why)}</b></div>` : st.firstMiss ? `<div class="why">Next: <b>${esc(qLabel(st.firstMiss.key, st.firstMiss.name))}</b></div>` : "";
+  if(st.status === "passed") why = st.loweLater
+    ? `<div class="why">You finished the job it comes from. Missed it? <b>Herold Lowe</b> sells it at the EBM Petrochem Stadium once Dogtown opens (after Main Job: Dog Eat Dog).</div>`
+    : `<div class="why">You finished the job it comes from. If it isn't in V's stash, it may be missed${w.missableNote ? ": " + esc(w.missableNote) : "."}</div>`;
+  if(st.viaLowe) why = `<div class="why">Missed it during the job? Buy it from <b>Herold Lowe</b> at the EBM Petrochem Stadium.</div>`;
+  const src = (w.sources||[]).slice(0,2).map((u,i) => `<a href="${esc(u)}" target="_blank" rel="noopener">source${w.sources.length > 1 ? " " + (i+1) : ""}</a>`).join(" · ");
+  return `<article class="card ${st.status}">
+    ${w.img ? `<div class="shot"><img src="${esc(w.img)}" alt="${esc(w.name)}" loading="lazy" decoding="async"></div>` : `<div class="shot none"><span>${esc(w.type || w.category)}</span></div>`}
+    <div class="head"><div><h3>${esc(w.name)}</h3><div class="kind">${esc([w.type, w.tech && w.tech !== "n/a" ? w.tech : "", w.damageType, w.manufacturer].filter(Boolean).join(" · "))}</div></div>
+      <span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span></div>
+    <div class="body">
+      ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
+      <div class="effect">${esc(w.effect)}</div>
+      ${w.stats ? `<div class="stats">${esc(w.stats)}</div>` : ""}
+      <dl class="kv">
+        <dt>Get it</dt><dd>${esc(w.howToGet)}</dd>
+        ${whereHTML(w)}
+        ${w.requires.length ? `<dt>Needs</dt><dd><ul class="reqs">${st.reqs.map(reqLine).join("")}</ul></dd>` : `<dt>Needs</dt><dd>${esc(w.unlockSummary || "Nothing special")}</dd>`}
+        ${w.playstyle ? `<dt>Play</dt><dd>${esc(w.playstyle)}</dd>` : ""}
+        ${w.build ? `<dt>Build</dt><dd>${esc(w.build)}</dd>` : ""}
+      </dl>
+      ${why}
+    </div>
+    <div class="foot"><label class="own"><input type="checkbox" data-own="${esc(w.id)}" ${S.prog.owned && S.prog.owned[w.id] ? "checked" : ""}> I have it</label><span class="src">${src}</span></div>
+  </article>`;
+}
+
+function render(){
+  renderSaveChip();
+  renderQuests();
+  const F = finishedSet(), A = activeSet();
+  const statuses = WEAPONS.map(w => ({w, st: weaponStatus(w, F, A)}));
+  const n = {available:0, locked:0, passed:0, owned:0};
+  statuses.forEach(x => n[x.st.status]++);
+  $("#nAvail").textContent = n.available; $("#nLocked").textContent = n.locked; $("#nPassed").textContent = n.passed; $("#nOwned").textContent = n.owned;
+  document.querySelectorAll(".tile").forEach(t => t.classList.toggle("on", t.dataset.status === S.filter.status));
+  renderNext(statuses);
+  const order = {available:0, passed:1, locked:2, owned:3};
+  const list = statuses.filter(x => matches(x.w, x.st)).sort((a,b) => (order[a.st.status]-order[b.st.status]) || (b.w._fitScore||0)-(a.w._fitScore||0) || a.w.name.localeCompare(b.w.name));
+  $("#count").textContent = `${list.length} of ${WEAPONS.length}`;
+  $("#cards").innerHTML = list.length ? list.map(x => card(x.w, x.st)).join("") :
+    `<div class="empty">No iconics match these filters. ${S.filter.status !== "all" ? "Try <b>All</b> under Show." : ""}</div>`;
+  document.querySelectorAll("#statusChips .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.v === S.filter.status)));
+  if(MV.view === "map") renderMap();
+}
+
+/* ===== Chips ===== */
+function makeChips(){
+  const sc = $("#statusChips");
+  [["available","Available now"],["locked","Locked"],["passed","Job done"],["owned","Owned"],["all","All"]].forEach(([v,l]) => {
+    const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.dataset.v = v; b.textContent = l;
+    b.onclick = () => { S.filter.status = v; render(); }; sc.appendChild(b);
+  });
+  const cc = $("#classChips");
+  CLASS_GROUPS.forEach(([g, cats]) => {
+    if(!WEAPONS.some(w => cats.includes(w.category))) return;
+    const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = g; b.setAttribute("aria-pressed","false");
+    b.onclick = () => { S.filter.classes.has(g) ? S.filter.classes.delete(g) : S.filter.classes.add(g); b.setAttribute("aria-pressed", String(S.filter.classes.has(g))); render(); };
+    cc.appendChild(b);
+  });
+  const tc = $("#techChips");
+  ["Power","Tech","Smart"].forEach(t => {
+    const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed","false");
+    b.onclick = () => { S.filter.techs.has(t) ? S.filter.techs.delete(t) : S.filter.techs.add(t); b.setAttribute("aria-pressed", String(S.filter.techs.has(t))); render(); };
+    tc.appendChild(b);
+  });
+}
+
+/* ===== Persistence glue ===== */
+function progPath(pid){ return "progress/" + String(pid || "manual").replace(/[^A-Za-z0-9_\-.~:@+]/g, "_"); }
+function saveSummary(s){ return {name:s.name, ts:s.ts, tsString:s.tsString, playthroughID:s.playthroughID, lifePath:s.lifePath, gender:s.gender, difficulty:s.difficulty,
+  level:s.level, streetCred:s.streetCred, attrs:s.attrs, finished:s.finished, active:s.active, tracked:s.tracked, pl:s.pl, endGame:s.endGame, pointOfNoReturn:s.pointOfNoReturn}; }
+function persist(){
+  Store.set(progPath(S.pid), {manual:S.prog.manual||{}, owned:S.prog.owned||{}, save:S.save ? saveSummary(S.save) : null, updated:Date.now()});
+  Store.set("app/last", {pid:S.pid || "manual"});
+}
+async function openPlaythrough(pid, save){
+  S.pid = pid;
+  const stored = await Store.get(progPath(pid));
+  S.prog = {manual:(stored && stored.manual) || {}, owned:(stored && stored.owned) || {}};
+  S.save = save || (stored && stored.save) || null;
+  render();
+}
+
+/* ===== Loading saves ===== */
+function showNotice(msg){ const n = $("#notice"); n.textContent = msg; n.hidden = !msg; }
+async function ingestFiles(files){
+  const metas = files.filter(f => /^metadata\.\d+\.json$/i.test(f.name) || (files.length <= 3 && /\.json$/i.test(f.name)));
+  if(!metas.length){ showNotice("No save metadata found. Pick the folder that contains AutoSave-0, QuickSave-0 and so on, or a metadata.9.json file."); return; }
+  const parsed = [];
+  for(const f of metas){
+    try{
+      const rel = f.webkitRelativePath || f._rel || f.name; const parts = rel.split("/"); const folder = parts.length > 1 ? parts[parts.length-2] : f.name;
+      parsed.push(parseMetadata(await f.text(), folder, f.lastModified));
+    }catch(e){}
+  }
+  if(!parsed.length){ showNotice("Those files aren't Cyberpunk 2077 save metadata."); return; }
+  showNotice("");
+  parsed.sort((a,b) => b.ts - a.ts);
+  S.saves = parsed;
+  fillSelect();
+  const newest = parsed[0];
+  $("#saveSelect").value = "0";
+  await openPlaythrough(newest.playthroughID, newest);
+  persist();
+}
+function fillSelect(){
+  const byP = new Map();
+  S.saves.forEach((s,i) => { if(!byP.has(s.playthroughID)) byP.set(s.playthroughID, []); byP.get(s.playthroughID).push([s,i]); });
+  const sel = $("#saveSelect");
+  sel.innerHTML = [...byP.entries()].map(([pid, arr]) => {
+    const s0 = arr[0][0];
+    const label = `${s0.lifePath} V · up to level ${Math.max(...arr.map(x => x[0].level))} · ${arr.length} saves`;
+    return `<optgroup label="${esc(label)}">` + arr.map(([s,i]) => `<option value="${i}">${esc(s.name)} — ${esc(new Date(s.ts).toLocaleString([], {dateStyle:"short", timeStyle:"short"}))} · lvl ${s.level}${s.endGame ? " · end game" : ""}</option>`).join("") + `</optgroup>`;
+  }).join("");
+  $("#selectLine").hidden = false;
+}
+async function readEntries(entry, out, path){
+  if(entry.isFile){ await new Promise(res => entry.file(f => { f._rel = path + entry.name; out.push(f); res(); }, () => res())); }
+  else if(entry.isDirectory){
+    const reader = entry.createReader();
+    let batch; do{ batch = await new Promise(res => reader.readEntries(res, () => res([]))); for(const e of batch) await readEntries(e, out, path + entry.name + "/"); }while(batch.length);
+  }
+}
+
+/* ===== Events ===== */
+$("#folderInput").addEventListener("change", e => ingestFiles([...e.target.files]));
+$("#fileInput").addEventListener("change", e => ingestFiles([...e.target.files]));
+$("#saveSelect").addEventListener("change", async e => { const s = S.saves[+e.target.value]; if(s){ await openPlaythrough(s.playthroughID, s); persist(); } });
+const dz = $("#dropzone");
+["dragenter","dragover"].forEach(t => document.addEventListener(t, e => { e.preventDefault(); dz.classList.add("drag"); }));
+["dragleave","drop"].forEach(t => document.addEventListener(t, e => { if(t === "dragleave" && e.relatedTarget) return; dz.classList.remove("drag"); }));
+document.addEventListener("drop", async e => {
+  e.preventDefault();
+  const items = [...(e.dataTransfer.items||[])];
+  const files = [];
+  if(items.length && items[0].webkitGetAsEntry){ for(const it of items){ const en = it.webkitGetAsEntry(); if(en) await readEntries(en, files, ""); } }
+  else files.push(...e.dataTransfer.files);
+  ingestFiles(files);
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if(t.dataset && t.dataset.key){ S.prog.manual[t.dataset.key] = t.checked; persist(); render(); }
+  if(t.dataset && t.dataset.own){ S.prog.owned[t.dataset.own] = t.checked; if(!t.checked) delete S.prog.owned[t.dataset.own]; persist(); render(); }
+});
+$("#search").addEventListener("input", e => { S.filter.q = e.target.value.trim().toLowerCase(); render(); });
+$("#fitChip").addEventListener("click", e => { S.filter.fit = !S.filter.fit; e.currentTarget.setAttribute("aria-pressed", String(S.filter.fit)); render(); });
+document.querySelectorAll(".tile").forEach(t => t.addEventListener("click", () => { S.filter.status = t.dataset.status; render(); }));
+$("#toggleAllQuests").addEventListener("click", () => { S.showAllQuests = !S.showAllQuests; render(); });
+$("#copyPath").addEventListener("click", async () => {
+  const txt = $("#pathText").textContent;
+  try{ await navigator.clipboard.writeText(txt); $("#copyPath").textContent = "Copied"; setTimeout(() => $("#copyPath").textContent = "Copy", 1500); }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($("#pathText")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+if(matchMedia("(max-width:900px)").matches) $("#logDetails").open = false;
+
+/* ===== Map =====
+   The base map is redrawn on a canvas every frame at the current zoom: vector shapes through WebGL when MAP.vec is present
+   (always sharp), otherwise the 1536 px picture. Pins, labels and the popup live in screen space on top, so they are
+   never scaled and stay crisp. Pins are grouped by on-screen distance, so groups split apart as you zoom in.
+   Weapons that sit on exactly the same map point fan out around it when selected. */
+const ACT = {"Main Job":["M","#f0c35a"],"Side Job":["S","#e9dcb0"],"Gig":["G","#ffa94d"],"Assault in Progress":["N","#5aa9ff"],"Reported Crime":["N","#5aa9ff"],
+  "Suspected Organized Crime Activity":["N","#5aa9ff"],"Increased Criminal Activity":["N","#5aa9ff"],"Cyberpsycho Sighting":["Ψ","#ff5249"],
+  "Vendor":["$","#63dd8f"],"World loot":["L","#53e1e6"],"Airdrop":["A","#c9a6ff"],"Stash reward":["H","#aab8c0"],"Crafting Spec drop":["C","#5aa9ff"],"Promo":["P","#aab8c0"]};
+const LEGEND = [["M","Main Job"],["S","Side Job"],["G","Gig"],["N","NCPD Scanner / Increased Criminal Activity"],["Ψ","Cyberpsycho Sighting"],["$","Vendor"],["L","Loot spot"],["A","Airdrop"],["H","Stash reward"]];
+const PREC = {spot:"exact spot", building:"the building", street:"nearby street or fast travel point", area:"rough area only"};
+const ORDER = {available:0, passed:1, locked:2, owned:3};
+const MP = 1536 / 16000;            // map units per metre: the map frame is a 16 km square = 1536 units
+const KMIN = 0.2;
+const MV = {k:1, tx:0, ty:0, built:false, view:"cards", sel:null, open:null, sites:[], ck:null, pinEls:[], labels:[], base:null, raf:0, W:0, H:0, dpr:1};
+function w2p(x, y){ return [(x + 8000) * MP, (8000 - y) * MP]; }
+function kMax(){ return MV.base && MV.base.gl ? 64 : 12; }
+function actOf(w){ return (w.loc && ACT[w.loc.act]) || ["•", "#aab8c0"]; }
+function locLine(w){
+  const l = w.loc; if(!l) return w.location || "";
+  return [l.place, l.subdistrict && l.subdistrict !== l.place ? l.subdistrict : "", l.district].filter(Boolean).join(", ");
+}
+function crumbs(w){
+  const l = w.loc || {};
+  return [l.district, l.subdistrict && l.subdistrict !== l.district ? l.subdistrict : "", l.place && l.place !== l.subdistrict ? l.place : ""].filter(Boolean);
+}
+function pinText(l){
+  if(l.x == null) return "not on the map";
+  return l.precision ? PREC[l.precision] + (l.pointName ? ` (${l.pointName})` : "") : (l.prec || "");
+}
+function setView(v){
+  MV.view = v;
+  document.querySelectorAll("#viewRow .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.view === v)));
+  $("#cards").hidden = v !== "cards"; $("#mapWrap").hidden = v !== "map";
+  if(v === "map"){ buildMap(); renderMap(); }
+}
+
+/* --- base map --- */
+function b64bytes(s){ const bin = atob(s); const u = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+function rgba(hex, a){ const n = parseInt(String(hex).slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255, a == null ? 1 : a]; }
+function initBase(){
+  let c = $("#mapCanvas");
+  if(MAP.vec){
+    try{
+      let gl = c.getContext("webgl2", {antialias:true, alpha:false});
+      if(!gl){ gl = c.getContext("webgl", {antialias:true, alpha:false}); if(gl && !gl.getExtension("OES_element_index_uint")) throw new Error("no 32-bit index support"); }
+      if(!gl) throw new Error("no WebGL");
+      const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+        if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+      const pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;uniform vec4 m;void main(){gl_Position=vec4(p.x*m.x+m.y,p.y*m.z+m.w,0.0,1.0);}"));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, "precision mediump float;uniform vec4 c;void main(){gl_FragColor=vec4(c.rgb*c.a,c.a);}"));
+      gl.linkProgram(pr); if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+      const layers = MAP.vec.layers.slice().sort((a, b) => (a.order || 0) - (b.order || 0)).map(L => {
+        const pos = b64bytes(L.pos), idx = L.idx ? b64bytes(L.idx) : null;
+        const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+        let ib = null, n = pos.length / 4;
+        if(idx){ ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW); n = idx.length / 4; }
+        return {vb, ib, n, col: rgba(L.color, L.alpha), minK: L.minK || 0, maxK: L.maxK || Infinity};
+      });
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      MV.base = {gl, pr, layers, q: MAP.vec.quant || {min:-8000, span:16000}, bg: rgba(MAP.vec.bg || "#020a16"),
+        uM: gl.getUniformLocation(pr, "m"), uC: gl.getUniformLocation(pr, "c"), aP: gl.getAttribLocation(pr, "p")};
+      return;
+    } catch(err){
+      console.warn("Vector map unavailable, using the picture:", err);
+      const n = c.cloneNode(false); c.replaceWith(n); c = n;      // a canvas that tried WebGL can't switch to 2D
+    }
+  }
+  const img = new Image(); img.onload = () => draw(); img.src = MAP.img;
+  MV.base = {ctx: c.getContext("2d"), img};
+}
+function sizeCanvas(){
+  const r = $("#mapView").getBoundingClientRect(), c = $("#mapCanvas");
+  MV.W = r.width; MV.H = r.height; MV.dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const w = Math.max(1, Math.round(r.width * MV.dpr)), h = Math.max(1, Math.round(r.height * MV.dpr));
+  if(c.width !== w || c.height !== h){ c.width = w; c.height = h; }
+}
+function drawBase(){
+  const B = MV.base; if(!B || !MV.W) return;
+  if(B.gl){
+    const gl = B.gl, k = MV.k, W = MV.W, H = MV.H;
+    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    gl.clearColor(B.bg[0], B.bg[1], B.bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(B.pr);
+    const a = B.q.span * MP, b = (B.q.min + 8000) * MP, e = (8000 - B.q.min) * MP;   // quantized 0..1 -> map units
+    gl.uniform4f(B.uM, a * k * 2 / W, (b * k + MV.tx) * 2 / W - 1, a * k * 2 / H, 1 - (e * k + MV.ty) * 2 / H);
+    gl.enableVertexAttribArray(B.aP);
+    for(const L of B.layers){
+      if(k < L.minK || k >= L.maxK) continue;
+      gl.bindBuffer(gl.ARRAY_BUFFER, L.vb); gl.vertexAttribPointer(B.aP, 2, gl.UNSIGNED_SHORT, true, 0, 0);
+      gl.uniform4f(B.uC, L.col[0], L.col[1], L.col[2], L.col[3]);
+      if(L.ib){ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, L.ib); gl.drawElements(gl.TRIANGLES, L.n, gl.UNSIGNED_INT, 0); }
+      else gl.drawArrays(gl.TRIANGLES, 0, L.n);
+    }
+  } else {
+    const ctx = B.ctx; ctx.setTransform(MV.dpr, 0, 0, MV.dpr, 0, 0);
+    ctx.fillStyle = "#020c1c"; ctx.fillRect(0, 0, MV.W, MV.H);
+    if(B.img.complete && B.img.naturalWidth){
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(B.img, MV.tx, MV.ty, MAP.size * MV.k, MAP.size * MV.k);
+    }
+  }
+}
+function frame(){
+  MV.raf = 0; if(MV.view !== "map" || !MV.built) return;
+  if(MV.ck !== MV.k) clusterPins();
+  drawBase(); placePins(); placeLabels(); placePop(); drawScale();
+}
+function draw(){ if(!MV.raf) MV.raf = requestAnimationFrame(frame); }
+function setK(k, cx, cy){
+  const k2 = Math.min(kMax(), Math.max(KMIN, k)), f = k2 / MV.k;
+  MV.tx = cx - (cx - MV.tx) * f; MV.ty = cy - (cy - MV.ty) * f; MV.k = k2; draw();
+}
+function zoomAt(f, cx, cy){ setK(MV.k * f, cx, cy); }
+function fitTo(px0, py0, px1, py1, pad){
+  pad = pad == null ? 30 : pad;
+  const k = Math.min((MV.W - pad * 2) / Math.max(1, px1 - px0), (MV.H - pad * 2) / Math.max(1, py1 - py0));
+  MV.k = Math.min(kMax(), Math.max(KMIN, k)); MV.tx = MV.W / 2 - (px0 + px1) / 2 * MV.k; MV.ty = MV.H / 2 - (py0 + py1) / 2 * MV.k; draw();
+}
+function fitNC(){ const [a, b] = w2p(-3700, 3200), [c, d] = w2p(3800, -5300); fitTo(a, b, c, d); }
+function drawScale(){
+  const mpp = 1 / (MV.k * MP); let m = 5;
+  for(const n of [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]) if(n / mpp <= 130) m = n;
+  $("#mapScale").innerHTML = `<i style="width:${Math.round(m / mpp)}px"></i>${m >= 1000 ? m / 1000 + " km" : m + " m"}`;
+}
+
+/* --- labels: districts, subdistricts, fast travel points --- */
+function buildLabels(){
+  const box = $("#mapLabels"); box.textContent = "";
+  MV.labels = (MAP.labels || []).map(L => {
+    const d = document.createElement("div"); d.className = "lab " + L.t;
+    d.innerHTML = (L.t === "ft" ? "<i></i>" : "") + `<span>${esc(L.n)}</span>`; box.appendChild(d);
+    const [px, py] = w2p(L.x, L.y); return {el: d, px, py, t: L.t};
+  });
+}
+function placeLabels(){
+  const k = MV.k;
+  for(const L of MV.labels){
+    const show = L.t === "d" ? k < 2.4 : L.t === "s" ? k >= 0.9 && k < 9 : k >= 3;
+    const x = L.px * k + MV.tx, y = L.py * k + MV.ty;
+    const vis = show && x > -120 && y > -30 && x < MV.W + 120 && y < MV.H + 30;
+    L.el.style.display = vis ? "" : "none";
+    if(vis){ L.el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; if(L.t === "ft") L.el.classList.toggle("named", k >= 7); }
+  }
+}
+
+/* --- pins --- */
+function buildMap(){
+  if(MV.built || !MAP) return; MV.built = true;
+  $("#legend").innerHTML = LEGEND.map(([g, n]) => `<span><span class="g" style="color:${(Object.values(ACT).find(a => a[0] === g) || ["", "#aab8c0"])[1]}">${esc(g)}</span>${esc(n)}</span>`).join("") +
+    `<span>Border colour = your status · dashed border = rough area only · round pin with a number = several weapons close together (tap to zoom in) · red number = several weapons on one point (tap to fan them out)</span>`;
+  initBase(); buildLabels(); sizeCanvas();
+  const v = $("#mapView"); let drag = null; const pts = new Map();
+  v.addEventListener("pointerdown", e => {
+    if(e.target.closest(".pin,.popup,.mapctl")) return;
+    v.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    drag = {x: e.clientX, y: e.clientY, tx: MV.tx, ty: MV.ty, moved: false}; v.classList.add("drag");
+  });
+  v.addEventListener("pointermove", e => {
+    if(!pts.has(e.pointerId)) return;
+    if(pts.size === 2){
+      const [a, b] = [...pts.values()]; const d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); pts.set(e.pointerId, [e.clientX, e.clientY]);
+      const [c, d] = [...pts.values()]; const d1 = Math.hypot(c[0] - d[0], c[1] - d[1]); const r = v.getBoundingClientRect();
+      if(drag) drag.moved = true;
+      if(d0 > 0) zoomAt(d1 / d0, (c[0] + d[0]) / 2 - r.left, (c[1] + d[1]) / 2 - r.top); return;
+    }
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if(drag){ const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if(Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+      MV.tx = drag.tx + dx; MV.ty = drag.ty + dy; draw(); }
+  });
+  const up = e => {
+    if(!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
+    if(!pts.size){ if(drag && !drag.moved && e.type === "pointerup") closePop(); drag = null; v.classList.remove("drag"); }
+    else if(drag){ const [p] = [...pts.values()]; drag = {x: p[0], y: p[1], tx: MV.tx, ty: MV.ty, moved: true}; }
+  };
+  v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up);
+  v.addEventListener("wheel", e => { if(e.target.closest(".popup")) return; e.preventDefault(); const r = v.getBoundingClientRect();
+    const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY; zoomAt(Math.exp(-Math.max(-300, Math.min(300, dy)) * 0.0022), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+  v.addEventListener("dblclick", e => { if(e.target.closest(".pin,.popup,.mapctl")) return; const r = v.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top); });
+  v.addEventListener("keydown", e => { if(e.key === "Escape") closePop(); });
+  $("#zIn").onclick = () => zoomAt(1.6, MV.W / 2, MV.H / 2);
+  $("#zOut").onclick = () => zoomAt(1 / 1.6, MV.W / 2, MV.H / 2);
+  $("#zFit").onclick = () => fitNC();
+  $("#pins").addEventListener("click", e => { const p = e.target.closest(".pin"); if(p && p._on) p._on(); });
+  $("#mapPop").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if(b) select(b.dataset.pick); });
+  new ResizeObserver(() => { sizeCanvas(); draw(); }).observe(v);
+  fitNC();
+}
+function mapList(){
+  const F = finishedSet(), A = activeSet();
+  return WEAPONS.map(w => ({w, st: weaponStatus(w, F, A)})).filter(x => matches(x.w, x.st));
+}
+function siteOf(id){ return MV.sites.find(s => s.items.some(i => i.w.id === id)); }
+function renderMap(){        // filters, ticks or the save changed
+  if(!MAP || MV.view !== "map" || !MV.built) return;
+  const sites = new Map(), off = [];
+  for(const x of mapList()){
+    const l = x.w.loc;
+    if(!l || l.x == null){ off.push(x); continue; }
+    const key = Math.round(l.x) + "," + Math.round(l.y);           // same point to the metre
+    if(!sites.has(key)){ const [px, py] = w2p(l.x, l.y); sites.set(key, {key, px, py, items: []}); }
+    sites.get(key).items.push(x);
+  }
+  MV.sites = [...sites.values()];
+  MV.sites.forEach(s => s.items.sort((a, b) => ORDER[a.st.status] - ORDER[b.st.status] || a.w.name.localeCompare(b.w.name)));
+  if(MV.sel && !siteOf(MV.sel)) closePop(true);
+  const lines = off.filter(x => x.w.loc && x.w.loc.line && x.w.loc.line.length);
+  const rest = off.filter(x => !lines.includes(x));
+  $("#offmap").innerHTML = (lines.length ? `<h3>From job lines (no single spot on the map)</h3>` + lines.map(offRow).join("") : "") +
+    (rest.length ? `<h3>Not on the map</h3>` + rest.map(offRow).join("") : "");
+  MV.ck = null; if(MV.sel) $("#mapPop").innerHTML = popHTML(MV.sel);
+  draw();
+}
+function fan(n, i){ const r = Math.max(42, n * 12), a = -Math.PI / 2 + i * 2 * Math.PI / n; return [Math.cos(a) * r, Math.sin(a) * r]; }
+function clusterPins(){
+  MV.ck = MV.k;
+  const selS = MV.sel ? siteOf(MV.sel) : null, R = 30 / MV.k, clusters = [];
+  const arr = MV.sites.slice().sort((a, b) => (b === selS) - (a === selS) || ORDER[a.items[0].st.status] - ORDER[b.items[0].st.status] || b.items.length - a.items.length);
+  for(const s of arr){
+    const c = s === selS ? null : clusters.find(c => !c.keep && Math.abs(c.px - s.px) < R && Math.abs(c.py - s.py) < R);
+    if(c) c.sites.push(s); else clusters.push({px: s.px, py: s.py, sites: [s], keep: s === selS});
+  }
+  const box = $("#pins"); box.textContent = ""; MV.pinEls = []; MV.legs = [];
+  box.classList.toggle("has-sel", !!MV.sel);
+  const mk = (o) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pin " + o.cls;
+    if(o.color) b.style.color = o.color;
+    b.innerHTML = `<span>${esc(o.glyph)}</span>` + (o.badge ? `<i>${o.badge}</i>` : "") + (o.tag ? `<em class="${o.dx < -1 ? "lft" : ""}">${esc(o.tag)}</em>` : "");
+    b.setAttribute("aria-label", o.label); b.title = o.label;
+    b._px = o.px; b._py = o.py; b._dx = o.dx || 0; b._dy = o.dy || 0; b._on = o.on;
+    box.appendChild(b); MV.pinEls.push(b); return b;
+  };
+  for(const c of clusters){
+    if(c.sites.length > 1){                      // different points that are close at this zoom
+      const items = c.sites.flatMap(s => s.items).sort((a, b) => ORDER[a.st.status] - ORDER[b.st.status]);
+      mk({cls: "cluster " + items[0].st.status, glyph: String(items.length), px: c.px, py: c.py,
+        label: `${items.length} weapons close together: ${items.map(i => i.w.name).join(", ")}. Zoom in to separate them.`,
+        on: () => zoomToSites(c.sites)});
+      continue;
+    }
+    const s = c.sites[0], n = s.items.length;
+    if(n > 1 && MV.open === s.key){              // several weapons on the same point, fanned out
+      const hub = document.createElement("span"); hub.className = "hub"; hub._px = s.px; hub._py = s.py; hub._dx = hub._dy = 0;
+      box.appendChild(hub); MV.pinEls.push(hub);
+      s.items.forEach((it, i) => {
+        const [dx, dy] = fan(n, i), [g, col] = actOf(it.w);
+        mk({cls: `fan ${it.st.status}${it.w.loc.approx ? " approx" : ""}${it.w.id === MV.sel ? " sel" : ""}`, glyph: g, color: col,
+          px: s.px, py: s.py, dx, dy, tag: it.w.name, label: `${it.w.name} (${STATUS_LABEL[it.st.status]})`, on: () => select(it.w.id)});
+        MV.legs.push([s.px, s.py, dx, dy]);
+      });
+      continue;
+    }
+    const top = s.items[0], [g, col] = actOf(top.w);
+    mk({cls: `${top.st.status}${n > 1 ? " stack" : ""}${s.items.every(i => i.w.loc.approx) ? " approx" : ""}${n === 1 && top.w.id === MV.sel ? " sel" : ""}`,
+      glyph: g, color: col, badge: n > 1 ? n : "", px: s.px, py: s.py,
+      label: n > 1 ? `${n} weapons on one point: ${s.items.map(i => i.w.name).join(", ")}` : `${top.w.name} (${STATUS_LABEL[top.st.status]})`,
+      on: () => select(top.w.id)});
+  }
+}
+function placePins(){
+  for(const el of MV.pinEls){
+    const x = Math.round(el._px * MV.k + MV.tx + el._dx), y = Math.round(el._py * MV.k + MV.ty + el._dy);
+    el.style.transform = `translate(${x}px,${y}px)`;
+  }
+  $("#mapLegs").innerHTML = (MV.legs || []).map(([px, py, dx, dy]) => {
+    const x = px * MV.k + MV.tx, y = py * MV.k + MV.ty;
+    return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + dx).toFixed(1)}" y2="${(y + dy).toFixed(1)}"/>`;
+  }).join("");
+}
+function zoomToSites(sites){
+  const xs = sites.map(s => s.px), ys = sites.map(s => s.py);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const need = 70 / Math.max(0.05, Math.max(x1 - x0, y1 - y0));        // spread them at least ~70 px apart
+  const k = Math.min(kMax(), Math.max(MV.k * 1.8, Math.min(need, (Math.min(MV.W, MV.H) - 120) / Math.max(0.05, Math.max(x1 - x0, y1 - y0)))));
+  MV.k = k; MV.tx = MV.W / 2 - (x0 + x1) / 2 * k; MV.ty = MV.H / 2 - (y0 + y1) / 2 * k; draw();
+}
+
+/* --- selection and popup --- */
+function select(id){
+  const s = siteOf(id); if(!s) return;
+  MV.sel = id; MV.open = s.items.length > 1 ? s.key : null; MV.ck = null;
+  const p = $("#mapPop"); p.innerHTML = popHTML(id); p.hidden = false; p.scrollTop = 0;
+  draw();
+}
+function closePop(quiet){
+  $("#mapPop").hidden = true;
+  if(MV.sel || MV.open){ MV.sel = null; MV.open = null; MV.ck = null; if(!quiet) draw(); }
+}
+function anchorOf(id){
+  const s = siteOf(id); if(!s) return null;
+  let x = s.px * MV.k + MV.tx, y = s.py * MV.k + MV.ty;
+  if(MV.open === s.key){ const i = s.items.findIndex(it => it.w.id === id); const [dx, dy] = fan(s.items.length, i); x += dx; y += dy; }
+  return [x, y];
+}
+function placePop(){
+  const p = $("#mapPop"); if(p.hidden || !MV.sel) return;
+  if(MV.W < 720){ p.classList.add("dock"); p.style.left = p.style.top = ""; return; }
+  p.classList.remove("dock");
+  const a = anchorOf(MV.sel); if(!a) return;
+  const w = p.offsetWidth, h = p.offsetHeight, [sx, sy] = a;
+  const right = sx + 30 + w <= MV.W - 58;      // keep clear of the zoom buttons
+  p.style.left = Math.round(right ? sx + 30 : Math.max(10, sx - 30 - w)) + "px";
+  p.style.top = Math.round(Math.max(10, Math.min(MV.H - h - 10, sy - h / 2))) + "px";
+}
+function sharedNote(w, s){
+  if(!s || s.items.length < 2) return "";
+  const others = s.items.filter(i => i.w.id !== w.id).map(i => i.w.name);
+  const same = (w.loc.sameSpotAs || []).filter(n => others.includes(n));
+  if(same.length === others.length) return `Same spot as ${others.join(", ")}: they're picked up in the same place.`;
+  if(same.length) return `Same spot as ${same.join(", ")}. ${others.filter(n => !same.includes(n)).join(", ")} only share${others.length - same.length === 1 ? "s" : ""} this map point.`;
+  return `${others.join(", ")} share${others.length === 1 ? "s" : ""} this map point only because the data has no closer position for ${others.length === 1 ? "either" : "them"}. They're nearby, not in the same spot.`;
+}
+function popHTML(id){
+  const w = WEAPONS.find(x => x.id === id); if(!w) return "";
+  const F = finishedSet(), A = activeSet(), st = weaponStatus(w, F, A), l = w.loc || {}, route = routeText(w, 5), s = siteOf(id);
+  const note = sharedNote(w, s);
+  const nav = s && s.items.length > 1 ? `<div class="popnav">${s.items.map(i => `<button type="button" class="chip" data-pick="${esc(i.w.id)}" aria-pressed="${i.w.id === id}">${esc(i.w.name)}</button>`).join("")}</div>` : "";
+  return `<button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="pw">${w.img ? `<img src="${esc(w.img)}" alt="">` : "<span></span>"}<div>
+      <b>${esc(w.name)}</b> <span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span>
+      ${l.job ? `<div class="sm">${esc(l.job)}</div>` : ""}
+      <div class="locline">${esc(crumbs(w).join(" › "))}</div></div></div>
+    ${quirkHTML(w)}
+    ${l.spot ?`<div class="sm">${esc(cut(l.spot, 260))}</div>` : ""}
+    ${l.ft ? `<div class="sm">Nearest fast travel: <b class="c">${esc(l.ft)}</b></div>` : ""}
+    <div class="sm">Pin: ${esc(pinText(l))}</div>
+    ${note ? `<div class="sm note">${esc(note)}</div>` : ""}${nav}
+    ${route ? `<div class="sm"><b class="c">Route:</b> ${esc(route)}</div>` : ""}
+    <button class="btn small" type="button" data-goto="${esc(w.id)}">View card</button>`;
+}
+function quirkHTML(w){              // what the iconic does, so the map says more than where it is
+  if(!w.effect) return "";
+  return `<div class="quirk"><span>Iconic effect${w.type ? " · " + esc(w.type) : ""}</span>${esc(w.effect)}</div>`;
+}
+function offRow({w, st}){
+  const l = w.loc || {};
+  const what = l.line && l.line.length ? "Job line: " + l.line.map(s => s.split(" — ")[0]).join(" → ") : (l.act === "Promo" ? "Promo item (V's stash)" : w.howToGet);
+  return `<div class="row" data-off="${esc(w.id)}"><div><b>${esc(w.name)}</b> <span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span>
+    ${quirkHTML(w)}<div class="sm">${esc(what)}</div>${locLine(w) ? `<div class="sm">${esc(locLine(w))}</div>` : ""}</div>
+    <button class="btn small" type="button" data-goto="${esc(w.id)}">View card</button></div>`;
+}
+function focusWeapon(id){
+  const s = siteOf(id); if(!s) return false;
+  let dmin = Infinity;                        // zoom in until this point stands clear of its neighbours
+  for(const o of MV.sites) if(o !== s) dmin = Math.min(dmin, Math.max(Math.abs(o.px - s.px), Math.abs(o.py - s.py)));
+  let k = Math.max(MV.k, 3.2); if(isFinite(dmin) && dmin > 0) k = Math.max(k, Math.min(12, 40 / dmin)); k = Math.min(kMax(), k);
+  const narrow = MV.W < 720, cx = narrow ? MV.W / 2 : Math.max(70, (MV.W - 370) / 2), cy = narrow ? MV.H * 0.28 : MV.H / 2;
+  MV.k = k; MV.tx = cx - s.px * k; MV.ty = cy - s.py * k;
+  select(id); return true;
+}
+function showOnMap(id){
+  S.filter.status = "all"; S.filter.q = ""; $("#search").value = ""; S.filter.classes.clear(); S.filter.techs.clear(); S.filter.fit = false;
+  document.querySelectorAll("#classChips .chip,#techChips .chip,#fitChip").forEach(c => c.setAttribute("aria-pressed", "false"));
+  render(); setView("map"); sizeCanvas();
+  focusWeapon(id);
+  if(matchMedia("(max-width:600px)").matches){ $("#chat").hidden = true; $("#askOpen").hidden = false; }
+  $("#mapWrap").scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
+document.querySelectorAll("#viewRow .chip").forEach(c => c.addEventListener("click", () => setView(c.dataset.view)));
+document.addEventListener("click", e => {
+  if(e.target.closest("[data-close]")) closePop();
+  const m = e.target.closest("[data-map]"); if(m) showOnMap(m.dataset.map);
+  const g = e.target.closest("#mapWrap [data-goto]");
+  if(g){ const w = WEAPONS.find(x => x.id === g.dataset.goto); if(w){ S.filter.status = "all"; S.filter.q = w.name.toLowerCase(); $("#search").value = w.name; setView("cards"); render(); $("#cards").scrollIntoView({block: "start"}); } }
+});
+if(!MAP) $("#viewRow").hidden = true;
+
+/* ===== Ask the fixer ===== */
+const ASK = {sample:null, mode:"pending", turns:[], ctl:null, busy:false, ready:null};
+const TAGS = [["silenced",/silenc/],["stealth",/silenc|optical camo|stealth|takedown|knock a target out|knock.*out/],["explosive",/explosi|rocket/],
+  ["fire",/burn|fire|ablaze|incendiar|flame|pyro/],["poison",/poison|chemical|acid/],["shock",/electric|shock|emp|bolt/],["bleed",/bleed|hemorrhag/],
+  ["ricochet",/ricochet/],["pierce",/penetrat|pierce|through (walls|cover|obstacles)|cover without/],["low-health",/low health|critical health|health is low|health gets low|very low/],
+  ["crit",/crit/],["full-auto",/full.auto|1000 rounds|fire rate/],["throwable",/thrown|throw/],["tracking",/smart|lock onto|guide|track/]];
+function wTags(w){
+  const hay = [w.effect, w.stats, w.playstyle, w.type].join(" ").toLowerCase();
+  const t = TAGS.filter(([,re]) => re.test(hay)).map(([n]) => n);
+  if(w.tech === "Smart") t.push("smart"); if(w.tech === "Tech") t.push("tech"); if(w.category === "Throwable") t.push("throwable");
+  if(w.missable) t.push("missable"); if(w.lowe) t.push("lowe-backup"); if(w.dlc === "PL") t.push("phantom-liberty");
+  return [...new Set(t)];
+}
+function questRoute(key, F, out, seen){
+  if(F.has(key) || seen.has(key)) return out; seen.add(key);
+  const q = QUESTS[key]; const pre = q && q.prereqs ? q.prereqs : (key === "q101" ? [] : ["q101"]);
+  pre.forEach(p => questRoute(p, F, out, seen)); out.push({key, during:false}); return out;
+}
+function weaponRoute(w){
+  const F = finishedSet(), steps = [], seen = new Set();
+  w.requires.forEach(r => {
+    const k = keyOf(r.id);
+    if(r.state === "active"){
+      if(F.has(k)) return;
+      const q = QUESTS[k]; (q && q.prereqs ? q.prereqs : []).forEach(p => questRoute(p, F, steps, seen));
+      if(!seen.has(k)){ seen.add(k); steps.push({key:k, during:true}); }
+    } else questRoute(k, F, steps, seen);
+  });
+  return steps;
+}
+function routeText(w, max){
+  const A = activeSet(); const steps = weaponRoute(w);
+  if(!steps.length) return "";
+  const parts = steps.slice(0, max || 6).map(s => `${s.during ? "during" : "finish"} ${qLabel(s.key)}${A.has(s.key) ? " (in progress)" : ""}`);
+  return parts.join(" → ") + (steps.length > (max || 6) ? ` → +${steps.length - (max || 6)} more` : "");
+}
+const cut = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+function weaponIndex(){
+  const F = finishedSet(), A = activeSet();
+  return WEAPONS.map(w => {
+    const st = weaponStatus(w, F, A); let s = st.status;
+    if(st.why) s += ` (${st.why})`; else if(st.viaLowe) s += " (buy from Herold Lowe)";
+    else if(st.status === "locked"){ const r = routeText(w, 4); if(r) s += ` (route: ${r})`; }
+    else if(st.status === "passed") s += st.loweLater ? " (job done; missed it? Herold Lowe sells it after Main Job: Dog Eat Dog)" : " (job done; check V's stash)";
+    return [w.id, w.name, [w.type, w.tech && w.tech !== "n/a" ? w.tech : ""].filter(Boolean).join("/"), s, wTags(w).join(","),
+      cut(w.effect, 150), cut(w.howToGet, 150), whereText(w)].join(" | ");
+  }).join("\n");
+}
+function playerContext(){
+  const s = S.save; if(!s) return "No save loaded, so progress is unknown. Statuses come only from the user's manual ticks.";
+  const F = finishedSet(); const a = s.attrs;
+  const done = MAIN_ORDER.concat(PL_ORDER).filter(k => F.has(k)).map(qName);
+  return `V is ${s.lifePath}, level ${s.level}, Street Cred ${s.streetCred}. Attributes: Body ${a.Body}, Reflexes ${a.Reflexes}, Technical ${a.Technical}, Intelligence ${a.Intelligence}, Cool ${a.Cool}. Phantom Liberty: ${s.pl ? "yes" : "no"}. ` +
+    `Currently tracking: ${qName(keyOf((s.tracked || "").split("/").find(x => /^(q|sq|mq)\d{3}/.test(x)) || "")) || "nothing"}. Finished story quests: ${done.join("; ") || "none yet"}.`;
+}
+function rules(){
+  return `You are "the fixer", a Cyberpunk 2077 (game 2.x with Phantom Liberty) iconic-weapon guide built into the user's personal tracker page.
+Answer ONLY from the weapon list below. Each line: id | name | type/kind | status for this player | tags | iconic effect | how to get it | where (subdistrict, district; spot; nearest fast travel point; job line; map pin).
+Status meanings: available = the player can get it now; locked = not yet (the route lists the jobs still needed, in order; "during X" means it is picked up while doing X); passed = the job it comes from is already done (it may be in V's stash, missed, or buyable from Herold Lowe); owned = they already have it.
+Player: ${playerContext()}
+How to answer:
+- Answer directly in a few short sentences or a short "- " list. Plain text; you may use **bold**. No headings, no tables, no links.
+- Prefer weapons the player can get now; then name what unlocks the rest, using the route.
+- For every weapon you recommend, say how/where to get it and which job to do next. If one fits the player's strongest attributes (Reflexes: SMGs, assault rifles, blades; Cool: pistols, revolvers, precision and sniper rifles, throwables; Body: shotguns, LMG/HMG, blunt; Technical: Tech weapons; Intelligence: Smart weapons), say so.
+- When the user asks where something is, always give the subdistrict and district (e.g. "Kabuki, Watson"), the spot, and the nearest fast travel point when the data has one. If the data has a job line (several jobs in a row), list those jobs in order instead of pretending there is one spot. If the map pin is a rough area only, say the exact spot isn't pinned. The cards under your answer have a "Show on map" button.
+- If a weapon is missable or choice-dependent, warn briefly.
+- Never invent weapons, jobs, effects or numbers that are not in the list. If nothing matches, say so and suggest the closest options.
+WORDING (strict): use only words that exist in Cyberpunk 2077 itself or that the player community uses for it.
+- Job types, exactly as the in-game journal and map show them: Main Job, Side Job, Gig (fixer contracts, always "Gig: <name>"), NCPD Scanner activities (Assault in Progress, Reported Crime, Suspected Organized Crime Activity, Cyberpsycho Sighting), and in Dogtown Increased Criminal Activity and Airdrops.
+- Always name a job with its type as the data writes it, e.g. "Main Job: Ghost Town", "Side Job: The Hunt", "Gig: Concrete Cage Trap", "Suspected Organized Crime Activity: Vice Control".
+- Other game words you may use: district, subdistrict, fast travel point (Data Term), fixer, ripperdoc, vendor, V's stash, Crafting Spec, iconic, Tier, eddies, Street Cred, Act 1/2/3, Point of No Return, Dogtown, Herold Lowe (EBM Petrochem Stadium), the attribute trees Body / Reflexes / Technical Ability / Intelligence / Cool, Optical Camo, Sandevistan, quickhack.
+- Say "job" (or "quest"), never "mission". Never use "hustle" on its own; say the activity type instead (players also call NCPD Scanner activities "NCPD Scanner hustles").
+- Do not name perks or cyberware that are not in the data, and do not make up nicknames for anything.
+- End with one final line exactly like: SHOW: id1, id2, id3 (up to 4 ids of the weapons you talked about, best first), or SHOW: none.
+WEAPONS:
+${weaponIndex()}`;
+}
+/* safety net: keep the wording to in-game / community terms even if the model slips */
+function gameTerms(t){
+  return String(t)
+    .replace(/\b(?<!NCPD Scanner )hustles?\b/gi, m => /s$/i.test(m) ? "NCPD Scanner activities" : "NCPD Scanner activity")
+    .replace(/\bside quests?\b/gi, m => /s$/i.test(m) ? "Side Jobs" : "Side Job")
+    .replace(/\bmain (?:story )?quests?\b/gi, m => /s$/i.test(m) ? "Main Jobs" : "Main Job")
+    .replace(/\bmissions\b/gi, "jobs").replace(/\bmission\b/gi, "job")
+    .replace(/\bcrafting specs?\b/gi, m => /s$/i.test(m) ? "Crafting Specs" : "Crafting Spec")
+    .replace(/\b(Side|Main) Job (jobs?)\b/g, "$1 $2").replace(/\b(Side|Main) Jobs jobs\b/g, "$1 Jobs");
+}
+function mdLite(text){
+  const lines = esc(gameTerms(text)).split(/\n/); let html = "", inList = false;
+  for(const raw of lines){
+    const l = raw.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    if(/^\s*[-•*]\s+/.test(l)){ if(!inList){ html += "<ul>"; inList = true; } html += "<li>" + l.replace(/^\s*[-•*]\s+/, "") + "</li>"; }
+    else { if(inList){ html += "</ul>"; inList = false; } if(l.trim()) html += "<p>" + l + "</p>"; }
+  }
+  return html + (inList ? "</ul>" : "");
+}
+function splitShow(text){
+  const m = text.match(/\n?\s*SHOW:\s*([^\n]*)\s*$/i);
+  if(!m) return {body: text.replace(/\n?\s*SHOW:[\s\S]*$/i, ""), ids: []};
+  const ids = /none/i.test(m[1]) ? [] : m[1].split(/[,\s]+/).map(s => s.trim()).filter(Boolean);
+  return {body: text.slice(0, m.index), ids};
+}
+function miniCards(ids){
+  const F = finishedSet(), A = activeSet();
+  const ws = ids.map(id => WEAPONS.find(w => w.id === id || w.name.toLowerCase() === String(id).toLowerCase())).filter(Boolean).slice(0, 4);
+  if(!ws.length) return "";
+  return `<div class="minis">` + ws.map(w => {
+    const st = weaponStatus(w, F, A); const route = routeText(w, 6);
+    const extra = st.viaLowe ? "Missed it? Herold Lowe sells it." : st.why ? st.why : st.status === "passed" ? (st.loweLater ? "Job done. Missed it? Herold Lowe sells it once Dogtown opens." : "Job done: check V's stash.") : "";
+    return `<div class="mini">${w.img ? `<div class="pic"><img src="${esc(w.img)}" alt=""></div>` : `<div class="pic"></div>`}
+      <div><div class="t"><b>${esc(w.name)}</b><span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span></div>
+      <div class="sm">${esc([w.type, w.tech && w.tech !== "n/a" ? w.tech : ""].filter(Boolean).join(" · "))}</div>
+      <div class="sm">${esc(cut(w.howToGet, 170))}</div>
+      ${locLine(w) ? `<div class="sm"><b class="locline">${esc(locLine(w))}</b>${w.loc && w.loc.ft ? " · fast travel: " + esc(w.loc.ft) : ""}</div>` : ""}
+      ${jobLine(w) && !(w.loc && w.loc.x != null) ? `<div class="sm">Job line: ${esc(jobLine(w))}</div>` : ""}
+      ${route ? `<div class="route"><b>Route:</b> ${esc(route)}</div>` : ""}${extra ? `<div class="sm">${esc(extra)}</div>` : ""}
+      <div class="acts"><button class="btn small" type="button" data-goto="${esc(w.id)}">View card</button>${MAP && w.loc && w.loc.x != null ? `<button class="btn small" type="button" data-map="${esc(w.id)}">Show on map</button>` : ""}</div></div></div>`;
+  }).join("") + `</div>`;
+}
+function addMsg(role, html, cls){
+  const d = document.createElement("div"); d.className = "msg " + role + (cls ? " " + cls : ""); d.innerHTML = html;
+  $("#msgs").appendChild(d); $("#msgs").scrollTop = $("#msgs").scrollHeight; return d;
+}
+/* offline finder: keyword match when Claude isn't reachable (e.g. the copy opened from disk) */
+const SYN = {silencer:"silenced",silent:"silenced",suppressor:"silenced",quiet:"stealth",sneaky:"stealth",stealthy:"stealth",
+  pistols:"pistol",revolvers:"revolver",handgun:"pistol",shotguns:"shotgun",snipers:"sniper",rifles:"rifle",smgs:"smg",katanas:"katana",
+  swords:"blade",knife:"throwable",knives:"throwable",throwing:"throwable",explosive:"explosive",boom:"explosive",fire:"fire",burn:"fire",poison:"poison",electric:"shock"};
+const STOP = new Set("the a an i me my want need get where do can to for with and or of is it best good some any what which how gun guns weapon weapons iconic iconics now".split(" "));
+function localAnswer(q){
+  const ql = q.toLowerCase(); const F = finishedSet(), A = activeSet();
+  const toks = ql.split(/[^a-z0-9':-]+/).filter(t => t.length > 2 && !STOP.has(t)).map(t => SYN[t] || t);
+  const wantNow = /\bnow\b|available|can get/.test(ql);
+  const STYLE = new Set(TAGS.map(([n]) => n).concat(["smart","tech"]));
+  const styleToks = toks.filter(t => STYLE.has(t));
+  const scored = WEAPONS.map(w => {
+    const st = weaponStatus(w, F, A); const tags = wTags(w);
+    const name = w.name.toLowerCase(), kind = [w.type, w.category, w.tech].join(" ").toLowerCase();
+    const hay = [w.effect, w.howToGet, w.location, w.playstyle].join(" ").toLowerCase();
+    if(styleToks.some(t => !tags.includes(t)) && !ql.includes(name)) return {w, sc:0, st};
+    let sc = 0;
+    if(ql.includes(name)) sc += 50;
+    for(const t of toks){ if(name.includes(t)) sc += 12; if(kind.includes(t)) sc += 5; if(tags.includes(t)) sc += 6; if(hay.includes(t)) sc += 1; }
+    if(sc && st.status === "available") sc += wantNow ? 6 : 2;
+    return {w, sc, st};
+  }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc).slice(0, 4);
+  if(!scored.length) return {html: `<p>No iconic matched “${esc(q)}”. Try a weapon name, a type (pistol, shotgun, katana) or a style (silenced, stealth, explosive, poison).</p>`, ids: []};
+  const noneNow = wantNow && !scored.some(x => x.st.status === "available");
+  return {html: noneNow ? `<p>None of these are available to you yet. Here's what matches “${esc(q)}” and the route to each:</p>` : `<p>Best matches for “${esc(q)}”:</p>`, ids: scored.map(x => x.w.id)};
+}
+function setAskMode(){
+  $("#askMode").textContent = ASK.mode === "claude" ? "Answers by Claude, from your save" : ASK.mode === "local" ? "Offline finder (Claude isn't reachable here)" : "Connecting…";
+}
+async function askInit(){
+  if(window.claude && typeof window.claude.use === "function"){ try{ ASK.sample = await window.claude.use("sample"); }catch(e){ ASK.sample = null; } }
+  ASK.mode = ASK.sample ? "claude" : "local"; setAskMode();
+}
+async function ask(q){
+  if(ASK.busy || !q.trim()) return;
+  addMsg("user", esc(q));
+  $("#starters").hidden = true;
+  if(ASK.mode === "pending") await ASK.ready;
+  if(ASK.mode !== "claude"){
+    const r = localAnswer(q); addMsg("bot", `<div class="txt">${r.html}</div>${miniCards(r.ids)}`); return;
+  }
+  ASK.busy = true; $("#askSend").textContent = "Stop";
+  const bubble = addMsg("bot", `<div class="txt">Thinking…</div>`, "thinking");
+  ASK.turns.push({role:"user", content:q});
+  ASK.ctl = new AbortController();
+  try{
+    const {text, truncated} = await ASK.sample([{role:"user", content: rules()}, ...ASK.turns.slice(-12)], {
+      modelTier: "quick", cache: false, signal: ASK.ctl.signal,
+      onText: ({text}) => { bubble.classList.remove("thinking"); bubble.querySelector(".txt").innerHTML = mdLite(splitShow(text).body); $("#msgs").scrollTop = $("#msgs").scrollHeight; }
+    });
+    ASK.turns.push({role:"assistant", content:text});
+    const {body, ids} = splitShow(text);
+    bubble.innerHTML = `<div class="txt">${mdLite(body)}</div>${miniCards(ids)}${truncated ? `<div class="note">Answer was cut short. Ask for less at once.</div>` : ""}`;
+  }catch(e){
+    ASK.turns.pop();
+    const code = e && e.code;
+    if(code === "cancelled"){ bubble.innerHTML = `<div class="txt">${e.text ? mdLite(splitShow(e.text).body) : ""}</div><div class="note">Stopped.</div>`; }
+    else if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(code)){
+      ASK.mode = "local"; setAskMode();
+      const r = localAnswer(q);
+      bubble.innerHTML = `<div class="note">Claude isn't available for this page, so here's the offline finder.</div><div class="txt">${r.html}</div>${miniCards(r.ids)}`;
+    } else {
+      const msg = code === "rate_limited" ? "Too many questions in a short time, or your Claude usage limit was reached. Try again in a bit."
+        : code === "session_expired" ? "Your Claude session expired. Sign in again, then ask."
+        : code === "refused" ? "Claude declined that one. Try asking it differently." : "Couldn't get an answer just now. Try again.";
+      bubble.innerHTML = `${e && e.text ? `<div class="txt">${mdLite(splitShow(e.text).body)}</div>` : ""}<div class="note">${esc(msg)}</div>`;
+    }
+  }finally{ ASK.busy = false; ASK.ctl = null; $("#askSend").textContent = "Send"; $("#msgs").scrollTop = $("#msgs").scrollHeight; }
+}
+["Silenced pistols I can get now","Best weapons for stealth","Shotguns I can get now","Where do I get Satori?"].forEach(t => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t; b.onclick = () => ask(t); $("#starters").appendChild(b);
+});
+$("#askOpen").addEventListener("click", () => { $("#chat").hidden = false; $("#askOpen").hidden = true; $("#askInput").focus(); });
+$("#askClose").addEventListener("click", () => { $("#chat").hidden = true; $("#askOpen").hidden = false; });
+$("#askForm").addEventListener("submit", e => { e.preventDefault();
+  if(ASK.busy){ ASK.ctl && ASK.ctl.abort(); return; }
+  const q = $("#askInput").value; $("#askInput").value = ""; ask(q); });
+$("#askInput").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); $("#askForm").requestSubmit(); } });
+$("#msgs").addEventListener("click", e => {
+  const b = e.target.closest("[data-goto]"); if(!b) return;
+  const w = WEAPONS.find(x => x.id === b.dataset.goto); if(!w) return;
+  S.filter.status = "all"; S.filter.classes.clear(); S.filter.techs.clear(); S.filter.fit = false; S.filter.q = w.name.toLowerCase();
+  $("#search").value = w.name; document.querySelectorAll("#classChips .chip,#techChips .chip,#fitChip").forEach(c => c.setAttribute("aria-pressed","false"));
+  setView("cards"); render();
+  if(matchMedia("(max-width:600px)").matches){ $("#chat").hidden = true; $("#askOpen").hidden = false; }
+  $("#cards").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+});
+ASK.ready = askInit();
+
+/* ===== Boot ===== */
+WEAPONS.forEach(w => { w.requires = w.requires || []; });
+makeChips();
+render();
+(async () => {
+  const timer = setTimeout(() => { $("#storeNote").textContent = "Your saved ticks can't be reached yet; showing what this browser remembers."; }, 10000);
+  await Store.init();
+  clearTimeout(timer);
+  $("#storeNote").textContent = Store.mode === "db" ? "Ticks and owned weapons are saved to your tracker." : "Ticks and owned weapons are saved in this browser.";
+  const last = await Store.get("app/last");
+  if(last && last.pid){ await openPlaythrough(last.pid, null); }
+  else render();
+})();
+</script>

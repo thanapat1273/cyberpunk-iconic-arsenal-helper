@@ -1,0 +1,499 @@
+[
+ {
+  "name": "Prejudice",
+  "actionType": "Main Job",
+  "jobName": "Main Job: For Whom the Bell Tolls",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Little China",
+  "spot": "Afterlife bar, in the gear-up area used before the final assault",
+  "nearestFastTravel": "Afterlife",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Nocturne Op55N1",
+    "startsAt": "Act 2 finale chain, begins with the main story (various)"
+   },
+   {
+    "job": "Main Job: For Whom the Bell Tolls",
+    "startsAt": "Afterlife, Little China (Watson)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Prejudice",
+   "game guides from memory"
+  ],
+  "confidence": "low",
+  "notes": "Exact shelf/room inside Afterlife not verified; quest chain names from memory. Fast travel point is the Afterlife marker."
+ },
+ {
+  "name": "Chaos",
+  "actionType": "Main Job",
+  "jobName": "Main Job: The Pickup",
+  "oneAndDone": true,
+  "district": "Watson",
+  "subdistrict": "Northside",
+  "spot": "All Foods Plant, on Royce's body after the Maelstrom or Militech route kills him",
+  "nearestFastTravel": "unverified (a Rancho Coronado point near the All Foods Plant)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Chaos"
+  ],
+  "confidence": "low",
+  "notes": "Only available inside the mission; subdistrict and fast travel name from memory, not checked. Corrected 2026-11-08 from the precise-spot pass: The Pickup happens at the All Foods Plant in Northside, Watson."
+ },
+ {
+  "name": "Genjiroh",
+  "actionType": "Main Job",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Westbrook",
+  "subdistrict": "North Oak",
+  "spot": "Desk inside Arasaka Estate (a second copy is behind a keypad-locked door during Play It Safe)",
+  "nearestFastTravel": "unverified (North Oak / Arasaka Estate area)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Genjiroh"
+  ],
+  "confidence": "low",
+  "notes": "Job attribution taken from the provided data; floor and room not verified. Estate is only reachable during story missions. Corrected 2026-11-08 from the precise-spot pass: Main Job: Love Like Fire did not fit; it's on a desk in the Arasaka Estate in Act 2 (another copy behind a code-2906 door during Play It Safe)."
+ },
+ {
+  "name": "Prototype: Shingen Mark V",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Gimme Danger",
+  "oneAndDone": true,
+  "district": "Santo Domingo",
+  "subdistrict": "",
+  "spot": "Inside trailer 667 on the Arasaka Industrial Park loading dock",
+  "nearestFastTravel": "unverified (Arasaka Waterfront / Northside docks area)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Prototype:_Shingen_Mark_V"
+  ],
+  "confidence": "low",
+  "notes": "Subdistrict placement of the Industrial Park from memory. Corrected 2026-11-08 from the precise-spot pass: The Arasaka Industrial Park is in Santo Domingo (quest NPC positions), not Watson's Arasaka Waterfront."
+ },
+ {
+  "name": "Pride",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Knockin' on Heaven's Door",
+  "oneAndDone": false,
+  "district": "City Center",
+  "subdistrict": "Corpo Plaza",
+  "spot": "Arasaka Tower, dropped after the Adam Smasher fight",
+  "nearestFastTravel": "Corpo Plaza",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Nocturne Op55N1",
+    "startsAt": "Act 2 finale (story)"
+   },
+   {
+    "job": "Main Job: For Whom the Bell Tolls",
+    "startsAt": "Afterlife, Little China (Watson)"
+   },
+   {
+    "job": "Main Job: Knockin' on Heaven's Door",
+    "startsAt": "Arasaka Tower, Corpo Plaza"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Pride"
+  ],
+  "confidence": "low",
+  "notes": "Chain from memory and from provided data; the job name Knockin' on Heaven's Door should be confirmed."
+ },
+ {
+  "name": "Caretaker's Spade",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Knockin' on Heaven's Door",
+  "oneAndDone": false,
+  "district": "City Center",
+  "subdistrict": "Corpo Plaza",
+  "spot": "Arasaka Tower, leaning against rocks on the jungle-floor level",
+  "nearestFastTravel": "Corpo Plaza",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Nocturne Op55N1",
+    "startsAt": "Act 2 finale (story)"
+   },
+   {
+    "job": "Main Job: For Whom the Bell Tolls",
+    "startsAt": "Afterlife, Little China (Watson)"
+   },
+   {
+    "job": "Main Job: Knockin' on Heaven's Door",
+    "startsAt": "Arasaka Tower, Corpo Plaza"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Caretaker%27s_Spade"
+  ],
+  "confidence": "low",
+  "notes": "Same chain as Pride."
+ },
+ {
+  "name": "Comrade's Hammer",
+  "actionType": "Suspected Organized Crime Activity",
+  "jobName": "Suspected Organized Crime Activity: Arroyo",
+  "oneAndDone": true,
+  "district": "Santo Domingo",
+  "subdistrict": "Arroyo",
+  "spot": "Hargreaves Street; loot the spec from Darius Miles, the activity's leader",
+  "nearestFastTravel": "unverified (nearest Arroyo point)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://www.dbltap.com/posts/comrade-s-hammer-cyberpunk-2077-how-to-get-01ev4q2ws8de",
+   "https://cyberpunk.fandom.com/wiki/Comrade%27s_Hammer"
+  ],
+  "confidence": "medium",
+  "notes": "Needs the Edgerunner Artisan perk to craft. Exact in-game activity title may be a different name than the area label; verify."
+ },
+ {
+  "name": "O'Five",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Beat on the Brat",
+  "oneAndDone": false,
+  "district": "Santo Domingo",
+  "subdistrict": "Arroyo",
+  "spot": "Arroyo fight venue; Buck's crew afterward",
+  "nearestFastTravel": "unverified (nearest Arroyo point)",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Beat on the Brat (Kabuki fight)",
+    "startsAt": "Kabuki, Watson"
+   },
+   {
+    "job": "Side Job: Beat on the Brat (Arroyo fight)",
+    "startsAt": "Arroyo, Santo Domingo"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/O%27Five"
+  ],
+  "confidence": "low",
+  "notes": "Fight venue address not verified. Needs a high Body check."
+ },
+ {
+  "name": "Malorian Arms 3516",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Chippin' In",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Northside",
+  "spot": "Taken from Grayson in the DV Ebunike area at the end of the job (guides conflict between ship, warehouse and oil fields wording)",
+  "nearestFastTravel": "unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Blistering Love",
+    "startsAt": "Panam, Badlands"
+   },
+   {
+    "job": "Side Job: Chippin' In",
+    "startsAt": "Rogue/Johnny route, Badlands then Night City"
+   }
+  ],
+  "sources": [
+   "https://holdtoreset.com/cyberpunk-2077-malorian-arms-3516-guide-location-stats-how-to-unlock",
+   "https://cyberpunk2077.wiki.fextralife.com/CHIPPIN'+IN"
+  ],
+  "confidence": "low",
+  "notes": "Source disagreement; the location in the provided data (Badlands) is likely wrong. Verify. Kill Grayson to guarantee the pistol."
+ },
+ {
+  "name": "Widow Maker",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Ghost Town",
+  "oneAndDone": false,
+  "district": "Badlands",
+  "subdistrict": "unverified",
+  "spot": "Nash's body during the Ghost Town confrontation (otherwise a later drop in Queen of the Highway)",
+  "nearestFastTravel": "unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Ghost Town",
+    "startsAt": "Panam, Badlands (after the Badlands intro jobs)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Widow_Maker"
+  ],
+  "confidence": "low",
+  "notes": "No source located for the exact area; not guessed."
+ },
+ {
+  "name": "Overwatch",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Riders on the Storm",
+  "oneAndDone": false,
+  "district": "Badlands",
+  "subdistrict": "unverified",
+  "spot": "Panam hands it over at the Aldecaldo camp at the end of the job",
+  "nearestFastTravel": "Nomad Camp / Mobile Camp (moves with Panam's progress)",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Ghost Town",
+    "startsAt": "Panam, Badlands"
+   },
+   {
+    "job": "Side Job: Queen of the Highway",
+    "startsAt": "Panam, Badlands"
+   },
+   {
+    "job": "Main Job: Riders on the Storm",
+    "startsAt": "Aldecaldo camp, Badlands"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Overwatch",
+   "https://gamerant.com/cyberpunk-2077-all-fast-travel-locations/"
+  ],
+  "confidence": "low",
+  "notes": "The camp moves as Panam's line progresses; early camp is near Rocky Ridge per one source. Chain partly from memory. Corrected 2026-11-08 from the precise-spot pass: Riders on the Storm is a Side Job (journal key sq004)."
+ },
+ {
+  "name": "Stinger",
+  "actionType": "Side Job",
+  "jobName": "Side Job: I'll Fly Away",
+  "oneAndDone": true,
+  "district": "Badlands",
+  "subdistrict": "unverified",
+  "spot": "Mitch gives it during the job",
+  "nearestFastTravel": "unverified",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Stinger"
+  ],
+  "confidence": "low",
+  "notes": "Job name from the provided data; I did not find a location. Needs checking (Mitch may be in a Badlands camp). Corrected 2026-11-08 from the precise-spot pass: I'll Fly Away is a Side Job (journal key sq011)."
+ },
+ {
+  "name": "Amnesty",
+  "actionType": "Main Job",
+  "jobName": "Main Job: We Gotta Live Together",
+  "oneAndDone": false,
+  "district": "Badlands",
+  "subdistrict": "unverified",
+  "spot": "Aldecaldo camp, Cassidy's bottle-shooting game (12 of 16 in 15 s)",
+  "nearestFastTravel": "Nomad Camp / Mobile Camp",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Ghost Town (start of Panam's story)",
+    "startsAt": "Panam, Badlands"
+   },
+   {
+    "job": "Side Job: We Gotta Live Together",
+    "startsAt": "Aldecaldo camp, Badlands"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Amnesty"
+  ],
+  "confidence": "low",
+  "notes": "Mixed-up job type may exist in game; verify whether it is Main or Side Job. Corrected 2026-11-08 from the precise-spot pass: We Gotta Live Together is a Main Job (journal key q114)."
+ },
+ {
+  "name": "Crash",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Following the River",
+  "oneAndDone": false,
+  "district": "Badlands",
+  "subdistrict": "unverified",
+  "spot": "River hands it over on the water tower near Joss's house, at the end of the job.",
+  "nearestFastTravel": "unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: The Hunt",
+    "startsAt": "River Ward, Watson (Northside)"
+   },
+   {
+    "job": "Side Job: Following the River",
+    "startsAt": "River, Night City then Bowman farm, Badlands"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Crash"
+  ],
+  "confidence": "low",
+  "notes": "The Hunt likely precedes it in the River line; verify. Corrected 2026-11-08 from the precise-spot pass: Guides agree it's the water tower near Joss's house, not the Bowman farm."
+ },
+ {
+  "name": "Death and Taxes",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Ex-Factor",
+  "oneAndDone": true,
+  "district": "Westbrook",
+  "subdistrict": "Japantown",
+  "spot": "Maiko's office at Clouds; backup copy is later left at Judy's apartment",
+  "nearestFastTravel": "Clouds (Japantown)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Death_and_Taxes"
+  ],
+  "confidence": "medium",
+  "notes": "Clouds is in Japantown; fast travel name not verified."
+ },
+ {
+  "name": "Cocktail Stick",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Automatic Love",
+  "oneAndDone": true,
+  "district": "Westbrook",
+  "subdistrict": "Japantown",
+  "spot": "Dressing room at Clouds",
+  "nearestFastTravel": "Clouds (Japantown)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cocktail_Stick"
+  ],
+  "confidence": "medium",
+  "notes": "Clouds fast travel name not verified. Corrected 2026-11-08 from the precise-spot pass: Automatic Love is a Main Job."
+ },
+ {
+  "name": "Ba Xing Chong",
+  "actionType": "Crafting Spec drop",
+  "jobName": "Main Job: Nocturne Op55N1 (post-game access to the DV Ebunike)",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Northside",
+  "spot": "Locked room on the DV Ebunike, opened with Adam Smasher's access token; spec is in a crate behind the desk",
+  "nearestFastTravel": "Ebunike Drydock (Northside, per one guide)",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Chippin' In",
+    "startsAt": "Rogue/Johnny line, Night City"
+   },
+   {
+    "job": "Main Job: Nocturne Op55N1",
+    "startsAt": "Act 2 finale (story)"
+   }
+  ],
+  "sources": [
+   "https://primagames.com/gaming/where-is-the-ebunike-in-cyberpunk-2077",
+   "https://cyberpunk.fandom.com/wiki/Ba_Xing_Chong"
+  ],
+  "confidence": "medium",
+  "notes": "One guide says the ship is in Northside, not Dogtown. Requires finishing the game and reaching the point of no return."
+ },
+ {
+  "name": "Tinker Bell",
+  "actionType": "Side Job",
+  "jobName": "Side Job: The Hunt",
+  "oneAndDone": true,
+  "district": "Badlands",
+  "subdistrict": "Rocky Ridge",
+  "spot": "House to the right of the barn, hidden room behind a switch under the computer table",
+  "nearestFastTravel": "Edgewood Farm",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk2077.wiki.fextralife.com/The+Hunt",
+   "https://gamesatlas.com/articles/cyberpunk-2077-the-hunt-side-job-mission-guide"
+  ],
+  "confidence": "medium",
+  "notes": "Farm is mined. The Hunt may be in the River line; treated as one-stop at the farm. Corrected 2026-11-08 from the precise-spot pass: Edgewood Farm is the place; its coordinate code is Badlands / Rocky Ridge."
+ },
+ {
+  "name": "La Chingona Dorada",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Heroes",
+  "oneAndDone": true,
+  "district": "Heywood",
+  "subdistrict": "Vista del Rey",
+  "spot": "El Coyote Cojo bar, 24 hours after the funeral",
+  "nearestFastTravel": "El Coyote Cojo",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/La_Chingona_Dorada"
+  ],
+  "confidence": "medium",
+  "notes": "Subdistrict from memory (El Coyote Cojo is in Vista del Rey)."
+ },
+ {
+  "name": "Errata",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Disasterpiece",
+  "oneAndDone": true,
+  "district": "Santo Domingo",
+  "subdistrict": "Arroyo",
+  "spot": "Forge inside the Electric Corporation power plant",
+  "nearestFastTravel": "unverified (Rancho Coronado)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Errata"
+  ],
+  "confidence": "low",
+  "notes": "Job type and plant location from memory/provided data. Disasterpiece may be a Side Job for Takemura-related lines; verify. Corrected 2026-11-08 from the precise-spot pass: The power plant's coordinate points are coded Santo Domingo / Arroyo."
+ },
+ {
+  "name": "Sasquatch's Hammer",
+  "actionType": "Main Job",
+  "jobName": "Main Job: I Walk the Line",
+  "oneAndDone": true,
+  "district": "Pacifica",
+  "subdistrict": "Coastview",
+  "spot": "Grand Imperial Mall, looted from Sasquatch",
+  "nearestFastTravel": "Grand Imperial Mall",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Sasquatch%27s_Hammer"
+  ],
+  "confidence": "low",
+  "notes": "Mall district is from memory; I Walk the Line is the Side Job name per data. Corrected 2026-11-08 from the precise-spot pass: I Walk the Line is a Main Job at the Grand Imperial Mall, Pacifica."
+ },
+ {
+  "name": "Yinglong",
+  "actionType": "Suspected Organized Crime Activity",
+  "jobName": "Suspected Organized Crime Activity: Living the Big Life",
+  "oneAndDone": true,
+  "district": "Heywood",
+  "subdistrict": "Wellsprings",
+  "spot": "Near the Skyline South building; kill Denzel Cryer (The Brain) and loot the spec",
+  "nearestFastTravel": "unverified (a Wellsprings point)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://segmentnext.com/cyberpunk-2077-yinglong",
+   "https://gamepressure.com/cyberpunk-2077/heywood/zde035"
+  ],
+  "confidence": "medium",
+  "notes": "Needs Smart Link to use the weapon's smart features."
+ },
+ {
+  "name": "Blue Fang",
+  "actionType": "Vendor",
+  "jobName": "Vendor: melee weapons vendor, Jackson Plains",
+  "oneAndDone": true,
+  "district": "Badlands",
+  "subdistrict": "Jackson Plains",
+  "spot": "Vendor outside a caravan/trailer by a gorge in south-east Jackson Plains",
+  "nearestFastTravel": "unverified (a Jackson Plains point)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://primagames.com/gaming/how-to-get-blue-fang-in-cyberpunk-2077",
+   "https://xboxplay.games/cyberpunk-2077/how-to-get-the-blue-fang-knife-in-cyberpunk-2077-45736"
+  ],
+  "confidence": "medium",
+  "notes": "Stock restocks every 24 in-game hours; may be absent. Price about 27k eddies."
+ }
+]

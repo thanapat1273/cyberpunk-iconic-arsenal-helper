@@ -1,0 +1,405 @@
+[
+ {
+  "name": "Guts",
+  "category": "Shotgun",
+  "type": "Shotgun",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Budget Arms",
+  "baseWeapon": "Carnage",
+  "effect": "Heavy weapon: slightly lowers movement speed and jump height; wild pellet spread (20 pellets) trades accuracy for fire rate and damage. rpgsite lists a poison chance, nukesdragons does not, so the poison is unconfirmed.",
+  "stats": "Pellet shotgun, 20 projectiles, 6-round mag, ~0.8 attacks/s (T5).",
+  "howToGet": "Loot it from the bushes behind the praying monks in Memorial Park; no quest needed.",
+  "location": "Corpo Plaza (Memorial Park), City Center",
+  "requires": [
+   {
+    "id": "q101_resurrection",
+    "name": "Playing for Time",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "Open world after Playing for Time (Act 2)",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Close-range hip-fire room clearer that wins by volume of pellets.",
+  "build": "Body (shotgun and heavy-weapon perks); Reflexes for mobility.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/guts",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://www.ggrecon.com/guides/cyberpunk-2077-rebeccas-shotgun/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Mox",
+  "category": "Shotgun",
+  "type": "Shotgun",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Budget Arms",
+  "baseWeapon": "Carnage",
+  "effect": "Turns the Carnage's irregular pellet spread into a tight, predictable pattern. Judy's mods also raise Shock and Knockdown chance at close range.",
+  "stats": "6 projectiles, 8-round mag, ~0.8 attacks/s (T5).",
+  "howToGet": "Judy gives it to you if you romance her; if not, take it from her apartment after she leaves Night City. Segmentnext places the hand-over in Automatic Love, so the exact moment is uncertain.",
+  "location": "Judy's apartment, Kabuki / Watson",
+  "requires": [
+   {
+    "id": "sq030_judy_romance",
+    "name": "Pyramid Song",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Judy's romance questline (romance path) or after she leaves the city (non-romance path)",
+  "phase": "Act 3",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": "Judy romance decides how it is received; non-romance path gets it from her apartment after she leaves",
+  "dlc": "Base",
+  "playstyle": "Accurate point-blank shotgun with shock and knockdown crowd control.",
+  "build": "Body shotgun perks, or Reflexes/Cool for mobility.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/mox",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://segmentnext.com/cyberpunk/iconic-weapons"
+  ],
+  "confidence": "low"
+ },
+ {
+  "name": "Sovereign",
+  "category": "Shotgun",
+  "type": "Double-barrel Shotgun",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Rostovic",
+  "baseWeapon": "DB-4 Igla",
+  "effect": "Point-blank shots are guaranteed crits, and hitting a torso temporarily boosts reload and movement speed.",
+  "stats": "Double-barrel, 2-round mag, 6 projectiles, ~0.9s reload.",
+  "howToGet": "Craftable iconic. Find the spec from the hustle leader at a Suspected Organized Crime Activity in Japantown. Crafting needs the Edgerunner Artisan perk (Technical Ability).",
+  "location": "Japantown, Westbrook",
+  "requires": [
+   {
+    "id": "q101_resurrection",
+    "name": "Playing for Time",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "Open world after Playing for Time (Act 2); needs Edgerunner Artisan perk",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Aggressive close-range burst: crit at point blank, then dash on.",
+  "build": "Body shotgun perks plus Technical Ability for Edgerunner Artisan to craft.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/sovereign",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://segmentnext.com/cyberpunk/iconic-weapons"
+  ],
+  "confidence": "high"
+ },
+ {
+  "name": "The Headsman",
+  "category": "Shotgun",
+  "type": "Shotgun",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Constitutional Arms",
+  "baseWeapon": "M2038 Tactician",
+  "effect": "Fires a single slug instead of pellets. Headshots briefly boost reload speed and accuracy, and a follow-up headshot deals bonus crit damage.",
+  "stats": "1 projectile, 8-round mag, ~1.3 attacks/s, 0.4s reload; comes with a scope.",
+  "howToGet": "Craftable iconic. Find the spec at a Suspected Organized Crime Activity in North Oak (east side). Needs Edgerunner Artisan perk.",
+  "location": "North Oak, Westbrook",
+  "requires": [
+   {
+    "id": "q101_resurrection",
+    "name": "Playing for Time",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "Open world after Playing for Time (Act 2); needs Edgerunner Artisan perk",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Slug shotgun that plays like a headshot marksman rifle at mid range.",
+  "build": "Cool (headshot/crit perks) with Technical Ability to craft.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/the-headsman",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://segmentnext.com/cyberpunk/iconic-weapons"
+  ],
+  "confidence": "high"
+ },
+ {
+  "name": "Bloody Maria",
+  "category": "Shotgun",
+  "type": "Shotgun",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Constitutional Arms",
+  "baseWeapon": "M2038 Tactician",
+  "effect": "Raises knockdown, bleed and dismember chances. Enemies losing limbs speed up your reload and increase crit chance.",
+  "stats": "6 projectiles, 8-round mag, ~1.2 attacks/s, 0.4s reload.",
+  "howToGet": "Reward for completing every gig in Santo Domingo (Muamar Reyes), delivered via the Ride Captain Ride street-story reward.",
+  "location": "Santo Domingo (Arroyo / Rancho Coronado)",
+  "requires": [
+   {
+    "id": "santo_domingo_reward",
+    "name": "Ride Captain Ride",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After all Santo Domingo gigs, completing Ride Captain Ride (Act 2)",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Bleed and dismember shotgun that snowballs on limb loss.",
+  "build": "Body (shotgun) or Reflexes; bleed synergy perks.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/bloody-maria",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://segmentnext.com/cyberpunk/iconic-weapons",
+   "https://cyberpunk2077.wiki.fextralife.com/Shotgun"
+  ],
+  "confidence": "high"
+ },
+ {
+  "name": "Ba Xing Chong",
+  "category": "Shotgun",
+  "type": "Shotgun",
+  "tech": "Smart",
+  "damageType": "Physical",
+  "manufacturer": "Kang Tao",
+  "baseWeapon": "L-69 Zhuo",
+  "effect": "Smart-locks up to six targets with explosive rounds; reload speed and burn chance rise at low health. Splash can hurt you.",
+  "stats": "Smart shotgun, 4 projectiles, 2-round mag, 2s reload. Needs Smartlink.",
+  "howToGet": "Craftable iconic. The spec is in Adam Smasher's vault on the Ebunike during Nocturne Op55N1, after the point of no return. Needs Edgerunner Artisan perk. rpgsite says an access token may be needed.",
+  "location": "Ebunike (Adam Smasher's vault)",
+  "requires": [
+   {
+    "id": "02_sickness",
+    "name": "Nocturne Op55N1",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Nocturne Op55N1 (Act 3), Ebunike vault",
+  "phase": "Act 3",
+  "missable": false,
+  "missableNote": "Exact Ebunike access conditions unverified; treat as late-game",
+  "choiceDependent": "Reaching the Ebunike depends on the late-game path taken",
+  "dlc": "Base",
+  "playstyle": "Explosive multi-lock shotgun, fire-and-forget at close to mid range.",
+  "build": "Intelligence/Technical Ability with Smartlink, Edgerunner Artisan to craft.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/ba-xing-chong",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://segmentnext.com/cyberpunk/iconic-weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Hypercritical",
+  "category": "Precision Rifle",
+  "type": "Precision Rifle",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Rostovic",
+  "baseWeapon": "Kolac",
+  "effect": "Bullets detonate to knock enemies down, and the last round in the magazine always crits.",
+  "stats": "6-round mag, ~2 attacks/s, 4.1s reload.",
+  "howToGet": "Reward from Gig: Concrete Cage Trap in Kabuki, added in patch 1.6.",
+  "location": "Kabuki, Watson",
+  "requires": [
+   {
+    "id": "sts_wat_kab_01",
+    "name": "Concrete Cage Trap",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Gig: Concrete Cage Trap (Act 2)",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Burst-fire marksman rifle: dump the mag, make the last shot count.",
+  "build": "Cool (marksman/crit) or Reflexes.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/hypercritical",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://cyberpunk2077.wiki.fextralife.com/Precision+Rifle"
+  ],
+  "confidence": "high"
+ },
+ {
+  "name": "Widow Maker",
+  "category": "Precision Rifle",
+  "type": "Precision Rifle",
+  "tech": "Tech",
+  "damageType": "Chemical",
+  "manufacturer": "Unverified",
+  "baseWeapon": "M-179e Achilles",
+  "effect": "Fires two projectiles per shot with a higher poison chance, and charged shots hit harder.",
+  "stats": "Charge shot (~1.2s), poison chance, 2 projectiles per shot.",
+  "howToGet": "Loot it from Nash's body during Ghost Town.",
+  "location": "Ghost Town camp, Badlands",
+  "requires": [
+   {
+    "id": "q103_warhead",
+    "name": "Ghost Town",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Ghost Town (Act 2)",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Charged poison precision shots for armour-heavy targets.",
+  "build": "Cool (marksman) or Technical Ability for tech weapon perks.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/widow-maker",
+   "https://segmentnext.com/cyberpunk/iconic-weapons",
+   "https://cyberpunk2077.wiki.fextralife.com/Precision+Rifle"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "O'Five",
+  "category": "Sniper Rifle",
+  "type": "Sniper Rifle",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Unverified",
+  "baseWeapon": "SPT32 Grad",
+  "effect": "Explosive tips ignite enemies; more burning enemies means faster reload and higher crit chance. Very heavy: big penalty to movement speed, jump, sprint and dodge.",
+  "stats": "4-round mag, ~0.4 attacks/s, 3s reload.",
+  "howToGet": "Gamble reward during Beat on the Brat: Arroyo.",
+  "location": "Arroyo, Santo Domingo",
+  "requires": [
+   {
+    "id": "mq025_03_arroyo",
+    "name": "Beat on the Brat: Arroyo",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Beat on the Brat: Arroyo (Act 2)",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Slow, heavy burning sniper.",
+  "build": "Cool (sniper/crit) with Body for heavy-weapon handling.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/o-five",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://segmentnext.com/cyberpunk/iconic-weapons"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Overwatch",
+  "category": "Sniper Rifle",
+  "type": "Sniper Rifle",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Unverified",
+  "baseWeapon": "SPT32 Grad",
+  "effect": "Faster reload and a built-in custom silencer.",
+  "stats": "4-round mag, ~0.4 attacks/s, 3s reload.",
+  "howToGet": "Reward for getting Saul out during Riders on the Storm (Panam's quest).",
+  "location": "Badlands (Wraith camp)",
+  "requires": [
+   {
+    "id": "sq004_riders_on_the_storm",
+    "name": "Riders on the Storm",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Riders on the Storm (Act 2)",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Reliable silenced sniper.",
+  "build": "Cool (sniper/stealth).",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/overwatch",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://segmentnext.com/cyberpunk/iconic-weapons"
+  ],
+  "confidence": "high"
+ },
+ {
+  "name": "Breakthrough",
+  "category": "Sniper Rifle",
+  "type": "Sniper Rifle",
+  "tech": "Tech",
+  "damageType": "Physical",
+  "manufacturer": "Tsunami",
+  "baseWeapon": "Nekomata",
+  "effect": "Can be charged from the hip. Special mods let shots pierce walls without charging, then ricochet multiple times.",
+  "stats": "Charged shots, 4-round mag, ~1.7 attacks/s, 2s reload.",
+  "howToGet": "Craftable iconic. Find the spec at a Suspected Organized Crime Activity in Rancho Coronado (south end). Needs Edgerunner Artisan perk.",
+  "location": "Rancho Coronado, Santo Domingo",
+  "requires": [
+   {
+    "id": "q101_resurrection",
+    "name": "Playing for Time",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "Open world after Playing for Time (Act 2); needs Edgerunner Artisan perk",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Wall-piercing, ricocheting tech sniper that hits hidden enemies.",
+  "build": "Technical Ability (tech weapons, crafting) or Cool.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/breakthrough",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://segmentnext.com/cyberpunk/iconic-weapons"
+  ],
+  "confidence": "high"
+ },
+ {
+  "name": "Yasha",
+  "category": "Sniper Rifle",
+  "type": "Sniper Rifle",
+  "tech": "Smart",
+  "damageType": "Physical",
+  "manufacturer": "Tsunami",
+  "baseWeapon": "Ashura",
+  "effect": "Smart-links but locks onto only one target at a time.",
+  "stats": "Smart sniper, needs Smartlink.",
+  "howToGet": "Twitch Drops reward (gift 2 subs, Sept-Oct 2023), delivered to V's stash. Campaign ended; some reports say it may return, unconfirmed.",
+  "location": "Stash",
+  "requires": [],
+  "unlockSummary": "Not tied to a quest (Twitch Drop, limited)",
+  "phase": "Prologue",
+  "missable": true,
+  "missableNote": "Twitch Drop campaign ended Oct 2023",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Lock-on sniper for guided long-range shots.",
+  "build": "Intelligence/Technical Ability with Smartlink.",
+  "sources": [
+   "https://nukesdragons.com/cyberpunk-2077/db/weapons/yasha",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-20-and-phantom-liberty",
+   "https://www.shacknews.com/article/137203/yasha-sniper-rifle-cyberpunk-2077"
+  ],
+  "confidence": "low"
+ }
+]

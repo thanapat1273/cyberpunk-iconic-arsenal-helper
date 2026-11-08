@@ -1,0 +1,644 @@
+[
+ {
+  "name": "Jinchu-Maru",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Play It Safe",
+  "oneAndDone": false,
+  "district": "Westbrook",
+  "subdistrict": "Japantown",
+  "spot": "Taken from Sandayu Oda's body after the duel at the Dashi parade grounds near Redwood Market (spare him or kill him; the sword is lootable either way per guides)",
+  "nearestFastTravel": "Unverified; a Japantown dataterm near Redwood Market",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Down on the Street",
+    "startsAt": "Goro Takemura, Jig-Jig Street (Japantown)"
+   },
+   {
+    "job": "Main Job: Gimme Danger",
+    "startsAt": "Goro Takemura (Arroyo / Arasaka Industrial Park)"
+   },
+   {
+    "job": "Main Job: Play It Safe",
+    "startsAt": "Goro Takemura, Redwood Market (Japantown)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Main_Jobs",
+   "https://cyberpunk.fandom.com/wiki/Jinchu-maru",
+   "https://cyberpunk2077.wiki.fextralife.com/Jinchu-Maru"
+  ],
+  "confidence": "medium",
+  "notes": "Job locations from the wiki Main Jobs table. Exact fast travel name and the fight spot inside Redwood Market not verified. Can reportedly be re-obtained by revisiting the job location; also sold by Herold Lowe in Dogtown (PL) if missed."
+ },
+ {
+  "name": "Scalpel",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Big in Japan",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Northside",
+  "spot": "Picked up from the contact Dennis at the Northside drop-off point where V delivers the fugitive surgeon (job starts at Afterlife, Little China; pickup is after payment)",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Big in Japan",
+    "startsAt": "Dennis Cranmer, Afterlife (Little China); appears after meeting Takemura"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Big_in_Japan",
+   "https://cyberpunk.fandom.com/wiki/Scalpel"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki classes Big in Japan as a Minor Job; in-game it shows as a side job. Exact drop-off building in Northside not confirmed."
+ },
+ {
+  "name": "Tsumetogi",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Pisces",
+  "oneAndDone": false,
+  "district": "Westbrook",
+  "subdistrict": "Japantown",
+  "spot": "Display stand in Hiromi Sato's apartment/office, Megabuilding H8 (also dropped by Hiromi; grab it from the stand before the dialogue starts)",
+  "nearestFastTravel": "Unverified; Japantown dataterm near Megabuilding H8 / Cherry Blossom Market",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Both Sides, Now",
+    "startsAt": "Judy Alvarez, her apartment (Kabuki/Northside)"
+   },
+   {
+    "job": "Side Job: Ex-Factor",
+    "startsAt": "Judy Alvarez, Clouds (Japantown)"
+   },
+   {
+    "job": "Side Job: Talkin' 'bout a Revolution",
+    "startsAt": "Judy Alvarez, Judy's apartment (Northside)"
+   },
+   {
+    "job": "Side Job: Pisces",
+    "startsAt": "Judy Alvarez, Hiromi's apartment, Megabuilding H8 (Japantown)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Side_Jobs",
+   "https://cyberpunk.fandom.com/wiki/Tsumetogi"
+  ],
+  "confidence": "medium",
+  "notes": "Judy chain order taken from the wiki side jobs table. Herold Lowe in Dogtown sells it if missed."
+ },
+ {
+  "name": "Cottonmouth",
+  "actionType": "Main Job",
+  "jobName": "Main Job: The Space in Between",
+  "oneAndDone": false,
+  "district": "Westbrook",
+  "subdistrict": "Japantown",
+  "spot": "Coffee table inside Fingers' clinic, Jig-Jig Street",
+  "nearestFastTravel": "Unverified; Jig-Jig Street dataterm",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Automatic Love",
+    "startsAt": "Goro Takemura (Kabuki, Lizzie's Bar then Japantown)"
+   },
+   {
+    "job": "Main Job: The Space in Between",
+    "startsAt": "Judy Alvarez (Japantown, Jig-Jig Street)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cottonmouth",
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Main_Jobs"
+  ],
+  "confidence": "medium",
+  "notes": "Fast travel name unverified."
+ },
+ {
+  "name": "Mox",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Pyramid Song",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Kabuki",
+  "spot": "Kitchen table in Judy's apartment; if Judy is not romanced it is there right after Pyramid Song, if romanced she texts after a few in-game days to say it is left for V",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Both Sides, Now",
+    "startsAt": "Judy Alvarez, Judy's apartment (Northside/Kabuki)"
+   },
+   {
+    "job": "Side Job: Ex-Factor",
+    "startsAt": "Judy Alvarez, Clouds (Japantown)"
+   },
+   {
+    "job": "Side Job: Talkin' 'bout a Revolution",
+    "startsAt": "Judy Alvarez (Northside)"
+   },
+   {
+    "job": "Side Job: Pisces",
+    "startsAt": "Judy Alvarez, Megabuilding H8 (Japantown)"
+   },
+   {
+    "job": "Side Job: Pyramid Song",
+    "startsAt": "Judy Alvarez, Laguna Bend Reservoir lake dwelling (Badlands)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Mox",
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Side_Jobs"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki says Kabuki for the apartment; Judy's apartment is also labelled Northside on the side jobs table. Pyramid Song is the last of Judy's jobs in the wiki list."
+ },
+ {
+  "name": "Sir John Phallustiff",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Venus in Furs",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Kabuki",
+  "spot": "On the bed in room 6 (ground floor) of the No-Tell Motel after the meeting with Meredith Stout",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: The Pickup",
+    "startsAt": "Dexter DeShawn, All Foods Factory (accept Meredith Stout's deal)"
+   },
+   {
+    "job": "Side Job: Venus in Furs",
+    "startsAt": "Meredith Stout, calls after The Pickup (act 2)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Sir_John_Phallustiff",
+   "https://stevivor.com/guides/cyberpunk-2077-sir-john-phallustiff-dildo-club/"
+  ],
+  "confidence": "medium",
+  "notes": "Needs Meredith's deal accepted in The Pickup. With nudity censor on, a baton is there instead. Dogtown vendor Herold Lowe sells it if missed."
+ },
+ {
+  "name": "Hypercritical",
+  "actionType": "Gig",
+  "jobName": "Gig: Concrete Cage Trap",
+  "oneAndDone": true,
+  "district": "Watson",
+  "subdistrict": "Kabuki",
+  "spot": "On the bathroom sink in Tiny Mike's hideout, apartment 63, residence block at the corner of Cortes and Kennedy; take it when offered",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Gig:_Concrete_Cage_Trap",
+   "https://cyberpunk.fandom.com/wiki/Hypercritical"
+  ],
+  "confidence": "high",
+  "notes": "Gig from Regina Jones (SOS: Merc Needed). Gig start requires reaching her gig list. Fast travel name unverified."
+ },
+ {
+  "name": "Archangel",
+  "actionType": "Side Job",
+  "jobName": "Side Job: A Like Supreme",
+  "oneAndDone": false,
+  "district": "Santo Domingo",
+  "subdistrict": "Arroyo",
+  "spot": "Kerry hands it over as the reward after the Red Dirt bar concert and Johnny's talk with Kerry",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Rebel! Rebel!",
+    "startsAt": "Kerry Eurodyne / Johnny (Kerry's villa, North Oak)"
+   },
+   {
+    "job": "Side Job: Holdin' On",
+    "startsAt": "Kerry Eurodyne, Kerry's villa (North Oak)"
+   },
+   {
+    "job": "Side Job: Second Conflict",
+    "startsAt": "Triggered at end of Holdin' On (Kerry's villa, North Oak)"
+   },
+   {
+    "job": "Side Job: A Like Supreme",
+    "startsAt": "Nancy Hartley call (24 in-game hours after Second Conflict), concert at Red Dirt (Arroyo)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Archangel",
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Side_Jobs",
+   "https://www.powerpyx.com/cyberpunk-2077-a-like-supreme-walkthrough/"
+  ],
+  "confidence": "low",
+  "notes": "Input said Kerry's place in North Oak; guides place the end of A Like Supreme at Red Dirt, Santo Domingo. The reward hand-over spot is not confirmed, and Rebel! Rebel! being the first step is from memory."
+ },
+ {
+  "name": "Kongou",
+  "actionType": "Main Job",
+  "jobName": "Main Job: The Heist",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Arasaka Waterfront",
+  "spot": "Konpeki Plaza, Yorinobu's penthouse: on the bedside/nightstand table at the foot of the bed",
+  "nearestFastTravel": "None usable in-job (Konpeki Plaza is not fast-travelable); nearest Japantown dataterm unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: The Rescue",
+    "startsAt": "Wakako Okada (Scavenger Den, Japantown)"
+   },
+   {
+    "job": "Main Job: The Ripperdoc",
+    "startsAt": "Jackie Welles (Kabuki)"
+   },
+   {
+    "job": "Main Job: The Ride",
+    "startsAt": "Jackie Welles (Kabuki)"
+   },
+   {
+    "job": "Main Job: The Pickup",
+    "startsAt": "Dexter DeShawn (All Foods Factory)"
+   },
+   {
+    "job": "Main Job: The Information",
+    "startsAt": "Dexter DeShawn (Lizzie's Bar, Kabuki)"
+   },
+   {
+    "job": "Main Job: The Heist",
+    "startsAt": "Dexter DeShawn (Afterlife, Little China)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Main_Jobs",
+   "https://cyberpunk.fandom.com/wiki/Kongou",
+   "https://primagames.com/tips/how-to-get-all-missable-items-during-the-heist-in-cyberpunk-2077"
+  ],
+  "confidence": "medium",
+  "notes": "Missable in the heist; Dogtown vendor reportedly sells missed iconics. Some guides say Konpeki can be re-entered by exploits on certain patches. Corrected 2026-11-08 from the precise-spot pass: Konpeki Plaza is in Watson (Arasaka Waterfront); coordinates and the AMM collection agree."
+ },
+ {
+  "name": "Nehan",
+  "actionType": "Main Job",
+  "jobName": "Main Job: The Heist",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Arasaka Waterfront",
+  "spot": "Konpeki Plaza, Yorinobu's penthouse: loot Saburo Arasaka's body after his death",
+  "nearestFastTravel": "None usable in-job; nearest Japantown dataterm unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: The Rescue",
+    "startsAt": "Wakako Okada (Japantown)"
+   },
+   {
+    "job": "Main Job: The Ripperdoc",
+    "startsAt": "Jackie Welles (Kabuki)"
+   },
+   {
+    "job": "Main Job: The Ride",
+    "startsAt": "Jackie Welles (Kabuki)"
+   },
+   {
+    "job": "Main Job: The Pickup",
+    "startsAt": "Dexter DeShawn (All Foods Factory)"
+   },
+   {
+    "job": "Main Job: The Information",
+    "startsAt": "Dexter DeShawn (Lizzie's Bar)"
+   },
+   {
+    "job": "Main Job: The Heist",
+    "startsAt": "Dexter DeShawn (Afterlife)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Main_Jobs",
+   "https://www.gameskinny.com/tips/cyberpunk-2077-how-to-get-satori-katana-and-nehan-dagger/"
+  ],
+  "confidence": "medium",
+  "notes": "Same caveats as Kongou. Corrected 2026-11-08 from the precise-spot pass: Konpeki Plaza is in Watson (Arasaka Waterfront)."
+ },
+ {
+  "name": "Satori",
+  "actionType": "Main Job",
+  "jobName": "Main Job: The Heist",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Arasaka Waterfront",
+  "spot": "Konpeki Plaza roof pad: leaning on a seat inside Saburo Arasaka's AV",
+  "nearestFastTravel": "None usable in-job; nearest Japantown dataterm unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: The Rescue",
+    "startsAt": "Wakako Okada (Japantown)"
+   },
+   {
+    "job": "Main Job: The Ripperdoc",
+    "startsAt": "Jackie Welles (Kabuki)"
+   },
+   {
+    "job": "Main Job: The Ride",
+    "startsAt": "Jackie Welles (Kabuki)"
+   },
+   {
+    "job": "Main Job: The Pickup",
+    "startsAt": "Dexter DeShawn (All Foods Factory)"
+   },
+   {
+    "job": "Main Job: The Information",
+    "startsAt": "Dexter DeShawn (Lizzie's Bar)"
+   },
+   {
+    "job": "Main Job: The Heist",
+    "startsAt": "Dexter DeShawn (Afterlife)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Main_Jobs",
+   "https://www.gameskinny.com/tips/cyberpunk-2077-how-to-get-satori-katana-and-nehan-dagger/"
+  ],
+  "confidence": "medium",
+  "notes": "Same caveats as Kongou. Corrected 2026-11-08 from the precise-spot pass: Konpeki Plaza is in Watson (Arasaka Waterfront)."
+ },
+ {
+  "name": "Dying Night",
+  "actionType": "Side Job",
+  "jobName": "Side Job: The Gun",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Little China",
+  "spot": "Wilson's gun shop in the Megabuilding H10 atrium, handed to V by Wilson for free",
+  "nearestFastTravel": "Unverified; Megabuilding H10 / V's apartment",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: The Gun",
+    "startsAt": "Wilson, his shop in Megabuilding H10 (Little China)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Dying_Night",
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Side_Jobs"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki may class The Gun as a minor job. Prerequisite beyond early Act 1 not checked."
+ },
+ {
+  "name": "Lexington x-MOD2",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Shoot to Thrill",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Little China",
+  "spot": "Prize handed over by Wilson for winning first place at his shooting range in Megabuilding H10 (pistols only; about 40+ points reported)",
+  "nearestFastTravel": "Unverified; Megabuilding H10",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Playing for Time",
+    "startsAt": "Johnny Silverhand (Municipal Landfill/Viktor's Clinic)"
+   },
+   {
+    "job": "Side Job: Shoot to Thrill",
+    "startsAt": "Wilson, Megabuilding H10 (Little China)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Lexington_x-MOD2",
+   "https://dotesports.com/cyberpunk/news/cyberpunk-2077-how-to-get-first-place-in-shoot-to-thrill-and-earn-the-lexington-x-mod2-iconic-weapon"
+  ],
+  "confidence": "medium",
+  "notes": "Unlock timing (after Playing for Time) is from a guide; wiki class (minor job vs side job) not checked."
+ },
+ {
+  "name": "Lizzie",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Automatic Love",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Kabuki",
+  "spot": "Private room next to Judy's den at Lizzie's Bar (patch 1.5+ location)",
+  "nearestFastTravel": "Unverified; Lizzie's Bar area in Kabuki",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Playing for Time",
+    "startsAt": "Johnny Silverhand (Municipal Landfill)"
+   },
+   {
+    "job": "Main Job: Automatic Love",
+    "startsAt": "Goro Takemura (Kabuki, Lizzie's Bar)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Lizzie",
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Main_Jobs"
+  ],
+  "confidence": "medium",
+  "notes": "Input listed The Space in Between as the job, but the weapon page says Automatic Love, and that job's locations include Lizzie's Bar. Herold Lowe sells it if missed."
+ },
+ {
+  "name": "Guts",
+  "actionType": "World loot",
+  "jobName": "World loot: Memorial Park",
+  "oneAndDone": true,
+  "district": "City Center",
+  "subdistrict": "Corpo Plaza",
+  "spot": "Memorial Park, in bushes in the southern part close to three praying monks",
+  "nearestFastTravel": "Unverified; a dataterm near Memorial Park",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Guts"
+  ],
+  "confidence": "medium",
+  "notes": "Edgerunners content (patch 1.6). Subdistrict for Memorial Park (Corpo Plaza vs Downtown) not confirmed; the wiki gives no coordinates."
+ },
+ {
+  "name": "Plan B",
+  "actionType": "World loot",
+  "jobName": "World loot: Municipal Landfill",
+  "oneAndDone": true,
+  "district": "Badlands",
+  "subdistrict": "Red Peaks",
+  "spot": "Dex's body at the Municipal Landfill, in the spot where he was left, a bit past the end of the road south of the fast travel point; available after the Playing for Time part of the story",
+  "nearestFastTravel": "Medeski Fuel Station (alt: Sunset Motel)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Plan_B",
+   "https://cyberpunk.fandom.com/wiki/Night_City_Municipal_Landfill",
+   "https://primagames.com/gaming/cyberpunk-2077-plan-b-dexter-gun-nix"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki lists the landfill in Red Peaks / Rocky Ridge Plains region, on the outskirts of Santo Domingo. Herold Lowe in Dogtown sells it if not looted. Corrected 2026-11-08 from the precise-spot pass: The Municipal Landfill's coordinate code is Badlands / Red Peaks."
+ },
+ {
+  "name": "Psalm 11:6",
+  "actionType": "Suspected Organized Crime Activity",
+  "jobName": "Suspected Organized Crime Activity: Just Say No",
+  "oneAndDone": true,
+  "district": "Watson",
+  "subdistrict": "Northside",
+  "spot": "Industrial yard on Richmond Street near Kennedy Ave, east of Megabuilding H12; Maelstrom leader Tom Ayer drops the crafting spec",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Suspected_Organized_Crime_Activity:_Just_Say_No"
+  ],
+  "confidence": "high",
+  "notes": "Reward is a crafting spec (Crafting Spec drop). Players report a bug where the spec does not drop."
+ },
+ {
+  "name": "Sovereign",
+  "actionType": "Suspected Organized Crime Activity",
+  "jobName": "Suspected Organized Crime Activity: Modern Labor Market",
+  "oneAndDone": true,
+  "district": "Westbrook",
+  "subdistrict": "Japantown",
+  "spot": "Willow Street; Tyger Claws boss Shinobu Imai drops the crafting spec",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Suspected_Organized_Crime_Activity:_Modern_Labor_Market"
+  ],
+  "confidence": "high",
+  "notes": "Reward is a crafting spec (Crafting Spec drop)."
+ },
+ {
+  "name": "The Headsman",
+  "actionType": "Suspected Organized Crime Activity",
+  "jobName": "Suspected Organized Crime Activity: Privacy Policy Violation",
+  "oneAndDone": true,
+  "district": "Westbrook",
+  "subdistrict": "North Oak",
+  "spot": "Impala Automatics facility on Sycamore Street; the Minotaur boss drops the crafting spec",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Suspected_Organized_Crime_Activity:_Privacy_Policy_Violation"
+  ],
+  "confidence": "high",
+  "notes": "Reward is a crafting spec. The wiki page confirms location and enemies (drones, mechs, robots) but I did not see the Minotaur named there."
+ },
+ {
+  "name": "Breakthrough",
+  "actionType": "Suspected Organized Crime Activity",
+  "jobName": "Suspected Organized Crime Activity: New Boss, New Rules",
+  "oneAndDone": true,
+  "district": "Santo Domingo",
+  "subdistrict": "Rancho Coronado",
+  "spot": "Carnitas Street; Sixth Street leader Olga Elisabeth Longmead drops the crafting spec (abductees held in the basement are optional)",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Suspected_Organized_Crime_Activity:_New_Boss,_New_Rules"
+  ],
+  "confidence": "high",
+  "notes": "Reward is a crafting spec."
+ },
+ {
+  "name": "Coronation",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Clampdown",
+  "oneAndDone": false,
+  "district": "Santo Domingo",
+  "subdistrict": "Arroyo",
+  "spot": "Night City prison, across the road from BuryGer: smuggled package under a bench in the bathroom at the end of the BD cells hallway (with King's outfit)",
+  "nearestFastTravel": "MLK & Brandon",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: The Heist",
+    "startsAt": "Dexter DeShawn (Afterlife)"
+   },
+   {
+    "job": "Gig: any two gigs from Wakako Okada",
+    "startsAt": "Wakako Okada (Japantown)"
+   },
+   {
+    "job": "Side Job: Clampdown",
+    "startsAt": "Text 'A Request from King' from Wakako, then BuryGer table (Arroyo)"
+   }
+  ],
+  "sources": [
+   "https://www.keengamer.com/articles/guides/cyberpunk-2077-clampdown-quest-walkthrough/",
+   "https://vulkk.com/2026/10/29/cyberpunk-2077-clampdown-guide-how-to-get-king-s-gear/"
+  ],
+  "confidence": "medium",
+  "notes": "Added in the 2.5 update. Reported by guides only; wiki acquisition not checked."
+ },
+ {
+  "name": "Gold-Plated Baseball Bat",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Second Conflict",
+  "oneAndDone": false,
+  "district": "Westbrook",
+  "subdistrict": "North Oak",
+  "spot": "Denny's mansion pool: after Denny throws it in, loot it from the bottom",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Rebel! Rebel!",
+    "startsAt": "Kerry Eurodyne (Kerry's villa, North Oak)"
+   },
+   {
+    "job": "Side Job: Holdin' On",
+    "startsAt": "Kerry Eurodyne (Kerry's villa)"
+   },
+   {
+    "job": "Side Job: Second Conflict",
+    "startsAt": "Triggered at end of Holdin' On (Kerry's villa, North Oak)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Gold-plated_baseball_bat",
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Side_Jobs",
+   "https://www.powerpyx.com/cyberpunk-2077-a-like-supreme-walkthrough/"
+  ],
+  "confidence": "medium",
+  "notes": "Input said A Like Supreme precedes it; guides say Second Conflict comes first. Pool is at Denny's Mansion (North Oak) per wiki location list."
+ },
+ {
+  "name": "Apparition",
+  "actionType": "Side Job",
+  "jobName": "Side Job: War Pigs",
+  "oneAndDone": false,
+  "district": "Watson",
+  "subdistrict": "Kabuki",
+  "spot": "Alley on Allen: Frank Nostra's body drops it (Corpo lifepath only)",
+  "nearestFastTravel": "Unverified",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: The Corpo-Rat",
+    "startsAt": "Lifepath prologue (Arasaka Tower, Lizzie's Bar)"
+   },
+   {
+    "job": "Main Job: Transmission",
+    "startsAt": "Brigitte, Pacifica Coastview (Voodoo Boys arc, need Alt/Voodoo Boys met)"
+   },
+   {
+    "job": "Side Job: War Pigs",
+    "startsAt": "Frank Nostra's recorded message (Kabuki)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/War_Pigs",
+   "https://cyberpunk.fandom.com/wiki/Apparition"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki gives Kabuki; input said Northside. Wiki classes War Pigs as a minor job. Exact trigger timing (after Alt Cunningham/Voodoo Boys) paraphrased; the Transmission step is my assumption. Non-Corpo or missed: Herold Lowe, EBM Petrochem Stadium, Dogtown."
+ }
+]

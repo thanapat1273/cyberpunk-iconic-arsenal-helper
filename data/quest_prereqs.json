@@ -1,0 +1,2796 @@
+{
+ "q300": {
+  "names": [
+   "Phantom Liberty"
+  ],
+  "type": "ep1-main",
+  "act": "PL",
+  "prereqs": [
+   "q110"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Phantom Liberty start (Dog Eat Dog call). 2.x: available in Act 2 after the Voodoo Boys line (Transmission); some sources say after Never Fade Away (q108) too. Must be before Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "q301": {
+  "names": [
+   "Dog Eat Dog",
+   "Hole in the Sky",
+   "Spider and the Fly"
+  ],
+  "type": "ep1-main",
+  "act": "PL",
+  "prereqs": [
+   "q300"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dog Eat Dog, Hole in the Sky, Spider and the Fly (q301_q302). You are held in Dogtown during these.",
+  "confidence": "high"
+ },
+ "q302": {
+  "names": [
+   "Lucretia My Reflection"
+  ],
+  "type": "ep1-main",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Lucretia My Reflection.",
+  "confidence": "high"
+ },
+ "q303": {
+  "names": [
+   "The Damned",
+   "Get It Together",
+   "You Know My Name"
+  ],
+  "type": "ep1-main",
+  "act": "PL",
+  "prereqs": [
+   "q302"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. The Damned, Get It Together, You Know My Name.",
+  "confidence": "high"
+ },
+ "q304": {
+  "names": [
+   "Firestarter",
+   "I've Seen That Face Before",
+   "Birds with Broken Wings",
+   "Moving Heat",
+   "Dirty Second Hands",
+   "Voodoo Treasure"
+  ],
+  "type": "ep1-main",
+  "act": "PL",
+  "prereqs": [
+   "q303"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Firestarter, I've Seen That Face Before, Birds with Broken Wings. Key also covers PL minors Moving Heat, Dirty Second Hands, Voodoo Treasure (q304_*), unlocked during the arc.",
+  "confidence": "medium"
+ },
+ "q305": {
+  "names": [
+   "Leave in Silence",
+   "Somewhat Damaged",
+   "This Corrosion",
+   "Black Steel In The Hour of Chaos",
+   "Four Score and Seven"
+  ],
+  "type": "ep1-main",
+  "act": "PL",
+  "prereqs": [
+   "q304"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Branch A (Black Steel In The Hour of Chaos) then Somewhat Damaged / Leave in Silence, Four Score and Seven, This Corrosion. Exclusive vs q306 (choice at end of Firestarter chain).",
+  "confidence": "medium"
+ },
+ "q306": {
+  "names": [
+   "The Killing Moon",
+   "From Her to Eternity",
+   "Through Pain to Heaven",
+   "Unfinished Sympathy"
+  ],
+  "type": "ep1-main",
+  "act": "PL",
+  "prereqs": [
+   "q304"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Branch B (The Killing Moon) then Unfinished Sympathy / From Her to Eternity / Through Pain to Heaven. Exclusive vs q305.",
+  "confidence": "medium"
+ },
+ "q307": {
+  "names": [
+   "Who Wants to Live Forever",
+   "Things Done Changed"
+  ],
+  "type": "ep1-main",
+  "act": "PL",
+  "prereqs": [
+   "q304"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Who Wants to Live Forever, Things Done Changed: also requires one of q305/q306 (OR); for the Act-3 'PL favor' ending PL conditions at Nocturne apply.",
+  "confidence": "low"
+ },
+ "mq304": {
+  "names": [
+   "Run This Town"
+  ],
+  "type": "ep1-main",
+  "act": "PL",
+  "prereqs": [
+   "q304"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Run This Town; late PL arc, exact trigger unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_08_katya_data_shard": {
+  "names": [
+   "Am I Demon?"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "sts_ep1_08"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Am I Demon? follows gig Spy in the Jungle.",
+  "confidence": "low"
+ },
+ "q101": {
+  "names": [
+   "Love Like Fire",
+   "Playing for Time"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Contains Love Like Fire (q101_01, directly after The Heist) and Playing for Time (q101_resurrection). Playing for Time opens the three Act-2 storylines (Judy/Voodoo, Panam, Takemura) and open-world side content.",
+  "confidence": "high"
+ },
+ "q103": {
+  "names": [
+   "Ghost Town"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Panam/Aldecaldos thread start: Ghost Town (then q104).",
+  "confidence": "high"
+ },
+ "q104": {
+  "names": [
+   "Lightning Breaks",
+   "Life During Wartime"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q103"
+  ],
+  "otherGates": "Lightning Breaks then Life During Wartime (q104_01, q104_02).",
+  "confidence": "high"
+ },
+ "q105": {
+  "names": [
+   "The Space in Between",
+   "Disasterpiece",
+   "Double Life",
+   "Automatic Love"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Judy/Evelyn thread: Automatic Love, The Space in Between, Disasterpiece, Double Life (all q105_*), in that order. Chain continues into q110 (Voodoo Boys) then q108.",
+  "confidence": "medium"
+ },
+ "q108": {
+  "names": [
+   "Never Fade Away"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q110"
+  ],
+  "otherGates": "Never Fade Away; completes the Judy thread.",
+  "confidence": "medium"
+ },
+ "q110": {
+  "names": [
+   "M'ap Tann Pèlen",
+   "Transmission",
+   "I Walk the Line"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q105"
+  ],
+  "otherGates": "Voodoo Boys thread: M'ap Tann Pelen, I Walk the Line, Transmission (q110_03). rpgsite places it after the Judy line (Double Life).",
+  "confidence": "medium"
+ },
+ "q112": {
+  "names": [
+   "Down on the Street",
+   "Gimme Danger",
+   "Play It Safe",
+   "Search and Destroy"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Takemura thread: Down on the Street, Gimme Danger, Play It Safe, Search and Destroy. Play It Safe (q112_03) additionally requires Life During Wartime (q104) and the earlier Takemura quests.",
+  "confidence": "medium"
+ },
+ "q113": {
+  "names": [
+   "Totalimmortal",
+   "Last Caress"
+  ],
+  "type": "main",
+  "act": "Act 3",
+  "prereqs": [
+   "02_sickness"
+  ],
+  "otherGates": "Hanako path: Last Caress, Totalimmortal. Requires choosing Hanako Arasaka at Nocturne; exclusive vs q114/q115/09_solo.",
+  "confidence": "medium"
+ },
+ "q114": {
+  "names": [
+   "We Gotta Live Together",
+   "Forward to Death",
+   "Belly of the Beast"
+  ],
+  "type": "main",
+  "act": "Act 3",
+  "prereqs": [
+   "02_sickness"
+  ],
+  "otherGates": "Panam/Aldecaldos path: We Gotta Live Together, Forward to Death, Belly of the Beast. Requires Panam alive/friendly (Life During Wartime done, not betrayed). Exclusive vs other paths.",
+  "confidence": "medium"
+ },
+ "q115": {
+  "names": [
+   "For Whom the Bell Tolls",
+   "Knockin' on Heaven's Door"
+  ],
+  "type": "main",
+  "act": "Act 3",
+  "prereqs": [
+   "02_sickness"
+  ],
+  "otherGates": "Rogue path: For Whom the Bell Tolls, Knockin' on Heaven's Door. Requires Rogue still friendly. Exclusive vs other paths.",
+  "confidence": "medium"
+ },
+ "q116": {
+  "names": [
+   "Changes"
+  ],
+  "type": "main",
+  "act": "Act 3",
+  "prereqs": [
+   "02_sickness"
+  ],
+  "otherGates": "Changes (Alt/cyberspace); reached on the Rogue/Panam/Hanako paths after their last mission; exact placement not verified.",
+  "confidence": "low"
+ },
+ "q201": {
+  "names": [
+   "Where is My Mind?"
+  ],
+  "type": "main",
+  "act": "Epilogue",
+  "prereqs": [
+   "q113"
+  ],
+  "otherGates": "Where Is My Mind? Arasaka ending (Hanako path).",
+  "confidence": "medium"
+ },
+ "q202": {
+  "names": [
+   "All Along the Watchtower"
+  ],
+  "type": "main",
+  "act": "Epilogue",
+  "prereqs": [
+   "q115"
+  ],
+  "otherGates": "All Along the Watchtower; rpgsite lists it after the Rogue path; Nomads naming suggests Panam path (q114) may also lead here.",
+  "confidence": "low"
+ },
+ "q203": {
+  "names": [
+   "Path of Glory"
+  ],
+  "type": "main",
+  "act": "Epilogue",
+  "prereqs": [
+   "q114"
+  ],
+  "otherGates": "Path of Glory; reachable from Panam path or Solo (09_solo) path depending on final choice (alt prereq 09_solo).",
+  "confidence": "low"
+ },
+ "q204": {
+  "names": [
+   "New Dawn Fades"
+  ],
+  "type": "main",
+  "act": "Epilogue",
+  "prereqs": [
+   "q115"
+  ],
+  "otherGates": "New Dawn Fades; reachable from Rogue (q115) or Panam (q114) path depending on final choice.",
+  "confidence": "low"
+ },
+ "q000": {
+  "names": [
+   "The Corpo-Rat",
+   "The Nomad",
+   "The Streetkid",
+   "Practice Makes Perfect"
+  ],
+  "type": "main",
+  "act": "Prologue",
+  "prereqs": [],
+  "otherGates": "Exactly one of The Nomad / The Street Kid / The Corpo-Rat per lifepath chosen at character creation; Practice Makes Perfect (tutorial) is part of it.",
+  "confidence": "high"
+ },
+ "q001": {
+  "names": [
+   "The Ripperdoc",
+   "The Ride",
+   "The Rescue"
+  ],
+  "type": "main",
+  "act": "Prologue",
+  "prereqs": [
+   "q000"
+  ],
+  "otherGates": "The Rescue, The Ripperdoc, The Ride (all q001_*). Lifepath only changes dialogue.",
+  "confidence": "high"
+ },
+ "q003": {
+  "names": [
+   "The Pickup",
+   "Venus in Furs"
+  ],
+  "type": "main",
+  "act": "Prologue",
+  "prereqs": [
+   "q001"
+  ],
+  "otherGates": "The Pickup (q003_maelstrom). Also holds minor 'Venus in Furs' (q003_stout), optional; its exact trigger not verified.",
+  "confidence": "medium"
+ },
+ "q004": {
+  "names": [
+   "The Information"
+  ],
+  "type": "main",
+  "act": "Prologue",
+  "prereqs": [
+   "q003"
+  ],
+  "otherGates": "The Information (braindance analysis with Judy).",
+  "confidence": "medium"
+ },
+ "q005": {
+  "names": [
+   "The Heist"
+  ],
+  "type": "main",
+  "act": "Prologue",
+  "prereqs": [
+   "q004",
+   "sq_q001_wakako",
+   "sq_q001_wilson",
+   "sq_q001_tbug"
+  ],
+  "otherGates": "The Heist starts once Jackie's prep jobs The Gig/The Gun/The Gift are done and Dex calls. Whether Gun/Gift are strictly mandatory is not verified (Gig is).",
+  "confidence": "low"
+ },
+ "01_climbing_the_ladder": {
+  "names": [
+   "Become A Legend"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [],
+  "otherGates": "Meta journal container (Become A Legend); not a startable quest.",
+  "confidence": "low"
+ },
+ "02_sickness": {
+  "names": [
+   "Nocturne Op55N1"
+  ],
+  "type": "main",
+  "act": "Act 3",
+  "prereqs": [
+   "q108",
+   "q104",
+   "q112"
+  ],
+  "otherGates": "Nocturne Op55N1 (meta key). Triggered via the Embers elevator once the three Act-2 storylines are done: POINT OF NO RETURN. After entering, all side quests/gigs/PL content are removed from the journal until credits (game then returns you to a pre-PONR save).",
+  "confidence": "medium"
+ },
+ "03_haru_kasai": {
+  "names": [
+   "Godmaker"
+  ],
+  "type": "main",
+  "act": "Act 3",
+  "prereqs": [
+   "q113"
+  ],
+  "otherGates": "Meta container for Hanako/Kasai thread (Godmaker); unverified.",
+  "confidence": "low"
+ },
+ "04_mysterious_stranger": {
+  "names": [
+   "Hidden in the Shadows"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Meta (Hidden in the Shadows); unverified trigger.",
+  "confidence": "low"
+ },
+ "05_arasaka_princess": {
+  "names": [
+   "Kunitsu-kami"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q112"
+  ],
+  "otherGates": "Meta (Kunitsu-kami) Hanako thread, starts with Takemura line; unverified.",
+  "confidence": "low"
+ },
+ "06_samurai_reunited": {
+  "names": [
+   "Blistering Love"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [
+   "q108"
+  ],
+  "otherGates": "Meta container for Samurai reunion (Blistering Love, same name as sq031_cinema); unverified.",
+  "confidence": "low"
+ },
+ "08_headhunter": {
+  "names": [
+   "NO_TITLE"
+  ],
+  "type": "main",
+  "act": "Act 2",
+  "prereqs": [],
+  "otherGates": "NO_TITLE meta, likely unused/hidden.",
+  "confidence": "low"
+ },
+ "09_solo": {
+  "names": [
+   "(Don't Fear) The Reaper"
+  ],
+  "type": "main",
+  "act": "Act 3",
+  "prereqs": [
+   "02_sickness",
+   "sq031",
+   "sq032"
+  ],
+  "otherGates": "(Don't Fear) The Reaper: Johnny-alone path; needs high Johnny relationship (Johnny-related side quests); exact list not verified.",
+  "confidence": "low"
+ },
+ "10_survive": {
+  "names": [
+   "Survive...Whatever the Cost"
+  ],
+  "type": "main",
+  "act": "Act 3",
+  "prereqs": [],
+  "otherGates": "Meta (Survive...Whatever the Cost); unverified.",
+  "confidence": "low"
+ },
+ "11_johnny_business": {
+  "names": [
+   "Out of the City"
+  ],
+  "type": "main",
+  "act": "Act 3",
+  "prereqs": [
+   "02_sickness"
+  ],
+  "otherGates": "Meta (Out of the City); unverified.",
+  "confidence": "low"
+ },
+ "sq032": {
+  "names": [
+   "Tapeworm"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q104",
+   "q108",
+   "q112"
+  ],
+  "otherGates": "Tapeworm. Requires all three Act-2 storylines complete (rpgsite).",
+  "confidence": "medium"
+ },
+ "wst_ep1_11_bill_meeting": {
+  "names": [
+   "New Person, Same Old Mistakes"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. New Person, Same Old Mistakes; Dogtown side job, trigger unverified.",
+  "confidence": "low"
+ },
+ "07_nc_underground": {
+  "names": [
+   "The Beast In Me"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Meta (The Beast in Me); starts the street races; trigger unverified.",
+  "confidence": "low"
+ },
+ "sq004": {
+  "names": [
+   "Riders on the Storm"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q103"
+  ],
+  "otherGates": "Riders on the Storm (Panam). Unlock timing not verified; leads to mq002 Gun Music.",
+  "confidence": "low"
+ },
+ "sq006": {
+  "names": [
+   "Dream On"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "sq012"
+  ],
+  "otherGates": "Dream On; unlocked by I Fought the Law (fextralife/guides).",
+  "confidence": "medium"
+ },
+ "sq011": {
+  "names": [
+   "A Like Supreme",
+   "Second Conflict",
+   "Holdin' On"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "sq017"
+  ],
+  "otherGates": "A Like Supreme, Holdin' On, Second Conflict (Kerry/Johnny). Order inside chain unverified.",
+  "confidence": "low"
+ },
+ "sq012": {
+  "names": [
+   "I Fought the Law"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "I Fought the Law (River Ward). Unlock after Playing for Time not verified.",
+  "confidence": "low"
+ },
+ "sq017": {
+  "names": [
+   "I Don't Wanna Hear It",
+   "Off the Leash",
+   "Rebel! Rebel!"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q108"
+  ],
+  "otherGates": "Rebel! Rebel!, I Don't Wanna Hear It, Off the Leash (Kerry). Trigger after Never Fade Away not verified.",
+  "confidence": "low"
+ },
+ "sq018": {
+  "names": [
+   "Heroes"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Heroes (Jackie tribute); trigger not verified.",
+  "confidence": "low"
+ },
+ "sq021": {
+  "names": [
+   "The Hunt"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "sq012"
+  ],
+  "otherGates": "The Hunt; appears ~24 in-game hours after I Fought the Law.",
+  "confidence": "medium"
+ },
+ "sq022": {
+  "names": [
+   "NO_TITLE"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [],
+  "otherGates": "NO_TITLE; likely hidden/unused.",
+  "confidence": "low"
+ },
+ "sq023": {
+  "names": [
+   "There Is A Light That Never Goes Out",
+   "Sinnerman",
+   "They Won't Go When I Go"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Sinnerman, There Is A Light That Never Goes Out, They Won't Go When I Go. Triggers unverified.",
+  "confidence": "low"
+ },
+ "sq024": {
+  "names": [
+   "The Beast in Me: Badlands",
+   "The Beast in Me: City Center",
+   "The Beast in Me: Santo Domingo",
+   "The Beast in Me: The Big Race"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "07_nc_underground"
+  ],
+  "otherGates": "Four races: Badlands, City Center, Santo Domingo, then The Big Race (needs the other three).",
+  "confidence": "low"
+ },
+ "sq025": {
+  "names": [
+   "Human Nature",
+   "Tune Up",
+   "Epistrophy",
+   "Don't Lose Your Mind",
+   "Epistrophy: Wellsprings",
+   "Epistrophy: North Oak",
+   "Epistrophy: Coastview",
+   "Epistrophy: Rancho Coronado",
+   "Epistrophy: Northside",
+   "Epistrophy: Badlands",
+   "Epistrophy: The Glen"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Delamain chain: Human Nature, Tune Up, Epistrophy (+ sq025c01-07 district stories), Don't Lose Your Mind. Tune Up unlocks Epistrophy.",
+  "confidence": "medium"
+ },
+ "sq026": {
+  "names": [
+   "Both Sides, Now",
+   "Ex-Factor",
+   "Talkin' 'bout a Revolution",
+   "Pisces"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Both Sides Now / Ex-Factor / Talkin' 'bout a Revolution / Pisces; triggers unverified.",
+  "confidence": "low"
+ },
+ "sq027": {
+  "names": [
+   "With a Little Help from My Friends",
+   "Queen of the Highway"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q104"
+  ],
+  "otherGates": "With a Little Help from My Friends, Queen of the Highway (Panam/Aldecaldos); unverified.",
+  "confidence": "low"
+ },
+ "sq028": {
+  "names": [
+   "Boat Drinks"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "sq011"
+  ],
+  "otherGates": "Boat Drinks (Kerry romance). Romance flag/choices required; male V only.",
+  "confidence": "low"
+ },
+ "sq029": {
+  "names": [
+   "Following the River"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "sq021"
+  ],
+  "otherGates": "Following the River (River romance). Romance flag required; follows The Hunt.",
+  "confidence": "medium"
+ },
+ "sq030": {
+  "names": [
+   "Pyramid Song"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q105"
+  ],
+  "otherGates": "Pyramid Song (Judy romance). Romance choices required; follows Double Life.",
+  "confidence": "low"
+ },
+ "sq031": {
+  "names": [
+   "Blistering Love",
+   "Chippin' In",
+   "A Cool Metal Fire"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [
+   "q108"
+  ],
+  "otherGates": "Chippin' In, Blistering Love, A Cool Metal Fire (Johnny/Samurai arc). Triggers unverified.",
+  "confidence": "low"
+ },
+ "sq_q001_tbug": {
+  "names": [
+   "The Gift"
+  ],
+  "type": "side",
+  "act": "Prologue",
+  "prereqs": [
+   "q003"
+  ],
+  "otherGates": "The Gift (T-Bug, Jackie prep job). Likely required before q005.",
+  "confidence": "medium"
+ },
+ "sq_q001_wakako": {
+  "names": [
+   "The Gig"
+  ],
+  "type": "side",
+  "act": "Prologue",
+  "prereqs": [
+   "q003"
+  ],
+  "otherGates": "The Gig (Wakako, Jackie prep job). Required before q005.",
+  "confidence": "medium"
+ },
+ "sq_q001_wilson": {
+  "names": [
+   "The Gun"
+  ],
+  "type": "side",
+  "act": "Prologue",
+  "prereqs": [
+   "q003"
+  ],
+  "otherGates": "The Gun (Wilson, Jackie prep job). Likely required before q005.",
+  "confidence": "medium"
+ },
+ "mq033": {
+  "names": [
+   "Tomorrow Never Knows",
+   "Fool on the Hill"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Fool on the Hill (Misty tarot). PL follow-up Tomorrow Never Knows (mq033_ep1) additionally needs Phantom Liberty.",
+  "confidence": "low"
+ },
+ "mq300": {
+  "names": [
+   "Water Runs Dry"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq301": {
+  "names": [
+   "Balls to the Wall"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq303": {
+  "names": [
+   "Dazed and Confused"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq305": {
+  "names": [
+   "Shot by Both Sides"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq306": {
+  "names": [
+   "No Easy Way Out"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "sts_ep1_08_loot_pickup": {
+  "names": [
+   "Money For Nothing"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_08_steven_meeting_night_city": {
+  "names": [
+   "The Show Must Go On"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_12_pickup": {
+  "names": [
+   "Corpo of the Month"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "wst_ep1_04": {
+  "names": [
+   "Addicted To Chaos"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "wst_ep1_05": {
+  "names": [
+   "Go Your Own Way"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "wst_ep1_09": {
+  "names": [
+   "One Way or Another"
+  ],
+  "type": "ep1-side",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq001": {
+  "names": [
+   "I'll Fly Away"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq002": {
+  "names": [
+   "Gun Music"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "sq004"
+  ],
+  "otherGates": "Gun Music; unlocked by Riders on the Storm.",
+  "confidence": "medium"
+ },
+ "mq003": {
+  "names": [
+   "Space Oddity"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq005": {
+  "names": [
+   "Only Pain"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq006": {
+  "names": [
+   "Love Rollercoaster"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq007": {
+  "names": [
+   "Machine Gun"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq008": {
+  "names": [
+   "Stadium Love"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq009": {
+  "names": [
+   "NO_TITLE"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq010": {
+  "names": [
+   "Happy Together"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq011": {
+  "names": [
+   "Shoot To Thrill"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "sq_q001_wilson"
+  ],
+  "otherGates": "Shoot To Thrill; Wilson follow-up after The Gun.",
+  "confidence": "low"
+ },
+ "mq012": {
+  "names": [
+   "Burning Desire"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq013": {
+  "names": [
+   "A Day In The Life"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq014": {
+  "names": [
+   "Stairway To Heaven",
+   "Poem Of The Atoms",
+   "Meetings Along The Edge",
+   "Imagine"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q101"
+  ],
+  "otherGates": "Imagine -> Stairway to Heaven -> Poem of the Atoms -> Meetings Along the Edge.",
+  "confidence": "low"
+ },
+ "mq015": {
+  "names": [
+   "Spellbound"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq016": {
+  "names": [
+   "KOLD MIRAGE"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq017": {
+  "names": [
+   "Small Man, Big Mouth"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street Kid lifepath only.",
+  "confidence": "medium"
+ },
+ "mq018": {
+  "names": [
+   "Killing In The Name"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq019": {
+  "names": [
+   "Violence"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq021": {
+  "names": [
+   "Fortunate Son"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq022": {
+  "names": [
+   "Ezekiel Saw the Wheel"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq023": {
+  "names": [
+   "The Ballad of Buck Ravers"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq024": {
+  "names": [
+   "Full Disclosure"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq025": {
+  "names": [
+   "Beat on the Brat: Kabuki",
+   "Beat on the Brat: Arroyo",
+   "Beat on the Brat: The Glen",
+   "Beat on the Brat: Pacifica",
+   "Beat on the Brat: Rancho Coronado",
+   "Beat on the Brat"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Beat on the Brat (psycho brawls) plus district fights; Kabuki first.",
+  "confidence": "low"
+ },
+ "mq026": {
+  "names": [
+   "The Prophet's Song"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq027": {
+  "names": [
+   "Living on the Edge"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq028": {
+  "names": [
+   "Every Breath You Take"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq029": {
+  "names": [
+   "The Highwayman"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq030": {
+  "names": [
+   "Bullets"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq032": {
+  "names": [
+   "Sacrum Profanum"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq035": {
+  "names": [
+   "Send in the Clowns"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq036": {
+  "names": [
+   "Sweet Dreams"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq037": {
+  "names": [
+   "Coin Operated Boy",
+   "I Can See Clearly Now",
+   "Spray Paint"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq038": {
+  "names": [
+   "Big in Japan"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Big in Japan; trigger unverified.",
+  "confidence": "low"
+ },
+ "mq040": {
+  "names": [
+   "Raymond Chandler Evening"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq041": {
+  "names": [
+   "War Pigs"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Corpo lifepath only.",
+  "confidence": "medium"
+ },
+ "mq042": {
+  "names": [
+   "These Boots Are Made for Walkin'"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Nomad lifepath only.",
+  "confidence": "medium"
+ },
+ "mq043": {
+  "names": [
+   "Psycho Killer"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Psycho Killer; trigger unverified.",
+  "confidence": "low"
+ },
+ "mq044": {
+  "names": [
+   "Sex On Wheels"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq045": {
+  "names": [
+   "Paid in Full"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Paid in Full (Viktor debt); trigger unverified.",
+  "confidence": "low"
+ },
+ "mq046": {
+  "names": [
+   "Murk Man Returns Again Once More Forever"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq047": {
+  "names": [
+   "Dressed to Kill"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq048": {
+  "names": [
+   "Upgrade U"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq049": {
+  "names": [
+   "Over the Edge"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq050": {
+  "names": [
+   "I'm in Love with My Car"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq055": {
+  "names": [
+   "I Really Want to Stay at Your House"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [],
+  "otherGates": "Needs a completed romance (sq028/sq029/sq030 or Panam romance); I Really Want to Stay at Your House.",
+  "confidence": "low"
+ },
+ "mq056": {
+  "names": [
+   "The Distance"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq057": {
+  "names": [
+   "Motorbreath"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq058": {
+  "names": [
+   "Where Eagles Dare"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq059": {
+  "names": [
+   "Freedom"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mq060": {
+  "names": [
+   "Nitro (Youth Energy)"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mws_se5_07": {
+  "names": [
+   "Shape of a Pony"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "mws_wat_08_trauma_drama": {
+  "names": [
+   "Career Opportunities"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "ue_metro_start": {
+  "names": [
+   "Don't Sleep on the Subway"
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "sq_cyberpsychos_regina": {
+  "names": [
+   "Cyberpsychosis"
+  ],
+  "type": "side",
+  "act": "Act 2",
+  "prereqs": [],
+  "otherGates": "Cyberpsychosis (Regina); Regina contact required; Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "archer_bandit": {
+  "names": [
+   "Quartz \"Bandit\""
+  ],
+  "type": "minor",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Open-world minor content: appears after Heist/free roam via phone call or location; exact trigger not verified.",
+  "confidence": "low"
+ },
+ "combat_zone_reward": {
+  "names": [
+   "Hi Ho Silver Lining"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Hi Ho Silver Lining; reward for Combat Zone (Dogtown) activity; unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_01": {
+  "names": [
+   "Gig: Dogtown Saints"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_03": {
+  "names": [
+   "Gig: The Man Who Killed Jason Foreman"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_04": {
+  "names": [
+   "Gig: Prototype in the Scraper"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_06": {
+  "names": [
+   "Gig: Heaviest of Hearts"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_07": {
+  "names": [
+   "Gig: Roads to Redemption"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_08": {
+  "names": [
+   "Gig: Spy in the Jungle"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_10": {
+  "names": [
+   "Gig: Waiting for Dodger"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_12": {
+  "names": [
+   "Gig: Treating Symptoms"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "sts_ep1_13": {
+  "names": [
+   "Gig: Talent Academy"
+  ],
+  "type": "ep1-gig",
+  "act": "PL",
+  "prereqs": [
+   "q301"
+  ],
+  "otherGates": "Requires Phantom Liberty DLC. Dogtown gig; access once you can roam Dogtown (about Spider and the Fly / q301); Street Cred gate unverified.",
+  "confidence": "low"
+ },
+ "badlands_reward": {
+  "names": [
+   "Every Grain of Sand"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "sts_bls_ina_02",
+   "sts_bls_ina_03",
+   "sts_bls_ina_04",
+   "sts_bls_ina_05",
+   "sts_bls_ina_06",
+   "sts_bls_ina_07",
+   "sts_bls_ina_08",
+   "sts_bls_ina_09",
+   "sts_bls_ina_11"
+  ],
+  "otherGates": "District reward quest; unlocks when all listed district gigs are finished (assumed; not verified).",
+  "confidence": "low"
+ },
+ "sts_bls_ina_02": {
+  "names": [
+   "Gig: Big Pete's Got Big Problems"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Badlands gig givers (Inland Avenue), no fixer. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_bls_ina_03": {
+  "names": [
+   "Gig: Flying Drugs"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Badlands gig givers (Inland Avenue), no fixer. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_bls_ina_04": {
+  "names": [
+   "Gig: Radar Love"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Badlands gig givers (Inland Avenue), no fixer. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_bls_ina_05": {
+  "names": [
+   "Gig: Goodbye, Night City"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Badlands gig givers (Inland Avenue), no fixer. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_bls_ina_06": {
+  "names": [
+   "Gig: No Fixers"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Badlands gig givers (Inland Avenue), no fixer. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_bls_ina_07": {
+  "names": [
+   "Gig: Dancing on a Minefield"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Badlands gig givers (Inland Avenue), no fixer. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_bls_ina_08": {
+  "names": [
+   "Gig: Trevor's Last Ride"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Badlands gig givers (Inland Avenue), no fixer. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_bls_ina_09": {
+  "names": [
+   "Gig: MIA"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Badlands gig givers (Inland Avenue), no fixer. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_bls_ina_11": {
+  "names": [
+   "Gig: Sparring Partner"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Badlands gig givers (Inland Avenue), no fixer. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "city_center_reward": {
+  "names": [
+   "Gas Gas Gas"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "sts_cct_cpz_01",
+   "sts_cct_dtn_02",
+   "sts_cct_dtn_03",
+   "sts_cct_dtn_04",
+   "sts_cct_dtn_05"
+  ],
+  "otherGates": "District reward quest; unlocks when all listed district gigs are finished (assumed; not verified).",
+  "confidence": "low"
+ },
+ "sts_cct_cpz_01": {
+  "names": [
+   "Gig: Serial Suicide"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via City Center fixer (Corpo Plaza), fixer unverified. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_cct_dtn_02": {
+  "names": [
+   "Gig: An Inconvenient Killer"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via City Center fixer (Downtown), fixer unverified. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_cct_dtn_03": {
+  "names": [
+   "Gig: A Lack of Empathy"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via City Center fixer (Downtown), fixer unverified. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_cct_dtn_04": {
+  "names": [
+   "Gig: Guinea Pigs"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via City Center fixer (Downtown), fixer unverified. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_cct_dtn_05": {
+  "names": [
+   "Gig: The Frolics of Councilwoman Cole"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via City Center fixer (Downtown), fixer unverified. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_gle_01": {
+  "names": [
+   "Gig: Eye for an Eye"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/The Glen). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_gle_03": {
+  "names": [
+   "Gig: Psychofan"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/The Glen). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_gle_04": {
+  "names": [
+   "Gig: Fifth Column"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/The Glen). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_gle_05": {
+  "names": [
+   "Gig: Going Up or Down?"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/The Glen). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_gle_06": {
+  "names": [
+   "Gig: Life's Work"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/The Glen). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "heywood_reward": {
+  "names": [
+   "God Bless This Mess"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "sts_hey_gle_01",
+   "sts_hey_gle_03",
+   "sts_hey_gle_04",
+   "sts_hey_gle_05",
+   "sts_hey_gle_06",
+   "sts_hey_rey_01",
+   "sts_hey_rey_02",
+   "sts_hey_rey_06",
+   "sts_hey_rey_08",
+   "sts_hey_rey_09",
+   "sts_hey_spr_01",
+   "sts_hey_spr_03",
+   "sts_hey_spr_06"
+  ],
+  "otherGates": "District reward quest; unlocks when all listed district gigs are finished (assumed; not verified).",
+  "confidence": "low"
+ },
+ "sts_hey_rey_01": {
+  "names": [
+   "Gig: Bring Me the Head of Gustavo Orta"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/Vista del Rey). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_rey_02": {
+  "names": [
+   "Gig: Sr. Ladrillo's Private Collection"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/Vista del Rey). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_rey_06": {
+  "names": [
+   "Gig: Jeopardy"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/Vista del Rey). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_rey_08": {
+  "names": [
+   "Gig: Old Friends"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/Vista del Rey). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_rey_09": {
+  "names": [
+   "Gig: Getting Warmer..."
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/Vista del Rey). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_spr_01": {
+  "names": [
+   "Gig: On a Tight Leash"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/Wellsprings). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_spr_03": {
+  "names": [
+   "Gig: The Lord Giveth and Taketh Away"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/Wellsprings). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_hey_spr_06": {
+  "names": [
+   "Gig: Hot Merchandise"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Mr. Hands (Heywood/Wellsprings). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_pac_cvi_02": {
+  "names": [
+   "Gig: Two Wrongs Makes Us Right"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Pacifica fixer (Coastview), fixer unverified. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_pac_wwd_05": {
+  "names": [
+   "Gig: For My Son"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Pacifica fixer (West Wind Estates), fixer unverified. Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_arr_01": {
+  "names": [
+   "Gig: Serious Side Effects"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Arroyo). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_arr_03": {
+  "names": [
+   "Gig: Race to the Top"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Arroyo). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_arr_05": {
+  "names": [
+   "Gig: Breaking News"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Arroyo). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_arr_06": {
+  "names": [
+   "Gig: Nasty Hangover"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Arroyo). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_arr_10": {
+  "names": [
+   "Gig: Severance Package"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Arroyo). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_arr_11": {
+  "names": [
+   "Gig: Hacking the Hacker"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Arroyo). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_arr_12": {
+  "names": [
+   "Gig: Desperate Measures"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Arroyo). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_rcr_01": {
+  "names": [
+   "Gig: The Union Strikes Back"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Rancho Coronado). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_rcr_02": {
+  "names": [
+   "Gig: Cuckoo's Nest"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Rancho Coronado). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_rcr_03": {
+  "names": [
+   "Gig: Going-away Party"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Rancho Coronado). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_rcr_04": {
+  "names": [
+   "Gig: Error 404"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Rancho Coronado). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_std_rcr_05": {
+  "names": [
+   "Gig: Family Matters"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Muamar Reyes (Santo Domingo/Rancho Coronado). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "santo_domingo_reward": {
+  "names": [
+   "Ride Captain Ride"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "sts_std_arr_01",
+   "sts_std_arr_03",
+   "sts_std_arr_05",
+   "sts_std_arr_06",
+   "sts_std_arr_10",
+   "sts_std_arr_11",
+   "sts_std_arr_12",
+   "sts_std_rcr_01",
+   "sts_std_rcr_02",
+   "sts_std_rcr_03",
+   "sts_std_rcr_04",
+   "sts_std_rcr_05"
+  ],
+  "otherGates": "District reward quest; unlocks when all listed district gigs are finished (assumed; not verified).",
+  "confidence": "low"
+ },
+ "sts_wat_kab_01": {
+  "names": [
+   "Gig: Concrete Cage Trap"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_02": {
+  "names": [
+   "Gig: Hippocratic Oath"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_03": {
+  "names": [
+   "Gig: Backs Against the Wall"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_04": {
+  "names": [
+   "Gig: Fixer, Merc, Soldier, Spy"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_05": {
+  "names": [
+   "Gig: Last Login"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_06": {
+  "names": [
+   "Gig: Shark in the Water"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_07": {
+  "names": [
+   "Gig: Monster Hunt"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_08": {
+  "names": [
+   "Gig: Woman of La Mancha"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_101": {
+  "names": [
+   "Gig: Small Man, Big Evil"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_102": {
+  "names": [
+   "Gig: Welcome to America, Comrade"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_kab_107": {
+  "names": [
+   "Gig: Troublesome Neighbors"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Kabuki). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_lch_01": {
+  "names": [
+   "Gig: Catch a Tyger's Toe"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Little China). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_lch_03": {
+  "names": [
+   "Gig: Bloodsport"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Little China). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_lch_05": {
+  "names": [
+   "Gig: Playing for Keeps"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Little China). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_lch_06": {
+  "names": [
+   "Gig: The Heisenberg Principle"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Little China). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_nid_01": {
+  "names": [
+   "Gig: Occupational Hazard"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Northside). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_nid_02": {
+  "names": [
+   "Gig: Many Ways to Skin a Cat"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Northside). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_nid_03": {
+  "names": [
+   "Gig: Flight of the Cheetah"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Northside). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_nid_04": {
+  "names": [
+   "Gig: Dirty Biz"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Northside). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_nid_05": {
+  "names": [
+   "Gig: Rite of Passage"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Northside). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_nid_06": {
+  "names": [
+   "Gig: Lousy Kleppers"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Northside). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_nid_07": {
+  "names": [
+   "Gig: Scrolls before Swine"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Northside). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wat_nid_12": {
+  "names": [
+   "Gig: Freedom of the Press"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Regina Jones (Watson/Northside). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "watson_reward": {
+  "names": [
+   "Last Call"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "sts_wat_kab_01",
+   "sts_wat_kab_02",
+   "sts_wat_kab_03",
+   "sts_wat_kab_04",
+   "sts_wat_kab_05",
+   "sts_wat_kab_06",
+   "sts_wat_kab_07",
+   "sts_wat_kab_08",
+   "sts_wat_kab_101",
+   "sts_wat_kab_102",
+   "sts_wat_kab_107",
+   "sts_wat_lch_01",
+   "sts_wat_lch_03",
+   "sts_wat_lch_05",
+   "sts_wat_lch_06",
+   "sts_wat_nid_01",
+   "sts_wat_nid_02",
+   "sts_wat_nid_03",
+   "sts_wat_nid_04",
+   "sts_wat_nid_05",
+   "sts_wat_nid_06",
+   "sts_wat_nid_07",
+   "sts_wat_nid_12"
+  ],
+  "otherGates": "District reward quest; unlocks when all listed district gigs are finished (assumed; not verified).",
+  "confidence": "low"
+ },
+ "sts_wbr_hil_01": {
+  "names": [
+   "Gig: Until Death Do Us Part"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Wakako Okada (Westbrook/Charter Hill). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wbr_hil_06": {
+  "names": [
+   "Gig: Family Heirloom"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Wakako Okada (Westbrook/Charter Hill). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wbr_hil_07": {
+  "names": [
+   "Gig: Tyger and Vulture"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Wakako Okada (Westbrook/Charter Hill). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wbr_jpn_01": {
+  "names": [
+   "Gig: Olive Branch"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Wakako Okada (Westbrook/Japantown). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wbr_jpn_02": {
+  "names": [
+   "Gig: We Have Your Wife"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Wakako Okada (Westbrook/Japantown). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wbr_jpn_03": {
+  "names": [
+   "Gig: A Shrine Defiled"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Wakako Okada (Westbrook/Japantown). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wbr_jpn_05": {
+  "names": [
+   "Gig: Wakako's Favorite"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Wakako Okada (Westbrook/Japantown). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wbr_jpn_09": {
+  "names": [
+   "Gig: Hothead"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Wakako Okada (Westbrook/Japantown). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "sts_wbr_jpn_12": {
+  "names": [
+   "Gig: Greed Never Pays"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "q005"
+  ],
+  "otherGates": "Street-story gig via Wakako Okada (Westbrook/Japantown). Fixer must be unlocked/called; Street Cred threshold per fixer/gig (not verified); gigs removed after Nocturne PONR.",
+  "confidence": "medium"
+ },
+ "westbrook_reward": {
+  "names": [
+   "Professional Widow"
+  ],
+  "type": "gig",
+  "act": "Act 2",
+  "prereqs": [
+   "sts_wbr_hil_01",
+   "sts_wbr_hil_06",
+   "sts_wbr_hil_07",
+   "sts_wbr_jpn_01",
+   "sts_wbr_jpn_02",
+   "sts_wbr_jpn_03",
+   "sts_wbr_jpn_05",
+   "sts_wbr_jpn_09",
+   "sts_wbr_jpn_12"
+  ],
+  "otherGates": "District reward quest; unlocks when all listed district gigs are finished (assumed; not verified).",
+  "confidence": "low"
+ },
+ "_mainOrder": [
+  "q000",
+  "q001",
+  "q003",
+  "q004",
+  "q005",
+  "q101",
+  "q105",
+  "q110",
+  "q108",
+  "q103",
+  "q104",
+  "q112",
+  "02_sickness",
+  "q113",
+  "q114",
+  "q115",
+  "q116",
+  "q201",
+  "q202",
+  "q203",
+  "q204"
+ ],
+ "_plOrder": [
+  "q300",
+  "q301",
+  "q302",
+  "q303",
+  "q304",
+  "q305",
+  "q306",
+  "q307"
+ ]
+}

@@ -1,0 +1,628 @@
+[
+ {
+  "name": "Kongou",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Constitutional Arms",
+  "baseWeapon": "Liberty",
+  "effect": "Bullets can ricochet even without ricochet cyberware; trades a smaller magazine for lower recoil and faster fire.",
+  "stats": "semi-auto - small magazine - ricochet - +10% crit chance",
+  "howToGet": "Take it from the nightstand in Yorinobu's penthouse during The Heist.",
+  "location": "Arasaka Tower penthouse, City Center",
+  "requires": [
+   {
+    "id": "q005_heist",
+    "name": "The Heist",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During The Heist (Prologue)",
+  "phase": "Prologue",
+  "missable": true,
+  "missableNote": "Only available inside the penthouse during the heist; leave without it and it is gone.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Bank shots off walls to hit enemies behind cover.",
+  "build": "Reflexes or Cool (Handguns perks); ricochet synergy.",
+  "sources": [
+   "https://cyberpunk2077.wiki.fextralife.com/Kongou",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Chaos",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Tech",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "JKE-X2 Kenshin",
+  "effect": "Each reload re-rolls crit chance, damage type and status effect, so every magazine plays differently.",
+  "stats": "charge-shot tech pistol - +150% headshot mult - +50% armor pen - random damage type per reload",
+  "howToGet": "Loot it from Royce after he is killed during The Pickup deal.",
+  "location": "Totentanz (Maelstrom), Watson",
+  "requires": [
+   {
+    "id": "q003_maelstrom",
+    "name": "The Pickup",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During The Pickup (Prologue)",
+  "phase": "Prologue",
+  "missable": true,
+  "missableNote": "Depends on the outcome of the deal with Royce.",
+  "choiceDependent": "Royce must die and drop it",
+  "dlc": "Base",
+  "playstyle": "Gamble pistol; adapt to each reload roll.",
+  "build": "Reflexes (Handguns) or Technical Ability (tech weapons); Cool for crits.",
+  "sources": [
+   "https://www.thegamer.com/cyberpunk-2077-unique-pistols-handguns-ranked/",
+   "https://cyberpunk2077.wiki.fextralife.com/Chaos"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Plan B",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Constitutional Arms",
+  "baseWeapon": "Liberty",
+  "effect": "Higher bleed chance on hits, but each shot costs eddies.",
+  "stats": "semi-auto - +200% headshot mult - +12% bleed chance - shots cost money",
+  "howToGet": "Loot it from Dex's body in the scrapyard when V wakes up after the heist.",
+  "location": "Scrapyard north of Watson",
+  "requires": [
+   {
+    "id": "q101_resurrection",
+    "name": "Playing for Time",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Playing for Time (start of Act 2)",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Bleed pistol; keep eddies stocked.",
+  "build": "Cool or Reflexes with bleed perks.",
+  "sources": [
+   "https://www.thegamer.com/cyberpunk-2077-unique-pistols-handguns-ranked/",
+   "https://cyberpunk2077.wiki.fextralife.com/Plan+B"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Apparition",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Tech",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "JKE-X2 Kenshin",
+  "effect": "While Health is critically low, fire rate, reload speed and damage rise, and charged shots do double damage.",
+  "stats": "charge-shot tech pistol - +150% headshot mult - +50% armor pen - 0.75s charge",
+  "howToGet": "Loot Frank's body at the end of War Pigs. Corpo lifepath only (non-Corpo can buy it in Dogtown, which needs Phantom Liberty).",
+  "location": "Corpo-lifepath mission, Night City",
+  "requires": [
+   {
+    "id": "mq041_corpo",
+    "name": "War Pigs",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During War Pigs (Corpo lifepath only)",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Corpo lifepath only in base game.",
+  "choiceDependent": "Lifepath: Corpo",
+  "dlc": "Base",
+  "playstyle": "Low-health glass-cannon charge pistol.",
+  "build": "Reflexes or Technical Ability; low-health survival perks.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://cyberpunk2077.wiki.fextralife.com/Apparition"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Skippy",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Smart",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "HJKE-11 Yukimura",
+  "effect": "Talking AI pistol you can set to lethal or non-lethal; scales to your level.",
+  "stats": "smart pistol - talks - +85% headshot mult - 1.2s lock-on - needs Smart Link",
+  "howToGet": "Pick it up from the marker near College St. at the start of Machine Gun and pick its personality.",
+  "location": "Vista Del Rey, Heywood",
+  "requires": [
+   {
+    "id": "mq007_smartgun",
+    "name": "Machine Gun",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Machine Gun",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Flexible smart pistol with lethal/non-lethal modes.",
+  "build": "Reflexes/Cool; Smart Link cyberware.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://www.thegamer.com/cyberpunk-2077-unique-pistols-handguns-ranked/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Dying Night",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Militech",
+  "baseWeapon": "m-10AF Lexington",
+  "effect": "Damage rises while moving and rapid hits guarantee Shock.",
+  "stats": "semi-auto - fast fire - +125% headshot mult - +25% armor pen",
+  "howToGet": "Buy it from Wilson during The Gun.",
+  "location": "Watson (Wilson)",
+  "requires": [
+   {
+    "id": "sq_q001_wilson",
+    "name": "The Gun",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During The Gun",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Run-and-gun pistol.",
+  "build": "Reflexes (Handguns) with mobility perks.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://cyberpunk2077.wiki.fextralife.com/Dying+Night"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Lexington x-MOD2",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Militech",
+  "baseWeapon": "m-10AF Lexington",
+  "effect": "Much higher headshot damage multiplier plus extra mod slots.",
+  "stats": "semi-auto - +175% headshot mult - 2 mod slots",
+  "howToGet": "Win Wilson's shooting contest in Shoot To Thrill (added in 2.0).",
+  "location": "Watson (Wilson's range)",
+  "requires": [
+   {
+    "id": "mq011_wilson",
+    "name": "Shoot To Thrill",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Shoot To Thrill",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Precision headshot pistol.",
+  "build": "Cool or Reflexes headshot perks.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://www.thegamer.com/cyberpunk-2077-unique-pistols-handguns-ranked/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Death and Taxes",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Nue",
+  "effect": "More damage per hit but each powerful hit costs a little Health; shots Poison at low Health.",
+  "stats": "semi-auto - +125% headshot mult - health cost per hit",
+  "howToGet": "Take it from Maiko Maeda's desk in Clouds during Ex-Factor (or Judy's apartment later).",
+  "location": "Clouds, Westbrook",
+  "requires": [
+   {
+    "id": "sq026_02_maiko",
+    "name": "Ex-Factor",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Ex-Factor",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "High-risk high-damage pistol.",
+  "build": "Body (health/regen) with Cool crit perks.",
+  "sources": [
+   "https://www.thegamer.com/cyberpunk-2077-unique-pistols-handguns-ranked/",
+   "https://cyberpunk2077.wiki.fextralife.com/Death+and+Taxes"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "La Chingona Dorada",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Thermal",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "Nue",
+  "effect": "Headshots boost crit damage and burn chance; next equip adds ammo per headshot.",
+  "stats": "semi-auto - +100% headshot mult - +25% armor pen - extra mod slot",
+  "howToGet": "Take it from the offerings at El Coyote Cojo during Heroes (may need a day's wait).",
+  "location": "El Coyote Cojo, Heywood",
+  "requires": [
+   {
+    "id": "sq018_jackie",
+    "name": "Heroes",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Heroes",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Needs Jackie's body sent home to his family.",
+  "choiceDependent": "Jackie's body handling",
+  "dlc": "Base",
+  "playstyle": "Headshot-streak pistol.",
+  "build": "Cool/Reflexes headshot perks.",
+  "sources": [
+   "https://www.thegamer.com/cyberpunk-2077-unique-pistols-handguns-ranked/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Lizzie",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Tech",
+  "damageType": "Physical",
+  "manufacturer": "Tsunami",
+  "baseWeapon": "Omaha",
+  "effect": "Fires an extra round per shot, more when fully charged.",
+  "stats": "charge tech pistol - burst when charged - +150% headshot mult - +50% armor pen",
+  "howToGet": "Found on the table in the basement of Lizzie's Bar after The Space in Between.",
+  "location": "Lizzie's Bar, Kabuki",
+  "requires": [
+   {
+    "id": "q105_02_jigjig",
+    "name": "The Space in Between",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After The Space in Between",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Charged burst shots.",
+  "build": "Technical Ability tech weapon perks.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://cyberpunk2077.wiki.fextralife.com/Lizzie"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Malorian Arms 3516",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Malorian Arms",
+  "baseWeapon": "(unique)",
+  "effect": "Johnny's pistol: huge close-range melee boost and elite damage bonus with four mod slots.",
+  "stats": "semi-auto - high damage - 4 mod slots",
+  "howToGet": "Given by Grayson during Chippin' In.",
+  "location": "Watson, Afterlife",
+  "requires": [
+   {
+    "id": "sq031_rogue",
+    "name": "Chippin' In",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Chippin' In",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Hard-hitting pistol with melee finisher.",
+  "build": "Cool/Reflexes.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://www.thegamer.com/cyberpunk-2077-unique-pistols-handguns-ranked/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Pride",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Constitutional Arms",
+  "baseWeapon": "Liberty",
+  "effect": "After neutralizing with a power assault, ammo isn't consumed briefly and first shot crits.",
+  "stats": "semi-auto - +150% headshot mult",
+  "howToGet": "Found near Adam Smasher's kill area during Knockin' on Heaven's Door.",
+  "location": "Rogue's Flight, Night City",
+  "requires": [
+   {
+    "id": "q115_rogues_last_flight",
+    "name": "Knockin' on Heaven's Door",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Knockin' on Heaven's Door",
+  "phase": "Act 3",
+  "missable": true,
+  "missableNote": "Only during the mission.",
+  "choiceDependent": "Rogue path",
+  "dlc": "Base",
+  "playstyle": "Crit-chaining pistol.",
+  "build": "Cool.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://cyberpunk2077.wiki.fextralife.com/Pride"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Seraph",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Power",
+  "damageType": "Thermal",
+  "manufacturer": "Constitutional Arms",
+  "baseWeapon": "Liberty",
+  "effect": "Each hit raises burn chance; burning targets take extra explosive damage.",
+  "stats": "semi-auto - +150% headshot mult - burn",
+  "howToGet": "Reward for completing all Heywood Padre gigs via God Bless This Mess.",
+  "location": "Heywood",
+  "requires": [
+   {
+    "id": "heywood_reward",
+    "name": "God Bless This Mess",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After God Bless This Mess",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Burn-focused pistol.",
+  "build": "Reflexes with thermal perks.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://cyberpunk2077.wiki.fextralife.com/Seraph"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Genjiroh",
+  "category": "Handgun",
+  "type": "Pistol",
+  "tech": "Smart",
+  "damageType": "Electrical",
+  "manufacturer": "Arasaka",
+  "baseWeapon": "HJKE-11 Yukimura",
+  "effect": "Fires four rounds per burst and locks onto up to four targets.",
+  "stats": "smart burst - 4 rounds - shock chance - needs Smart Link",
+  "howToGet": "Locked room on floor 21 near Redwood Market during Play It Safe (Technical Ability 11 or keypad code).",
+  "location": "Japantown, Westbrook",
+  "requires": [
+   {
+    "id": "q112_03_dashi_parade",
+    "name": "Play It Safe",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Play It Safe",
+  "phase": "Act 3",
+  "missable": true,
+  "missableNote": "Only during the mission.",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Multi-target smart pistol.",
+  "build": "Reflexes/Technical Ability.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty",
+   "https://cyberpunk2077.wiki.fextralife.com/Genjiroh"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Amnesty",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Malorian Arms",
+  "baseWeapon": "Overture",
+  "effect": "Faster fire rate, less spread and recoil, improved handling at cost of reload speed.",
+  "stats": "revolver - improved handling",
+  "howToGet": "Win Cassidy's bottle-shooting challenge during We Gotta Live Together.",
+  "location": "Badlands",
+  "requires": [
+   {
+    "id": "q114_01_nomad_initiation",
+    "name": "We Gotta Live Together",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During We Gotta Live Together",
+  "phase": "Act 3",
+  "missable": true,
+  "missableNote": "Does not carry over after the credits.",
+  "choiceDependent": "Panam/Nomad route",
+  "dlc": "Base",
+  "playstyle": "Fast-firing revolver.",
+  "build": "Reflexes (Handguns).",
+  "sources": [
+   "https://www.thegamer.com/cyberpunk-2077-unique-revolvers/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Archangel",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Power",
+  "damageType": "Electrical",
+  "manufacturer": "Malorian Arms",
+  "baseWeapon": "Overture",
+  "effect": "Electrical damage with a chance to stun and reduced recoil.",
+  "stats": "revolver - shock chance",
+  "howToGet": "Given by Kerry after A Like Supreme.",
+  "location": "Watson",
+  "requires": [
+   {
+    "id": "sq011_concert",
+    "name": "A Like Supreme",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After A Like Supreme",
+  "phase": "Act 3",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Stun revolver.",
+  "build": "Reflexes.",
+  "sources": [
+   "https://www.thegamer.com/cyberpunk-2077-unique-revolvers/",
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Crash",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Malorian Arms",
+  "baseWeapon": "Overture",
+  "effect": "Charging enables full-auto fire.",
+  "stats": "revolver - charge full-auto",
+  "howToGet": "Given by River at the end of Following the River.",
+  "location": "Santo Domingo",
+  "requires": [
+   {
+    "id": "sq029_sobchak_romance",
+    "name": "Following the River",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "After Following the River",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Spray revolver.",
+  "build": "Reflexes.",
+  "sources": [
+   "https://www.rpgsite.net/feature/10582-cyberpunk-2077-iconic-weapons-all-unique-iconic-weapon-locations-in-version-21-phantom-liberty"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Doom Doom",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Power",
+  "damageType": "Physical",
+  "manufacturer": "Darra Polytechnic",
+  "baseWeapon": "DR5 Nova",
+  "effect": "Fires multiple rounds per shot with extra damage and dismemberment at cost of recoil and spread.",
+  "stats": "revolver - 3-4 rounds per shot (sources disagree)",
+  "howToGet": "Loot Dum Dum during Second Conflict; he must survive The Pickup.",
+  "location": "Totentanz, Watson",
+  "requires": [
+   {
+    "id": "sq011_johnny",
+    "name": "Second Conflict",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "During Second Conflict",
+  "phase": "Act 2",
+  "missable": true,
+  "missableNote": "Dum Dum must survive The Pickup.",
+  "choiceDependent": "The Pickup: spare Dum Dum",
+  "dlc": "Base",
+  "playstyle": "Close-range dismember revolver.",
+  "build": "Reflexes/Body.",
+  "sources": [
+   "https://www.thegamer.com/cyberpunk-2077-unique-revolvers/",
+   "https://cyberpunk2077.wiki.fextralife.com/Doom+Doom"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "name": "Comrade's Hammer",
+  "category": "Handgun",
+  "type": "Revolver",
+  "tech": "Tech",
+  "damageType": "Thermal",
+  "manufacturer": "Rostovic",
+  "baseWeapon": "RT-46 Burya",
+  "effect": "Single explosive round with big damage and burn; quick melee reloads it.",
+  "stats": "single shot - explosive - slow reload",
+  "howToGet": "Loot the crafting spec from the Suspected Organized Crime Activity leader in Arroyo, then craft.",
+  "location": "Arroyo, Santo Domingo",
+  "requires": [
+   {
+    "id": "q101_resurrection",
+    "name": "Playing for Time",
+    "state": "done"
+   }
+  ],
+  "unlockSummary": "Craft after finding spec (Act 2 open world)",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": null,
+  "dlc": "Base",
+  "playstyle": "Burst explosive.",
+  "build": "Technical Ability.",
+  "sources": [
+   "https://www.thegamer.com/cyberpunk-2077-unique-revolvers/",
+   "https://cyberpunk2077.wiki.fextralife.com/Comrade's+Hammer"
+  ],
+  "confidence": "medium"
+ }
+]

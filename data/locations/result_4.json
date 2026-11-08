@@ -1,0 +1,598 @@
+[
+ {
+  "name": "NDI Osprey",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Birds with Broken Wings",
+  "oneAndDone": true,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Longshore Stacks (unconfirmed)",
+  "spot": "Weapon case in the armory of Alena Xenakis' safehouse. If missed, go back later through the safehouse's back entrance (a camera scans V and opens the door).",
+  "nearestFastTravel": "Unknown (vendor copy: EBM Petrochem Stadium)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Nokota_Osprey",
+   "https://cyberpunk.fandom.com/wiki/Birds_with_Broken_Wings"
+  ],
+  "confidence": "low",
+  "notes": "Wiki confirms armory weapon case and back entrance. Safehouse subdistrict and nearest fast travel not confirmed. Vendor: Herold Lowe at the stadium. Spot is fixed so oneAndDone true; first visit comes during the job."
+ },
+ {
+  "name": "Wild Dog",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Firestarter",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "EBM Petrochem Stadium",
+  "spot": "Looted from Kurt Hansen in the stadium market area (boss fight at the market entrance).",
+  "nearestFastTravel": "EBM Petrochem Stadium",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Dog Eat Dog",
+    "startsAt": "Songbird, after the Phantom Liberty prologue (opens Dogtown)"
+   },
+   {
+    "job": "Main Job: Hole in the Sky",
+    "startsAt": "continues from Dog Eat Dog"
+   },
+   {
+    "job": "Main Job: Spider and the Fly",
+    "startsAt": "continues from Hole in the Sky"
+   },
+   {
+    "job": "Main Job: Birds with Broken Wings",
+    "startsAt": "Solomon Reed's line (The Moth, Longshore Stacks)"
+   },
+   {
+    "job": "Main Job: I've Seen That Face Before",
+    "startsAt": "Solomon Reed, Golden Pacific"
+   },
+   {
+    "job": "Main Job: Firestarter",
+    "startsAt": "Solomon Reed; fight at the EBM Petrochem Stadium market"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Wild_Dog",
+   "https://cyberpunk.fandom.com/wiki/Firestarter",
+   "https://cyberpunk.fandom.com/wiki/Kurt_Hansen"
+  ],
+  "confidence": "medium",
+  "notes": "Hansen only fights if you betray Songbird (Reed route). If you betray Reed, Alena kills him. Wiki weapon page gives no condition. Also sold by Herold Lowe at the stadium."
+ },
+ {
+  "name": "Bald Eagle",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Firestarter",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "EBM Petrochem Stadium",
+  "spot": "Looted from Kurt Hansen in the stadium market area.",
+  "nearestFastTravel": "EBM Petrochem Stadium",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Dog Eat Dog",
+    "startsAt": "Songbird, after the Phantom Liberty prologue (opens Dogtown)"
+   },
+   {
+    "job": "Main Job: Hole in the Sky",
+    "startsAt": "continues from Dog Eat Dog"
+   },
+   {
+    "job": "Main Job: Spider and the Fly",
+    "startsAt": "continues from Hole in the Sky"
+   },
+   {
+    "job": "Main Job: Birds with Broken Wings",
+    "startsAt": "Solomon Reed's line (The Moth, Longshore Stacks)"
+   },
+   {
+    "job": "Main Job: I've Seen That Face Before",
+    "startsAt": "Solomon Reed, Golden Pacific"
+   },
+   {
+    "job": "Main Job: Firestarter",
+    "startsAt": "Solomon Reed; fight at the EBM Petrochem Stadium market"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Bald_Eagle",
+   "https://cyberpunk.fandom.com/wiki/Firestarter"
+  ],
+  "confidence": "medium",
+  "notes": "Same drop as Wild Dog. Reed route (betray Songbird). Vendor fallback: Herold Lowe."
+ },
+ {
+  "name": "Fang",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Firestarter",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "EBM Petrochem Stadium",
+  "spot": "Looted from Kurt Hansen in the stadium market area.",
+  "nearestFastTravel": "EBM Petrochem Stadium",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Dog Eat Dog",
+    "startsAt": "Songbird, after the Phantom Liberty prologue (opens Dogtown)"
+   },
+   {
+    "job": "Main Job: Hole in the Sky",
+    "startsAt": "continues from Dog Eat Dog"
+   },
+   {
+    "job": "Main Job: Spider and the Fly",
+    "startsAt": "continues from Hole in the Sky"
+   },
+   {
+    "job": "Main Job: Birds with Broken Wings",
+    "startsAt": "Solomon Reed's line (The Moth, Longshore Stacks)"
+   },
+   {
+    "job": "Main Job: I've Seen That Face Before",
+    "startsAt": "Solomon Reed, Golden Pacific"
+   },
+   {
+    "job": "Main Job: Firestarter",
+    "startsAt": "Solomon Reed; fight at the EBM Petrochem Stadium market"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Fang",
+   "https://cyberpunk.fandom.com/wiki/Firestarter"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki: only if you sided with Reed (betray Songbird). One guide says Songbird; trust wiki."
+ },
+ {
+  "name": "Murphy's Law",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Firestarter",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "EBM Petrochem Stadium",
+  "spot": "Looted from Albert Murphy as he arrives in the stadium market area (can also be sneaked past).",
+  "nearestFastTravel": "EBM Petrochem Stadium",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Dog Eat Dog",
+    "startsAt": "Songbird, after the Phantom Liberty prologue (opens Dogtown)"
+   },
+   {
+    "job": "Main Job: Hole in the Sky",
+    "startsAt": "continues from Dog Eat Dog"
+   },
+   {
+    "job": "Main Job: Spider and the Fly",
+    "startsAt": "continues from Hole in the Sky"
+   },
+   {
+    "job": "Main Job: Birds with Broken Wings",
+    "startsAt": "Solomon Reed's line (The Moth, Longshore Stacks)"
+   },
+   {
+    "job": "Main Job: I've Seen That Face Before",
+    "startsAt": "Solomon Reed, Golden Pacific"
+   },
+   {
+    "job": "Main Job: Firestarter",
+    "startsAt": "Solomon Reed; fight at the EBM Petrochem Stadium market"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Murphy%27s_Law",
+   "https://cyberpunk.fandom.com/wiki/Firestarter"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki: requires siding with Songbird. Vendor fallback has the same condition."
+ },
+ {
+  "name": "Pariah",
+  "actionType": "Main Job",
+  "jobName": "Main Job: The Killing Moon",
+  "oneAndDone": false,
+  "district": "Badlands",
+  "subdistrict": "Morro Rock",
+  "spot": "NCX Spaceport launch pad, Morro Rock: dropped by Solomon Reed when you kill him while Songbird goes to the shuttle.",
+  "nearestFastTravel": "",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Dog Eat Dog",
+    "startsAt": "Songbird, after the Phantom Liberty prologue (opens Dogtown)"
+   },
+   {
+    "job": "Main Job: Hole in the Sky",
+    "startsAt": "continues from Dog Eat Dog"
+   },
+   {
+    "job": "Main Job: Spider and the Fly",
+    "startsAt": "continues from Hole in the Sky"
+   },
+   {
+    "job": "Main Job: Birds with Broken Wings",
+    "startsAt": "Solomon Reed's line (The Moth, Longshore Stacks)"
+   },
+   {
+    "job": "Main Job: I've Seen That Face Before",
+    "startsAt": "Solomon Reed, Golden Pacific"
+   },
+   {
+    "job": "Main Job: Firestarter",
+    "startsAt": "Solomon Reed; side with Songbird"
+   },
+   {
+    "job": "Main Job: The Killing Moon",
+    "startsAt": "Songbird path, after Firestarter; set at the NCX spaceport in Night City"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Pariah",
+   "https://cyberpunk.fandom.com/wiki/The_Killing_Moon"
+  ],
+  "confidence": "medium",
+  "notes": "Not a Dogtown weapon: The Killing Moon ends at the NCX Spaceport in Morro Rock (Badlands). Requires killing Reed (Songbird path). District corrected 2026-11-08."
+ },
+ {
+  "name": "Cheetah",
+  "actionType": "Side Job",
+  "jobName": "Side Job: No Easy Way Out",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Montezuma's Throne area (unconfirmed)",
+  "spot": "Dropped by Angelica 'Angie' Whelan when V fights her and two Animals near the boxing ring by Montezuma's Throne.",
+  "nearestFastTravel": "Unknown",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: No Easy Way Out",
+    "startsAt": "Coach Fred, Montezuma's Throne (Dogtown)"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cheetah",
+   "https://cyberpunk.fandom.com/wiki/No_Easy_Way_Out"
+  ],
+  "confidence": "low",
+  "notes": "Drop depends on choices (quest page marks it dependent); the fight with Angie happens only if you refuse to cooperate."
+ },
+ {
+  "name": "Volkodav",
+  "actionType": "Gig",
+  "jobName": "Gig: Waiting for Dodger",
+  "oneAndDone": true,
+  "district": "Pacifica",
+  "subdistrict": "Coastview",
+  "spot": "Inside the Pacifica NCPD Precinct that Dodger's Barghest use as a base (one guide says basement).",
+  "nearestFastTravel": "Unknown (Coastview, near Dogtown gate)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Volkodav",
+   "https://cyberpunk.fandom.com/wiki/Gig:_Waiting_for_Dodger"
+  ],
+  "confidence": "medium",
+  "notes": "This gig is in Coastview, outside the Dogtown walls. Fallback: Herold Lowe at the stadium."
+ },
+ {
+  "name": "Rosco",
+  "actionType": "Gig",
+  "jobName": "Gig: Waiting for Dodger",
+  "oneAndDone": true,
+  "district": "Pacifica",
+  "subdistrict": "Coastview",
+  "spot": "Dropped by Carl 'Dodger' Robinson, the gig's boss, in the Pacifica NCPD Precinct.",
+  "nearestFastTravel": "Unknown (Coastview)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Rosco",
+   "https://cyberpunk.fandom.com/wiki/Gig:_Waiting_for_Dodger"
+  ],
+  "confidence": "medium",
+  "notes": "Gig comes from Mr. Hands (tier 2). Missable boss drop."
+ },
+ {
+  "name": "Ambition",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Go Your Own Way",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Longshore Stacks",
+  "spot": "Hasan Demir hands it to V at the shop he sets up in Longshore Stacks.",
+  "nearestFastTravel": "Unknown",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Gig: Prototype in the Scraper",
+    "startsAt": "Mr. Hands; the Scraper, Longshore Stacks (spare Hasan)"
+   },
+   {
+    "job": "Side Job: Go Your Own Way",
+    "startsAt": "Hasan Demir contacts V a few days later"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Ambition",
+   "https://cyberpunk.fandom.com/wiki/Go_Your_Own_Way"
+  ],
+  "confidence": "medium",
+  "notes": "Needs you to let Hasan go in the gig. Wiki says only twenty were made."
+ },
+ {
+  "name": "Ogou",
+  "actionType": "Gig",
+  "jobName": "Gig: Treating Symptoms",
+  "oneAndDone": true,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Luxor Heights",
+  "spot": "Elite Robot R. Mk. 2 in the server room at Luxor High Wellness Spa.",
+  "nearestFastTravel": "Unknown",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Ogou",
+   "https://cyberpunk.fandom.com/wiki/Gig:_Treating_Symptoms"
+  ],
+  "confidence": "medium",
+  "notes": "Gig from Mr. Hands; target Milko Alexis. Subdistrict inferred from the spa location."
+ },
+ {
+  "name": "Riskit",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Shot by Both Sides",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Kress Street",
+  "spot": "Bree Whitney drops it if neutralized; if she lives it is left on a nearby table in the lab (Cynosure Site D).",
+  "nearestFastTravel": "Unknown",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Shot by Both Sides",
+    "startsAt": "Mr. Hands; Bree Whitney's apartment, then Cynosure Site D"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Riskit",
+   "https://cyberpunk.fandom.com/wiki/Shot_by_Both_Sides"
+  ],
+  "confidence": "medium",
+  "notes": "Either choice yields it. Subdistrict corrected 2026-11-08: the Site D lab (Bree's hideout) is in Dogtown, about 80 m from the Kress Street fast travel point, not Wellsprings (Heywood)."
+ },
+ {
+  "name": "Ol' Reliable",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Shot by Both Sides",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Kress Street",
+  "spot": "Dropped by Militech agent Dante Caruso in the Cynosure Site D lab if he is killed.",
+  "nearestFastTravel": "Unknown",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Shot by Both Sides",
+    "startsAt": "Mr. Hands; Bree Whitney's apartment, then Cynosure Site D"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Ol%27_Reliable",
+   "https://cyberpunk.fandom.com/wiki/Shot_by_Both_Sides"
+  ],
+  "confidence": "medium",
+  "notes": "Only if Dante dies, so it depends on siding with Bree. Subdistrict corrected 2026-11-08: the Site D lab (Bree's hideout) is in Dogtown, about 80 m from the Kress Street fast travel point, not Wellsprings (Heywood)."
+ },
+ {
+  "name": "Mancinella",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Run This Town",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Heavy Hearts",
+  "spot": "Mr. Hands gives you the replica in his suite at Heavy Hearts.",
+  "nearestFastTravel": "Unknown",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Firestarter",
+    "startsAt": "Solomon Reed (see Firestarter)"
+   },
+   {
+    "job": "Side Job: Run This Town",
+    "startsAt": "Mr. Hands calls after Firestarter; meet in his suite at Heavy Hearts"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Mancinella",
+   "https://cyberpunk.fandom.com/wiki/Run_This_Town"
+  ],
+  "confidence": "medium",
+  "notes": "Starting other Dogtown gigs first gets them locked until you do this."
+ },
+ {
+  "name": "Sparky",
+  "actionType": "Increased Criminal Activity",
+  "jobName": "Increased Criminal Activity: Scavengers",
+  "oneAndDone": true,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Terra Cognita",
+  "spot": "Gated cache at the ESC Explorer (shuttle model); key from the Arasaka drone. Go up to the upper level.",
+  "nearestFastTravel": "Terra Cognita",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Sparky",
+   "https://cyberpunk.fandom.com/wiki/Increased_Criminal_Activity:_SCAVENGERS"
+  ],
+  "confidence": "high",
+  "notes": "Missable. Rpgsite and wiki agree. Fast travel inferred from guides."
+ },
+ {
+  "name": "Agaou",
+  "actionType": "Increased Criminal Activity",
+  "jobName": "Increased Criminal Activity: Voodoo Boys",
+  "oneAndDone": true,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Luxor Heights",
+  "spot": "South side of Luxor High Wellness Spa; Ayo Zarin drops it.",
+  "nearestFastTravel": "Unknown (Luxor Heights area)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Agaou",
+   "https://cyberpunk.fandom.com/wiki/Increased_Criminal_Activity:_Voodoo_Boys"
+  ],
+  "confidence": "medium",
+  "notes": "Missable. Fast travel unconfirmed."
+ },
+ {
+  "name": "Raiju",
+  "actionType": "Increased Criminal Activity",
+  "jobName": "Increased Criminal Activity: Barghest",
+  "oneAndDone": true,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Kress Street",
+  "spot": "Smuggling tunnel toward West Wind Estate west of Kress Street; neutralize Ross Ulmer, then loot the cache.",
+  "nearestFastTravel": "Kress Street",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Raiju",
+   "https://cyberpunk.fandom.com/wiki/Increased_Criminal_Activity:_BARGHEST"
+  ],
+  "confidence": "medium",
+  "notes": "Missable. Wiki places it at the Dogtown Tunnel to West Wind Estate, guides at Kress Street; Ulmer's key opens the cache."
+ },
+ {
+  "name": "Taigan",
+  "actionType": "Airdrop",
+  "jobName": "Airdrop: Montezuma's Throne",
+  "oneAndDone": true,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Montezuma's Throne",
+  "spot": "Airdrop crate on the northernmost tower of Montezuma's Throne.",
+  "nearestFastTravel": "Unknown",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Taigan",
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops"
+  ],
+  "confidence": "low",
+  "notes": "Guides call Taigan a random airdrop reward, and it is vendor-sold since 2.1. A fixed tower spot is not confirmed for Taigan specifically."
+ },
+ {
+  "name": "Pizdets",
+  "actionType": "Gig",
+  "jobName": "Gig: Spy in the Jungle",
+  "oneAndDone": true,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Terra Cognita",
+  "spot": "Boris Ribakov's body inside Organitopia, an old natural history museum.",
+  "nearestFastTravel": "Terra Cognita",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Pizdets",
+   "https://cyberpunk.fandom.com/wiki/Gig:_Spy_in_the_Jungle"
+  ],
+  "confidence": "high",
+  "notes": "Mr. Hands gig, tier 3; briefing at the Paradise Hotel, Longshore Stacks."
+ },
+ {
+  "name": "Dezerter",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Addicted to Chaos",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Terra Cognita",
+  "spot": "Cache in Leon Rinder's garage; door code texted after sparing him.",
+  "nearestFastTravel": "Terra Cognita (unconfirmed)",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Gig: The Man Who Killed Jason Foreman",
+    "startsAt": "Dogtown gig; spare Leon Rinder"
+   },
+   {
+    "job": "Side Job: Addicted to Chaos",
+    "startsAt": "Leon Rinder texts garage location and door code"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Dezerter",
+   "https://cyberpunk.fandom.com/wiki/Addicted_To_Chaos"
+  ],
+  "confidence": "medium",
+  "notes": "Garage location per wiki: Terra Cognita. Door is unpowered until the gig is started."
+ },
+ {
+  "name": "Baby Boomer",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Dazed and Confused",
+  "oneAndDone": false,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "Longshore Stacks",
+  "spot": "Left by Lina on the counter after the braindance, at the Brainporium (Eden Plaza).",
+  "nearestFastTravel": "Unknown",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Dazed and Confused",
+    "startsAt": "Mr. Hands; rescue Lina Malina at the Brainporium"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Baby_Boomer",
+   "https://cyberpunk.fandom.com/wiki/Dazed_and_Confused"
+  ],
+  "confidence": "low",
+  "notes": "Sources differ on which dialogue branch (not reading Tool's letter, sister option, or FIA clone) gives it. Brainporium closes afterward."
+ },
+ {
+  "name": "Hercules 3AX",
+  "actionType": "Gig",
+  "jobName": "Gig: Roads to Redemption",
+  "oneAndDone": true,
+  "district": "Dogtown (Pacifica)",
+  "subdistrict": "EBM Petrochem Stadium",
+  "spot": "Shooting-range warehouse section of the Nighthawks Rehabilitation Center (part of the stadium, once Hansen's Armory).",
+  "nearestFastTravel": "EBM Petrochem Stadium",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Militech_Hercules_3AX",
+   "https://cyberpunk.fandom.com/wiki/Nighthawks_Rehabilitation_Center"
+  ],
+  "confidence": "medium",
+  "notes": "Vendor fallback: Herold Lowe. Some guides spell it Road to Redemption."
+ },
+ {
+  "name": "Carmen",
+  "actionType": "Side Job",
+  "jobName": "Side Job: Balls to the Wall",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "",
+  "spot": "Paco and Babs leave it in their tent in front of the Black Sapphire (only if you help Paco).",
+  "nearestFastTravel": "",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Side Job: Balls to the Wall",
+    "startsAt": "Marker at the Barghest garrison by the Black Sapphire hotel, Dogtown"
+   }
+  ],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Carmen",
+   "https://cyberpunk.fandom.com/wiki/Balls_to_the_Wall"
+  ],
+  "confidence": "medium",
+  "notes": "Only if you help Paco (or kill him before starting). Framing Yuri or Paco's death loses it. Meeting Yuri is under The Needle. Corrected 2026-11-08 from the precise-spot pass: Balls to the Wall is in Dogtown, not at the Afterlife (Prima Games)."
+ }
+]

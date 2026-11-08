@@ -1,0 +1,426 @@
+[
+ {
+  "name": "Kappa x-MOD2",
+  "actionType": "Gig",
+  "jobName": "Gig: Spy in the Jungle",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Luxor Heights",
+  "spot": "Abandoned diner just south of Tranquil Terrace; the backpack/stash is behind a blocked opening or sheet that needs a Body check (one guide says 10 Body). Finish Spy in the Jungle first; one guide says the spy must be spared so she tells you about the stash.",
+  "nearestFastTravel": "Luxor High Wellness Spa",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Kappa_x-MOD2",
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki says diner south of Tranquil Terrace; eip.gg describes it southwest of the Luxor High Wellness Spa fast travel next to a statue of two legs with a ball, behind a metal sheet with a yellow circle. Probably the same area; fast travel name is the guide's, not verified in game."
+ },
+ {
+  "name": "Chesapeake",
+  "actionType": "Airdrop",
+  "jobName": "",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Various airdrop sites",
+  "spot": "Random Dogtown airdrop cache (orange crate, red smoke); the HA-7 Warden-based Chesapeake is the guaranteed Iconic in position 1 of 6 once nothing has been looted.",
+  "nearestFastTravel": "None (varies with drop site)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops",
+   "https://cyberpunk.fandom.com/wiki/Chesapeake"
+  ],
+  "confidence": "medium",
+  "notes": "Part of the level 41+ Barghest airdrop chain added in patch 2.1. Drops come from the random airdrop pool at the recurring sites (Luxor Heights, Golden Pacific, Longshore Stacks, Black Sapphire areas), in a fixed order: Chesapeake, Pit Bull, Amstaff, Chinook, Catahoula, Foxhound. Each one only appears after you collect the previous one, and the site is random, so there is no single place to go. Prime Gaming offered it as a promo earlier. Needs Dogtown access with airdrops unlocked (Lucretia My Reflection started) and level 41+."
+ },
+ {
+  "name": "Pit Bull",
+  "actionType": "Airdrop",
+  "jobName": "",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Various airdrop sites",
+  "spot": "Random Dogtown airdrop cache (orange crate, red smoke); the M251s Ajax-based Pit Bull is the guaranteed Iconic in position 2 of 6 once Chesapeake has been looted.",
+  "nearestFastTravel": "None (varies with drop site)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops",
+   "https://cyberpunk.fandom.com/wiki/Pit_Bull"
+  ],
+  "confidence": "medium",
+  "notes": "Part of the level 41+ Barghest airdrop chain added in patch 2.1. Drops come from the random airdrop pool at the recurring sites (Luxor Heights, Golden Pacific, Longshore Stacks, Black Sapphire areas), in a fixed order: Chesapeake, Pit Bull, Amstaff, Chinook, Catahoula, Foxhound. Each one only appears after you collect the previous one, and the site is random, so there is no single place to go. Prime Gaming offered it as a promo earlier. Needs Dogtown access with airdrops unlocked (Lucretia My Reflection started) and level 41+."
+ },
+ {
+  "name": "Amstaff",
+  "actionType": "Airdrop",
+  "jobName": "",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Various airdrop sites",
+  "spot": "Random Dogtown airdrop cache (orange crate, red smoke); the Crusher-based Amstaff is the guaranteed Iconic in position 3 of 6 once Pit Bull has been looted.",
+  "nearestFastTravel": "None (varies with drop site)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops",
+   "https://cyberpunk.fandom.com/wiki/Amstaff"
+  ],
+  "confidence": "medium",
+  "notes": "Part of the level 41+ Barghest airdrop chain added in patch 2.1. Drops come from the random airdrop pool at the recurring sites (Luxor Heights, Golden Pacific, Longshore Stacks, Black Sapphire areas), in a fixed order: Chesapeake, Pit Bull, Amstaff, Chinook, Catahoula, Foxhound. Each one only appears after you collect the previous one, and the site is random, so there is no single place to go. Prime Gaming offered it as a promo earlier. Needs Dogtown access with airdrops unlocked (Lucretia My Reflection started) and level 41+."
+ },
+ {
+  "name": "Chinook",
+  "actionType": "Airdrop",
+  "jobName": "",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Various airdrop sites",
+  "spot": "Random Dogtown airdrop cache (orange crate, red smoke); the Kyubi-based Chinook is the guaranteed Iconic in position 4 of 6 once Amstaff has been looted.",
+  "nearestFastTravel": "None (varies with drop site)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops",
+   "https://cyberpunk.fandom.com/wiki/Chinook"
+  ],
+  "confidence": "medium",
+  "notes": "Part of the level 41+ Barghest airdrop chain added in patch 2.1. Drops come from the random airdrop pool at the recurring sites (Luxor Heights, Golden Pacific, Longshore Stacks, Black Sapphire areas), in a fixed order: Chesapeake, Pit Bull, Amstaff, Chinook, Catahoula, Foxhound. Each one only appears after you collect the previous one, and the site is random, so there is no single place to go. Prime Gaming offered it as a promo earlier. Needs Dogtown access with airdrops unlocked (Lucretia My Reflection started) and level 41+."
+ },
+ {
+  "name": "Catahoula",
+  "actionType": "Airdrop",
+  "jobName": "",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Various airdrop sites",
+  "spot": "Random Dogtown airdrop cache (orange crate, red smoke); the HA-4 Grit-based Catahoula is the guaranteed Iconic in position 5 of 6 once Chinook has been looted.",
+  "nearestFastTravel": "None (varies with drop site)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops",
+   "https://cyberpunk.fandom.com/wiki/Catahoula"
+  ],
+  "confidence": "medium",
+  "notes": "Part of the level 41+ Barghest airdrop chain added in patch 2.1. Drops come from the random airdrop pool at the recurring sites (Luxor Heights, Golden Pacific, Longshore Stacks, Black Sapphire areas), in a fixed order: Chesapeake, Pit Bull, Amstaff, Chinook, Catahoula, Foxhound. Each one only appears after you collect the previous one, and the site is random, so there is no single place to go. Prime Gaming offered it as a promo earlier. Needs Dogtown access with airdrops unlocked (Lucretia My Reflection started) and level 41+."
+ },
+ {
+  "name": "Foxhound",
+  "actionType": "Airdrop",
+  "jobName": "",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Various airdrop sites",
+  "spot": "Random Dogtown airdrop cache (orange crate, red smoke); the Nekomata-based Foxhound (last in chain) is the guaranteed Iconic in position 6 of 6 once Catahoula has been looted.",
+  "nearestFastTravel": "None (varies with drop site)",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops",
+   "https://cyberpunk.fandom.com/wiki/Foxhound"
+  ],
+  "confidence": "medium",
+  "notes": "Part of the level 41+ Barghest airdrop chain added in patch 2.1. Drops come from the random airdrop pool at the recurring sites (Luxor Heights, Golden Pacific, Longshore Stacks, Black Sapphire areas), in a fixed order: Chesapeake, Pit Bull, Amstaff, Chinook, Catahoula, Foxhound. Each one only appears after you collect the previous one, and the site is random, so there is no single place to go. Prime Gaming offered it as a promo earlier. Needs Dogtown access with airdrops unlocked (Lucretia My Reflection started) and level 41+."
+ },
+ {
+  "name": "Order",
+  "actionType": "Vendor",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "EBM Petrochem Stadium",
+  "spot": "Buy from the black market vendor Herold Lowe at the EBM Petrochem Stadium.",
+  "nearestFastTravel": "EBM Petrochem Stadium",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://www.videogamer.com/guides/cyberpunk-2077-phantom-liberty-new-weapons",
+   "https://cyberpunk.fandom.com/wiki/Order"
+  ],
+  "confidence": "medium",
+  "notes": "Vendor stock per guides; exact stall inside the stadium and fast travel label not verified."
+ },
+ {
+  "name": "Kyubi X-MOD2",
+  "actionType": "World loot",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Golden Pacific",
+  "spot": "Cross the street south of the Golden Pacific fast travel to the large circular flooded pit below street level; swim to the bottom, the rifle lies under a body tied to a cement block.",
+  "nearestFastTravel": "Golden Pacific",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/",
+   "https://gamerguides.com/cyberpunk-2077/guide/phantom-liberty/gameplay/all-iconic-weapon-locations-in-phantom-liberty",
+   "https://cyberpunk.fandom.com/wiki/Kyubi_x-MOD2"
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "name": "Borzaya",
+  "actionType": "Airdrop",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Golden Pacific",
+  "spot": "Scripted one-time airdrop that lands in front of the Brave Atlas bar. Appears only after Lucretia My Reflection is done and cyberjunkie Garry Bates has been dealt with.",
+  "nearestFastTravel": "Golden Pacific",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Borzaya",
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops"
+  ],
+  "confidence": "high",
+  "notes": "Wiki airdrop list (sa_ep1_38) and Borzaya page agree. Fixed one-time spot so marked oneAndDone, but gated behind Main Job: Lucretia My Reflection."
+ },
+ {
+  "name": "Crimestopper",
+  "actionType": "Gig",
+  "jobName": "Gig: Heaviest of Hearts",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Heavy Hearts",
+  "spot": "Inside the Heavy Hearts club during the gig, in a travel bag (pink suitcase near the entrance) in VIP room 06.",
+  "nearestFastTravel": "Golden Pacific",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://segmentnext.com/cyberpunk-2077-heaviest-of-hearts",
+   "https://gamestegy.com/cyberpunk-2077/wiki/3094/crimestopper"
+  ],
+  "confidence": "medium",
+  "notes": "Picked up mid-gig, so marked false (multi-step gig). Fast travel is a guess: guides put Heavy Hearts a short drive north of Golden Pacific."
+ },
+ {
+  "name": "Claw x-MOD2",
+  "actionType": "World loot",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Heavy Hearts",
+  "spot": "Sticks out of the peak of the Heavy Hearts club pyramid. Get to the elevated walkway around the building (stairs across the street or scaffolding), then climb the neon bulbs on a corner to the top.",
+  "nearestFastTravel": "Golden Pacific",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://shacknews.com/article/138073/how-to-get-the-claw-x-mod2-cyberpunk-2077",
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/"
+  ],
+  "confidence": "medium",
+  "notes": "Fast travel unverified (guide says the club is just north of the Golden Pacific marker)."
+ },
+ {
+  "name": "Hawk",
+  "actionType": "Main Job",
+  "jobName": "Main Job: Lucretia My Reflection",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Kress Street",
+  "spot": "After the main job, Myers leaves the rifle in the Kress Street hideout apartment (near your stash).",
+  "nearestFastTravel": "Kress Street",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Lucretia My Reflection",
+    "startsAt": "Dogtown, Kress Street hideout area, after Dog Eat Dog"
+   }
+  ],
+  "sources": [
+   "https://gamerguides.com/cyberpunk-2077/guide/phantom-liberty/gameplay/all-iconic-weapon-locations-in-phantom-liberty",
+   "https://cyberpunk.fandom.com/wiki/Hawk"
+  ],
+  "confidence": "medium",
+  "notes": "Appears as part of the quest flow, not independent loot."
+ },
+ {
+  "name": "Guillotine X-MOD2",
+  "actionType": "World loot",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Longshore Stacks",
+  "spot": "Container home at the top of the stacks south/southwest of Kress Street: climb the big stairs/ladders to the shack houses; the top one has a Body-locked door, or shoot out the barred window to the right of the door, stand on barrels and grab it from the table.",
+  "nearestFastTravel": "Kress Street",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/",
+   "https://gamerguides.com/cyberpunk-2077/guide/phantom-liberty/gameplay/all-iconic-weapon-locations-in-phantom-liberty"
+  ],
+  "confidence": "medium",
+  "notes": "Sources differ on the door check (Body 10 vs 20). The window route avoids it."
+ },
+ {
+  "name": "Pozhar X-MOD2",
+  "actionType": "World loot",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Longshore Stacks",
+  "spot": "Near Kress Street: cross the giant crane sky bridge south of the marker, jump onto the cement slab on top, go left past trash near a wall reading Where's Johnny?; a door to a party room opens only at night and the gun is in the back corner.",
+  "nearestFastTravel": "Kress Street",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/",
+   "https://gamerguides.com/cyberpunk-2077/guide/phantom-liberty/gameplay/all-iconic-weapon-locations-in-phantom-liberty"
+  ],
+  "confidence": "medium",
+  "notes": "Time window conflict: eip.gg says 04:00-05:00, the input data says 01:00-05:00. Safest to arrive about 04:30."
+ },
+ {
+  "name": "Alabai",
+  "actionType": "Airdrop",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Golden Pacific",
+  "spot": "Scripted airdrop across the street from the Brave Atlas bar; one guide says the cache sits on a building you reach by climbing (Reinforced Tendons or a parkour route). Appears after the first initial airdrop.",
+  "nearestFastTravel": "Golden Pacific",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops",
+   "https://gamerguides.com/cyberpunk-2077/guide/phantom-liberty/gameplay/all-iconic-weapon-locations-in-phantom-liberty"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki (sa_ep1_306) says across from Brave Atlas, which the Borzaya page places in Golden Pacific; the input said Longshore Stacks, likely wrong or at the border. Same area as Borzaya."
+ },
+ {
+  "name": "Laika",
+  "actionType": "Airdrop",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Los Osos",
+  "spot": "Scripted airdrop in the swimming pool of the Los Osos Motel (Golden Pacific area).",
+  "nearestFastTravel": "Golden Pacific",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops",
+   "https://cyberpunk.fandom.com/wiki/Laika"
+  ],
+  "confidence": "medium",
+  "notes": "Wiki lists it as sa_ep1_33. The input calls it the first airdrop, but the wiki's tutorial drop is at the Wild Blue Hotel. Fast travel name is a guess."
+ },
+ {
+  "name": "MA70 HB x-MOD2",
+  "actionType": "World loot",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Luxor Heights",
+  "spot": "Crashed Militech Valgus (helicopter wreck with vegetation or sheet metal) a short way from the Luxor High Wellness Spa fast travel, around a bend past the Voodoo gig area; go behind it, the door needs Body 10.",
+  "nearestFastTravel": "Luxor High Wellness Spa",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/",
+   "https://gamesfuze.com/guides/cyberpunk-2077-how-to-get-ma70-hb-x-mod2-new-secret-iconic-lmg-update-2-1/"
+  ],
+  "confidence": "medium",
+  "notes": "Guides disagree on small details; one places it inside the loop of a zero-shaped highway."
+ },
+ {
+  "name": "Umbra X-MOD2",
+  "actionType": "World loot",
+  "jobName": "",
+  "oneAndDone": false,
+  "district": "Dogtown",
+  "subdistrict": "Terra Cognita",
+  "spot": "Wild Blue hotel just north/northwest of Terra Cognita (enter via the parking garage, follow power cables into a small cubby); the gun is on the bed. A door/cable path appears early morning (04:00-05:00 per eip.gg).",
+  "nearestFastTravel": "Terra Cognita",
+  "coords": null,
+  "questLine": [
+   {
+    "job": "Main Job: Lucretia My Reflection",
+    "startsAt": "Dogtown, Kress Street hideout area, after Dog Eat Dog; the first airdrop at Wild Blue Hotel is part of it"
+   }
+  ],
+  "sources": [
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/",
+   "https://gamerguides.com/cyberpunk-2077/guide/phantom-liberty/gameplay/all-iconic-weapon-locations-in-phantom-liberty",
+   "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Airdrops"
+  ],
+  "confidence": "low",
+  "notes": "The input says it appears 24 hours after the first Lucretia airdrop; guides stress a time-of-day window instead. The wiki puts Wild Blue in Luxor Heights behind the Akebono Hotel. Unresolved."
+ },
+ {
+  "name": "Cut-o-Matic X-MOD2",
+  "actionType": "World loot",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "Terra Cognita",
+  "spot": "South of Terra Cognita past the rocket statue: pass the yellow scaffolding, turn left into the small ravine with concrete beams and a stream; the chainsword is stuck in a corpse at the dead end.",
+  "nearestFastTravel": "Terra Cognita",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://eip.gg/cyberpunk-2077/guides/iconic-x-mod2-weapons/",
+   "https://gamerguides.com/cyberpunk-2077/guide/phantom-liberty/gameplay/all-iconic-weapon-locations-in-phantom-liberty"
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ {
+  "name": "Rook",
+  "actionType": "World loot",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "Dogtown",
+  "subdistrict": "The Needle",
+  "spot": "Slider's stash cache near the base of the Needle, by the blue Aesculapius Inc. sign with a toppled vending machine under it; code-locked panel (941229 per the input data, not confirmed by me).",
+  "nearestFastTravel": "The Needle",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://www.videogamer.com/news/cyberpunk-2077-phantom-liberty-voodoo-treasure-sliders-stash",
+   "https://gamesradar.com/cyberpunk-2077-phantom-liberty-sliders-stash-location"
+  ],
+  "confidence": "medium",
+  "notes": "Also the reward of the Voodoo Treasure job. Code and fast travel name unverified."
+ },
+ {
+  "name": "Gwynbleidd",
+  "actionType": "Promo",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "",
+  "subdistrict": "",
+  "spot": "V's stash (GOG promo for owning The Witcher 3 plus Phantom Liberty on GOG).",
+  "nearestFastTravel": "",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Gwynbleidd"
+  ],
+  "confidence": "high",
+  "notes": "Location is V's stash."
+ },
+ {
+  "name": "Scorch",
+  "actionType": "Promo",
+  "jobName": "",
+  "oneAndDone": true,
+  "district": "",
+  "subdistrict": "",
+  "spot": "V's stash (GOG promo for owning GWENT plus Phantom Liberty on GOG).",
+  "nearestFastTravel": "",
+  "coords": null,
+  "questLine": [],
+  "sources": [
+   "https://cyberpunk.fandom.com/wiki/Scorch"
+  ],
+  "confidence": "high",
+  "notes": "Location is V's stash."
+ }
+]

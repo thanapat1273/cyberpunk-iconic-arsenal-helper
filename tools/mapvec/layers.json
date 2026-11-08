@@ -1,0 +1,14 @@
+[
+ {"id": "terrain", "src": "terrain", "color": "#020925", "alpha": 1.0, "raw": true},
+ {"id": "water", "src": "terrain_under", "clipWith": "water_mesh", "color": "#001639", "alpha": 1.0, "clean": 1.0, "rdp": 4},
+ {"id": "cliffs", "src": "cliffs", "color": "#06112f", "alpha": 1.0, "clean": 1.0, "rdp": 2},
+ {"id": "buildings_low", "src": "buildings_low", "color": "#9a2d3f", "alpha": 1.0, "clean": 1.0, "close": 8, "open": 6, "rdp": 8, "minArea": 3352},
+ {"id": "buildings_mid", "src": "buildings_mid", "color": "#c6314b", "alpha": 1.0, "clean": 1.0, "close": 8, "open": 6, "rdp": 8, "minArea": 1676},
+ {"id": "buildings_tall", "src": "buildings_tall", "color": "#fc3759", "alpha": 1.0, "clean": 1.0, "close": 8, "open": 6, "rdp": 8, "minArea": 1676},
+ {"id": "roads_tunnel", "src": "roads_tunnel", "color": "#09b3f9", "alpha": 0.2, "clean": 1.0, "rdp": 2},
+ {"id": "roads", "src": "roads", "color": "#09b3f9", "alpha": 0.6, "clean": 1.0, "rdp": 2},
+ {"id": "road_borders", "src": "road_borders", "color": "#09b3f9", "alpha": 0.8, "clean": 1.0, "rdp": 3, "outline": true},
+ {"id": "metro_far", "src": "metro_far", "color": "#ffffff", "alpha": 0.67, "clean": 1.0, "rdp": 2},
+ {"id": "metro_mid", "src": "metro_mid", "color": "#ffffff", "alpha": 0.67, "clean": 1.0, "rdp": 2},
+ {"id": "metro_near", "src": "metro_near", "color": "#ffffff", "alpha": 0.67, "clean": 1.0, "rdp": 2}
+]
