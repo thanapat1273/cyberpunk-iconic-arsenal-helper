@@ -48,7 +48,7 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   - The answer includes weapon cards with how to get each one and its **route**: the quests you still need from your current progress.
   - **Which AI answers** (the line under the chat title opens the menu). Every question runs on the visitor's own account; the site has no AI key of its own.
     - **Your OpenRouter account:** Connect OpenRouter opens OpenRouter's own sign-in (OAuth with PKCE) and brings back a key for that visitor, kept in their browser. The default model is OpenRouter's free router (a free account gets about 50 questions a day); with credits you can pick Claude, GPT or Gemini. Works on a web address (the hosted site, or `localhost`), not on a file opened from disk. Disconnect forgets the key here; deleting it under Keys on OpenRouter cancels it.
-    - **Your Claude account:** the Claude edition on claude.ai answers with the viewer's own Claude usage, on any Claude plan (it asks permission the first time).
+    - **Your Claude account:** the Claude edition on claude.ai answers with the viewer's own Claude usage (it asks permission the first time). It can only be shared inside the owner's organization, so the website doesn't link it. `CLAUDE_EDITION` in `template.html` is `null`; a public claude.ai link there would bring the slot back.
     - **Paste your own API key:** built (OpenAI, Anthropic, Gemini, Groq), but switched off by the site owner because asking people to paste keys into a web page isn't trustworthy enough. `PASTE_KEYS_ENABLED` in `template.html` keeps it off.
     - **Offline finder:** with no AI connected, a keyword finder answers with the same cards and routes.
   - The prompt sent to OpenRouter is trimmed: full lines only for the weapons the question is about (plus the last answer's and what's available now), short lines for the rest. That's about 14 K characters instead of 86 K.
@@ -151,7 +151,7 @@ Any other AI host, such as the switched-off pasted-key providers, is blocked. En
    - Build output directory `site`.
 5. **Save and Deploy.** From then on, every merge to `main` goes live. Every pull request gets its own preview address.
 
-**Before the first deploy:** the Claude edition link in the chat points at the claude.ai artifact. Republish it from `site/index.html` and turn on its public sharing, or visitors who click it will see a private page.
+**Merging stacked PRs:** use GitHub's normal **Merge pull request** button, not Squash. Squashing rewrites the commits, and the next PR in the stack then conflicts.
 
 ## Tests
 `tests/` drives the page in a background Chrome and saves screenshots: `node tests/e2e/run.mjs tests/e2e/scenarios/smoke.mjs`. See `tests/README.md`.

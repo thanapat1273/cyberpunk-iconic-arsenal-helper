@@ -1455,7 +1455,9 @@ function localAnswer(q){
    key         a pasted API key: built, but switched off by the site owner (PASTE_KEYS_ENABLED)
    local       the offline keyword finder
    No key of ours is involved anywhere: every question runs on the visitor's own account. */
-const CLAUDE_EDITION = "https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK";
+/* The Claude edition (the owner's claude.ai artifact) can only be shared inside the owner's organization, so the
+   website doesn't link it. Put a public claude.ai link here to bring back the "Your Claude account" slot. */
+const CLAUDE_EDITION = null;
 const OR_API = "https://openrouter.ai/api/v1";
 const OR_FREE = "openrouter/free";          // OpenRouter's router over its free models
 const OR = {key: Store.lsGet("or-key") || null, model: Store.lsGet("or-model") || OR_FREE, models: null};
@@ -1654,8 +1656,9 @@ function askRefresh(){
   $("#orConnect").disabled = !can.ok;
   if(!can.ok && !onClaude) orNote(esc(can.why));
   if(OR.key) orFillModels();
-  $("#claudeLink").href = CLAUDE_EDITION;
-  $("#claudeLink").parentElement.hidden = onClaude;
+  $("#optClaude").hidden = !onClaude && !CLAUDE_EDITION;      // on claude.ai it says so; elsewhere only with a public link
+  if(CLAUDE_EDITION) $("#claudeLink").href = CLAUDE_EDITION;
+  $("#claudeLink").parentElement.hidden = onClaude || !CLAUDE_EDITION;
   $("#claudeText").textContent = onClaude ? "You're on the Claude edition: the fixer answers with your own Claude."
     : "Open the Claude edition on claude.ai: the same page, and the fixer answers with your own Claude. Works on every Claude plan, Free included.";
 }
@@ -1676,7 +1679,7 @@ async function askInit(){
     $("#chat").hidden = false; $("#askOpen").hidden = true;
     addMsg("bot", `<div class="txt"><p>Connected to your OpenRouter account. Ask away.</p></div>`);
   } else if(ASK.mode === "local" && back !== "popup"){
-    addMsg("bot", `<div class="txt"><p>Right now I'm the offline finder: I match names, types and styles. For full answers, connect your own AI (OpenRouter or Claude) from the menu under the title.</p></div>`);
+    addMsg("bot", `<div class="txt"><p>Right now I'm the offline finder: I match names, types and styles. For full answers, connect your own AI (${CLAUDE_EDITION ? "OpenRouter or Claude" : "a free OpenRouter account"}) from the menu under the title.</p></div>`);
   }
   if(OR.key) orLoadModels().then(() => { if(!$("#askSetup").hidden) orFillModels(); setAskMode(); });
 }
