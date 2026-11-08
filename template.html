@@ -148,6 +148,14 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 .maplabels,.pins{position:absolute;inset:0;pointer-events:none}
 .legs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .legs line{stroke:var(--cyan);stroke-width:1.5;stroke-opacity:.8}
+.legs line.link{stroke:var(--gold);stroke-width:2.5;stroke-dasharray:8 6;stroke-opacity:.95}
+.pin.drop{border-color:var(--gold);color:var(--gold);background:#1b1404;box-shadow:0 0 0 3px rgba(240,195,90,.25),0 0 14px rgba(240,195,90,.5)}
+.pins.has-sel .pin.drop{opacity:1}
+.pin.drop em{border-color:var(--gold);color:var(--gold)}
+.obtain{color:var(--ink)}
+.miss{color:var(--warn)}
+.c.gold,.gold{color:var(--gold)}
+.linkbtn{background:none;border:0;padding:0;color:var(--cyan);text-decoration:underline;cursor:pointer;font:inherit}
 .maplabels .lab{position:absolute;left:0;top:0;width:0;height:0}
 .maplabels .lab span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--display);text-transform:uppercase;
   letter-spacing:.16em;font-size:11px;color:rgba(205,228,236,.55);text-shadow:0 1px 3px #000,0 0 6px #000}
@@ -607,9 +615,10 @@ function jobLine(w){
 function whereHTML(w){
   const l = w.loc; if(!l) return w.location ? `<dt>Where</dt><dd>${esc(w.location)}</dd>` : "";
   const cr = crumbs(w); let h = cr.length ? `<b class="locline">${esc(cr.join(" › "))}</b>` : "";
-  if(l.spot) h += `<div class="sm">${esc(cut(l.spot, 220))}</div>`;
+  h += obtainHTML(w);
+  if(l.spot && !l.note) h += `<div class="sm">${esc(cut(l.spot, 220))}</div>`;
   if(l.ft) h += `<div class="sm">Nearest fast travel: ${esc(l.ft)}</div>`;
-  if(l.game) h += `<div class="sm src">Pin from the game files: ${esc(l.game.source)}</div>`;
+  if(l.game && !(l.start && l.kind !== "missable")) h += `<div class="sm src">${l.start ? "◆ spot from the game files" : "Pin from the game files"}: ${esc(l.game.source)}</div>`;
   if(jobLine(w)) h += `<div class="sm">Job line: ${esc(jobLine(w))}</div>`;
   if(MAP && l.x != null) h += `<button class="btn small maplink" type="button" data-map="${esc(w.id)}">Show on map${l.approx ? " (rough area)" : ""}</button>`;
   h += shotHTML(w);
@@ -943,7 +952,7 @@ function placeLabels(){
 function buildMap(){
   if(MV.built || !MAP) return; MV.built = true;
   $("#legend").innerHTML = LEGEND.map(([g, n]) => `<span><span class="g" style="color:${(Object.values(ACT).find(a => a[0] === g) || ["", "#aab8c0"])[1]}">${esc(g)}</span>${esc(n)}</span>`).join("") +
-    `<span>Border colour = your status · dashed border = rough area only · round pin with a number = several weapons close together (tap to zoom in) · red number = several weapons on one point (tap to fan them out)</span>`;
+    `<span>Border colour = your status · dashed border = rough area only · round pin with a number = several weapons close together (tap to zoom in) · red number = several weapons on one point (tap to fan them out) · quest weapons are pinned where their quest starts · gold ◆ = where you get one you could miss (shown when you select it)</span>`;
   initBase(); buildLabels(); sizeCanvas();
   const v = $("#mapView"); let drag = null; const pts = new Map();
   v.addEventListener("pointerdown", e => {
@@ -1051,16 +1060,42 @@ function clusterPins(){
       label: n > 1 ? `${n} weapons on one point: ${s.items.map(i => i.w.name).join(", ")}` : `${top.w.name} (${STATUS_LABEL[top.st.status]})`,
       on: () => select(top.w.id)});
   }
+  // a selected weapon you could miss: its pin sits at the quest start; show where you actually get it, linked
+  if(MV.flag){                         // a one-off marker (Herold Lowe's stall) until something is selected
+    if(MV.sel) MV.flag = null;
+    else mk({cls: "drop", glyph: "$", px: MV.flag.px, py: MV.flag.py, tag: MV.flag.label, label: MV.flag.label, on: () => {}});
+  }
+  MV.link = null;
+  const sw = MV.sel && WEAPONS.find(x => x.id === MV.sel), dl = sw && dropOf(sw);
+  if(dl){
+    const [dpx, dpy] = w2p(dl.x, dl.y);
+    mk({cls: "drop", glyph: "◆", px: dpx, py: dpy, tag: "Get it here", dx: 0,
+        label: `Where you get ${sw.name}: ${dl.label || "drop spot"}`, on: () => focusPoint(dpx, dpy)});
+    MV.link = {id: sw.id, px: dpx, py: dpy};
+  }
+}
+function dropOf(w){                  // the drop spot shown when a missable quest weapon is selected
+  const l = w.loc || {};
+  return l.kind === "missable" && l.start && l.drop ? l.drop : null;
+}
+function focusPoint(px, py){
+  MV.k = Math.max(MV.k, 6); MV.tx = MV.W / 2 - px * MV.k; MV.ty = MV.H / 2 - py * MV.k; draw();
 }
 function placePins(){
   for(const el of MV.pinEls){
     const x = Math.round(el._px * MV.k + MV.tx + el._dx), y = Math.round(el._py * MV.k + MV.ty + el._dy);
     el.style.transform = `translate(${x}px,${y}px)`;
   }
-  $("#mapLegs").innerHTML = (MV.legs || []).map(([px, py, dx, dy]) => {
+  let svg = (MV.legs || []).map(([px, py, dx, dy]) => {
     const x = px * MV.k + MV.tx, y = py * MV.k + MV.ty;
     return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + dx).toFixed(1)}" y2="${(y + dy).toFixed(1)}"/>`;
   }).join("");
+  const a = MV.link && anchorOf(MV.link.id);
+  if(a){
+    const x2 = MV.link.px * MV.k + MV.tx, y2 = MV.link.py * MV.k + MV.ty;
+    svg += `<line class="link" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+  }
+  $("#mapLegs").innerHTML = svg;
 }
 function zoomToSites(sites){
   const xs = sites.map(s => s.px), ys = sites.map(s => s.py);
@@ -1093,13 +1128,22 @@ function placePop(){
   p.classList.remove("dock");
   const a = anchorOf(MV.sel); if(!a) return;
   const w = p.offsetWidth, h = p.offsetHeight, [sx, sy] = a;
-  const right = sx + 30 + w <= MV.W - 58;      // keep clear of the zoom buttons
-  p.style.left = Math.round(right ? sx + 30 : Math.max(10, sx - 30 - w)) + "px";
-  p.style.top = Math.round(Math.max(10, Math.min(MV.H - h - 10, sy - h / 2))) + "px";
+  // stay clear of the selected pin and, for a missable quest weapon, of its gold drop pin too
+  const xs = [sx], ys = [sy];
+  if(MV.link){ xs.push(MV.link.px * MV.k + MV.tx); ys.push(MV.link.py * MV.k + MV.ty); }
+  const hi = Math.max(...xs), lo = Math.min(...xs);
+  const right = hi + 30 + w <= MV.W - 58;      // keep clear of the zoom buttons
+  p.style.left = Math.round(right ? hi + 30 : Math.max(10, lo - 30 - w)) + "px";
+  p.style.top = Math.round(Math.max(10, Math.min(MV.H - h - 10, (Math.min(...ys) + Math.max(...ys)) / 2 - h / 2))) + "px";
 }
 function sharedNote(w, s){
   if(!s || s.items.length < 2) return "";
   const others = s.items.filter(i => i.w.id !== w.id).map(i => i.w.name);
+  if(w.loc.start && s.items.every(i => i.w.loc.start)){            // several weapons from quests that start here
+    const same = s.items.every(i => i.w.loc.job === w.loc.job);
+    return same ? `${others.join(", ")} ${others.length === 1 ? "comes" : "come"} from the same quest. Select each one to see where you get it.`
+                : `${others.join(", ")} ${others.length === 1 ? "starts" : "start"} at the same place. Select each one to see where you get it.`;
+  }
   const same = (w.loc.sameSpotAs || []).filter(n => others.includes(n));
   if(same.length === others.length) return `Same spot as ${others.join(", ")}: they're picked up in the same place.`;
   if(same.length) return `Same spot as ${same.join(", ")}. ${others.filter(n => !same.includes(n)).join(", ")} only share${others.length - same.length === 1 ? "s" : ""} this map point.`;
@@ -1116,14 +1160,24 @@ function popHTML(id){
       ${l.job ? `<div class="sm">${esc(l.job)}</div>` : ""}
       <div class="locline">${esc(crumbs(w).join(" › "))}</div></div></div>
     ${quirkHTML(w)}
-    ${l.spot ?`<div class="sm">${esc(cut(l.spot, 260))}</div>` : ""}
+    ${obtainHTML(w)}
+    ${l.spot && !l.note ? `<div class="sm">${esc(cut(l.spot, 260))}</div>` : ""}
     ${l.ft ? `<div class="sm">Nearest fast travel: <b class="c">${esc(l.ft)}</b></div>` : ""}
-    <div class="sm">Pin: ${esc(pinText(l))}</div>
-    ${l.game ? `<div class="sm src">From the game files: ${esc(l.game.source)}</div>` : ""}
+    <div class="sm">Pin: ${l.start ? "where the quest starts" + (dropOf(w) ? "; the gold ◆ is where you get it" : "") : esc(pinText(l))}</div>
+    ${l.game && !(l.start && l.kind !== "missable") ? `<div class="sm src">${l.start ? "◆ spot from the game files" : "From the game files"}: ${esc(l.game.source)}</div>` : ""}
     ${shotHTML(w)}
     ${note ? `<div class="sm note">${esc(note)}</div>` : ""}${nav}
     ${route ? `<div class="sm"><b class="c">Route:</b> ${esc(route)}</div>` : ""}
     <button class="btn small" type="button" data-goto="${esc(w.id)}">View card</button>`;
+}
+function obtainHTML(w){             // quest start, where you get it, how to get it (from the game files + our notes)
+  const l = w.loc || {}; let h = "";
+  if(l.start) h += `<div class="sm"><b class="c">Quest start:</b> ${esc(l.start.label || l.start.text)}${l.start.phone ? ` <span class="hint">(after a ${l.start.caller ? "message or call from " + esc(l.start.caller) : "message or call"})</span>` : ""}</div>`;
+  if(dropOf(w)) h += `<div class="sm"><b class="gold">◆ Where you get it:</b> ${esc(l.drop.label || "")}</div>`;
+  if(l.note) h += `<div class="sm obtain">${esc(l.note)}</div>`;
+  if(l.missHow) h += `<div class="sm miss">Can be missed: ${esc(l.missHow)}</div>`;
+  if(w.lowe && l.kind === "missable" && MAP && MAP.lowe) h += `<div class="sm">Missed it? <button type="button" class="linkbtn" data-lowe>Herold Lowe</button> sells it at the EBM Petrochem Stadium.</div>`;
+  return h;
 }
 function quirkHTML(w){              // what the iconic does, so the map says more than where it is
   if(!w.effect) return "";
@@ -1138,6 +1192,16 @@ function offRow({w, st}){
 }
 function focusWeapon(id){
   const s = siteOf(id); if(!s) return false;
+  const w = WEAPONS.find(x => x.id === id), dl = w && dropOf(w);
+  if(dl){                                     // quest start + drop spot: frame both, clear of the popup
+    const [dpx, dpy] = w2p(dl.x, dl.y), narrow = MV.W < 720;
+    const aw = narrow ? MV.W - 60 : MV.W - 370 - 90, ah = narrow ? MV.H * 0.5 - 60 : MV.H - 120;
+    const bw = Math.max(0.05, Math.abs(dpx - s.px)), bh = Math.max(0.05, Math.abs(dpy - s.py));
+    const k = Math.min(kMax(), 12, Math.max(0.3, Math.min(aw / bw, ah / bh)));
+    const cx = narrow ? MV.W / 2 : 45 + aw / 2, cy = narrow ? MV.H * 0.27 : MV.H / 2;
+    MV.k = k; MV.tx = cx - (s.px + dpx) / 2 * k; MV.ty = cy - (s.py + dpy) / 2 * k;
+    select(id); return true;
+  }
   let dmin = Infinity;                        // zoom in until this point stands clear of its neighbours
   for(const o of MV.sites) if(o !== s) dmin = Math.min(dmin, Math.max(Math.abs(o.px - s.px), Math.abs(o.py - s.py)));
   let k = Math.max(MV.k, 3.2); if(isFinite(dmin) && dmin > 0) k = Math.max(k, Math.min(12, 40 / dmin)); k = Math.min(kMax(), k);
@@ -1156,6 +1220,13 @@ function showOnMap(id){
 document.querySelectorAll("#viewRow .chip").forEach(c => c.addEventListener("click", () => setView(c.dataset.view)));
 document.addEventListener("click", e => {
   if(e.target.closest("[data-close]")) closePop();
+  const lw = e.target.closest("[data-lowe]");          // Herold Lowe's stall, the backup seller
+  if(lw && MAP && MAP.lowe){
+    if(MV.view !== "map"){ setView("map"); sizeCanvas(); }
+    const [px, py] = w2p(MAP.lowe[0], MAP.lowe[1]);
+    closePop(true); MV.flag = {px, py, label: "Herold Lowe"}; MV.ck = null; focusPoint(px, py);
+    $("#mapWrap").scrollIntoView({block: "start"});
+  }
   const m = e.target.closest("[data-map]"); if(m) showOnMap(m.dataset.map);
   const g = e.target.closest("#mapWrap [data-goto]");
   if(g){ const w = WEAPONS.find(x => x.id === g.dataset.goto); if(w){ S.filter.status = "all"; S.filter.q = w.name.toLowerCase(); $("#search").value = w.name; setView("cards"); render(); $("#cards").scrollIntoView({block: "start"}); } }

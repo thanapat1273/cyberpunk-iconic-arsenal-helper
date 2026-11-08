@@ -1,0 +1,2919 @@
+[
+ {
+  "id": "kongou",
+  "name": "Kongou",
+  "job": "Main Job: The Heist",
+  "drop": [
+   -2223.93,
+   1751.23,
+   308.63
+  ],
+  "job_key": "q005_heist",
+  "job_title": "The Heist",
+  "start": {
+   "x": -2227.32,
+   "y": 1736.65,
+   "z": 20,
+   "objective": "check_in",
+   "text": "Check in at reception.",
+   "ref": "#q005_com_entrance"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Steal the Relic."
+  ],
+  "start_to_drop_m": 15,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 100,
+   "objective": "use_safe_switch",
+   "text": "Use the switch.",
+   "basis": "nearest objective pin (2 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "chaos",
+  "name": "Chaos",
+  "job": "Main Job: The Pickup",
+  "drop": [
+   -810.87,
+   2199.58,
+   52.85
+  ],
+  "job_key": "q003_maelstrom",
+  "job_title": "The Pickup",
+  "start": {
+   "x": -808.12,
+   "y": 1975.65,
+   "z": 30.82,
+   "objective": "02_meet_militech",
+   "text": "Meet with the Militech agent.",
+   "ref": "#q003_mp_militech_meeting"
+  },
+  "phone": true,
+  "caller": "Militech",
+  "opening": [
+   "Call Militech agent Meredith Stout."
+  ],
+  "start_to_drop_m": 224,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 15,
+   "objective": "10_kill_deal",
+   "text": "Defeat the Maelstromers.",
+   "basis": "nearest objective pin (4 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 223 m from the drop spot; the weapon is at step 15, after the start (step 1)"
+ },
+ {
+  "id": "plan-b",
+  "name": "Plan B",
+  "job": "World loot: Municipal Landfill",
+  "drop": [
+   1543.566,
+   -1974.139,
+   null
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "apparition",
+  "name": "Apparition",
+  "job": "Side Job: War Pigs",
+  "drop": [
+   -1106.145,
+   1831.078,
+   null
+  ],
+  "job_key": "mq041_corpo",
+  "job_title": "War Pigs",
+  "start": {
+   "x": -1136.76,
+   "y": 1841.46,
+   "z": 36.21,
+   "objective": "01_find_the_briefcase",
+   "text": "Go to the indicated location.",
+   "ref": "#mq041_mk_dumpster"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 32,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 2,
+   "objective": "03_talk_with_stranger",
+   "text": "Talk to the stranger.",
+   "basis": "nearest objective pin (27 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "skippy",
+  "name": "Skippy",
+  "job": "Side Job: Machine Gun",
+  "drop": [
+   -995.78,
+   -710.86,
+   8.28
+  ],
+  "job_key": "mq007_smartgun",
+  "job_title": "Machine Gun",
+  "start": {
+   "x": -1142.85,
+   "y": 1568.05,
+   "z": 71.71,
+   "objective": "01_deliver_skippy",
+   "text": "Take Skippy to Regina Jones.",
+   "ref": "#reggie"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 2284,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 0,
+   "objective": "01_deliver_skippy",
+   "text": "Take Skippy to Regina Jones.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "the weapon comes before the job's first place (the job starts with it)"
+ },
+ {
+  "id": "dying-night",
+  "name": "Dying Night",
+  "job": "Side Job: The Gun",
+  "drop": [
+   -1397.306,
+   1278.068,
+   null
+  ],
+  "job_key": "sq_q001_wilson",
+  "job_title": "The Gun",
+  "start": {
+   "x": -1446.45,
+   "y": 1313.8,
+   "z": 119.07,
+   "objective": "meet_wilson",
+   "text": "Collect your gun from Wilson.",
+   "ref": "#q101_07d_mp_wilson_greets"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 61,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 0,
+   "objective": "meet_wilson",
+   "text": "Collect your gun from Wilson.",
+   "basis": "nearest objective pin (60 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "lexington-x-mod2",
+  "name": "Lexington x-MOD2",
+  "job": "Side Job: Shoot to Thrill",
+  "drop": [
+   -1456.29,
+   1302.08,
+   120.18
+  ],
+  "job_key": "mq011_wilson",
+  "job_title": "Shoot To Thrill",
+  "start": {
+   "x": -1454.78,
+   "y": 1310.71,
+   "z": 119.08,
+   "objective": "01_go_to_wilson",
+   "text": "Go to Wilson's shooting range.",
+   "ref": "#mq011_mp_gun_range"
+  },
+  "phone": true,
+  "caller": "Wilson",
+  "opening": [
+   "Talk to Wilson."
+  ],
+  "start_to_drop_m": 9,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 0,
+   "objective": "00_talk_wilson",
+   "text": "Talk to Wilson.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "death-and-taxes",
+  "name": "Death and Taxes",
+  "job": "Side Job: Ex-Factor",
+  "drop": [
+   -651.93,
+   800.49,
+   132.77
+  ],
+  "job_key": "sq026_02_maiko",
+  "job_title": "Ex-Factor",
+  "start": {
+   "x": -650.01,
+   "y": 799.06,
+   "z": 132.25,
+   "objective": "enter_office",
+   "text": "Enter office.",
+   "ref": "#sq026_tr_dollhouse_office"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 2,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 0,
+   "objective": "enter_office",
+   "text": "Enter office.",
+   "basis": "nearest objective pin (2 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "la-chingona-dorada",
+  "name": "La Chingona Dorada",
+  "job": "Main Job: Heroes",
+  "drop": [
+   -1259.242,
+   -991.616,
+   null
+  ],
+  "job_key": "sq018_jackie",
+  "job_title": "Heroes",
+  "start": {
+   "x": -1389.17,
+   "y": 1270.2,
+   "z": 123.1,
+   "objective": "03_get_package",
+   "text": "Collect the package from Mama Welles.",
+   "ref": "#sq018_package"
+  },
+  "phone": true,
+  "caller": "Mama Welles",
+  "opening": [
+   "Read the message from Mama Welles.",
+   "Call Mama Welles.",
+   "Talk to Mama Welles."
+  ],
+  "start_to_drop_m": 2266,
+  "start_index": 3,
+  "weapon_step": {
+   "index": 8,
+   "objective": "02a_sit_down",
+   "text": "Sit.",
+   "basis": "nearest objective pin (6 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 2265 m from the drop spot; the weapon is at step 8, after the start (step 3)"
+ },
+ {
+  "id": "lizzie",
+  "name": "Lizzie",
+  "job": "Main Job: Automatic Love",
+  "drop": [
+   -1188.916,
+   1566.193,
+   null
+  ],
+  "job_key": "q105_dollhouse",
+  "job_title": "Automatic Love",
+  "start": {
+   "x": -1197.64,
+   "y": 1563.37,
+   "z": 22.92,
+   "objective": "meet_judy",
+   "text": "Meet with Judy.",
+   "ref": "#q105_mp_lizzies_entrance"
+  },
+  "phone": true,
+  "caller": "Judy",
+  "opening": [
+   "Call Judy."
+  ],
+  "start_to_drop_m": 9,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 1,
+   "objective": "meet_judy",
+   "text": "Meet with Judy.",
+   "basis": "nearest objective pin (6 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "malorian-arms-3516",
+  "name": "Malorian Arms 3516",
+  "job": "Side Job: Chippin' In",
+  "drop": [
+   -1511.32,
+   3064.71,
+   20.12
+  ],
+  "job_key": "sq031_rogue",
+  "job_title": "Chippin' In",
+  "start": {
+   "x": -1457.86,
+   "y": 1020.34,
+   "z": 17.75,
+   "objective": "01_go_to_afterlife",
+   "text": "Go to the Afterlife.",
+   "ref": "#sq031_mp_afterlife"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 2045,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 11,
+   "objective": "06_find_car",
+   "text": "Lower the crane.",
+   "basis": "hand-over event"
+  },
+  "show_start": true,
+  "why": "start 2045 m from the drop spot; the weapon is at step 11, after the start (step 0)"
+ },
+ {
+  "id": "pride",
+  "name": "Pride",
+  "job": "Main Job: Knockin' on Heaven's Door",
+  "drop": [
+   -1403.42,
+   148.04,
+   -26.63
+  ],
+  "job_key": "q115_rogues_last_flight",
+  "job_title": "Knockin' on Heaven's Door",
+  "start": {
+   "x": -1447.39,
+   "y": 77.21,
+   "z": 243.35,
+   "objective": "00_get_down",
+   "text": "Reach the security level.",
+   "ref": "#q115_mp_atrium_bottom"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Fly to Arasaka Tower.",
+   "Jump from the AV."
+  ],
+  "start_to_drop_m": 83,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 13,
+   "objective": "03_go_to_access",
+   "text": "Get to the Mikoshi Access Point.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "seraph",
+  "name": "Seraph",
+  "job": "Gig: God Bless This Mess",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "genjiroh",
+  "name": "Genjiroh",
+  "job": "",
+  "drop": [
+   485.984,
+   1224.233,
+   null
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "amnesty",
+  "name": "Amnesty",
+  "job": "Main Job: We Gotta Live Together",
+  "drop": [
+   1828.99,
+   2284.62,
+   179.9
+  ],
+  "job_key": "q114_01_nomad_initiation",
+  "job_title": "We Gotta Live Together",
+  "start": {
+   "x": 1840.88,
+   "y": 2236.87,
+   "z": 181.14,
+   "objective": "travel_nomad_camp",
+   "text": "Go to the Aldecaldos camp.",
+   "ref": "#q114_mp_nomad_camp"
+  },
+  "phone": true,
+  "caller": "Mitch",
+  "opening": [
+   "Talk to Mitch.",
+   "Go to Saul.",
+   "Talk to Saul."
+  ],
+  "start_to_drop_m": 49,
+  "start_index": 4,
+  "weapon_step": {
+   "index": 26,
+   "objective": "party",
+   "text": "Talk to the nomads.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "archangel",
+  "name": "Archangel",
+  "job": "Side Job: A Like Supreme",
+  "drop": [
+   -723.26,
+   -989.39,
+   8.0
+  ],
+  "job_key": "sq011_concert",
+  "job_title": "A Like Supreme",
+  "start": {
+   "x": -725.06,
+   "y": -991.85,
+   "z": 9.3,
+   "objective": "01_red_dirt",
+   "text": "Go to Red Dirt in the evening.",
+   "ref": "#sq011_mp_red_dirt"
+  },
+  "phone": true,
+  "caller": "Kerry",
+  "opening": [
+   "Talk to Kerry.",
+   "Talk to Johnny."
+  ],
+  "start_to_drop_m": 3,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 11,
+   "objective": "00_wait_for_call",
+   "text": "Leave Denny's villa and wait a day for Nancy's call.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "crash",
+  "name": "Crash",
+  "job": "Side Job: Following the River",
+  "drop": [
+   1241.72,
+   -502.55,
+   37.07
+  ],
+  "job_key": "sq029_sobchak_romance",
+  "job_title": "Following the River",
+  "start": {
+   "x": 1235.61,
+   "y": -503.46,
+   "z": 37.0,
+   "objective": "go_to_joss_house",
+   "text": "Head over to River.",
+   "ref": "#sq029_mappin_yard"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Join River and Joss."
+  ],
+  "start_to_drop_m": 6,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 16,
+   "objective": "01_go_to_table",
+   "text": "Join Joss at the table.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "doom-doom",
+  "name": "Doom Doom",
+  "job": "Side Job: Second Conflict",
+  "drop": [
+   -1730.65,
+   2218.92,
+   90.4
+  ],
+  "job_key": "sq011_johnny",
+  "job_title": "Second Conflict",
+  "start": {
+   "x": -1708.67,
+   "y": 2216.93,
+   "z": 90.41,
+   "objective": "01_get_to_totentanz",
+   "text": "Enter the Totentanz.",
+   "ref": "#dumdum"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Get Nancy out of the Totentanz."
+  ],
+  "start_to_drop_m": 22,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 1,
+   "objective": "01_get_to_totentanz",
+   "text": "Enter the Totentanz.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "comrade-s-hammer",
+  "name": "Comrade's Hammer",
+  "job": "Suspected Organized Crime Activity: Arroyo",
+  "drop": [
+   -613.39,
+   -1037.98,
+   7.45
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "buzzsaw",
+  "name": "Buzzsaw",
+  "job": "Suspected Organized Crime Activity: Vice Control",
+  "drop": [
+   -1745.9,
+   2451.03,
+   7.19
+  ],
+  "job_key": "ma_wat_nid_01",
+  "job_title": "Suspected Organized Crime Activity: Vice Control",
+  "start": {
+   "x": -1727.68,
+   "y": 2435.63,
+   "z": 7.29,
+   "objective": "kill",
+   "text": "Defeat the scavengers.",
+   "ref": "#nid_01_area_mp"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 24,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 0,
+   "objective": "kill",
+   "text": "Defeat the scavengers.",
+   "basis": "nearest objective pin (23 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "fenrir",
+  "name": "Fenrir",
+  "job": "Side Job: Sacrum Profanum",
+  "drop": [
+   -2148.42,
+   2880.31,
+   8.27
+  ],
+  "job_key": "mq032_sacrum",
+  "job_title": "Sacrum Profanum",
+  "start": {
+   "x": -2156.28,
+   "y": 2880.63,
+   "z": 7.2,
+   "objective": "01_hook",
+   "text": "Save the monk.",
+   "ref": "#mq032_com_monk_brother"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 8,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 3,
+   "objective": "04_loot",
+   "text": "Take Maelstrom's gear.",
+   "basis": "nearest objective pin (2 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "problem-solver",
+  "name": "Problem Solver",
+  "job": "Side Job: Riders on the Storm",
+  "drop": [
+   3010.59,
+   -2359.93,
+   118.48
+  ],
+  "job_key": "sq004_riders_on_the_storm",
+  "job_title": "Riders on the Storm",
+  "start": {
+   "x": 3456.24,
+   "y": -376.28,
+   "z": 133.56,
+   "objective": "splinter",
+   "text": "Take the shard.",
+   "ref": "#mitch"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Follow Panam.",
+   "Return to Panam.",
+   "Finalize preparations."
+  ],
+  "start_to_drop_m": 2033,
+  "start_index": 4,
+  "weapon_step": {
+   "index": 10,
+   "objective": "drone_gate",
+   "text": "Observe the camp gate and perimeter.",
+   "basis": "nearest objective pin (9 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 2033 m from the drop spot; the weapon is at step 10, after the start (step 4)"
+ },
+ {
+  "id": "prototype-shingen-mark-v",
+  "name": "Prototype: Shingen Mark V",
+  "job": "Main Job: Gimme Danger",
+  "drop": [
+   -309.87,
+   -1414.69,
+   9.42
+  ],
+  "job_key": "q112_02_industrial_park",
+  "job_title": "Gimme Danger",
+  "start": {
+   "x": -298.65,
+   "y": -1578.49,
+   "z": 7.54,
+   "objective": "02a_drive_to_arroyo",
+   "text": "Go to Arasaka Industrial Park.",
+   "ref": "#q112_mp_roof_entrance"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 164,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 24,
+   "objective": "04d2_get_warehouse",
+   "text": "Get inside the warehouse.",
+   "basis": "nearest objective pin (46 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 164 m from the drop spot; the weapon is at step 24, after the start (step 0)"
+ },
+ {
+  "id": "yinglong",
+  "name": "Yinglong",
+  "job": "Suspected Organized Crime Activity: Living the Big Life",
+  "drop": [
+   -2056.11,
+   -1325.42,
+   7.29
+  ],
+  "job_key": "ma_hey_spr_11",
+  "job_title": "Suspected Organized Crime Activity: Living the Big Life",
+  "show_start": false,
+  "why": "job has no located objective"
+ },
+ {
+  "id": "divided-we-stand",
+  "name": "Divided We Stand",
+  "job": "Side Job: Stadium Love",
+  "drop": [
+   670.0,
+   -2140.0,
+   null
+  ],
+  "job_key": "mq008_party",
+  "job_title": "Stadium Love",
+  "start": {
+   "x": 495.72,
+   "y": -2143.43,
+   "z": 27.29,
+   "objective": "01_check_whats_up",
+   "text": "See what's going on.",
+   "ref": "#mq008_com_representative"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 174,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 14,
+   "objective": "05_shoot_bottles4",
+   "text": "Hit as many targets as you can in 12 seconds.",
+   "basis": "nearest objective pin (87 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 174 m from the drop spot; the weapon is at step 14, after the start (step 0)"
+ },
+ {
+  "id": "moron-labe",
+  "name": "Moron Labe",
+  "job": "Suspected Organized Crime Activity: West Wind Estate (exact name unverified)",
+  "drop": [
+   -2799.04,
+   -2735.43,
+   21.55
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "prejudice",
+  "name": "Prejudice",
+  "job": "Main Job: For Whom the Bell Tolls",
+  "drop": [
+   -1449.97,
+   1008.26,
+   17.32
+  ],
+  "job_key": "q115_afterlife",
+  "job_title": "For Whom the Bell Tolls",
+  "start": {
+   "x": -1651.94,
+   "y": 1584.49,
+   "z": -551.5,
+   "objective": "02_talk_alt",
+   "text": "Talk to Alt.",
+   "ref": "#alt_cyberspace"
+  },
+  "phone": true,
+  "caller": "Rogue",
+  "opening": [
+   "Meet with Rogue.",
+   "Talk to Rogue."
+  ],
+  "start_to_drop_m": 611,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 14,
+   "objective": "02c2_get_up",
+   "text": "Stand.",
+   "basis": "hand-over event"
+  },
+  "show_start": true,
+  "why": "start 610 m from the drop spot; the weapon is at step 14, after the start (step 2)"
+ },
+ {
+  "id": "psalm-11-6",
+  "name": "Psalm 11:6",
+  "job": "Suspected Organized Crime Activity: Just Say No",
+  "drop": [
+   -1823.76,
+   2560.58,
+   26.09
+  ],
+  "job_key": "ma_wat_nid_02",
+  "job_title": "Suspected Organized Crime Activity: Just Say No",
+  "start": {
+   "x": -1815.99,
+   "y": 2551.78,
+   "z": 26.01,
+   "objective": "kill",
+   "text": "Defeat all the gangoons.",
+   "ref": "#ma_wat_nid_02_tr_area_mappin"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 12,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 0,
+   "objective": "kill",
+   "text": "Defeat all the gangoons.",
+   "basis": "nearest objective pin (11 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "guts",
+  "name": "Guts",
+  "job": "World loot: Memorial Park",
+  "drop": [
+   -1466.0,
+   -120.0,
+   null
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "mox",
+  "name": "Mox",
+  "job": "Side Job: Pyramid Song",
+  "drop": [
+   -898.022,
+   1860.76,
+   null
+  ],
+  "job_key": "sq030_judy_romance",
+  "job_title": "Pyramid Song",
+  "start": {
+   "x": 1102.05,
+   "y": -3479.99,
+   "z": 180.2,
+   "objective": "location",
+   "text": "Meet Judy in the early evening.",
+   "ref": "#sq030_mp_dam"
+  },
+  "phone": true,
+  "caller": "Judy",
+  "opening": [
+   "Meet with Judy.",
+   "Wait for Judy to get ready."
+  ],
+  "start_to_drop_m": 5703,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 28,
+   "objective": "explore_church_entrance",
+   "text": "Look for a path into the church.",
+   "basis": "nearest objective pin (5574 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "the weapon lies away from all of the job's steps (finding it starts the job)"
+ },
+ {
+  "id": "sovereign",
+  "name": "Sovereign",
+  "job": "Suspected Organized Crime Activity: Modern Labor Market",
+  "drop": [
+   -545.9,
+   522.37,
+   18.3
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "the-headsman",
+  "name": "The Headsman",
+  "job": "Suspected Organized Crime Activity: Privacy Policy Violation",
+  "drop": [
+   345.16,
+   1490.05,
+   161.84
+  ],
+  "job_key": "ma_wbr_nok_05",
+  "job_title": "Suspected Organized Crime Activity: Privacy Policy Violation",
+  "show_start": false,
+  "why": "job has no located objective"
+ },
+ {
+  "id": "bloody-maria",
+  "name": "Bloody Maria",
+  "job": "Gig: Ride Captain Ride",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "ba-xing-chong",
+  "name": "Ba Xing Chong",
+  "job": "Main Job: Nocturne Op55N1 (post-game access to the DV Ebunike)",
+  "drop": [
+   -1566.12,
+   3104.49,
+   20.14
+  ],
+  "job_key": "02_sickness",
+  "job_title": "Nocturne Op55N1",
+  "start": {
+   "x": -1794.75,
+   "y": -535.95,
+   "z": 11.34,
+   "objective": "02_meet_hanako",
+   "text": "Meet Hanako at Embers.",
+   "ref": "#q115_mp_fancy_restaurant_elevator_bottom"
+  },
+  "phone": true,
+  "caller": "Hanako",
+  "opening": [
+   "Call Hanako.",
+   "Talk to Hanako Arasaka."
+  ],
+  "start_to_drop_m": 3648,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 10,
+   "objective": "01_2_grab_inhalers",
+   "text": "Take the pills.",
+   "basis": "nearest objective pin (1872 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "the weapon lies away from all of the job's steps (finding it starts the job)"
+ },
+ {
+  "id": "hypercritical",
+  "name": "Hypercritical",
+  "job": "Gig: Concrete Cage Trap",
+  "drop": [
+   -1198.82,
+   1772.84,
+   28.35
+  ],
+  "job_key": "sts_wat_kab_01",
+  "job_title": "Gig: Concrete Cage Trap",
+  "start": {
+   "x": -1199.16,
+   "y": 1776.48,
+   "z": 27.37,
+   "objective": "consult_with_mike",
+   "text": "Talk to Tiny Mike.",
+   "ref": "#kab_01_com_tiny_mike"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Rescue Tiny Mike."
+  ],
+  "start_to_drop_m": 4,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 14,
+   "objective": "pick_up_weapon",
+   "text": "Take gun.",
+   "basis": "nearest objective pin (0 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "widow-maker",
+  "name": "Widow Maker",
+  "job": "Main Job: Ghost Town",
+  "drop": [
+   1858.73,
+   -5.35,
+   59.27
+  ],
+  "job_key": "q103_warhead",
+  "job_title": "Ghost Town",
+  "start": {
+   "x": -1458.49,
+   "y": 1025.61,
+   "z": 16.9,
+   "objective": "go_afterlife",
+   "text": "Go to the Afterlife.",
+   "ref": "#q103_dvc_door_afterlife_main"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 3474,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 43,
+   "objective": "defeat_boss",
+   "text": "Defeat Nash and his people.",
+   "basis": "nearest objective pin (20 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 3473 m from the drop spot; the weapon is at step 43, after the start (step 0)"
+ },
+ {
+  "id": "o-five",
+  "name": "O'Five",
+  "job": "Side Job: Beat on the Brat",
+  "drop": [
+   -972.0,
+   -1590.0,
+   null
+  ],
+  "job_key": "mq025_psycho_brawl",
+  "job_title": "Beat on the Brat",
+  "start": {
+   "x": -2274.9,
+   "y": -2103.42,
+   "z": 14.73,
+   "objective": "return",
+   "text": "Go to the final fight.",
+   "ref": "#mq025_mp_08_finale_01"
+  },
+  "phone": true,
+  "caller": "Fred",
+  "opening": [
+   "Defeat all opponents to get to the final round.",
+   "Wait for Fred to send the list of opponents."
+  ],
+  "start_to_drop_m": 1400,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 19,
+   "objective": "fin_arroyo",
+   "text": "Find the ring in Arroyo.",
+   "basis": "nearest objective pin (7 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 1400 m from the drop spot; the weapon is at step 19, after the start (step 2)"
+ },
+ {
+  "id": "overwatch",
+  "name": "Overwatch",
+  "job": "Side Job: Riders on the Storm",
+  "drop": [
+   1849.09,
+   -1067.78,
+   57.99
+  ],
+  "job_key": "sq004_riders_on_the_storm",
+  "job_title": "Riders on the Storm",
+  "start": {
+   "x": 3456.24,
+   "y": -376.28,
+   "z": 133.56,
+   "objective": "splinter",
+   "text": "Take the shard.",
+   "ref": "#mitch"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Follow Panam.",
+   "Return to Panam.",
+   "Finalize preparations."
+  ],
+  "start_to_drop_m": 1750,
+  "start_index": 4,
+  "weapon_step": {
+   "index": 42,
+   "objective": "morning_after",
+   "text": "Talk with Panam.",
+   "basis": "hand-over event"
+  },
+  "show_start": true,
+  "why": "start 1749 m from the drop spot; the weapon is at step 42, after the start (step 4)"
+ },
+ {
+  "id": "breakthrough",
+  "name": "Breakthrough",
+  "job": "Suspected Organized Crime Activity: New Boss, New Rules",
+  "drop": [
+   -161.75,
+   -2189.75,
+   1.31
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "yasha",
+  "name": "Yasha",
+  "job": "Promo: Twitch Drops (gift 2 subs, Sept-Oct 2023)",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "satori",
+  "name": "Satori",
+  "job": "Main Job: The Heist",
+  "drop": [
+   -2211.71,
+   1764.29,
+   321.3
+  ],
+  "job_key": "q005_heist",
+  "job_title": "The Heist",
+  "start": {
+   "x": -2227.32,
+   "y": 1736.65,
+   "z": 20,
+   "objective": "check_in",
+   "text": "Check in at reception.",
+   "ref": "#q005_com_entrance"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Steal the Relic."
+  ],
+  "start_to_drop_m": 32,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 48,
+   "objective": "00d_get_to_av",
+   "text": "Get to Saburo's AV.",
+   "basis": "nearest objective pin (0 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "nehan",
+  "name": "Nehan",
+  "job": "Main Job: The Heist",
+  "drop": [
+   -2214.0,
+   1757.83,
+   307.6
+  ],
+  "job_key": "q005_heist",
+  "job_title": "The Heist",
+  "start": {
+   "x": -2227.32,
+   "y": 1736.65,
+   "z": 20,
+   "objective": "check_in",
+   "text": "Check in at reception.",
+   "ref": "#q005_com_entrance"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Steal the Relic."
+  ],
+  "start_to_drop_m": 25,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 94,
+   "objective": "hide",
+   "text": "Hide inside the maintenance shaft.",
+   "basis": "nearest objective pin (2 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "cocktail-stick",
+  "name": "Cocktail Stick",
+  "job": "Main Job: Automatic Love",
+  "drop": [
+   -665.47,
+   769.92,
+   133.12
+  ],
+  "job_key": "q105_dollhouse",
+  "job_title": "Automatic Love",
+  "start": {
+   "x": -1197.64,
+   "y": 1563.37,
+   "z": 22.92,
+   "objective": "meet_judy",
+   "text": "Meet with Judy.",
+   "ref": "#q105_mp_lizzies_entrance"
+  },
+  "phone": true,
+  "caller": "Judy",
+  "opening": [
+   "Call Judy."
+  ],
+  "start_to_drop_m": 955,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 46,
+   "objective": "leave",
+   "text": "Leave Clouds.",
+   "basis": "nearest objective pin (6 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 955 m from the drop spot; the weapon is at step 46, after the start (step 1)"
+ },
+ {
+  "id": "cottonmouth",
+  "name": "Cottonmouth",
+  "job": "Main Job: The Space in Between",
+  "drop": [
+   -588.386,
+   798.65,
+   null
+  ],
+  "job_key": "q105_02_jigjig",
+  "job_title": "The Space in Between",
+  "start": {
+   "x": -574.44,
+   "y": 797.75,
+   "z": 24.91,
+   "objective": "enter_fingers",
+   "text": "Enter the clinic.",
+   "ref": "#q105_dvc_fingers_door_clinic"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 14,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 8,
+   "objective": "talk_goons",
+   "text": "Talk to the thugs.",
+   "basis": "nearest objective pin (4 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "jinchu-maru",
+  "name": "Jinchu-Maru",
+  "job": "Main Job: Play It Safe",
+  "drop": [
+   -560.14,
+   738.24,
+   153.02
+  ],
+  "job_key": "q112_03_dashi_parade",
+  "job_title": "Play It Safe",
+  "start": {
+   "x": -415.1,
+   "y": 663.1,
+   "z": 115.05,
+   "objective": "05a_go_parade",
+   "text": "Go to the bazaar in Japantown.",
+   "ref": "#q112_mp_parade_location_02"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 163,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 2,
+   "objective": "05d_get_in_position",
+   "text": "Reach the netrunner.",
+   "basis": "nearest objective pin (7 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 163 m from the drop spot; the weapon is at step 2, after the start (step 0)"
+ },
+ {
+  "id": "sir-john-phallustiff",
+  "name": "Sir John Phallustiff",
+  "job": "Side Job: Venus in Furs",
+  "drop": [
+   -1202.041,
+   1333.736,
+   null
+  ],
+  "job_key": "q003_stout",
+  "job_title": "Venus in Furs",
+  "start": {
+   "x": -1201.91,
+   "y": 1330.93,
+   "z": 21.27,
+   "objective": "01_go_to_notell",
+   "text": "Go to the first floor of the No-Tell Motel.",
+   "ref": "#q003_mp_no_tell_stout"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 3,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 2,
+   "objective": "02_meet_militech1",
+   "text": "Talk to Meredith Stout.",
+   "basis": "nearest objective pin (2 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "scalpel",
+  "name": "Scalpel",
+  "job": "Side Job: Big in Japan",
+  "drop": [
+   -1288.788,
+   2576.414,
+   null
+  ],
+  "job_key": "mq038_neweridentity",
+  "job_title": "Big in Japan",
+  "start": {
+   "x": -916.96,
+   "y": 1746.1,
+   "z": 5.43,
+   "objective": "01_fishing_village",
+   "text": "Go to the slum on the outskirts of Kabuki.",
+   "ref": "#mq038_tr_favelas_entered"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 910,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 5,
+   "objective": "06_deliver_northside",
+   "text": "Deliver the body to the specified coordinates.",
+   "basis": "nearest objective pin (561 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "the weapon lies away from all of the job's steps (finding it starts the job)"
+ },
+ {
+  "id": "stinger",
+  "name": "Stinger",
+  "job": "Side Job: I'll Fly Away",
+  "drop": [
+   3719.27,
+   808.46,
+   134.34
+  ],
+  "job_key": "mq001_scorpion",
+  "job_title": "I'll Fly Away",
+  "start": {
+   "x": 3720.95,
+   "y": 809.77,
+   "z": 134.41,
+   "objective": "03_board_mitch_veh",
+   "text": "Get in Mitch's car.",
+   "ref": "#mitch_vehicle"
+  },
+  "phone": true,
+  "caller": "Mitch",
+  "opening": [
+   "Talk to Mitch.",
+   "Follow Mitch."
+  ],
+  "start_to_drop_m": 2,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 0,
+   "objective": "01_talk_to_mitch",
+   "text": "Talk to Mitch.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "tsumetogi",
+  "name": "Tsumetogi",
+  "job": "Side Job: Pisces",
+  "drop": [
+   -696.468,
+   835.331,
+   null
+  ],
+  "job_key": "sq026_04_hiromi",
+  "job_title": "Pisces",
+  "start": {
+   "x": -703.19,
+   "y": 763.62,
+   "z": 34.37,
+   "objective": "go_megabuilding",
+   "text": "Go to Megabuilding H8 in the afternoon.",
+   "ref": "#sq026_mp_megabuilding"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 72,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 13,
+   "objective": "join_meeting",
+   "text": "Join the meeting.",
+   "basis": "nearest objective pin (2 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "gold-plated-baseball-bat",
+  "name": "Gold-Plated Baseball Bat",
+  "job": "Side Job: Second Conflict",
+  "drop": [
+   511.83,
+   1247.967,
+   null
+  ],
+  "job_key": "sq011_johnny",
+  "job_title": "Second Conflict",
+  "start": {
+   "x": -1708.67,
+   "y": 2216.93,
+   "z": 90.41,
+   "objective": "01_get_to_totentanz",
+   "text": "Enter the Totentanz.",
+   "ref": "#dumdum"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Get Nancy out of the Totentanz."
+  ],
+  "start_to_drop_m": 2423,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 32,
+   "objective": "01_visit",
+   "text": "Go to Denny's mansion.",
+   "basis": "nearest objective pin (1 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 2422 m from the drop spot; the weapon is at step 32, after the start (step 1)"
+ },
+ {
+  "id": "tinker-bell",
+  "name": "Tinker Bell",
+  "job": "Side Job: The Hunt",
+  "drop": [
+   2411.341,
+   -1360.854,
+   null
+  ],
+  "job_key": "sq021_sick_dreams",
+  "job_title": "The Hunt",
+  "start": {
+   "x": -1530.68,
+   "y": -594.64,
+   "z": 8.26,
+   "objective": "hook",
+   "text": "Find a way inside the lab.",
+   "ref": "#sq021_mp_inside_lab"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 4016,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 67,
+   "objective": "10_security_computer",
+   "text": "Disable security on the computer.",
+   "basis": "nearest objective pin (4 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 4015 m from the drop spot; the weapon is at step 67, after the start (step 0)"
+ },
+ {
+  "id": "caretaker-s-spade",
+  "name": "Caretaker's Spade",
+  "job": "Main Job: Knockin' on Heaven's Door",
+  "drop": [
+   -1472.84,
+   139.84,
+   322.96
+  ],
+  "job_key": "q115_rogues_last_flight",
+  "job_title": "Knockin' on Heaven's Door",
+  "start": {
+   "x": -1447.39,
+   "y": 77.21,
+   "z": 243.35,
+   "objective": "00_get_down",
+   "text": "Reach the security level.",
+   "ref": "#q115_mp_atrium_bottom"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Fly to Arasaka Tower.",
+   "Jump from the AV."
+  ],
+  "start_to_drop_m": 68,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 8,
+   "objective": "02b_connect_alt",
+   "text": "Connect Alt to the system.",
+   "basis": "nearest objective pin (7 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "butcher-s-cleaver",
+  "name": "Butcher's Cleaver",
+  "job": "Main Job: M'ap Tann Pèlen",
+  "drop": [
+   -1822.76,
+   -1961.43,
+   52.31
+  ],
+  "job_key": "q110_01_voodooboys",
+  "job_title": "M'ap Tann Pèlen",
+  "start": {
+   "x": -1751.1,
+   "y": -1930.32,
+   "z": 62.99,
+   "objective": "01_go_to_chapel",
+   "text": "Go to the chapel.",
+   "ref": "#q110_mp_chapel_entrance"
+  },
+  "phone": true,
+  "caller": "Mr. Hands",
+  "opening": [
+   "Call Mr. Hands.",
+   "Talk to Mr. Hands.",
+   "Answer the call from Mr. Hands."
+  ],
+  "start_to_drop_m": 78,
+  "start_index": 5,
+  "weapon_step": {
+   "index": 11,
+   "objective": "06b_talk_to_vendor",
+   "text": "Ask the vendor for Placide.",
+   "basis": "nearest objective pin (4 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "byakko",
+  "name": "Byakko",
+  "job": "Gig: Professional Widow",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "blue-fang",
+  "name": "Blue Fang",
+  "job": "Vendor: melee weapons vendor, Jackson Plains",
+  "drop": [
+   138.3,
+   -4671.77,
+   54.74
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "headhunter",
+  "name": "Headhunter",
+  "job": "Vendor: West Wind Estate melee weapon vendor",
+  "drop": [
+   -2531.08,
+   -2465.22,
+   17.01
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "sasquatch-s-hammer",
+  "name": "Sasquatch's Hammer",
+  "job": "Main Job: I Walk the Line",
+  "drop": [
+   -2283.84,
+   -2007.09,
+   19.99
+  ],
+  "job_key": "q110_voodoo",
+  "job_title": "I Walk the Line",
+  "start": {
+   "x": -2393.13,
+   "y": -2054.77,
+   "z": 11.46,
+   "objective": "02_get_inside_the_mall",
+   "text": "Enter the mall.",
+   "ref": "#q110_mp_mall_back_entrance"
+  },
+  "phone": true,
+  "caller": "Placide",
+  "opening": [
+   "Follow Placide.",
+   "Talk to Placide."
+  ],
+  "start_to_drop_m": 119,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 5,
+   "objective": "05_find_netwatch_agent",
+   "text": "Find the agent in the cinema.",
+   "basis": "nearest objective pin (13 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 119 m from the drop spot; the weapon is at step 5, after the start (step 2)"
+ },
+ {
+  "id": "errata",
+  "name": "Errata",
+  "job": "Side Job: Disasterpiece",
+  "drop": [
+   5.029,
+   -510.123,
+   null
+  ],
+  "job_key": "q105_03_braindance_studio",
+  "job_title": "Disasterpiece",
+  "start": {
+   "x": 79.18,
+   "y": -522.62,
+   "z": 10.82,
+   "objective": "go_studio",
+   "text": "Ride with Judy to the old power plant in Charter Hill.",
+   "ref": "#q105_mp_braindance_exterior"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 75,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 3,
+   "objective": "meet_judy",
+   "text": "Meet Judy in front of the old power plant in Charter Hill.",
+   "basis": "nearest objective pin (8 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "black-unicorn",
+  "name": "Black Unicorn",
+  "job": "Promo: GOG ownership or account link",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "hawk",
+  "name": "Hawk",
+  "job": "Main Job: Lucretia My Reflection",
+  "drop": [
+   -2229.3,
+   -2563.0,
+   null
+  ],
+  "job_key": "q302_reed",
+  "job_title": "Lucretia My Reflection",
+  "start": {
+   "x": -2084.62,
+   "y": -2427.79,
+   "z": -6.22,
+   "objective": "follow_myers",
+   "text": "Lead Myers through the subway tunnels.",
+   "ref": "#q302_mp_back_cart"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 198,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 1,
+   "objective": "follow_myers1",
+   "text": "Wait for Myers.",
+   "basis": "nearest objective pin (5 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 198 m from the drop spot; the weapon is at step 1, after the start (step 0)"
+ },
+ {
+  "id": "gris-gris",
+  "name": "Gris-Gris",
+  "job": "Gig: Treating Symptoms",
+  "drop": [
+   -1655.49,
+   -2793.96,
+   107.8
+  ],
+  "job_key": "sts_ep1_12",
+  "job_title": "Gig: Treating Symptoms",
+  "start": {
+   "x": -1395.89,
+   "y": -2466.16,
+   "z": 82.92,
+   "objective": "01_get_inside_complex",
+   "text": "Get inside the Voodoo Boys’ base.",
+   "ref": "#sts_ep1_12_tr_enter"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 418,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 4,
+   "objective": "find_target",
+   "text": "Find Milko Alexis.",
+   "basis": "nearest objective pin (405 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "the weapon lies away from all of the job's steps (finding it starts the job)"
+ },
+ {
+  "id": "her-majesty",
+  "name": "Her Majesty",
+  "job": "Main Job: Get It Together",
+  "drop": [
+   -2428.93,
+   -2663.81,
+   9.88
+  ],
+  "job_key": "q303_hands",
+  "job_title": "Get It Together",
+  "start": {
+   "x": -1587.39,
+   "y": -2342.46,
+   "z": 57.9,
+   "objective": "04_talk_mr_hands",
+   "text": "Talk to Mr. Hands.",
+   "ref": "#mr_hands_combat_zone"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 901,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 12,
+   "objective": "01_go_nighthawks",
+   "text": "Meet with Reed at The Moth.",
+   "basis": "hand-over event"
+  },
+  "show_start": true,
+  "why": "start 900 m from the drop spot; the weapon is at step 12, after the start (step 0)"
+ },
+ {
+  "id": "rasetsu",
+  "name": "Rasetsu",
+  "job": "Main Job: You Know My Name",
+  "drop": [
+   -1851.0,
+   -2315.5,
+   null
+  ],
+  "job_key": "q303_songbird",
+  "job_title": "You Know My Name",
+  "start": {
+   "x": -1871.33,
+   "y": -2257.53,
+   "z": 444.79,
+   "objective": "02_go_to_somi",
+   "text": "Approach Songbird.",
+   "ref": "#songbird"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Follow Reed."
+  ],
+  "start_to_drop_m": 61,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 54,
+   "objective": "06b_find_reed_on_camera",
+   "text": "Connect to the CCTV through the security computer.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "ndi-osprey",
+  "name": "NDI Osprey",
+  "job": "Main Job: Birds with Broken Wings",
+  "drop": [
+   -2439.0,
+   -2661.5,
+   null
+  ],
+  "job_key": "q304_stadium",
+  "job_title": "Birds with Broken Wings",
+  "start": {
+   "x": -1697.27,
+   "y": -2648.97,
+   "z": 79.61,
+   "objective": "01_go_to_meeting_spot",
+   "text": "Meet Songbird between 11:00 PM and 1:00 AM.",
+   "ref": "#q304_mp_songbird_meeting_spot"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 742,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 15,
+   "objective": "01_go_to_safehouse",
+   "text": "Go to Alex's safehouse.",
+   "basis": "nearest objective pin (4 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 741 m from the drop spot; the weapon is at step 15, after the start (step 0)"
+ },
+ {
+  "id": "wild-dog",
+  "name": "Wild Dog",
+  "job": "Main Job: Firestarter",
+  "drop": [
+   -1393.41,
+   -2119.66,
+   68.87
+  ],
+  "job_key": "q304_deal",
+  "job_title": "Firestarter",
+  "start": {
+   "x": -1452.9,
+   "y": -2015.4,
+   "z": 30.0,
+   "objective": "14_take_elevator_up",
+   "text": "Take the elevator to the ground floor.",
+   "ref": "#q304_mp_pz_elevator_lift_panel"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Get out of the car."
+  ],
+  "start_to_drop_m": 120,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 46,
+   "objective": "04bb_defeat_kurt_and_soldiers",
+   "text": "Neutralize Hansen and his soldiers.",
+   "basis": "nearest objective pin (13 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 120 m from the drop spot; the weapon is at step 46, after the start (step 1)"
+ },
+ {
+  "id": "bald-eagle",
+  "name": "Bald Eagle",
+  "job": "Main Job: Firestarter",
+  "drop": [
+   -1393.41,
+   -2119.66,
+   68.87
+  ],
+  "job_key": "q304_deal",
+  "job_title": "Firestarter",
+  "start": {
+   "x": -1452.9,
+   "y": -2015.4,
+   "z": 30.0,
+   "objective": "14_take_elevator_up",
+   "text": "Take the elevator to the ground floor.",
+   "ref": "#q304_mp_pz_elevator_lift_panel"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Get out of the car."
+  ],
+  "start_to_drop_m": 120,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 46,
+   "objective": "04bb_defeat_kurt_and_soldiers",
+   "text": "Neutralize Hansen and his soldiers.",
+   "basis": "nearest objective pin (13 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 120 m from the drop spot; the weapon is at step 46, after the start (step 1)"
+ },
+ {
+  "id": "fang",
+  "name": "Fang",
+  "job": "Main Job: Firestarter",
+  "drop": [
+   -1393.41,
+   -2119.66,
+   68.87
+  ],
+  "job_key": "q304_deal",
+  "job_title": "Firestarter",
+  "start": {
+   "x": -1452.9,
+   "y": -2015.4,
+   "z": 30.0,
+   "objective": "14_take_elevator_up",
+   "text": "Take the elevator to the ground floor.",
+   "ref": "#q304_mp_pz_elevator_lift_panel"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Get out of the car."
+  ],
+  "start_to_drop_m": 120,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 43,
+   "objective": "00_get_your_gear",
+   "text": "Retrieve your gear from the locker.",
+   "basis": "hand-over event"
+  },
+  "show_start": true,
+  "why": "start 120 m from the drop spot; the weapon is at step 43, after the start (step 1)"
+ },
+ {
+  "id": "murphy-s-law",
+  "name": "Murphy's Law",
+  "job": "Main Job: Firestarter",
+  "drop": [
+   -1411.1,
+   -1999.7,
+   null
+  ],
+  "job_key": "q304_deal",
+  "job_title": "Firestarter",
+  "start": {
+   "x": -1452.9,
+   "y": -2015.4,
+   "z": 30.0,
+   "objective": "14_take_elevator_up",
+   "text": "Take the elevator to the ground floor.",
+   "ref": "#q304_mp_pz_elevator_lift_panel"
+  },
+  "phone": true,
+  "caller": null,
+  "opening": [
+   "Get out of the car."
+  ],
+  "start_to_drop_m": 45,
+  "start_index": 1,
+  "weapon_step": {
+   "index": 32,
+   "objective": "04_escape_the_stadium",
+   "text": "Escape the stadium with Songbird.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "pariah",
+  "name": "Pariah",
+  "job": "Main Job: The Killing Moon",
+  "drop": [
+   -4693.22,
+   -267.08,
+   60.13
+  ],
+  "job_key": "q306_devils_bargain",
+  "job_title": "The Killing Moon",
+  "start": {
+   "x": -2316.99,
+   "y": 306.31,
+   "z": 11.42,
+   "objective": "02_go_to_meeting",
+   "text": "Meet with Songbird.",
+   "ref": "#q306_mp_meeting_point"
+  },
+  "phone": true,
+  "caller": "Songbird",
+  "opening": [
+   "Wait for news from Songbird.",
+   "Read the message from Songbird."
+  ],
+  "start_to_drop_m": 2444,
+  "start_index": 2,
+  "weapon_step": {
+   "index": 87,
+   "objective": "02a_put_songbird_down",
+   "text": "Lay Songbird on the ground.",
+   "basis": "nearest objective pin (0 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 2444 m from the drop spot; the weapon is at step 87, after the start (step 2)"
+ },
+ {
+  "id": "erebus",
+  "name": "Erebus",
+  "job": "Main Job: Somewhat Damaged",
+  "drop": [
+   -2113.2,
+   -2230.46,
+   -193.08
+  ],
+  "job_key": "q305_bunker",
+  "job_title": "Somewhat Damaged",
+  "start": {
+   "x": -2069.15,
+   "y": -2163.67,
+   "z": -197.52,
+   "objective": "unplug_songbird",
+   "text": "Unplug Songbird.",
+   "ref": "#q305_mappin_cynosurecore_unplug"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 80,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 50,
+   "objective": "06d_destroy_firewalls",
+   "text": "Destroy the firewall device to disable the subsystem.",
+   "basis": "nearest objective pin (13 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "crowbar",
+  "name": "Crowbar",
+  "job": "Main Job: Somewhat Damaged",
+  "drop": [
+   -2446.19,
+   -2563.87,
+   -7.31
+  ],
+  "job_key": "q305_bunker",
+  "job_title": "Somewhat Damaged",
+  "start": {
+   "x": -2069.15,
+   "y": -2163.67,
+   "z": -197.52,
+   "objective": "unplug_songbird",
+   "text": "Unplug Songbird.",
+   "ref": "#q305_mappin_cynosurecore_unplug"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 550,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 119,
+   "objective": "chase_songbird_02",
+   "text": "Follow traces of the Blackwall left by Songbird.",
+   "basis": "nearest objective pin (1 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 549 m from the drop spot; the weapon is at step 119, after the start (step 0)"
+ },
+ {
+  "id": "cheetah",
+  "name": "Cheetah",
+  "job": "Side Job: No Easy Way Out",
+  "drop": [
+   -1719.9,
+   -2487.15,
+   49.74
+  ],
+  "job_key": "mq306_dumpster",
+  "job_title": "No Easy Way Out",
+  "start": {
+   "x": -1717.37,
+   "y": -2479.5,
+   "z": 49.42,
+   "objective": "01_find_aaron",
+   "text": "Find Aaron.",
+   "ref": "#mq306_tr_client_search"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 8,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 6,
+   "objective": "02a_consider_talking_to_aaron",
+   "text": "Consider Aaron’s proposal.",
+   "basis": "nearest objective pin (0 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "volkodav",
+  "name": "Volkodav",
+  "job": "Gig: Waiting for Dodger",
+  "drop": [
+   -2229.51,
+   -2274.06,
+   9.12
+  ],
+  "job_key": "sts_ep1_10",
+  "job_title": "Gig: Waiting for Dodger",
+  "start": {
+   "x": -2186.17,
+   "y": -2280.57,
+   "z": 17.61,
+   "objective": "01_get_inside",
+   "text": "Enter Dodger’s base.",
+   "ref": "#sts_ep1_10_outpost_mappin"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 44,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 17,
+   "objective": "12_defeat_enemies_in_archive",
+   "text": "Eliminate the threat.",
+   "basis": "nearest objective pin (13 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "rosco",
+  "name": "Rosco",
+  "job": "Gig: Waiting for Dodger",
+  "drop": [
+   -2229.51,
+   -2274.06,
+   9.12
+  ],
+  "job_key": "sts_ep1_10",
+  "job_title": "Gig: Waiting for Dodger",
+  "start": {
+   "x": -2186.17,
+   "y": -2280.57,
+   "z": 17.61,
+   "objective": "01_get_inside",
+   "text": "Enter Dodger’s base.",
+   "ref": "#sts_ep1_10_outpost_mappin"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 44,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 17,
+   "objective": "12_defeat_enemies_in_archive",
+   "text": "Eliminate the threat.",
+   "basis": "nearest objective pin (13 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "ambition",
+  "name": "Ambition",
+  "job": "Side Job: Go Your Own Way",
+  "drop": [
+   -2339.08,
+   -2707.58,
+   35.38
+  ],
+  "job_key": "wst_ep1_05",
+  "job_title": "Go Your Own Way",
+  "start": {
+   "x": -2339.69,
+   "y": -2703.09,
+   "z": 34.43,
+   "objective": "go_to_hasan_apartment",
+   "text": "Meet with Hasan in the Longshore Stacks.",
+   "ref": "#wst_ep1_05_tr_start"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 5,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 2,
+   "objective": "take_the_gun",
+   "text": "Take the gun.",
+   "basis": "nearest objective pin (0 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "ogou",
+  "name": "Ogou",
+  "job": "Gig: Treating Symptoms",
+  "drop": [
+   -1348.3,
+   -2511.42,
+   85.81
+  ],
+  "job_key": "sts_ep1_12",
+  "job_title": "Gig: Treating Symptoms",
+  "start": {
+   "x": -1395.89,
+   "y": -2466.16,
+   "z": 82.92,
+   "objective": "01_get_inside_complex",
+   "text": "Get inside the Voodoo Boys’ base.",
+   "ref": "#sts_ep1_12_tr_enter"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 66,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 4,
+   "objective": "find_target",
+   "text": "Find Milko Alexis.",
+   "basis": "nearest objective pin (10 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "riskit",
+  "name": "Riskit",
+  "job": "Side Job: Shot by Both Sides",
+  "drop": [
+   -2145.96,
+   -2614.46,
+   -17.51
+  ],
+  "job_key": "mq305_combat_zone_report",
+  "job_title": "Shot by Both Sides",
+  "start": {
+   "x": -2345.36,
+   "y": -181.89,
+   "z": 17.53,
+   "objective": "find_building",
+   "text": "Go to Bree's apartment in Night City.",
+   "ref": "#mq305_mp_building"
+  },
+  "phone": true,
+  "caller": "Mr. Hands",
+  "opening": [
+   "Talk to Mr. Hands.",
+   "Read the message from Mr. Hands.",
+   "Read the message from Mr. Hands."
+  ],
+  "start_to_drop_m": 2441,
+  "start_index": 4,
+  "weapon_step": {
+   "index": 22,
+   "objective": "exit_lab",
+   "text": "Leave the laboratory.",
+   "basis": "hand-over event"
+  },
+  "show_start": true,
+  "why": "start 2440 m from the drop spot; the weapon is at step 22, after the start (step 4)"
+ },
+ {
+  "id": "ol-reliable",
+  "name": "Ol' Reliable",
+  "job": "Side Job: Shot by Both Sides",
+  "drop": [
+   -2146.31,
+   -2612.34,
+   -18.64
+  ],
+  "job_key": "mq305_combat_zone_report",
+  "job_title": "Shot by Both Sides",
+  "start": {
+   "x": -2345.36,
+   "y": -181.89,
+   "z": 17.53,
+   "objective": "find_building",
+   "text": "Go to Bree's apartment in Night City.",
+   "ref": "#mq305_mp_building"
+  },
+  "phone": true,
+  "caller": "Mr. Hands",
+  "opening": [
+   "Talk to Mr. Hands.",
+   "Read the message from Mr. Hands.",
+   "Read the message from Mr. Hands."
+  ],
+  "start_to_drop_m": 2439,
+  "start_index": 4,
+  "weapon_step": {
+   "index": 22,
+   "objective": "exit_lab",
+   "text": "Leave the laboratory.",
+   "basis": "hand-over event"
+  },
+  "show_start": true,
+  "why": "start 2438 m from the drop spot; the weapon is at step 22, after the start (step 4)"
+ },
+ {
+  "id": "crimestopper",
+  "name": "Crimestopper",
+  "job": "Gig: Heaviest of Hearts",
+  "drop": [
+   -1617.24,
+   -2352.29,
+   50.87
+  ],
+  "job_key": "sts_ep1_06",
+  "job_title": "Gig: Heaviest of Hearts",
+  "start": {
+   "x": -1718.92,
+   "y": -2344.58,
+   "z": 33.09,
+   "objective": "meet_hands_client",
+   "text": "Meet with Michael.",
+   "ref": "#sts_ep1_06_com_client"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 102,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 16,
+   "objective": "find_way_inside_booth_6",
+   "text": "Find a way to enter Georgina’s room.",
+   "basis": "nearest objective pin (4 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 101 m from the drop spot; the weapon is at step 16, after the start (step 0)"
+ },
+ {
+  "id": "mancinella",
+  "name": "Mancinella",
+  "job": "Side Job: Run This Town",
+  "drop": [
+   -1574.95,
+   -2341.66,
+   45.35
+  ],
+  "job_key": "mq304_succession",
+  "job_title": "Run This Town",
+  "start": {
+   "x": -1579.94,
+   "y": -2339.09,
+   "z": 59.68,
+   "objective": "01_meet_hands",
+   "text": "Meet with Mr. Hands.",
+   "ref": "#mq304_ent_hands_mp"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 6,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 0,
+   "objective": "01_meet_hands",
+   "text": "Meet with Mr. Hands.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "sparky",
+  "name": "Sparky",
+  "job": "Increased Criminal Activity: Scavengers",
+  "drop": [
+   -2262.95,
+   -2916.99,
+   118.75
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "agaou",
+  "name": "Agaou",
+  "job": "Increased Criminal Activity: Voodoo Boys",
+  "drop": [
+   -1438.31,
+   -2648.87,
+   87.41
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "raiju",
+  "name": "Raiju",
+  "job": "Increased Criminal Activity: Barghest",
+  "drop": [
+   -2430.06,
+   -2364.78,
+   11.84
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "kyubi-x-mod2",
+  "name": "Kyubi X-MOD2",
+  "job": "",
+  "drop": [
+   -1846.23,
+   -2498.39,
+   9.33
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "umbra-x-mod2",
+  "name": "Umbra X-MOD2",
+  "job": "",
+  "drop": [
+   -2289.16,
+   -2867.31,
+   112.76
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "guillotine-x-mod2",
+  "name": "Guillotine X-MOD2",
+  "job": "",
+  "drop": [
+   -2257.6,
+   -2641.22,
+   37.17
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "pozhar-x-mod2",
+  "name": "Pozhar X-MOD2",
+  "job": "",
+  "drop": [
+   -2163.75,
+   -2542.21,
+   45.94
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "baseball-bat-x-mod2",
+  "name": "Baseball Bat X-MOD2",
+  "job": "World loot",
+  "drop": [
+   -1693.78,
+   -2210.66,
+   54.13
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "cut-o-matic-x-mod2",
+  "name": "Cut-o-Matic X-MOD2",
+  "job": "",
+  "drop": [
+   -2347.59,
+   -3009.61,
+   111.05
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "alabai",
+  "name": "Alabai",
+  "job": "",
+  "drop": [
+   -2065.26,
+   -2655.02,
+   64.37
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "taigan",
+  "name": "Taigan",
+  "job": "Airdrop: Montezuma's Throne",
+  "drop": [
+   -1668.22,
+   -2450.7,
+   78.13
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "laika",
+  "name": "Laika",
+  "job": "",
+  "drop": [
+   -1973.66,
+   -2625.81,
+   47.38
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "borzaya",
+  "name": "Borzaya",
+  "job": "",
+  "drop": [
+   -1819.55,
+   -2631.33,
+   39.92
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "order",
+  "name": "Order",
+  "job": "",
+  "drop": [
+   -1400.66,
+   -2007.36,
+   71.9
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "pizdets",
+  "name": "Pizdets",
+  "job": "Gig: Spy in the Jungle",
+  "drop": [
+   -2122.81,
+   -3074.5,
+   140.41
+  ],
+  "job_key": "sts_ep1_08",
+  "job_title": "Gig: Spy in the Jungle",
+  "start": {
+   "x": -2457.23,
+   "y": -2783.8,
+   "z": 40.75,
+   "objective": "01_meet_the_client",
+   "text": "Go to Room 203.",
+   "ref": "#sts_ep1_08_client_room_mp"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 443,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 4,
+   "objective": "03_get_inside_botanic_garden",
+   "text": "Go to Organitopia.",
+   "basis": "hand-over event"
+  },
+  "show_start": true,
+  "why": "start 443 m from the drop spot; the weapon is at step 4, after the start (step 0)"
+ },
+ {
+  "id": "dezerter",
+  "name": "Dezerter",
+  "job": "Side Job: Addicted to Chaos",
+  "drop": [
+   -2217.6,
+   -2921.24,
+   108.58
+  ],
+  "job_key": "wst_ep1_04",
+  "job_title": "Addicted To Chaos",
+  "start": {
+   "x": -2210.26,
+   "y": -2915.12,
+   "z": 107.99,
+   "objective": "go_to_rinders_garage",
+   "text": "Go to Rinder’s stash.",
+   "ref": "#wst_ep1_04_tr"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 10,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 1,
+   "objective": "loot_the_box",
+   "text": "Take Rinder’s things.",
+   "basis": "nearest objective pin (0 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "baby-boomer",
+  "name": "Baby Boomer",
+  "job": "Side Job: Dazed and Confused",
+  "drop": [
+   -1715.85,
+   -2417.99,
+   64.33
+  ],
+  "job_key": "mq303_addict",
+  "job_title": "Dazed and Confused",
+  "start": {
+   "x": -2210.45,
+   "y": -2652.02,
+   "z": 23.64,
+   "objective": "05_go_to_lina",
+   "text": "Find Lina at her residence.",
+   "ref": "#mq303_mp_linas_mansion"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 547,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 9,
+   "objective": "00b_go_to_bdhead",
+   "text": "Rescue Lina from the BD store.",
+   "basis": "nearest objective pin (1 m from the drop spot)"
+  },
+  "show_start": true,
+  "why": "start 547 m from the drop spot; the weapon is at step 9, after the start (step 0)"
+ },
+ {
+  "id": "hercules-3ax",
+  "name": "Hercules 3AX",
+  "job": "Gig: Roads to Redemption",
+  "drop": [
+   -1371.6,
+   -1972.13,
+   87.37
+  ],
+  "job_key": "sts_ep1_07",
+  "job_title": "Gig: Roads to Redemption",
+  "start": {
+   "x": -1411.74,
+   "y": -1975.89,
+   "z": 69.76,
+   "objective": "get_inside",
+   "text": "Enter the factory using the code: 1701.",
+   "ref": "#sts_ep1_07_trigger_enter"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 40,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 1,
+   "objective": "plant_gps",
+   "text": "Upload the software to the Net-nuke.",
+   "basis": "nearest objective pin (11 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "carmen",
+  "name": "Carmen",
+  "job": "Side Job: Balls to the Wall",
+  "drop": [
+   -1826.62,
+   -2399.28,
+   40.19
+  ],
+  "job_key": "mq301_bomb",
+  "job_title": "Balls to the Wall",
+  "start": {
+   "x": -1822.79,
+   "y": -2398.98,
+   "z": 40.28,
+   "objective": "02_sit_down",
+   "text": "Sit down with Paco and Babs.",
+   "ref": "#mq301_mp_sit_couch"
+  },
+  "phone": true,
+  "caller": "Paco",
+  "opening": [
+   "Talk to Paco and Babs.",
+   "Consider having a drink with Paco and Babs.",
+   "Take Deep Dive with Paco and Babs."
+  ],
+  "start_to_drop_m": 4,
+  "start_index": 4,
+  "weapon_step": {
+   "index": 14,
+   "objective": "01_meet_paco_babs",
+   "text": "Meet Paco and Babs in the underpass tomorrow evening.",
+   "basis": "hand-over event"
+  },
+  "show_start": false,
+  "why": "start and drop spot within 100 m: one pin"
+ },
+ {
+  "id": "achilles-x-mod2",
+  "name": "Achilles x-MOD2",
+  "job": "World loot",
+  "drop": [
+   -1694.37,
+   -2175.32,
+   51.81
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "coronation",
+  "name": "Coronation",
+  "job": "Side Job: Clampdown",
+  "drop": [
+   -507.84,
+   -584.6,
+   15.23
+  ],
+  "job_key": "mq062_clampdown",
+  "job_title": "Clampdown",
+  "start": {
+   "x": -548.14,
+   "y": -724.32,
+   "z": 8.36,
+   "objective": "mq062_hook_objective_02",
+   "text": "Go to the meeting point near BuryGer.",
+   "ref": "#mq062_Marker_Hook_Objective_03_Mappin_01"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 145,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 48,
+   "objective": "mq062_stealth_objective_05_new",
+   "text": "Talk to Meshuga.",
+   "basis": "hand-over event"
+  },
+  "show_start": true,
+  "why": "start 145 m from the drop spot; the weapon is at step 48, after the start (step 0)"
+ },
+ {
+  "id": "sihil",
+  "name": "Sihil",
+  "job": "Ariadne messages (formal job name unverified)",
+  "drop": [
+   -1386.92,
+   1272.21,
+   123.07
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "bfc-9000",
+  "name": "BFC 9000",
+  "job": "World loot",
+  "drop": [
+   510.8,
+   -2316.6,
+   128.03
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "claw-x-mod2",
+  "name": "Claw x-MOD2",
+  "job": "",
+  "drop": [
+   -1594.97,
+   -2345.24,
+   123.23
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "kappa-x-mod2",
+  "name": "Kappa x-MOD2",
+  "job": "Gig: Spy in the Jungle",
+  "drop": [
+   -1537.9,
+   -2519.2,
+   null
+  ],
+  "job_key": "sts_ep1_08",
+  "job_title": "Gig: Spy in the Jungle",
+  "start": {
+   "x": -2457.23,
+   "y": -2783.8,
+   "z": 40.75,
+   "objective": "01_meet_the_client",
+   "text": "Go to Room 203.",
+   "ref": "#sts_ep1_08_client_room_mp"
+  },
+  "phone": false,
+  "caller": null,
+  "opening": [],
+  "start_to_drop_m": 957,
+  "start_index": 0,
+  "weapon_step": {
+   "index": 14,
+   "objective": "07_leave_the_area",
+   "text": "Leave the area.",
+   "basis": "nearest objective pin (807 m from the drop spot)"
+  },
+  "show_start": false,
+  "why": "the weapon lies away from all of the job's steps (finding it starts the job)"
+ },
+ {
+  "id": "ma70-hb-x-mod2",
+  "name": "MA70 HB x-MOD2",
+  "job": "",
+  "drop": [
+   -1461.43,
+   -2396.71,
+   65.6
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "rook",
+  "name": "Rook",
+  "job": "",
+  "drop": [
+   -1740.45,
+   -2352.51,
+   31.77
+  ],
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "chesapeake",
+  "name": "Chesapeake",
+  "job": "",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "pit-bull",
+  "name": "Pit Bull",
+  "job": "",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "amstaff",
+  "name": "Amstaff",
+  "job": "",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "chinook",
+  "name": "Chinook",
+  "job": "",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "catahoula",
+  "name": "Catahoula",
+  "job": "",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "foxhound",
+  "name": "Foxhound",
+  "job": "",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "gwynbleidd",
+  "name": "Gwynbleidd",
+  "job": "",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "scorch",
+  "name": "Scorch",
+  "job": "",
+  "drop": null,
+  "show_start": false,
+  "why": "no job"
+ }
+]
