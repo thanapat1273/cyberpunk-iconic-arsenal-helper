@@ -1,0 +1,1762 @@
+[
+ {
+  "id": "kongou",
+  "name": "Kongou",
+  "job": "Main Job: The Heist",
+  "keys": [
+   "q005_heist"
+  ],
+  "ours": [
+   -2227.5,
+   1767.9
+  ],
+  "precision": "spot",
+  "pins_with_pos": 1,
+  "nearest_m": 1068,
+  "nearest": {
+   "job": "q005_heist",
+   "objective": "loot_disguise",
+   "objective_text": "Take the suit.",
+   "pin": "suit",
+   "pos": [
+    -1459.11,
+    1026.18,
+    16.87
+   ]
+  },
+  "verdict": "far"
+ },
+ {
+  "id": "chaos",
+  "name": "Chaos",
+  "job": "Main Job: The Pickup",
+  "keys": [
+   "q003_maelstrom"
+  ],
+  "ours": [
+   -730.7,
+   2169.7
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "plan-b",
+  "name": "Plan B",
+  "job": "World loot: Municipal Landfill",
+  "keys": [],
+  "ours": [
+   1543.6,
+   -1974.1
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "apparition",
+  "name": "Apparition",
+  "job": "Side Job: War Pigs",
+  "keys": [
+   "mq041_corpo"
+  ],
+  "ours": [
+   -1106.1,
+   1831.1
+  ],
+  "precision": "spot",
+  "pins_with_pos": 1,
+  "nearest_m": 1,
+  "nearest": {
+   "job": "mq041_corpo",
+   "objective": "02_open_the_briefcase",
+   "objective_text": "Open the briefcase.",
+   "pin": "briefcase",
+   "pos": [
+    -1106.81,
+    1830.27,
+    35.28
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "skippy",
+  "name": "Skippy",
+  "job": "Side Job: Machine Gun",
+  "keys": [
+   "mq007_smartgun"
+  ],
+  "ours": [
+   -992.7,
+   -709.8
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "dying-night",
+  "name": "Dying Night",
+  "job": "Side Job: The Gun",
+  "keys": [
+   "sq_q001_wilson"
+  ],
+  "ours": [
+   -1397.3,
+   1278.1
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "lexington-x-mod2",
+  "name": "Lexington x-MOD2",
+  "job": "Side Job: Shoot to Thrill",
+  "keys": [
+   "mq011_wilson"
+  ],
+  "ours": [
+   -1397.3,
+   1278.1
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "death-and-taxes",
+  "name": "Death and Taxes",
+  "job": "Side Job: Ex-Factor",
+  "keys": [
+   "sq026_02_maiko"
+  ],
+  "ours": [
+   -647.8,
+   792.4
+  ],
+  "precision": "spot",
+  "pins_with_pos": 14,
+  "nearest_m": 5,
+  "nearest": {
+   "job": "sq026_02_maiko",
+   "objective": "meet_megabuilding",
+   "objective_text": "Meet Judy on Clouds' terrace in early morning.",
+   "pin": "balcony_02",
+   "pos": [
+    -647.75,
+    797.73,
+    133.74
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "la-chingona-dorada",
+  "name": "La Chingona Dorada",
+  "job": "Main Job: Heroes",
+  "keys": [
+   "sq018_jackie"
+  ],
+  "ours": [
+   -1259.2,
+   -991.6
+  ],
+  "precision": "building",
+  "pins_with_pos": 2,
+  "nearest_m": 79,
+  "nearest": {
+   "job": "sq018_jackie",
+   "objective": "01_got_to_jackies_storage",
+   "objective_text": "Go to Jackie's garage.",
+   "pin": "sq018_tr_jackies_storage",
+   "pos": [
+    -1180.05,
+    -995.22,
+    13.33
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "lizzie",
+  "name": "Lizzie",
+  "job": "Main Job: Automatic Love",
+  "keys": [
+   "q105_dollhouse"
+  ],
+  "ours": [
+   -1188.9,
+   1566.2
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "malorian-arms-3516",
+  "name": "Malorian Arms 3516",
+  "job": "Side Job: Chippin' In",
+  "keys": [
+   "sq031_rogue"
+  ],
+  "ours": [
+   -1555.0,
+   3090.5
+  ],
+  "precision": "spot",
+  "pins_with_pos": 1,
+  "nearest_m": 19,
+  "nearest": {
+   "job": "sq031_rogue",
+   "objective": "02_seach_ebunike_deck",
+   "objective_text": "Look for Smasher on the Ebunike.",
+   "pin": "deck",
+   "pos": [
+    -1548.11,
+    3072.86,
+    12.56
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "pride",
+  "name": "Pride",
+  "job": "Main Job: Knockin' on Heaven's Door",
+  "keys": [
+   "q115_rogues_last_flight"
+  ],
+  "ours": [
+   -1441.5,
+   202.9
+  ],
+  "precision": "building",
+  "pins_with_pos": 5,
+  "nearest_m": 52,
+  "nearest": {
+   "job": "q115_rogues_last_flight",
+   "objective": "12_jump_into_elev",
+   "objective_text": "Jump into the elevator.",
+   "pin": "elevator",
+   "pos": [
+    -1447.7,
+    150.83,
+    323.35
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "genjiroh",
+  "name": "Genjiroh",
+  "job": "",
+  "keys": [],
+  "ours": [
+   486.0,
+   1224.2
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "amnesty",
+  "name": "Amnesty",
+  "job": "Main Job: We Gotta Live Together",
+  "keys": [
+   "q114_01_nomad_initiation"
+  ],
+  "ours": [
+   1802.3,
+   2248.6
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "archangel",
+  "name": "Archangel",
+  "job": "Side Job: A Like Supreme",
+  "keys": [
+   "sq011_concert"
+  ],
+  "ours": [
+   -709.8,
+   -970.0
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "crash",
+  "name": "Crash",
+  "job": "Side Job: Following the River",
+  "keys": [
+   "sq029_sobchak_romance"
+  ],
+  "ours": [
+   1239.1,
+   -449.3
+  ],
+  "precision": "spot",
+  "pins_with_pos": 10,
+  "nearest_m": 1,
+  "nearest": {
+   "job": "sq029_sobchak_romance",
+   "objective": "06_round_3",
+   "objective_text": "Eliminate all targets in the AR combat area.",
+   "pin": "combat_area_3a_mp",
+   "pos": [
+    1237.99,
+    -449.52,
+    65.53
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "doom-doom",
+  "name": "Doom Doom",
+  "job": "Side Job: Second Conflict",
+  "keys": [
+   "sq011_johnny"
+  ],
+  "ours": [
+   -1721.5,
+   2200.4
+  ],
+  "precision": "building",
+  "pins_with_pos": 1,
+  "nearest_m": 2383,
+  "nearest": {
+   "job": "sq011_johnny",
+   "objective": "02_find_denny",
+   "objective_text": "Find Denny and Henry.",
+   "pin": "denny",
+   "pos": [
+    495.46,
+    1325.81,
+    230.22
+   ]
+  },
+  "verdict": "far"
+ },
+ {
+  "id": "comrade-s-hammer",
+  "name": "Comrade's Hammer",
+  "job": "Suspected Organized Crime Activity: Arroyo",
+  "keys": [],
+  "ours": [
+   -650.0,
+   -895.0
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "buzzsaw",
+  "name": "Buzzsaw",
+  "job": "Suspected Organized Crime Activity: Vice Control",
+  "keys": [
+   "ma_wat_nid_01"
+  ],
+  "ours": [
+   -1720.1,
+   2418.4
+  ],
+  "precision": "building",
+  "pins_with_pos": 1,
+  "nearest_m": 10,
+  "nearest": {
+   "job": "ma_wat_nid_01",
+   "objective": "kill",
+   "objective_text": "Defeat the scavengers.",
+   "pin": "area",
+   "pos": [
+    -1713.09,
+    2410.84,
+    7.19
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "fenrir",
+  "name": "Fenrir",
+  "job": "Side Job: Sacrum Profanum",
+  "keys": [
+   "mq032_sacrum"
+  ],
+  "ours": [
+   -1928.6,
+   2771.0
+  ],
+  "precision": "spot",
+  "pins_with_pos": 1,
+  "nearest_m": 11,
+  "nearest": {
+   "job": "mq032_sacrum",
+   "objective": "02_maelstrom",
+   "objective_text": "Defeat the gangoons.",
+   "pin": "area_mp",
+   "pos": [
+    -1919.44,
+    2765.04,
+    7.21
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "problem-solver",
+  "name": "Problem Solver",
+  "job": "Side Job: Riders on the Storm",
+  "keys": [
+   "sq004_riders_on_the_storm"
+  ],
+  "ours": [
+   3000.0,
+   -2390.0
+  ],
+  "precision": "street",
+  "pins_with_pos": 7,
+  "nearest_m": 25,
+  "nearest": {
+   "job": "sq004_riders_on_the_storm",
+   "objective": "security_room",
+   "objective_text": "Find info on Saul.",
+   "pin": "security_room_mp",
+   "pos": [
+    2980.03,
+    -2404.34,
+    118.55
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "prototype-shingen-mark-v",
+  "name": "Prototype: Shingen Mark V",
+  "job": "Main Job: Gimme Danger",
+  "keys": [
+   "q112_02_industrial_park"
+  ],
+  "ours": [
+   -246.0,
+   -1367.0
+  ],
+  "precision": "building",
+  "pins_with_pos": 8,
+  "nearest_m": 113,
+  "nearest": {
+   "job": "q112_02_industrial_park",
+   "objective": "02c_observe",
+   "objective_text": "Scan the area.",
+   "pin": "04_nomad_mp",
+   "pos": [
+    -251.28,
+    -1479.82,
+    7.39
+   ]
+  },
+  "verdict": "near"
+ },
+ {
+  "id": "yinglong",
+  "name": "Yinglong",
+  "job": "Suspected Organized Crime Activity: Living the Big Life",
+  "keys": [
+   "ma_hey_spr_11"
+  ],
+  "ours": [
+   -2039.2,
+   -1296.5
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "divided-we-stand",
+  "name": "Divided We Stand",
+  "job": "Side Job: Stadium Love",
+  "keys": [
+   "mq008_party"
+  ],
+  "ours": [
+   670.0,
+   -2140.0
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "moron-labe",
+  "name": "Moron Labe",
+  "job": "Suspected Organized Crime Activity: West Wind Estate (exact name unverified)",
+  "keys": [],
+  "ours": [
+   -2667.6,
+   -2473.7
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "prejudice",
+  "name": "Prejudice",
+  "job": "Main Job: For Whom the Bell Tolls",
+  "keys": [
+   "q115_afterlife"
+  ],
+  "ours": [
+   -1453.7,
+   1016.4
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "psalm-11-6",
+  "name": "Psalm 11:6",
+  "job": "Suspected Organized Crime Activity: Just Say No",
+  "keys": [
+   "ma_wat_nid_02"
+  ],
+  "ours": [
+   -1814.6,
+   2539.8
+  ],
+  "precision": "building",
+  "pins_with_pos": 1,
+  "nearest_m": 27,
+  "nearest": {
+   "job": "ma_wat_nid_02",
+   "objective": "kill",
+   "objective_text": "Defeat all the gangoons.",
+   "pin": "area",
+   "pos": [
+    -1822.42,
+    2566.02,
+    37.02
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "guts",
+  "name": "Guts",
+  "job": "World loot: Memorial Park",
+  "keys": [],
+  "ours": [
+   -1466.0,
+   -120.0
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "mox",
+  "name": "Mox",
+  "job": "Side Job: Pyramid Song",
+  "keys": [
+   "sq030_judy_romance"
+  ],
+  "ours": [
+   -898.0,
+   1860.8
+  ],
+  "precision": "spot",
+  "pins_with_pos": 16,
+  "nearest_m": 5582,
+  "nearest": {
+   "job": "sq030_judy_romance",
+   "objective": "swim_circle",
+   "objective_text": "Circle around Judy.",
+   "pin": "back",
+   "pos": [
+    1179.81,
+    -3320.62,
+    125.42
+   ]
+  },
+  "verdict": "far"
+ },
+ {
+  "id": "sovereign",
+  "name": "Sovereign",
+  "job": "Suspected Organized Crime Activity: Modern Labor Market",
+  "keys": [],
+  "ours": [
+   -568.2,
+   510.9
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "the-headsman",
+  "name": "The Headsman",
+  "job": "Suspected Organized Crime Activity: Privacy Policy Violation",
+  "keys": [
+   "ma_wbr_nok_05"
+  ],
+  "ours": [
+   345.2,
+   1490.0
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "ba-xing-chong",
+  "name": "Ba Xing Chong",
+  "job": "Main Job: Nocturne Op55N1 (post-game access to the DV Ebunike)",
+  "keys": [
+   "02_sickness"
+  ],
+  "ours": [
+   -1555.0,
+   3090.5
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "hypercritical",
+  "name": "Hypercritical",
+  "job": "Gig: Concrete Cage Trap",
+  "keys": [
+   "sts_wat_kab_01"
+  ],
+  "ours": [
+   -1218.8,
+   1880.1
+  ],
+  "precision": "street",
+  "pins_with_pos": 8,
+  "nearest_m": 106,
+  "nearest": {
+   "job": "sts_wat_kab_01",
+   "objective": "use_fire_stairs",
+   "objective_text": "Use emergency stairs.",
+   "pin": "vending_machines",
+   "pos": [
+    -1203.4,
+    1775.07,
+    23.28
+   ]
+  },
+  "verdict": "near"
+ },
+ {
+  "id": "widow-maker",
+  "name": "Widow Maker",
+  "job": "Main Job: Ghost Town",
+  "keys": [
+   "q103_warhead"
+  ],
+  "ours": [
+   1900.0,
+   50.0
+  ],
+  "precision": "street",
+  "pins_with_pos": 8,
+  "nearest_m": 25,
+  "nearest": {
+   "job": "q103_warhead",
+   "objective": "defeat_boss",
+   "objective_text": "Defeat Nash and his people.",
+   "pin": "raffen_shiv_boss",
+   "pos": [
+    1886.83,
+    70.97,
+    55.71
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "o-five",
+  "name": "O'Five",
+  "job": "Side Job: Beat on the Brat",
+  "keys": [
+   "mq025_psycho_brawl"
+  ],
+  "ours": [
+   -972.0,
+   -1590.0
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "overwatch",
+  "name": "Overwatch",
+  "job": "Side Job: Riders on the Storm",
+  "keys": [
+   "sq004_riders_on_the_storm"
+  ],
+  "ours": [
+   3444.6,
+   -365.6
+  ],
+  "precision": "building",
+  "pins_with_pos": 7,
+  "nearest_m": 1765,
+  "nearest": {
+   "job": "sq004_riders_on_the_storm",
+   "objective": "stealth_out",
+   "objective_text": "Find a safe way out.",
+   "pin": "01_mp_fence",
+   "pos": [
+    2208.87,
+    -1626.34,
+    59.06
+   ]
+  },
+  "verdict": "far"
+ },
+ {
+  "id": "breakthrough",
+  "name": "Breakthrough",
+  "job": "Suspected Organized Crime Activity: New Boss, New Rules",
+  "keys": [],
+  "ours": [
+   -160.0,
+   -2194.0
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "satori",
+  "name": "Satori",
+  "job": "Main Job: The Heist",
+  "keys": [
+   "q005_heist"
+  ],
+  "ours": [
+   -2227.5,
+   1767.9
+  ],
+  "precision": "building",
+  "pins_with_pos": 1,
+  "nearest_m": 1068,
+  "nearest": {
+   "job": "q005_heist",
+   "objective": "loot_disguise",
+   "objective_text": "Take the suit.",
+   "pin": "suit",
+   "pos": [
+    -1459.11,
+    1026.18,
+    16.87
+   ]
+  },
+  "verdict": "far"
+ },
+ {
+  "id": "nehan",
+  "name": "Nehan",
+  "job": "Main Job: The Heist",
+  "keys": [
+   "q005_heist"
+  ],
+  "ours": [
+   -2227.5,
+   1767.9
+  ],
+  "precision": "spot",
+  "pins_with_pos": 1,
+  "nearest_m": 1068,
+  "nearest": {
+   "job": "q005_heist",
+   "objective": "loot_disguise",
+   "objective_text": "Take the suit.",
+   "pin": "suit",
+   "pos": [
+    -1459.11,
+    1026.18,
+    16.87
+   ]
+  },
+  "verdict": "far"
+ },
+ {
+  "id": "cocktail-stick",
+  "name": "Cocktail Stick",
+  "job": "Main Job: Automatic Love",
+  "keys": [
+   "q105_dollhouse"
+  ],
+  "ours": [
+   -661.2,
+   766.6
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "cottonmouth",
+  "name": "Cottonmouth",
+  "job": "Main Job: The Space in Between",
+  "keys": [
+   "q105_02_jigjig"
+  ],
+  "ours": [
+   -588.4,
+   798.6
+  ],
+  "precision": "building",
+  "pins_with_pos": 2,
+  "nearest_m": 14,
+  "nearest": {
+   "job": "q105_02_jigjig",
+   "objective": "defeat_goons",
+   "objective_text": "Defeat the thugs.",
+   "pin": "mp_goons",
+   "pos": [
+    -574.86,
+    796.8,
+    24.93
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "jinchu-maru",
+  "name": "Jinchu-Maru",
+  "job": "Main Job: Play It Safe",
+  "keys": [
+   "q112_03_dashi_parade"
+  ],
+  "ours": [
+   -553.8,
+   750.2
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "sir-john-phallustiff",
+  "name": "Sir John Phallustiff",
+  "job": "Side Job: Venus in Furs",
+  "keys": [
+   "q003_stout"
+  ],
+  "ours": [
+   -1202.0,
+   1333.7
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "scalpel",
+  "name": "Scalpel",
+  "job": "Side Job: Big in Japan",
+  "keys": [
+   "mq038_neweridentity"
+  ],
+  "ours": [
+   -1288.8,
+   2576.4
+  ],
+  "precision": "area",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "stinger",
+  "name": "Stinger",
+  "job": "Side Job: I'll Fly Away",
+  "keys": [
+   "mq001_scorpion"
+  ],
+  "ours": [
+   3332.0,
+   -464.0
+  ],
+  "precision": "area",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "tsumetogi",
+  "name": "Tsumetogi",
+  "job": "Side Job: Pisces",
+  "keys": [
+   "sq026_04_hiromi"
+  ],
+  "ours": [
+   -696.5,
+   835.3
+  ],
+  "precision": "spot",
+  "pins_with_pos": 7,
+  "nearest_m": 4,
+  "nearest": {
+   "job": "sq026_04_hiromi",
+   "objective": "access_roof",
+   "objective_text": "Get to the roof.",
+   "pin": "elevator_roof",
+   "pos": [
+    -693.25,
+    837.57,
+    327.3
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "gold-plated-baseball-bat",
+  "name": "Gold-Plated Baseball Bat",
+  "job": "Side Job: Second Conflict",
+  "keys": [
+   "sq011_johnny"
+  ],
+  "ours": [
+   511.8,
+   1248.0
+  ],
+  "precision": "building",
+  "pins_with_pos": 1,
+  "nearest_m": 80,
+  "nearest": {
+   "job": "sq011_johnny",
+   "objective": "02_find_denny",
+   "objective_text": "Find Denny and Henry.",
+   "pin": "denny",
+   "pos": [
+    495.46,
+    1325.81,
+    230.22
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "tinker-bell",
+  "name": "Tinker Bell",
+  "job": "Side Job: The Hunt",
+  "keys": [
+   "sq021_sick_dreams"
+  ],
+  "ours": [
+   2411.3,
+   -1360.9
+  ],
+  "precision": "building",
+  "pins_with_pos": 7,
+  "nearest_m": 1437,
+  "nearest": {
+   "job": "sq021_sick_dreams",
+   "objective": "investigation",
+   "objective_text": "Look for clues to help find Randy.",
+   "pin": "investigation_mp",
+   "pos": [
+    1246.81,
+    -518.93,
+    37.37
+   ]
+  },
+  "verdict": "far"
+ },
+ {
+  "id": "caretaker-s-spade",
+  "name": "Caretaker's Spade",
+  "job": "Main Job: Knockin' on Heaven's Door",
+  "keys": [
+   "q115_rogues_last_flight"
+  ],
+  "ours": [
+   -1449.3,
+   118.3
+  ],
+  "precision": "spot",
+  "pins_with_pos": 5,
+  "nearest_m": 17,
+  "nearest": {
+   "job": "q115_rogues_last_flight",
+   "objective": "08_get_to_elevator",
+   "objective_text": "Get in the elevator.",
+   "pin": "elevator_area",
+   "pos": [
+    -1449.79,
+    101.42,
+    319.88
+   ]
+  },
+  "verdict": "agrees"
+ },
+ {
+  "id": "butcher-s-cleaver",
+  "name": "Butcher's Cleaver",
+  "job": "Main Job: M'ap Tann Pèlen",
+  "keys": [
+   "q110_01_voodooboys"
+  ],
+  "ours": [
+   -1821.7,
+   -1984.3
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "blue-fang",
+  "name": "Blue Fang",
+  "job": "Vendor: melee weapons vendor, Jackson Plains",
+  "keys": [],
+  "ours": [
+   133.8,
+   -4670.5
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "headhunter",
+  "name": "Headhunter",
+  "job": "Vendor: West Wind Estate melee weapon vendor",
+  "keys": [],
+  "ours": [
+   -2529.1,
+   -2468.5
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "sasquatch-s-hammer",
+  "name": "Sasquatch's Hammer",
+  "job": "Main Job: I Walk the Line",
+  "keys": [
+   "q110_voodoo"
+  ],
+  "ours": [
+   -2342.5,
+   -2031.9
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "errata",
+  "name": "Errata",
+  "job": "Side Job: Disasterpiece",
+  "keys": [
+   "q105_03_braindance_studio"
+  ],
+  "ours": [
+   5.0,
+   -510.1
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "hawk",
+  "name": "Hawk",
+  "job": "Main Job: Lucretia My Reflection",
+  "keys": [
+   "q302_reed"
+  ],
+  "ours": [
+   -2229.3,
+   -2563.0
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "gris-gris",
+  "name": "Gris-Gris",
+  "job": "Gig: Treating Symptoms",
+  "keys": [
+   "sts_ep1_12"
+  ],
+  "ours": [
+   -1688.4,
+   -2727.0
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "her-majesty",
+  "name": "Her Majesty",
+  "job": "Main Job: Get It Together",
+  "keys": [
+   "q303_hands"
+  ],
+  "ours": [
+   -2439.0,
+   -2661.5
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "rasetsu",
+  "name": "Rasetsu",
+  "job": "Main Job: You Know My Name",
+  "keys": [
+   "q303_songbird"
+  ],
+  "ours": [
+   -1851.0,
+   -2315.5
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "ndi-osprey",
+  "name": "NDI Osprey",
+  "job": "Main Job: Birds with Broken Wings",
+  "keys": [
+   "q304_stadium"
+  ],
+  "ours": [
+   -2439.0,
+   -2661.5
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "wild-dog",
+  "name": "Wild Dog",
+  "job": "Main Job: Firestarter",
+  "keys": [
+   "q304_deal"
+  ],
+  "ours": [
+   -1411.1,
+   -1999.7
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "bald-eagle",
+  "name": "Bald Eagle",
+  "job": "Main Job: Firestarter",
+  "keys": [
+   "q304_deal"
+  ],
+  "ours": [
+   -1411.1,
+   -1999.7
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "fang",
+  "name": "Fang",
+  "job": "Main Job: Firestarter",
+  "keys": [
+   "q304_deal"
+  ],
+  "ours": [
+   -1411.1,
+   -1999.7
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "murphy-s-law",
+  "name": "Murphy's Law",
+  "job": "Main Job: Firestarter",
+  "keys": [
+   "q304_deal"
+  ],
+  "ours": [
+   -1411.1,
+   -1999.7
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "pariah",
+  "name": "Pariah",
+  "job": "Main Job: The Killing Moon",
+  "keys": [
+   "q306_devils_bargain"
+  ],
+  "ours": [
+   -3560.7,
+   393.0
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "erebus",
+  "name": "Erebus",
+  "job": "Main Job: Somewhat Damaged",
+  "keys": [
+   "q305_bunker"
+  ],
+  "ours": [
+   -2073.7,
+   -2203.7
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "crowbar",
+  "name": "Crowbar",
+  "job": "Main Job: Somewhat Damaged",
+  "keys": [
+   "q305_bunker"
+  ],
+  "ours": [
+   -2073.7,
+   -2203.7
+  ],
+  "precision": "area",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "cheetah",
+  "name": "Cheetah",
+  "job": "Side Job: No Easy Way Out",
+  "keys": [
+   "mq306_dumpster"
+  ],
+  "ours": [
+   -1723.8,
+   -2471.8
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "volkodav",
+  "name": "Volkodav",
+  "job": "Gig: Waiting for Dodger",
+  "keys": [
+   "sts_ep1_10"
+  ],
+  "ours": [
+   -2187.5,
+   -2206.0
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "rosco",
+  "name": "Rosco",
+  "job": "Gig: Waiting for Dodger",
+  "keys": [
+   "sts_ep1_10"
+  ],
+  "ours": [
+   -2187.5,
+   -2206.0
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "ambition",
+  "name": "Ambition",
+  "job": "Side Job: Go Your Own Way",
+  "keys": [
+   "wst_ep1_05"
+  ],
+  "ours": [
+   -2339.1,
+   -2704.2
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "ogou",
+  "name": "Ogou",
+  "job": "Gig: Treating Symptoms",
+  "keys": [
+   "sts_ep1_12"
+  ],
+  "ours": [
+   -1537.9,
+   -2519.2
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "riskit",
+  "name": "Riskit",
+  "job": "Side Job: Shot by Both Sides",
+  "keys": [
+   "mq305_combat_zone_report"
+  ],
+  "ours": [
+   -2137.8,
+   -2596.6
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "ol-reliable",
+  "name": "Ol' Reliable",
+  "job": "Side Job: Shot by Both Sides",
+  "keys": [
+   "mq305_combat_zone_report"
+  ],
+  "ours": [
+   -2137.8,
+   -2596.6
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "crimestopper",
+  "name": "Crimestopper",
+  "job": "Gig: Heaviest of Hearts",
+  "keys": [
+   "sts_ep1_06"
+  ],
+  "ours": [
+   -1668.2,
+   -2318.9
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "mancinella",
+  "name": "Mancinella",
+  "job": "Side Job: Run This Town",
+  "keys": [
+   "mq304_succession"
+  ],
+  "ours": [
+   -1668.2,
+   -2318.9
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "sparky",
+  "name": "Sparky",
+  "job": "Increased Criminal Activity: Scavengers",
+  "keys": [],
+  "ours": [
+   -2139.1,
+   -2950.0
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "agaou",
+  "name": "Agaou",
+  "job": "Increased Criminal Activity: Voodoo Boys",
+  "keys": [],
+  "ours": [
+   -1458.7,
+   -2593.7
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "raiju",
+  "name": "Raiju",
+  "job": "Increased Criminal Activity: Barghest",
+  "keys": [],
+  "ours": [
+   -2374.5,
+   -2475.6
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "kyubi-x-mod2",
+  "name": "Kyubi X-MOD2",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -1880.9,
+   -2464.6
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "umbra-x-mod2",
+  "name": "Umbra X-MOD2",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -2141.5,
+   -2855.5
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "guillotine-x-mod2",
+  "name": "Guillotine X-MOD2",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -2212.5,
+   -2564.4
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "pozhar-x-mod2",
+  "name": "Pozhar X-MOD2",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -2212.5,
+   -2564.4
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "baseball-bat-x-mod2",
+  "name": "Baseball Bat X-MOD2",
+  "job": "World loot",
+  "keys": [],
+  "ours": [
+   -1760.1,
+   -2315.7
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "cut-o-matic-x-mod2",
+  "name": "Cut-o-Matic X-MOD2",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -2173.8,
+   -3023.9
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "alabai",
+  "name": "Alabai",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -1880.9,
+   -2464.6
+  ],
+  "precision": "area",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "taigan",
+  "name": "Taigan",
+  "job": "Airdrop: Montezuma's Throne",
+  "keys": [],
+  "ours": [
+   -1678.7,
+   -2423.3
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "laika",
+  "name": "Laika",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -1880.9,
+   -2464.6
+  ],
+  "precision": "area",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "borzaya",
+  "name": "Borzaya",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -1880.9,
+   -2464.6
+  ],
+  "precision": "area",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "order",
+  "name": "Order",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -1411.1,
+   -1999.7
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "pizdets",
+  "name": "Pizdets",
+  "job": "Gig: Spy in the Jungle",
+  "keys": [
+   "sts_ep1_08"
+  ],
+  "ours": [
+   -2192.4,
+   -3055.8
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "dezerter",
+  "name": "Dezerter",
+  "job": "Side Job: Addicted to Chaos",
+  "keys": [
+   "wst_ep1_04"
+  ],
+  "ours": [
+   -2212.8,
+   -2917.1
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "baby-boomer",
+  "name": "Baby Boomer",
+  "job": "Side Job: Dazed and Confused",
+  "keys": [
+   "mq303_addict"
+  ],
+  "ours": [
+   -1711.2,
+   -2427.6
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "hercules-3ax",
+  "name": "Hercules 3AX",
+  "job": "Gig: Roads to Redemption",
+  "keys": [
+   "sts_ep1_07"
+  ],
+  "ours": [
+   -1394.2,
+   -2116.8
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "carmen",
+  "name": "Carmen",
+  "job": "Side Job: Balls to the Wall",
+  "keys": [
+   "mq301_bomb"
+  ],
+  "ours": [
+   -1760.1,
+   -2315.7
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "achilles-x-mod2",
+  "name": "Achilles x-MOD2",
+  "job": "World loot",
+  "keys": [],
+  "ours": [
+   -1668.2,
+   -2318.9
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "coronation",
+  "name": "Coronation",
+  "job": "Side Job: Clampdown",
+  "keys": [
+   "mq062_clampdown"
+  ],
+  "ours": [
+   -526.3,
+   -478.9
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "sihil",
+  "name": "Sihil",
+  "job": "Ariadne messages (formal job name unverified)",
+  "keys": [],
+  "ours": [
+   -1384.7,
+   1269.6
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "bfc-9000",
+  "name": "BFC 9000",
+  "job": "World loot",
+  "keys": [],
+  "ours": [
+   772.5,
+   -2112.2
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "claw-x-mod2",
+  "name": "Claw x-MOD2",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -1668.2,
+   -2318.9
+  ],
+  "precision": "building",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "kappa-x-mod2",
+  "name": "Kappa x-MOD2",
+  "job": "Gig: Spy in the Jungle",
+  "keys": [
+   "sts_ep1_08"
+  ],
+  "ours": [
+   -1537.9,
+   -2519.2
+  ],
+  "precision": "area",
+  "pins_with_pos": 0,
+  "verdict": "no positions"
+ },
+ {
+  "id": "ma70-hb-x-mod2",
+  "name": "MA70 HB x-MOD2",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -1537.9,
+   -2519.2
+  ],
+  "precision": "street",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ },
+ {
+  "id": "rook",
+  "name": "Rook",
+  "job": "",
+  "keys": [],
+  "ours": [
+   -1737.6,
+   -2351.2
+  ],
+  "precision": "spot",
+  "pins_with_pos": 0,
+  "verdict": "no job match"
+ }
+]
