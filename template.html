@@ -203,16 +203,7 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 .quirk{margin:8px 0 6px;padding:7px 9px;background:rgba(83,225,230,.07);border-left:2px solid var(--cyan);color:var(--ink);font-size:13px;line-height:1.45}
 .quirk span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:2px}
 .offmap .quirk{margin:6px 0 2px;font-size:12.5px}
-.wshot{margin:8px 0 2px}
-.wshot img{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line-2);background:#000}
-.wshot figcaption{font-size:11.5px;color:var(--faint);margin-top:3px;line-height:1.4}
-.wshot a{color:var(--muted)}
-.wshot img{cursor:zoom-in}
 .src{color:var(--ok)}
-.lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
-.lightbox[hidden]{display:none}
-.lightbox img{width:min(100%,960px);height:auto;image-rendering:auto;border:1px solid var(--cyan)}
-.lightbox p{color:var(--muted);font-size:13px;margin:8px 0 0;max-width:960px;text-align:center}
 .popup .popnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .popup .popnav .chip{font-size:12px;padding:4px 8px}
 .popup .btn{margin-top:8px}
@@ -362,7 +353,6 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
   </div>
 </div>
 
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Enlarged in-game map screenshot"><img alt=""><p></p></div>
 <button class="btn primary askbtn" id="askOpen" type="button">Ask the fixer</button>
 <section class="chat" id="chat" hidden aria-label="Ask about iconic weapons">
   <header><div><h2>Ask the fixer</h2><button class="mode" id="askMode" type="button" aria-expanded="false" aria-controls="askSetup">Connecting…</button></div>
@@ -670,13 +660,7 @@ function whereHTML(w){
   if(l.game && !(l.start && l.kind !== "missable")) h += `<div class="sm src">${l.start ? "◆ spot from the game files" : "Pin from the game files"}: ${esc(l.game.source)}</div>`;
   if(jobLine(w)) h += `<div class="sm">Job line: ${esc(jobLine(w))}</div>`;
   if(MAP && l.x != null) h += `<button class="btn small maplink" type="button" data-map="${esc(w.id)}">Show on map${l.approx ? " (rough area)" : ""}</button>`;
-  h += shotHTML(w);
   return h ? `<dt>Where</dt><dd>${h}</dd>` : "";
-}
-function shotHTML(w){                // the wiki's screenshot of the in-game map at this weapon's spot
-  const s = w.loc && w.loc.shot; if(!s || !s.img) return "";
-  return `<figure class="wshot"><img src="${s.img}" alt="In-game map showing where to find ${esc(w.name)}" loading="lazy" decoding="async">
-    <figcaption>In-game map${s.note ? ": " + esc(s.note) : ""}. Screenshot from <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.site)}</a>.</figcaption></figure>`;
 }
 function whereText(w){
   const l = w.loc; if(!l) return w.location || "";
@@ -1214,7 +1198,6 @@ function popHTML(id){
     ${l.ft ? `<div class="sm">Nearest fast travel: <b class="c">${esc(l.ft)}</b></div>` : ""}
     <div class="sm">Pin: ${l.start ? "where the quest starts" + (dropOf(w) ? "; the gold ◆ is where you get it" : "") : esc(pinText(l))}</div>
     ${l.game && !(l.start && l.kind !== "missable") ? `<div class="sm src">${l.start ? "◆ spot from the game files" : "From the game files"}: ${esc(l.game.source)}</div>` : ""}
-    ${shotHTML(w)}
     ${note ? `<div class="sm note">${esc(note)}</div>` : ""}${nav}
     ${route ? `<div class="sm"><b class="c">Route:</b> ${esc(route)}</div>` : ""}
     <button class="btn small" type="button" data-goto="${esc(w.id)}">View card</button>`;
@@ -1279,14 +1262,7 @@ document.addEventListener("click", e => {
   const m = e.target.closest("[data-map]"); if(m) showOnMap(m.dataset.map);
   const g = e.target.closest("#mapWrap [data-goto]");
   if(g){ const w = WEAPONS.find(x => x.id === g.dataset.goto); if(w){ S.filter.status = "all"; S.filter.q = w.name.toLowerCase(); $("#search").value = w.name; setView("cards"); render(); $("#cards").scrollIntoView({block: "start"}); } }
-  const shotImg = e.target.closest(".wshot img");     // enlarge a wiki map shot
-  if(shotImg){
-    const lb = $("#lightbox"); lb.querySelector("img").src = shotImg.src; lb.querySelector("img").alt = shotImg.alt;
-    lb.querySelector("p").textContent = (shotImg.closest(".wshot").querySelector("figcaption") || {}).textContent || "";
-    lb.hidden = false;
-  } else if(e.target.closest("#lightbox")) $("#lightbox").hidden = true;
 });
-document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#lightbox").hidden){ $("#lightbox").hidden = true; e.stopPropagation(); } }, true);
 if(!MAP) $("#viewRow").hidden = true;
 
 /* ===== Ask the fixer ===== */
