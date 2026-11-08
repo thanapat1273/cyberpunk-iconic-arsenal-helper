@@ -57,8 +57,9 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 | File | What |
 |---|---|
 | `index.html` | The built page (data embedded) |
+| `site/index.html`, `site/_headers` | The public copy and its response headers, served by Cloudflare Pages (see Public site) |
 | `template.html` | Page code with data placeholders |
-| `build.py` | Merges `data/` into `template.html` → `index.html` and `weapons.json` |
+| `build.py` | Merges `data/` into `template.html` → `index.html`, `site/` and `weapons.json` |
 | `data/weapons_*.json` | First-pass research (5 groups, 99 weapons) |
 | `data/verified.json` | Wiki-checked corrections and the 17 added iconics (applied on top) |
 | `img/` | Weapon pictures from the wiki (embedded into `index.html` at build) |
@@ -124,12 +125,42 @@ Rebuild after editing data: `python -I build.py data`
   - Details are in each weapon's `notes` in `pick_*.json`.
 - **Editing:** correct entries in `data/verified.json` and run `python -I build.py data`.
 
+## Public site (Cloudflare Pages)
+`python -I build.py data` writes two copies:
+- **`index.html`:** the full copy, for this private repo and the Claude edition.
+- **`site/index.html`:** the copy that may go on the open web. Cloudflare Pages serves the `site/` folder as it is, with no build step on their side.
+
+**What the public copy leaves out:** the map. It is decoded from Malgalad's map-editor files, which have no licence, so it stays out until it's rebuilt from the game files. The page hides the Map view when there is no map.
+
+**What it adds:** CD PROJEKT RED's fan-content rules ask for an "unofficial fan work" line in an obvious place. It is under the title and in the footer, along with credits and a privacy note.
+
+**`site/_headers`:** written by the build. It holds the Content-Security-Policy, which:
+- lets the page run only its own script (by its SHA-256 hash, so the header changes with every build);
+- loads Google Fonts and shows `data:` images;
+- talks only to `openrouter.ai`.
+
+Any other AI host, such as the switched-off pasted-key providers, is blocked. Enabling those would also mean adding their hosts to `connect-src` in `build.py`.
+
+**One-time setup** (the owner does this; nothing here needs a key or secret):
+1. Create a free account at dash.cloudflare.com.
+2. **Workers & Pages** → **Create** → **Pages** → **Connect to Git**. Let Cloudflare's GitHub app see only this repository.
+3. **Project name:** `iconic-arsenal` (gives `iconic-arsenal.pages.dev`). CDPR's rules say a domain must not contain the game's or the company's names, so no "cyberpunk" in it.
+4. **Build settings:**
+   - Production branch `main`.
+   - Framework preset **None**.
+   - Build command **empty** (if the form insists, `exit 0`).
+   - Build output directory `site`.
+5. **Save and Deploy.** From then on, every merge to `main` goes live. Every pull request gets its own preview address.
+
+**Before the first deploy:** the Claude edition link in the chat points at the claude.ai artifact. Republish it from `site/index.html` and turn on its public sharing, or visitors who click it will see a private page.
+
 ## Tests
 `tests/` drives the page in a background Chrome and saves screenshots: `node tests/e2e/run.mjs tests/e2e/scenarios/smoke.mjs`. See `tests/README.md`.
 
 ## Licence
 - The MIT licence in `LICENSE` covers this project's own code and write-ups only.
 - Cyberpunk 2077, its weapon images and its map belong to CD PROJEKT RED.
-- The vector map (`img/_mapvec.json`) and the fallback map picture are derived from the Malgalad/cyberpunk-2077-map-editor files, which have no licence. Keep this repo private while it holds them.
+- The vector map (`img/_mapvec.json`) and the fallback map picture are derived from the Malgalad/cyberpunk-2077-map-editor files, which have no licence. Keep this repo private while it holds them. The public copy in `site/` leaves them out.
+- The public site follows CD PROJEKT RED's fan content guidelines: free, no ads or paywall, the "unofficial fan work" notice under the title and in the footer, and no game or company name in the domain.
 - The data sources and their licences are listed in `data/locations/sources.md`.
 - Some pins were once checked against the in-game map screenshots on the Fextralife Cyberpunk 2077 wiki (cyberpunk2077.wiki.fextralife.com, custom licence). Those screenshots are no longer kept or shown; the pins now come mostly from the game's own files.
