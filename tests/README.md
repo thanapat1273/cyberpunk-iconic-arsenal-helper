@@ -36,6 +36,8 @@ Copy `tests/e2e/scenarios/smoke.mjs`. A scenario exports:
 | `note(text)` | Records a note. |
 | `state(label)` | Returns and records the map state. |
 
+`page.send(method, params)` and `page.on` give raw DevTools access. `s11_byo_chat.mjs` uses them to serve the page over http and stand in for openrouter.ai (`Fetch.requestPaused`), so the chat's sign-in and answers are tested without any real account or network call.
+
 `state()` returns:
 - the view and renderer (`webgl2`, `webgl1` or `2d picture`) and the zoom `k`;
 - the selected weapon (`sel` / `selName`);
