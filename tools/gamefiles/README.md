@@ -11,7 +11,9 @@ These scripts place each iconic's pin from the game's own data: where the item i
 | 4. Quest scripts | `quest_items.py` | 3,837 `.questphase` files | `data/gamefiles/quest_item_events.json`: give, inject, stash and other actions, each with its active objective |
 | 5. Scenes | `scene_items.py` | 7,639 `.scene` files | `data/gamefiles/scene_item_events.json`: scene hand-overs, each with its quest step and the scene's world anchor |
 | 6. Per weapon | `resolve_pins.py` | Steps 1–5 | `data/gamefiles/game_pins.json`: chosen source, chain, position, precision, distance moved, and whether to apply it |
-| 7. Review images | `move_sheets.py 50` | `game_pins.json` | `data/gamefiles/moves/moves_*.png` (not committed) |
+| 7. Quest starts | `quest_starts.py` | `journal_pins.json`, `game_pins.json` and the item events | `data/gamefiles/quest_starts.json`: each weapon's job start (its first located objective; call or message starts noted), the weapon's own step, and whether a separate start pin is shown |
+| 8. Notes | Subagents, from an evidence bundle per weapon | Steps 2–7 and our wiki-checked notes | `data/gamefiles/obtain_notes/batch_*.json`: kind (guaranteed, missable, no job, no pin), note, how it can be missed, drop label. Hand decisions are in `obtain_overrides.json` |
+| 9. Review images | `move_sheets.py 50`, `start_sheets.py` | `game_pins.json` | `data/gamefiles/moves/moves_*.png` (not committed) |
 
 - **Shared helper:** `worldpos.py` resolves NodeRefs, characters and TweakDB ids to positions.
 - **Lookup:** `where.py <query>` searches the world index.
@@ -51,3 +53,11 @@ python -I tools/gamefiles/resolve_pins.py
 python -I build.py data
 python -I tools/gamefiles/crosscheck.py                 # our pins vs their own job's pins
 ```
+
+## Quest starts (2026-11-09)
+- **Start pin:** a weapon tied to a job is pinned at the job's start. That's its first objective with a map position, skipping "Read the message…" steps; earlier pin-less objectives mean a call or message starts it.
+- **Missable weapons** keep their own spot as `loc.drop`. The page shows it as a gold ◆ when the weapon is selected.
+- **No separate start pin when:**
+  - the start is within 100 m of the weapon; or
+  - the weapon comes before the job's first place, e.g. finding Skippy starts Machine Gun.
+- **Story NPCs in job pins** (communities): only their spots in the job's own phases count. If those spread more than 100 m, the pin has no position. This avoids averaging an NPC's spots across the whole story, as happened with Dum Dum in Second Conflict.

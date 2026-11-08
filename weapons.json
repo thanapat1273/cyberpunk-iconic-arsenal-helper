@@ -45,7 +45,7 @@
    "ft": "",
    "x": -2223.93,
    "y": 1751.23,
-   "prec": "exact spot (Where the game places it (q005 saburo av loot new))",
+   "prec": "exact spot (Table by the bed in Yorinobu's penthouse, Konpeki Plaza)",
    "approx": false,
    "line": [
     "Main Job: The Rescue — starts: Wakako Okada (Scavenger Den, Japantown)",
@@ -58,7 +58,7 @@
    "conf": "medium",
    "notes": "Missable in the heist; Dogtown vendor reportedly sells missed iconics. Some guides say Konpeki can be re-entered by exploits on certain patches. Corrected 2026-11-08 from the precise-spot pass: Konpeki Plaza is in Watson (Arasaka Waterfront); coordinates and the AMM collection agree.",
    "precision": "spot",
-   "pointName": "Where the game places it (q005 saburo av loot new)",
+   "pointName": "Table by the bed in Yorinobu's penthouse, Konpeki Plaza",
    "place": "Konpeki Plaza",
    "sameSpotAs": [
     "Nehan"
@@ -76,7 +76,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "q005 saburo av loot new holding Items.Preset_Liberty_Yorinobu"
-   }
+   },
+   "kind": "missable",
+   "note": "During The Heist, Kongou lies on the table at the foot of the bed in Yorinobu's penthouse at Konpeki Plaza. Take it while you are in the penthouse; once you leave, it is gone.",
+   "missHow": "leave the penthouse without taking it"
   }
  },
  {
@@ -123,15 +126,15 @@
    "subdistrict": "Northside",
    "spot": "All Foods Plant, on Royce's body after the Maelstrom or Militech route kills him",
    "ft": "",
-   "x": -810.87,
-   "y": 2199.58,
-   "prec": "exact spot (Simon \"Royce\" Randall's spawn point (drops it))",
+   "x": -808.12,
+   "y": 1975.65,
+   "prec": "where the quest starts (Meet with the Militech agent (near Charter St))",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Only available inside the mission; subdistrict and fast travel name from memory, not checked. Corrected 2026-11-08 from the precise-spot pass: The Pickup happens at the All Foods Plant in Northside, Watson.",
-   "precision": "spot",
-   "pointName": "Simon \"Royce\" Randall's spawn point (drops it)",
+   "precision": "building",
+   "pointName": "Meet with the Militech agent (near Charter St)",
    "place": "All Foods Plant",
    "sameSpotAs": [],
    "shot": {
@@ -147,6 +150,22 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Simon \"Royce\" Randall (Character.q003_royce_boss), boss drop"
+   },
+   "kind": "missable",
+   "note": "During The Pickup, Royce carries Chaos and only drops it if he dies. Turn on Maelstrom and defeat him (in the deal or in the boss fight as you escape All Foods), or side with Maelstrom and let Militech kill him, then loot his body.",
+   "missHow": "leave All Foods with Royce still alive",
+   "drop": {
+    "x": -810.87,
+    "y": 2199.58,
+    "label": "Royce's body, All Foods Plant, Northside"
+   },
+   "start": {
+    "x": -808.12,
+    "y": 1975.65,
+    "label": "Meet with the Militech agent (near Charter St)",
+    "text": "Meet with the Militech agent.",
+    "phone": true,
+    "caller": "Militech"
    }
   }
  },
@@ -196,13 +215,13 @@
    "ft": "Medeski Fuel Station (alt: Sunset Motel)",
    "x": 1543.566,
    "y": -1974.139,
-   "prec": "exact spot (BL-RP-ML Dexter Deshawn Body)",
+   "prec": "exact spot (Dex's body, Municipal Landfill, Badlands)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Wiki lists the landfill in Red Peaks / Rocky Ridge Plains region, on the outskirts of Santo Domingo. Herold Lowe in Dogtown sells it if not looted. Corrected 2026-11-08 from the precise-spot pass: The Municipal Landfill's coordinate code is Badlands / Red Peaks.",
    "precision": "spot",
-   "pointName": "BL-RP-ML Dexter Deshawn Body",
+   "pointName": "Dex's body, Municipal Landfill, Badlands",
    "place": "Municipal Landfill",
    "sameSpotAs": [],
    "shot": {
@@ -210,7 +229,9 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Plan_B",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "no_job",
+   "note": "After Playing for Time, go to Dex's body at the Municipal Landfill, a bit past the end of the road south of the fast travel point, and loot Plan B from him."
   }
  },
  {
@@ -259,7 +280,7 @@
    "ft": "",
    "x": -1106.145,
    "y": 1831.078,
-   "prec": "exact spot (JOB War Pigs)",
+   "prec": "exact spot (Frank's body, alley on Allen, Kabuki)",
    "approx": false,
    "line": [
     "Main Job: The Corpo-Rat — starts: Lifepath prologue (Arasaka Tower, Lizzie's Bar)",
@@ -269,7 +290,7 @@
    "conf": "medium",
    "notes": "Wiki gives Kabuki; input said Northside. Wiki classes War Pigs as a minor job. Exact trigger timing (after Alt Cunningham/Voodoo Boys) paraphrased; the Transmission step is my assumption. Non-Corpo or missed: Herold Lowe, EBM Petrochem Stadium, Dogtown.",
    "precision": "spot",
-   "pointName": "JOB War Pigs",
+   "pointName": "Frank's body, alley on Allen, Kabuki",
    "place": "Kabuki",
    "sameSpotAs": [],
    "shot": {
@@ -277,7 +298,10 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Apparition",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "missable",
+   "note": "Corpo lifepath only. During War Pigs, after you confront Frank in the alley on Allen in Kabuki, loot Apparition from his body.",
+   "missHow": "play another lifepath, or leave without looting Frank"
   }
  },
  {
@@ -325,13 +349,13 @@
    "ft": "College St",
    "x": -995.78,
    "y": -710.86,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Alley beside a body, Vista del Rey)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "One guide puts the marker between the College St and Shooting Range FT points.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Alley beside a body, Vista del Rey",
    "place": "",
    "sameSpotAs": [],
    "shot": {
@@ -347,7 +371,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.mq007_skippy"
-   }
+   },
+   "kind": "no_job",
+   "note": "Skippy lies next to a body in an alley in Vista del Rey; climb the boxes and the fence to reach it. Picking it up starts the Side Job Machine Gun, and if you hand it back to Regina, she later lets you pick it up again."
   }
  },
  {
@@ -413,7 +439,9 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Dying_Night",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "guaranteed",
+   "note": "During the Side Job The Gun, Wilson gives you Dying Night for free when you collect your gun at his 2nd Amendment shop in Megabuilding H10."
   }
  },
  {
@@ -461,7 +489,7 @@
    "ft": "",
    "x": -1456.29,
    "y": 1302.08,
-   "prec": "exact spot (The loot container or pickup the job uses)",
+   "prec": "exact spot (Wilson's shooting range, Megabuilding H10)",
    "approx": false,
    "line": [
     "Main Job: Playing for Time — starts: Johnny Silverhand (Municipal Landfill/Viktor's Clinic)",
@@ -470,7 +498,7 @@
    "conf": "medium",
    "notes": "Unlock timing (after Playing for Time) is from a guide; wiki class (minor job vs side job) not checked.",
    "precision": "spot",
-   "pointName": "The loot container or pickup the job uses",
+   "pointName": "Wilson's shooting range, Megabuilding H10",
    "place": "2nd Amendment (Megabuilding H10)",
    "sameSpotAs": [
     "Dying Night"
@@ -482,7 +510,10 @@
    "game": {
     "source": "the job's loot container or pickup",
     "ref": "#mq011_gun_token (Shoot To Thrill)"
-   }
+   },
+   "kind": "missable",
+   "note": "During Shoot to Thrill, take first place in Wilson's pistol competition at his shooting range in Megabuilding H10 (about 40+ points is reported to win). Then collect your reward from Wilson.",
+   "missHow": "finish the competition below first place"
   }
  },
  {
@@ -531,13 +562,13 @@
    "ft": "Clouds (Japantown)",
    "x": -651.93,
    "y": 800.49,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Maiko's office, Clouds, Japantown)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Clouds is in Japantown; fast travel name not verified.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Maiko's office, Clouds, Japantown",
    "place": "Clouds",
    "sameSpotAs": [],
    "before_game": [
@@ -547,7 +578,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Nue_Maiko"
-   }
+   },
+   "kind": "missable",
+   "note": "During Ex-Factor, Death and Taxes lies in Maiko's office at Clouds; take it when you go into the office. If you miss it, Maiko later leaves it at Judy's apartment.",
+   "missHow": "leave Maiko's office without it (a copy turns up at Judy's apartment later)"
   }
  },
  {
@@ -594,15 +628,15 @@
    "subdistrict": "Vista del Rey",
    "spot": "El Coyote Cojo bar, 24 hours after the funeral",
    "ft": "El Coyote Cojo",
-   "x": -1259.242,
-   "y": -991.616,
-   "prec": "the building (HW-TG El Coyote Cojo)",
+   "x": -1389.17,
+   "y": 1270.2,
+   "prec": "where the quest starts (Collect the package from Mama Welles (near V's H10 Apartment))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Subdistrict from memory (El Coyote Cojo is in Vista del Rey).",
    "precision": "building",
-   "pointName": "HW-TG El Coyote Cojo",
+   "pointName": "Collect the package from Mama Welles (near V's H10 Apartment)",
    "place": "El Coyote Cojo",
    "sameSpotAs": [],
    "shot": {
@@ -610,6 +644,22 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/La_Chingona_Dorada",
     "site": "Fextralife",
     "note": ""
+   },
+   "kind": "missable",
+   "note": "Only if Jackie's body was sent home to his family. During Heroes, after the ofrenda at El Coyote Cojo, wait 24 hours, then come back to the bar and take it from the offering table.",
+   "missHow": "Jackie's body was not sent home to his family",
+   "drop": {
+    "x": -1259.242,
+    "y": -991.616,
+    "label": "Offering table, El Coyote Cojo, Heywood"
+   },
+   "start": {
+    "x": -1389.17,
+    "y": 1270.2,
+    "label": "Collect the package from Mama Welles (near V's H10 Apartment)",
+    "text": "Collect the package from Mama Welles.",
+    "phone": true,
+    "caller": "Mama Welles"
    }
   }
  },
@@ -659,7 +709,7 @@
    "ft": "",
    "x": -1188.916,
    "y": 1566.193,
-   "prec": "the building (WA-KB Lizzie's Bar)",
+   "prec": "the building (Room next to Judy's den, Lizzie's Bar, Kabuki)",
    "approx": false,
    "line": [
     "Main Job: Playing for Time — starts: Johnny Silverhand (Municipal Landfill)",
@@ -668,7 +718,7 @@
    "conf": "medium",
    "notes": "Input listed The Space in Between as the job, but the weapon page says Automatic Love, and that job's locations include Lizzie's Bar. Herold Lowe sells it if missed.",
    "precision": "building",
-   "pointName": "WA-KB Lizzie's Bar",
+   "pointName": "Room next to Judy's den, Lizzie's Bar, Kabuki",
    "place": "Lizzie's Bar",
    "sameSpotAs": [],
    "shot": {
@@ -676,7 +726,10 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Lizzie",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "missable",
+   "note": "During Automatic Love, Lizzie lies in a private room next to Judy's den at Lizzie's Bar. Pick it up while the job takes you to the bar.",
+   "missHow": "leave Lizzie's Bar without picking it up"
   }
  },
  {
@@ -722,9 +775,9 @@
    "subdistrict": "Northside",
    "spot": "Taken from Grayson in the DV Ebunike area at the end of the job (guides conflict between ship, warehouse and oil fields wording)",
    "ft": "",
-   "x": -1511.32,
-   "y": 3064.71,
-   "prec": "the building (Where the hand-over scene plays (Lower the crane.))",
+   "x": -1457.86,
+   "y": 1020.34,
+   "prec": "where the quest starts (Go to the Afterlife)",
    "approx": false,
    "line": [
     "Side Job: Blistering Love — starts: Panam, Badlands",
@@ -733,7 +786,7 @@
    "conf": "low",
    "notes": "Source disagreement; the location in the provided data (Badlands) is likely wrong. Verify. Kill Grayson to guarantee the pistol.",
    "precision": "building",
-   "pointName": "Where the hand-over scene plays (Lower the crane.)",
+   "pointName": "Go to the Afterlife",
    "place": "Ebunike",
    "sameSpotAs": [],
    "shot": {
@@ -749,6 +802,21 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene sq031_04_grayson.scene (Chippin' In: Lower the crane.)"
+   },
+   "kind": "guaranteed",
+   "note": "During Chippin' In, after you defeat Grayson aboard the Ebunike and question him about Smasher, you get Johnny's Malorian Arms 3516 from him.",
+   "drop": {
+    "x": -1511.32,
+    "y": 3064.71,
+    "label": "Where the hand-over scene plays (Lower the crane.)"
+   },
+   "start": {
+    "x": -1457.86,
+    "y": 1020.34,
+    "label": "Go to the Afterlife",
+    "text": "Go to the Afterlife.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -797,7 +865,7 @@
    "ft": "Corpo Plaza",
    "x": -1403.42,
    "y": 148.04,
-   "prec": "exact spot (Where the game places it (q115 take equipment))",
+   "prec": "exact spot (Near the Adam Smasher fight, Arasaka Tower)",
    "approx": false,
    "line": [
     "Main Job: Nocturne Op55N1 — starts: Act 2 finale (story)",
@@ -807,7 +875,7 @@
    "conf": "low",
    "notes": "Chain from memory and from provided data; the job name Knockin' on Heaven's Door should be confirmed.",
    "precision": "spot",
-   "pointName": "Where the game places it (q115 take equipment)",
+   "pointName": "Near the Adam Smasher fight, Arasaka Tower",
    "place": "Arasaka Tower",
    "sameSpotAs": [],
    "before_game": [
@@ -817,7 +885,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "q115 take equipment holding Items.Preset_Liberty_Rogue"
-   }
+   },
+   "kind": "missable",
+   "note": "Rogue path only. During Knockin' on Heaven's Door, after the Adam Smasher fight in Arasaka Tower, pick up Rogue's gun when the job tells you to; it is only there during the mission. It can also come as an ending reward on later playthroughs.",
+   "missHow": "leave the area without picking it up, or take another ending path"
   }
  },
  {
@@ -876,7 +947,9 @@
    "precision": "",
    "pointName": "",
    "place": "V's stash",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "Finish all of Padre's gigs in Heywood; the reward job God Bless This Mess then puts Seraph in your stash."
   }
  },
  {
@@ -924,13 +997,13 @@
    "ft": "",
    "x": 485.984,
    "y": 1224.233,
-   "prec": "the building (Arasaka Estate)",
+   "prec": "the building (Desk in the Arasaka Estate, North Oak)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Job attribution taken from the provided data; floor and room not verified. Estate is only reachable during story missions. Corrected 2026-11-08 from the precise-spot pass: Main Job: Love Like Fire did not fit; it's on a desk in the Arasaka Estate in Act 2 (another copy behind a code-2906 door during",
    "precision": "building",
-   "pointName": "Arasaka Estate",
+   "pointName": "Desk in the Arasaka Estate, North Oak",
    "place": "Arasaka Estate",
    "sameSpotAs": [],
    "shot": {
@@ -938,7 +1011,9 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Genjiroh",
     "site": "Fextralife",
     "note": "it marks the second copy, in the tower near Redwood Market during Play It Safe; the pin is the desk in the Arasaka Estate"
-   }
+   },
+   "kind": "no_job",
+   "note": "Genjiroh lies on a desk inside the Arasaka Estate in North Oak, any time in Act 2. Another copy sits behind a keypad-locked door (code 2906) during the Main Job Play It Safe."
   }
  },
  {
@@ -986,7 +1061,7 @@
    "ft": "Nomad Camp / Mobile Camp",
    "x": 1828.99,
    "y": 2284.62,
-   "prec": "the building (Where the hand-over scene plays (Talk to the nomads.))",
+   "prec": "the building (Cassidy's bottle game, Aldecaldo camp, Badlands)",
    "approx": false,
    "line": [
     "Side Job: Ghost Town (start of Panam's story) — starts: Panam, Badlands",
@@ -995,7 +1070,7 @@
    "conf": "low",
    "notes": "Mixed-up job type may exist in game; verify whether it is Main or Side Job. Corrected 2026-11-08 from the precise-spot pass: We Gotta Live Together is a Main Job (journal key q114).",
    "precision": "building",
-   "pointName": "Where the hand-over scene plays (Talk to the nomads.)",
+   "pointName": "Cassidy's bottle game, Aldecaldo camp, Badlands",
    "place": "Aldecaldo camp",
    "sameSpotAs": [],
    "before_game": [
@@ -1005,7 +1080,10 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene q114_04b_party.scene (We Gotta Live Together: Talk to the nomads.)"
-   }
+   },
+   "kind": "missable",
+   "note": "Aldecaldos (Panam) ending path only. During We Gotta Live Together, at the nomads' party in the Aldecaldo camp, take on Cassidy's bottle-shooting game and hit at least 12 of 16 bottles in 15 seconds to win his revolver. It can also come as an ending reward on later playthroughs.",
+   "missHow": "lose or skip Cassidy's bottle game"
   }
  },
  {
@@ -1074,7 +1152,9 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene sq011_10_concert.scene (A Like Supreme: Leave Denny's villa and wait a day for Nancy's call.)"
-   }
+   },
+   "kind": "guaranteed",
+   "note": "During A Like Supreme, Kerry gives you Archangel as your reward after the Samurai concert at Red Dirt and Johnny's talk with him."
   }
  },
  {
@@ -1141,7 +1221,9 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene sq029_04a_dinner.scene (Following the River: Join Joss at the table.)"
-   }
+   },
+   "kind": "guaranteed",
+   "note": "During Following the River, River hands you his revolver, Crash, at the end of the job on the water tower near Joss's house."
   }
  },
  {
@@ -1190,7 +1272,7 @@
    "ft": "",
    "x": -1730.65,
    "y": 2218.92,
-   "prec": "the building (Where the hand-over scene plays (Enter the Totentanz.))",
+   "prec": "the building (Dum Dum, Totentanz, Northside)",
    "approx": false,
    "line": [
     "Side Job: A Like Supreme",
@@ -1199,7 +1281,7 @@
    "conf": "low",
    "notes": "Not confirmed by my searches; based on the provided text. Verify job names and start points. Corrected 2026-11-08 from the precise-spot pass: Second Conflict sends V to the Totentanz in Northside, Watson.",
    "precision": "building",
-   "pointName": "Where the hand-over scene plays (Enter the Totentanz.)",
+   "pointName": "Dum Dum, Totentanz, Northside",
    "place": "Totentanz",
    "sameSpotAs": [],
    "shot": {
@@ -1215,7 +1297,10 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene sq011_07a_royce.scene (Second Conflict: Enter the Totentanz.)"
-   }
+   },
+   "kind": "missable",
+   "note": "Only if Dum Dum survived The Pickup. During Second Conflict, Dum Dum carries Doom Doom at the Totentanz; defeat him there and loot it from his body.",
+   "missHow": "Dum Dum died in The Pickup, or you leave the Totentanz without looting him"
   }
  },
  {
@@ -1263,13 +1348,13 @@
    "ft": "",
    "x": -613.39,
    "y": -1037.98,
-   "prec": "exact spot (Darius Miles's spawn point (drops it))",
+   "prec": "exact spot (Darius Miles, Hargreaves Street, Arroyo)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Needs the Edgerunner Artisan perk to craft. Exact in-game activity title may be a different name than the area label; verify.",
    "precision": "spot",
-   "pointName": "Darius Miles's spawn point (drops it)",
+   "pointName": "Darius Miles, Hargreaves Street, Arroyo",
    "place": "",
    "sameSpotAs": [],
    "shot": {
@@ -1285,7 +1370,9 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Darius Miles (Character.ma_std_arr_03_outpost_miniboss), boss drop"
-   }
+   },
+   "kind": "no_job",
+   "note": "Defeat Darius Miles, the boss of this NCPD Scanner job on Hargreaves Street in Arroyo, and loot the crafting spec from him. Then craft Comrade's Hammer from the spec."
   }
  },
  {
@@ -1333,13 +1420,13 @@
    "ft": "Pershing St",
    "x": -1745.9,
    "y": 2451.03,
-   "prec": "exact spot (Yelena Sidorova's spawn point (drops it))",
+   "prec": "exact spot (Yelena Sidorova, Ross Street garage, Northside)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Guides disagree on the exact fast travel point (Pershing St is the one named). Crafting needs a perk.",
    "precision": "spot",
-   "pointName": "Yelena Sidorova's spawn point (drops it)",
+   "pointName": "Yelena Sidorova, Ross Street garage, Northside",
    "place": "Northside",
    "sameSpotAs": [],
    "shot": {
@@ -1355,7 +1442,9 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Yelena Sidorova (Character.ma_wat_nid_01_outpost_miniboss), boss drop"
-   }
+   },
+   "kind": "no_job",
+   "note": "In the underground area of the Ross Street parking garage in west Northside, defeat Yelena Sidorova, the boss of this NCPD Scanner job, and loot the Buzzsaw crafting spec from her; the spec is a one-off drop, so search her body carefully. Then craft the Buzzsaw from the spec."
   }
  },
  {
@@ -1403,13 +1492,13 @@
    "ft": "",
    "x": -2148.42,
    "y": 2880.31,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Table by the captive monk, Northside docks warehouse)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Job starts by talking to the monk in Northside; leaving the area fails it. Exact FT name not verified.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Table by the captive monk, Northside docks warehouse",
    "place": "Northside",
    "sameSpotAs": [],
    "shot": {
@@ -1425,7 +1514,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Saratoga_Maelstrom"
-   }
+   },
+   "kind": "missable",
+   "note": "During Sacrum Profanum, after you defeat the Maelstrom gangoons and talk to the captive monk, Fenrir lies on a table next to him. Take it before you leave; it is only there during the rescue.",
+   "missHow": "leave or finish the job without taking it"
   }
  },
  {
@@ -1472,9 +1564,9 @@
    "subdistrict": "Rocky Ridge",
    "spot": "Dropped by the Wraiths boss near the camp entrance.",
    "ft": "",
-   "x": 3010.59,
-   "y": -2359.93,
-   "prec": "the building (Wraith Boss's spawn point (drops it))",
+   "x": 3456.24,
+   "y": -376.28,
+   "prec": "where the quest starts (Take the shard (around Sunshine Motel))",
    "approx": false,
    "line": [
     "Side Job: Life During Wartime — starts: Panam Palmer, Badlands",
@@ -1483,7 +1575,7 @@
    "conf": "low",
    "notes": "Subdistrict is a guess; sources describe the carrier differently.",
    "precision": "building",
-   "pointName": "Wraith Boss's spawn point (drops it)",
+   "pointName": "Take the shard (around Sunshine Motel)",
    "place": "Wraith camp",
    "sameSpotAs": [],
    "shot": {
@@ -1499,6 +1591,22 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Wraith Boss (Character.sq004_raffen_shiv_boss_alpha), boss drop"
+   },
+   "kind": "missable",
+   "note": "During Riders on the Storm, a Wraith boss near the entrance of the Wraith camp carries Problem Solver. Defeat him and loot it while you are in the camp, before the job moves on.",
+   "missHow": "leave the Wraith camp without looting the boss",
+   "drop": {
+    "x": 3010.59,
+    "y": -2359.93,
+    "label": "Wraith boss by the Wraith camp entrance, Rocky Ridge"
+   },
+   "start": {
+    "x": 3456.24,
+    "y": -376.28,
+    "label": "Take the shard (around Sunshine Motel)",
+    "text": "Take the shard.",
+    "phone": true,
+    "caller": null
    }
   }
  },
@@ -1545,15 +1653,15 @@
    "subdistrict": "Arroyo",
    "spot": "Inside trailer 667 on the Arasaka Industrial Park loading dock",
    "ft": "",
-   "x": -309.87,
-   "y": -1414.69,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "x": -298.65,
+   "y": -1578.49,
+   "prec": "where the quest starts (Go to Arasaka Industrial Park (near Rancho Coronado South))",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Subdistrict placement of the Industrial Park from memory. Corrected 2026-11-08 from the precise-spot pass: The Arasaka Industrial Park is in Santo Domingo (quest NPC positions), not Watson's Arasaka Waterfront.",
-   "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "precision": "building",
+   "pointName": "Go to Arasaka Industrial Park (near Rancho Coronado South)",
    "place": "Arasaka Industrial Park",
    "sameSpotAs": [],
    "shot": {
@@ -1569,6 +1677,22 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Shingen_Prototype"
+   },
+   "kind": "missable",
+   "note": "During Gimme Danger, once you are inside the Arasaka Industrial Park warehouse, open trailer 667 on the loading dock and take the SMG from inside; watch for a booby trap. It is only reachable during this job.",
+   "missHow": "skip trailer 667 during the warehouse part",
+   "drop": {
+    "x": -309.87,
+    "y": -1414.69,
+    "label": "Trailer 667, Arasaka Industrial Park loading dock"
+   },
+   "start": {
+    "x": -298.65,
+    "y": -1578.49,
+    "label": "Go to Arasaka Industrial Park (near Rancho Coronado South)",
+    "text": "Go to Arasaka Industrial Park.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -1617,13 +1741,13 @@
    "ft": "",
    "x": -2056.11,
    "y": -1325.42,
-   "prec": "exact spot (Denzel Cryer's spawn point (drops it))",
+   "prec": "exact spot (Denzel Cryer, near Skyline South, Wellsprings)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Needs Smart Link to use the weapon's smart features.",
    "precision": "spot",
-   "pointName": "Denzel Cryer's spawn point (drops it)",
+   "pointName": "Denzel Cryer, near Skyline South, Wellsprings",
    "place": "",
    "sameSpotAs": [],
    "shot": {
@@ -1639,7 +1763,9 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Denzel Cryer (Character.ma_hey_spr_11_outpost_miniboss), boss drop"
-   }
+   },
+   "kind": "no_job",
+   "note": "Defeat Denzel Cryer, the boss of this NCPD Scanner job (Suspected Organized Crime Activity: Living the Big Life) near the Skyline South building, and loot the crafting spec from him."
   }
  },
  {
@@ -1685,15 +1811,15 @@
    "subdistrict": "Rancho Coronado",
    "spot": "Stadium at the south end of Rancho Coronado: win the shooting game against the 6th Street members (44 points) or kill them and loot the rifle.",
    "ft": "Rancho Coronado East",
-   "x": 670.0,
-   "y": -2140.0,
-   "prec": "the building (Stadium at the south-east edge of Rancho Coronado, just west of the Dam Viewpoint fast travel point)",
+   "x": 503.0,
+   "y": -2120.0,
+   "prec": "exact spot (Shooting contest at the stadium, Rancho Coronado)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Job only appears when you get close. Target score is 44 in most guides, 46 in one.",
-   "precision": "building",
-   "pointName": "Stadium at the south-east edge of Rancho Coronado, just west of the Dam Viewpoint fast travel point",
+   "precision": "spot",
+   "pointName": "Shooting contest at the stadium, Rancho Coronado",
    "place": "",
    "sameSpotAs": [],
    "wikiFix": "Fextralife",
@@ -1702,7 +1828,10 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Divided_We_Stand",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "missable",
+   "note": "During the Side Job Stadium Love, take part in the 6th Street shooting contest at the stadium and beat Walker's score (44 points) to win the rifle as your reward. If you fight the 6th Street members instead, loot it from them.",
+   "missHow": "lose the contest without fighting the 6th Street members"
   }
  },
  {
@@ -1750,13 +1879,13 @@
    "ft": "West Wind Apartments",
    "x": -2799.04,
    "y": -2735.43,
-   "prec": "exact spot (Anton Kolev's spawn point (drops it))",
+   "prec": "exact spot (Anton Kolev, near El Dorado Pawn Shop, West Wind Estate)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Boss name Anton Kolev not confirmed.",
    "precision": "spot",
-   "pointName": "Anton Kolev's spawn point (drops it)",
+   "pointName": "Anton Kolev, near El Dorado Pawn Shop, West Wind Estate",
    "place": "",
    "sameSpotAs": [],
    "before_game": [
@@ -1766,7 +1895,9 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Anton Kolev (Character.ma_pac_wwd_02_outpost_miniboss), boss drop"
-   }
+   },
+   "kind": "no_job",
+   "note": "Defeat Anton Kolev, the gang leader in the Suspected Organized Crime Activity NCPD Scanner job in West Wind Estate, and loot the crafting spec from him."
   }
  },
  {
@@ -1812,9 +1943,9 @@
    "subdistrict": "Little China",
    "spot": "Afterlife bar, in the gear-up area used before the final assault",
    "ft": "Afterlife",
-   "x": -1449.97,
-   "y": 1008.26,
-   "prec": "exact spot (Where the game places it (q115 take equipment))",
+   "x": -1651.94,
+   "y": 1584.49,
+   "prec": "where the quest starts (Talk to Alt (near Metro: Farrier St))",
    "approx": false,
    "line": [
     "Main Job: Nocturne Op55N1 — starts: Act 2 finale chain, begins with the main story (various)",
@@ -1822,8 +1953,8 @@
    ],
    "conf": "low",
    "notes": "Exact shelf/room inside Afterlife not verified; quest chain names from memory. Fast travel point is the Afterlife marker.",
-   "precision": "spot",
-   "pointName": "Where the game places it (q115 take equipment)",
+   "precision": "building",
+   "pointName": "Talk to Alt (near Metro: Farrier St)",
    "place": "Afterlife",
    "sameSpotAs": [],
    "before_game": [
@@ -1833,6 +1964,22 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "q115 take equipment holding Items.Preset_Masamune_Rogue"
+   },
+   "kind": "missable",
+   "note": "During the Main Job For Whom the Bell Tolls (Rogue route only), Prejudice is with the gear behind the bar at the Afterlife. Take it when you gear up, before you leave for the final assault; it can't be picked up afterwards.",
+   "missHow": "leave the Afterlife without taking it",
+   "drop": {
+    "x": -1449.97,
+    "y": 1008.26,
+    "label": "Gear-up spot behind the bar, Afterlife, Little China"
+   },
+   "start": {
+    "x": -1651.94,
+    "y": 1584.49,
+    "label": "Talk to Alt (near Metro: Farrier St)",
+    "text": "Talk to Alt.",
+    "phone": true,
+    "caller": "Rogue"
    }
   }
  },
@@ -1881,13 +2028,13 @@
    "ft": "",
    "x": -1823.76,
    "y": 2560.58,
-   "prec": "exact spot (Tom Ayer's spawn point (drops it))",
+   "prec": "exact spot (Tom Ayer, industrial yard on Richmond Street, Northside)",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Reward is a crafting spec (Crafting Spec drop). Players report a bug where the spec does not drop.",
    "precision": "spot",
-   "pointName": "Tom Ayer's spawn point (drops it)",
+   "pointName": "Tom Ayer, industrial yard on Richmond Street, Northside",
    "place": "Northside",
    "sameSpotAs": [],
    "before_game": [
@@ -1897,7 +2044,9 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Tom Ayer (Character.ma_wat_nid_02_outpost_miniboss), boss drop"
-   }
+   },
+   "kind": "no_job",
+   "note": "Defeat Tom Ayer, the Maelstrom leader in this NCPD Scanner job (Suspected Organized Crime Activity: Just Say No), and loot the crafting spec from him."
   }
  },
  {
@@ -1945,13 +2094,13 @@
    "ft": "",
    "x": -1466.0,
    "y": -120.0,
-   "prec": "the building (South-west part of Memorial Park, under the elevated road that crosses the park)",
+   "prec": "the building (Bushes by the praying monks, Memorial Park)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Edgerunners content (patch 1.6). Subdistrict for Memorial Park (Corpo Plaza vs Downtown) not confirmed; the wiki gives no coordinates.",
    "precision": "building",
-   "pointName": "South-west part of Memorial Park, under the elevated road that crosses the park",
+   "pointName": "Bushes by the praying monks, Memorial Park",
    "place": "Memorial Park",
    "sameSpotAs": [],
    "wikiFix": "Fextralife",
@@ -1960,7 +2109,9 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Guts",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "no_job",
+   "note": "Search the bushes in the southern part of Memorial Park, behind the three kneeling monks under the elevated road, and pick it up."
   }
  },
  {
@@ -2027,7 +2178,9 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Mox_(Weapon)",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "guaranteed",
+   "note": "After the Side Job Pyramid Song, Judy leaves Mox for you on the kitchen table in her apartment in Kabuki and texts you about the gift. Go there and take it; the message can take some in-game days to arrive."
   }
  },
  {
@@ -2075,13 +2228,13 @@
    "ft": "",
    "x": -545.9,
    "y": 522.37,
-   "prec": "exact spot (Shinobu Imai's spawn point (drops it))",
+   "prec": "exact spot (Shinobu Imai, Willow Street, Japantown)",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Reward is a crafting spec (Crafting Spec drop).",
    "precision": "spot",
-   "pointName": "Shinobu Imai's spawn point (drops it)",
+   "pointName": "Shinobu Imai, Willow Street, Japantown",
    "place": "Japantown",
    "sameSpotAs": [],
    "shot": {
@@ -2097,7 +2250,9 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Shinobu Imai (Character.ma_wbr_jpn_20_outpost_miniboss), boss drop"
-   }
+   },
+   "kind": "no_job",
+   "note": "Defeat Shinobu Imai, the Tyger Claws boss in this NCPD Scanner job (Suspected Organized Crime Activity: Modern Labor Market) on Willow Street, and loot the crafting spec."
   }
  },
  {
@@ -2145,13 +2300,13 @@
    "ft": "",
    "x": 345.16,
    "y": 1490.05,
-   "prec": "exact spot (Militech Mech's spawn point (drops it))",
+   "prec": "exact spot (Militech mech, Impala Automatics on Sycamore Street, North Oak)",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Reward is a crafting spec. The wiki page confirms location and enemies (drones, mechs, robots) but I did not see the Minotaur named there.",
    "precision": "spot",
-   "pointName": "Militech Mech's spawn point (drops it)",
+   "pointName": "Militech mech, Impala Automatics on Sycamore Street, North Oak",
    "place": "North Oak",
    "sameSpotAs": [],
    "shot": {
@@ -2167,7 +2322,9 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Militech Mech (Character.ma_wbr_nok_05_outpost_miniboss), boss drop"
-   }
+   },
+   "kind": "no_job",
+   "note": "Destroy the Militech Minotaur mech, the boss of this NCPD Scanner job (Suspected Organized Crime Activity: Privacy Policy Violation) at the Impala Automatics facility, and loot the crafting spec from it."
   }
  },
  {
@@ -2226,7 +2383,9 @@
    "precision": "",
    "pointName": "",
    "place": "V's stash",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "Finish all of the Santo Domingo gigs (fixers El Capitán and Dino). When Ride Captain Ride tells you to collect your reward, Bloody Maria is waiting in your stash."
   }
  },
  {
@@ -2274,7 +2433,7 @@
    "ft": "Ebunike Drydock (Northside, per one guide)",
    "x": -1566.12,
    "y": 3104.49,
-   "prec": "exact spot (The container that holds it)",
+   "prec": "exact spot (Locked room on the DV Ebunike, Northside)",
    "approx": false,
    "line": [
     "Side Job: Chippin' In — starts: Rogue/Johnny line, Night City",
@@ -2283,7 +2442,7 @@
    "conf": "medium",
    "notes": "One guide says the ship is in Northside, not Dogtown. Requires finishing the game and reaching the point of no return.",
    "precision": "spot",
-   "pointName": "The container that holds it",
+   "pointName": "Locked room on the DV Ebunike, Northside",
    "place": "Ebunike",
    "sameSpotAs": [],
    "shot": {
@@ -2299,7 +2458,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "weapon case medium holding LootTables.q116_smasher_room_lt"
-   }
+   },
+   "kind": "missable",
+   "note": "In an ending where you defeat Adam Smasher, loot his access token. Back in Night City after the ending, use it to open the locked room on the DV Ebunike and take the crafting spec from the case behind the desk.",
+   "missHow": "skip Smasher's access token, or take an ending without the Smasher fight"
   }
  },
  {
@@ -2363,7 +2525,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Kolac_Tiny_Mike"
-   }
+   },
+   "kind": "guaranteed",
+   "note": "During the Gig Concrete Cage Trap, Tiny Mike's rifle is on the bathroom sink in his hideout (apartment 63, at the corner of Cortes and Kennedy). Take it when the job tells you to take the gun."
   }
  },
  {
@@ -2410,9 +2574,9 @@
    "subdistrict": "Rocky Ridge",
    "spot": "Nash's body during the Ghost Town confrontation (otherwise a later drop in Queen of the Highway)",
    "ft": "",
-   "x": 1858.73,
-   "y": -5.35,
-   "prec": "the building (Nash during the job)",
+   "x": -1458.49,
+   "y": 1025.61,
+   "prec": "where the quest starts (Go to the Afterlife)",
    "approx": false,
    "line": [
     "Main Job: Ghost Town — starts: Panam, Badlands (after the Badlands intro jobs)"
@@ -2420,7 +2584,7 @@
    "conf": "low",
    "notes": "No source located for the exact area; not guessed.",
    "precision": "building",
-   "pointName": "Nash during the job",
+   "pointName": "Go to the Afterlife",
    "place": "",
    "sameSpotAs": [],
    "shot": {
@@ -2436,6 +2600,22 @@
    "game": {
     "source": "the NPC's spot in the job",
     "ref": "Nash carries it (#q103_com_mine_ambush_raffen_shiv, phase bossfight)"
+   },
+   "kind": "missable",
+   "note": "During the Main Job Ghost Town, Nash carries Widow Maker in the fight with him and his Raffen Shiv ('Defeat Nash and his people.'). Kill him and loot it from his body; if he survives, he drops it later in Queen of the Highway.",
+   "missHow": "leave Nash alive or don't loot him (second chance in Queen of the Highway)",
+   "drop": {
+    "x": 1858.73,
+    "y": -5.35,
+    "label": "Nash at the Raffen Shiv ambush, Rocky Ridge"
+   },
+   "start": {
+    "x": -1458.49,
+    "y": 1025.61,
+    "label": "Go to the Afterlife",
+    "text": "Go to the Afterlife.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -2484,7 +2664,7 @@
    "ft": "",
    "x": -972.0,
    "y": -1590.0,
-   "prec": "the building (Open lot just north-west of Megabuilding H4, about 180 m north of its fast travel point)",
+   "prec": "the building (Buck's ring in Arroyo, north-west of Megabuilding H4)",
    "approx": false,
    "line": [
     "Side Job: Beat on the Brat (Kabuki fight) — starts: Kabuki, Watson",
@@ -2493,7 +2673,7 @@
    "conf": "low",
    "notes": "Fight venue address not verified. Needs a high Body check.",
    "precision": "building",
-   "pointName": "Open lot just north-west of Megabuilding H4, about 180 m north of its fast travel point",
+   "pointName": "Buck's ring in Arroyo, north-west of Megabuilding H4",
    "place": "",
    "sameSpotAs": [],
    "wikiFix": "Fextralife",
@@ -2502,7 +2682,10 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/O_%27Five",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "missable",
+   "note": "During the Side Job Beat on the Brat, go to the ring in Arroyo. Pass the high Body check so Buck bets his rifle, win the fight, then beat Buck's crew and collect it.",
+   "missHow": "fail the Body check for the bet or lose the fight"
   }
  },
  {
@@ -2548,9 +2731,9 @@
    "subdistrict": "",
    "spot": "Panam hands it over at the Aldecaldo camp at the end of the job",
    "ft": "Nomad Camp / Mobile Camp (moves with Panam's progress)",
-   "x": 1849.09,
-   "y": -1067.78,
-   "prec": "exact spot (The loot container or pickup the job uses)",
+   "x": 3456.24,
+   "y": -376.28,
+   "prec": "where the quest starts (Take the shard (around Sunshine Motel))",
    "approx": false,
    "line": [
     "Main Job: Ghost Town — starts: Panam, Badlands",
@@ -2559,8 +2742,8 @@
    ],
    "conf": "low",
    "notes": "The camp moves as Panam's line progresses; early camp is near Rocky Ridge per one source. Chain partly from memory. Corrected 2026-11-08 from the precise-spot pass: Riders on the Storm is a Side Job (journal key sq004).",
-   "precision": "spot",
-   "pointName": "The loot container or pickup the job uses",
+   "precision": "building",
+   "pointName": "Take the shard (around Sunshine Motel)",
    "place": "Aldecaldo camp",
    "sameSpotAs": [],
    "shot": {
@@ -2576,6 +2759,21 @@
    "game": {
     "source": "the job's loot container or pickup",
     "ref": "#sq004_ent_sniper (Riders on the Storm)"
+   },
+   "kind": "guaranteed",
+   "note": "At the end of the Side Job Riders on the Storm, after the night sheltering at the farmhouse with Panam and Saul, Panam offers you her sniper rifle in the morning. Take it when the job tells you to.",
+   "drop": {
+    "x": 1849.09,
+    "y": -1067.78,
+    "label": "The loot container or pickup the job uses"
+   },
+   "start": {
+    "x": 3456.24,
+    "y": -376.28,
+    "label": "Take the shard (around Sunshine Motel)",
+    "text": "Take the shard.",
+    "phone": true,
+    "caller": null
    }
   }
  },
@@ -2624,13 +2822,13 @@
    "ft": "",
    "x": -161.75,
    "y": -2189.75,
-   "prec": "exact spot (Olga Elisabeth Longmead's spawn point (drops it))",
+   "prec": "exact spot (Olga Elisabeth Longmead, Carnitas Street, Rancho Coronado)",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Reward is a crafting spec.",
    "precision": "spot",
-   "pointName": "Olga Elisabeth Longmead's spawn point (drops it)",
+   "pointName": "Olga Elisabeth Longmead, Carnitas Street, Rancho Coronado",
    "place": "",
    "sameSpotAs": [],
    "shot": {
@@ -2646,7 +2844,9 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Olga Elisabeth Longmead (Character.ma_std_rcr_08_outpost_miniboss), boss drop"
-   }
+   },
+   "kind": "no_job",
+   "note": "Defeat Olga Elisabeth Longmead, the 6th Street leader in this NCPD Scanner job (Suspected Organized Crime Activity: New Boss, New Rules) on Carnitas Street, and loot the crafting spec from her. Freeing the abductees in the basement is optional."
   }
  },
  {
@@ -2700,7 +2900,9 @@
    "sameSpotAs": [
     "Black Unicorn",
     "Byakko"
-   ]
+   ],
+   "kind": "no_pin",
+   "note": "A Twitch Drops reward (gift 2 subs, Sept-Oct 2023) that is delivered to your stash. The campaign has ended; reports that it may return are unconfirmed."
   }
  },
  {
@@ -2748,7 +2950,7 @@
    "ft": "",
    "x": -2211.71,
    "y": 1764.29,
-   "prec": "exact spot (Where the game places it (q005 saburo av loot new))",
+   "prec": "exact spot (Saburo's AV, Konpeki Plaza roof pad)",
    "approx": false,
    "line": [
     "Main Job: The Rescue — starts: Wakako Okada (Japantown)",
@@ -2761,7 +2963,7 @@
    "conf": "medium",
    "notes": "Same caveats as Kongou. Corrected 2026-11-08 from the precise-spot pass: Konpeki Plaza is in Watson (Arasaka Waterfront).",
    "precision": "spot",
-   "pointName": "Where the game places it (q005 saburo av loot new)",
+   "pointName": "Saburo's AV, Konpeki Plaza roof pad",
    "place": "Konpeki Plaza",
    "sameSpotAs": [],
    "shot": {
@@ -2777,7 +2979,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "q005 saburo av loot new holding Items.Preset_Katana_Saburo"
-   }
+   },
+   "kind": "missable",
+   "note": "During the Main Job The Heist, after you escape the penthouse to the AV landing pad on the Konpeki Plaza roof, Satori is leaning against a seat inside Saburo Arasaka's AV. Pick it up while you are at the AV.",
+   "missHow": "leave the AV without picking it up"
   }
  },
  {
@@ -2826,7 +3031,7 @@
    "ft": "",
    "x": -2214.0,
    "y": 1757.83,
-   "prec": "exact spot (The container that holds it)",
+   "prec": "exact spot (Saburo Arasaka's body, Yorinobu's penthouse, Konpeki Plaza)",
    "approx": false,
    "line": [
     "Main Job: The Rescue — starts: Wakako Okada (Japantown)",
@@ -2839,7 +3044,7 @@
    "conf": "medium",
    "notes": "Same caveats as Kongou. Corrected 2026-11-08 from the precise-spot pass: Konpeki Plaza is in Watson (Arasaka Waterfront).",
    "precision": "spot",
-   "pointName": "The container that holds it",
+   "pointName": "Saburo Arasaka's body, Yorinobu's penthouse, Konpeki Plaza",
    "place": "Konpeki Plaza",
    "sameSpotAs": [
     "Kongou"
@@ -2851,7 +3056,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "ma corpse container holding LootTables.q005_loot_table_dogtag"
-   }
+   },
+   "kind": "missable",
+   "note": "During the Main Job The Heist, after Saburo Arasaka is killed in Yorinobu's penthouse, loot his body for Nehan before you escape the penthouse.",
+   "missHow": "leave the penthouse without looting Saburo's body"
   }
  },
  {
@@ -2898,15 +3106,15 @@
    "subdistrict": "Japantown",
    "spot": "Dressing room at Clouds",
    "ft": "Clouds (Japantown)",
-   "x": -665.47,
-   "y": 769.92,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "x": -1197.64,
+   "y": 1563.37,
+   "prec": "where the quest starts (Meet with Judy (near Lizzie's Bar))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Clouds fast travel name not verified. Corrected 2026-11-08 from the precise-spot pass: Automatic Love is a Main Job.",
-   "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "precision": "building",
+   "pointName": "Meet with Judy (near Lizzie's Bar)",
    "place": "Clouds",
    "sameSpotAs": [],
    "shot": {
@@ -2922,6 +3130,22 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "q105 cocktail stick token holding Items.Preset_Katana_Cocktail"
+   },
+   "kind": "missable",
+   "note": "During the Main Job Automatic Love, Cocktail Stick lies in the dressing room at Clouds. Pick it up before you leave Clouds.",
+   "missHow": "leave Clouds without picking it up",
+   "drop": {
+    "x": -665.47,
+    "y": 769.92,
+    "label": "Dressing room at Clouds, Japantown"
+   },
+   "start": {
+    "x": -1197.64,
+    "y": 1563.37,
+    "label": "Meet with Judy (near Lizzie's Bar)",
+    "text": "Meet with Judy.",
+    "phone": true,
+    "caller": "Judy"
    }
   }
  },
@@ -2970,7 +3194,7 @@
    "ft": "",
    "x": -588.386,
    "y": 798.65,
-   "prec": "the building (WB-JT Fingers MD)",
+   "prec": "the building (Coffee table in Fingers' clinic, Jig-Jig Street, Japantown)",
    "approx": false,
    "line": [
     "Main Job: Automatic Love — starts: Goro Takemura (Kabuki, Lizzie's Bar then Japantown)",
@@ -2979,7 +3203,7 @@
    "conf": "medium",
    "notes": "Fast travel name unverified.",
    "precision": "building",
-   "pointName": "WB-JT Fingers MD",
+   "pointName": "Coffee table in Fingers' clinic, Jig-Jig Street, Japantown",
    "place": "Fingers M.D.",
    "sameSpotAs": [],
    "shot": {
@@ -2987,7 +3211,10 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Cottonmouth",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "missable",
+   "note": "During the Main Job The Space in Between, Cottonmouth lies on a coffee table inside Fingers' clinic on Jig-Jig Street. Pick it up while you are in the clinic.",
+   "missHow": "finish the job without picking it up"
   }
  },
  {
@@ -3034,9 +3261,9 @@
    "subdistrict": "Japantown",
    "spot": "Taken from Sandayu Oda's body after the duel at the Dashi parade grounds near Redwood Market (spare him or kill him; the sword is lootable either way per guides)",
    "ft": "",
-   "x": -560.14,
-   "y": 738.24,
-   "prec": "the building (Sandayu Oda's spawn point (drops it))",
+   "x": -415.1,
+   "y": 663.1,
+   "prec": "where the quest starts (Go to the bazaar in Japantown (near Redwood Market))",
    "approx": false,
    "line": [
     "Main Job: Down on the Street — starts: Goro Takemura, Jig-Jig Street (Japantown)",
@@ -3046,7 +3273,7 @@
    "conf": "medium",
    "notes": "Job locations from the wiki Main Jobs table. Exact fast travel name and the fight spot inside Redwood Market not verified. Can reportedly be re-obtained by revisiting the job location; also sold by Herold Lowe in Dogtown (PL) if missed.",
    "precision": "building",
-   "pointName": "Sandayu Oda's spawn point (drops it)",
+   "pointName": "Go to the bazaar in Japantown (near Redwood Market)",
    "place": "Japantown",
    "sameSpotAs": [],
    "before_game": [
@@ -3056,6 +3283,22 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Sandayu Oda (Character.Cyberninja_Oda), boss drop"
+   },
+   "kind": "missable",
+   "note": "During the Main Job Play It Safe, defeat Sandayu Oda at the parade grounds, then loot Jinchu-Maru from him before you escape. You can take it whether you spare him or kill him.",
+   "missHow": "leave the parade grounds without looting Oda",
+   "drop": {
+    "x": -560.14,
+    "y": 738.24,
+    "label": "Sandayu Oda at the parade grounds, Japantown"
+   },
+   "start": {
+    "x": -415.1,
+    "y": 663.1,
+    "label": "Go to the bazaar in Japantown (near Redwood Market)",
+    "text": "Go to the bazaar in Japantown.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -3105,7 +3348,7 @@
    "ft": "",
    "x": -1202.041,
    "y": 1333.736,
-   "prec": "exact spot (WA-KB No-Tell room)",
+   "prec": "exact spot (Bed in room 6, No-Tell Motel, Kabuki)",
    "approx": false,
    "line": [
     "Main Job: The Pickup — starts: Dexter DeShawn, All Foods Factory (accept Meredith Stout's deal)",
@@ -3114,7 +3357,7 @@
    "conf": "medium",
    "notes": "Needs Meredith's deal accepted in The Pickup. With nudity censor on, a baton is there instead. Dogtown vendor Herold Lowe sells it if missed.",
    "precision": "spot",
-   "pointName": "WA-KB No-Tell room",
+   "pointName": "Bed in room 6, No-Tell Motel, Kabuki",
    "place": "No-Tell Motel",
    "sameSpotAs": [],
    "shot": {
@@ -3122,7 +3365,10 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Sir_John_Phallustiff",
     "site": "Fextralife",
     "note": ""
-   }
+   },
+   "kind": "missable",
+   "note": "The Side Job Venus in Furs only happens if you sided with Meredith Stout in The Pickup. Spend the night with her at the No-Tell Motel and accept her offer; afterwards she leaves Sir John Phallustiff on the bed in room 6 for you to take.",
+   "missHow": "side against Meredith in The Pickup or turn down her offer"
   }
  },
  {
@@ -3186,7 +3432,9 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Scalpel",
     "site": "Fextralife",
     "note": "it marks a step of Big in Japan by the Little China riverfront; where you're handed the weapon isn't confirmed"
-   }
+   },
+   "kind": "guaranteed",
+   "note": "At the end of Big in Japan, after you deliver the body to the drop-off in Northside, get in Dennis' car and talk to him; he hands you the Scalpel after paying you."
   }
  },
  {
@@ -3256,7 +3504,9 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene mq001_03_cliff.scene (I'll Fly Away: Talk to Mitch.)"
-   }
+   },
+   "kind": "guaranteed",
+   "note": "During I'll Fly Away, Mitch gives you the Stinger while you talk to him; it goes straight into your inventory."
   }
  },
  {
@@ -3305,7 +3555,7 @@
    "ft": "",
    "x": -696.468,
    "y": 835.331,
-   "prec": "exact spot (WB-JT H8 penthouse conference room)",
+   "prec": "exact spot (Display stand in Hiromi's penthouse office, Megabuilding H8)",
    "approx": false,
    "line": [
     "Side Job: Both Sides, Now — starts: Judy Alvarez, her apartment (Kabuki/Northside)",
@@ -3316,7 +3566,7 @@
    "conf": "medium",
    "notes": "Judy chain order taken from the wiki side jobs table. Herold Lowe in Dogtown sells it if missed.",
    "precision": "spot",
-   "pointName": "WB-JT H8 penthouse conference room",
+   "pointName": "Display stand in Hiromi's penthouse office, Megabuilding H8",
    "place": "Megabuilding H8",
    "sameSpotAs": [],
    "shot": {
@@ -3324,7 +3574,10 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Tsumetogi",
     "site": "Fextralife",
     "note": "it marks where you enter Megabuilding H8; the room is upstairs"
-   }
+   },
+   "kind": "missable",
+   "note": "During Pisces, when you get into Hiromi's penthouse office in Megabuilding H8 for the meeting with the Tyger Claw bosses, take the Tsumetogi from its display stand before the talk starts. Hiromi Sato also drops it when defeated.",
+   "missHow": "leave the penthouse without taking it from the stand or from Hiromi"
   }
  },
  {
@@ -3370,9 +3623,9 @@
    "subdistrict": "North Oak",
    "spot": "Denny's mansion pool: after Denny throws it in, loot it from the bottom",
    "ft": "",
-   "x": 511.83,
-   "y": 1247.967,
-   "prec": "the building (WB-NO Denny's property)",
+   "x": -1708.67,
+   "y": 2216.93,
+   "prec": "where the quest starts (Enter the Totentanz (near Pershing St))",
    "approx": false,
    "line": [
     "Side Job: Rebel! Rebel! — starts: Kerry Eurodyne (Kerry's villa, North Oak)",
@@ -3382,9 +3635,25 @@
    "conf": "medium",
    "notes": "Input said A Like Supreme precedes it; guides say Second Conflict comes first. Pool is at Denny's Mansion (North Oak) per wiki location list.",
    "precision": "building",
-   "pointName": "WB-NO Denny's property",
+   "pointName": "Enter the Totentanz (near Pershing St)",
    "place": "Denny's mansion",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "missable",
+   "note": "Late in Second Conflict, at Denny's mansion, Denny throws the bat into her pool after the argument. Dive in and loot it from the bottom before you leave.",
+   "missHow": "leave the mansion without diving for it",
+   "drop": {
+    "x": 511.83,
+    "y": 1247.967,
+    "label": "Bottom of the pool at Denny's mansion, North Oak"
+   },
+   "start": {
+    "x": -1708.67,
+    "y": 2216.93,
+    "label": "Enter the Totentanz (near Pershing St)",
+    "text": "Enter the Totentanz.",
+    "phone": true,
+    "caller": null
+   }
   }
  },
  {
@@ -3431,15 +3700,15 @@
    "subdistrict": "Rocky Ridge",
    "spot": "House to the right of the barn, hidden room behind a switch under the computer table",
    "ft": "Edgewood Farm",
-   "x": 2411.341,
-   "y": -1360.854,
-   "prec": "the building (BL-EW-RR Edgewood Farm, House, Living Room)",
+   "x": -1530.68,
+   "y": -594.64,
+   "prec": "where the quest starts (Find a way inside the lab (near Metro: Glen North))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Farm is mined. The Hunt may be in the River line; treated as one-stop at the farm. Corrected 2026-11-08 from the precise-spot pass: Edgewood Farm is the place; its coordinate code is Badlands / Rocky Ridge.",
    "precision": "building",
-   "pointName": "BL-EW-RR Edgewood Farm, House, Living Room",
+   "pointName": "Find a way inside the lab (near Metro: Glen North)",
    "place": "Edgewood Farm",
    "sameSpotAs": [],
    "shot": {
@@ -3447,6 +3716,22 @@
     "url": "https://cyberpunk2077.wiki.fextralife.com/Tinker_Bell",
     "site": "Fextralife",
     "note": ""
+   },
+   "kind": "missable",
+   "note": "During The Hunt, at Edgewood Farm, go into the house to the right of the barn: a switch under the computer table opens a hidden room with the Tinker Bell. Take it then, because the cops seal the house after that part of the job.",
+   "missHow": "leave the farm without opening the hidden room; the house is sealed afterwards",
+   "drop": {
+    "x": 2411.341,
+    "y": -1360.854,
+    "label": "Hidden room in the Edgewood Farm house, Rocky Ridge"
+   },
+   "start": {
+    "x": -1530.68,
+    "y": -594.64,
+    "label": "Find a way inside the lab (near Metro: Glen North)",
+    "text": "Find a way inside the lab.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -3495,7 +3780,7 @@
    "ft": "Corpo Plaza",
    "x": -1472.84,
    "y": 139.84,
-   "prec": "exact spot (Where the game places it (q115 take equipment))",
+   "prec": "exact spot (Jungle floor of Arasaka Tower, by the rocks)",
    "approx": false,
    "line": [
     "Main Job: Nocturne Op55N1 — starts: Act 2 finale (story)",
@@ -3505,7 +3790,7 @@
    "conf": "low",
    "notes": "Same chain as Pride.",
    "precision": "spot",
-   "pointName": "Where the game places it (q115 take equipment)",
+   "pointName": "Jungle floor of Arasaka Tower, by the rocks",
    "place": "Arasaka Tower",
    "sameSpotAs": [],
    "before_game": [
@@ -3515,7 +3800,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "q115 take equipment holding Items.w_melee_shovel"
-   }
+   },
+   "kind": "missable",
+   "note": "During Knockin' on Heaven's Door, the Caretaker's Spade leans against rocks on the jungle floor inside Arasaka Tower, near where you connect Alt to the system. Pick it up before you move on; it is also an ending reward on later playthroughs.",
+   "missHow": "move on from the jungle floor without picking it up"
   }
  },
  {
@@ -3564,13 +3852,13 @@
    "ft": "",
    "x": -1822.76,
    "y": -1961.43,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Table by Placide in the butcher shop, Coastview)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Story-gated Act 2 main job; window closes when you leave the shop. Subdistrict from one guide only.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Table by Placide in the butcher shop, Coastview",
    "place": "Rolland's butcher shop",
    "sameSpotAs": [],
    "before_game": [
@@ -3580,7 +3868,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Butchers_Knife_Iconic"
-   }
+   },
+   "kind": "missable",
+   "note": "During M'ap Tann Pèlen, the Butcher's Cleaver lies on the table next to Placide in the back of the Coastview butcher shop. Take it after he finishes with the chicken, before you leave the shop.",
+   "missHow": "leave the butcher shop without taking it"
   }
  },
  {
@@ -3642,7 +3933,9 @@
    "sameSpotAs": [
     "Yasha",
     "Black Unicorn"
-   ]
+   ],
+   "kind": "no_pin",
+   "note": "Finish all of Wakako's gigs in Westbrook; the reward job Professional Widow then puts Byakko in your stash."
   }
  },
  {
@@ -3690,13 +3983,13 @@
    "ft": "",
    "x": 138.3,
    "y": -4671.77,
-   "prec": "the building (Melee Weapon Vendor's stall)",
+   "prec": "the building (Melee Weapon Vendor's stall, Jackson Plains)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Stock restocks every 24 in-game hours; may be absent. Price about 27k eddies.",
    "precision": "building",
-   "pointName": "Melee Weapon Vendor's stall",
+   "pointName": "Melee Weapon Vendor's stall, Jackson Plains",
    "place": "",
    "sameSpotAs": [],
    "before_game": [
@@ -3706,7 +3999,9 @@
    "game": {
     "source": "the vendor's spot",
     "ref": "Melee Weapon Vendor sells it"
-   }
+   },
+   "kind": "no_job",
+   "note": "Buy it from the Melee Weapon Vendor, whose stall is by a gorge in south-east Jackson Plains, in the Badlands."
   }
  },
  {
@@ -3754,13 +4049,13 @@
    "ft": "West Wind Apartments",
    "x": -2531.08,
    "y": -2465.22,
-   "prec": "the building (Melee Weapon Vendor's stall)",
+   "prec": "the building (Melee Weapon Vendor's stall, West Wind Estate)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Vendor name and position not verified.",
    "precision": "building",
-   "pointName": "Melee Weapon Vendor's stall",
+   "pointName": "Melee Weapon Vendor's stall, West Wind Estate",
    "place": "",
    "sameSpotAs": [],
    "before_game": [
@@ -3770,7 +4065,9 @@
    "game": {
     "source": "the vendor's spot",
     "ref": "Melee Weapon Vendor sells it"
-   }
+   },
+   "kind": "no_job",
+   "note": "Buy it from the Melee Weapon Vendor in West Wind Estate, Pacifica."
   }
  },
  {
@@ -3817,15 +4114,15 @@
    "subdistrict": "Coastview",
    "spot": "Grand Imperial Mall, looted from Sasquatch",
    "ft": "Grand Imperial Mall",
-   "x": -2283.84,
-   "y": -2007.09,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "x": -2393.13,
+   "y": -2054.77,
+   "prec": "where the quest starts (Enter the mall (around Grand Imperial Mall))",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Mall district is from memory; I Walk the Line is the Side Job name per data. Corrected 2026-11-08 from the precise-spot pass: I Walk the Line is a Main Job at the Grand Imperial Mall, Pacifica.",
-   "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "precision": "building",
+   "pointName": "Enter the mall (around Grand Imperial Mall)",
    "place": "Grand Imperial Mall",
    "sameSpotAs": [],
    "before_game": [
@@ -3835,6 +4132,22 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "long distance single item holding Items.w_melee_boss_hammer"
+   },
+   "kind": "missable",
+   "note": "During I Walk the Line, Sasquatch fights you with this hammer in the Grand Imperial Mall. Loot it during the fight or pick it up after it ends; you can't get it if you incapacitate her first.",
+   "missHow": "incapacitate Sasquatch first, or leave without looting it",
+   "drop": {
+    "x": -2283.84,
+    "y": -2007.09,
+    "label": "Sasquatch fight near the cinema, Grand Imperial Mall"
+   },
+   "start": {
+    "x": -2393.13,
+    "y": -2054.77,
+    "label": "Enter the mall (around Grand Imperial Mall)",
+    "text": "Enter the mall.",
+    "phone": true,
+    "caller": "Placide"
    }
   }
  },
@@ -3849,7 +4162,7 @@
   "effect": "Leap at enemies; hits on burning enemies always crit.",
   "stats": "Katana · 133 dmg/hit · 2.1 attacks/s",
   "howToGet": "Disasterpiece: at the forge inside the Electric Corporation power plant.",
-  "location": "Electric Corporation power plant, Arroyo, Santo Domingo",
+  "location": "Electric Corporation power plant, Charter Hill, Westbrook",
   "requires": [
    {
     "id": "q105_03_braindance_studio",
@@ -3878,21 +4191,24 @@
    "act": "Side Job",
    "job": "Side Job: Disasterpiece",
    "oneAndDone": true,
-   "district": "Santo Domingo",
-   "subdistrict": "Arroyo",
+   "district": "Westbrook",
+   "subdistrict": "Charter Hill",
    "spot": "Forge inside the Electric Corporation power plant",
    "ft": "",
    "x": 5.029,
    "y": -510.123,
-   "prec": "the building (SD-AR Electric plant)",
+   "prec": "the building (Forge in the old power plant's sub-levels)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Job type and plant location from memory/provided data. Disasterpiece may be a Side Job for Takemura-related lines; verify. Corrected 2026-11-08 from the precise-spot pass: The power plant's coordinate points are coded Santo Domingo / Arroyo.",
    "precision": "building",
-   "pointName": "SD-AR Electric plant",
+   "pointName": "Forge in the old power plant's sub-levels",
    "place": "Electric Corporation power plant",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "missable",
+   "note": "During Disasterpiece, while you and Judy make your way through the sub-levels of the old power plant to find Evelyn, the Errata sits in a forge. Take it before you leave the plant.",
+   "missHow": "leave the power plant without taking it from the forge"
   }
  },
  {
@@ -3945,7 +4261,9 @@
    "sameSpotAs": [
     "Yasha",
     "Byakko"
-   ]
+   ],
+   "kind": "no_pin",
+   "note": "If you own the game on GOG or link your GOG account, the Black Unicorn is added to your stash automatically."
   }
  },
  {
@@ -3991,19 +4309,35 @@
    "subdistrict": "Kress Street",
    "spot": "After the main job, Myers leaves the rifle in the Kress Street hideout apartment (near your stash).",
    "ft": "Kress Street",
-   "x": -2229.3,
-   "y": -2563.0,
-   "prec": "exact spot (V's Kress St hideout)",
+   "x": -2084.62,
+   "y": -2427.79,
+   "prec": "where the quest starts (Lead Myers through the subway tunnels (near Chimera boss fight 2))",
    "approx": false,
    "line": [
     "Main Job: Lucretia My Reflection — starts: Dogtown, Kress Street hideout area, after Dog Eat Dog"
    ],
    "conf": "medium",
    "notes": "Appears as part of the quest flow, not independent loot.",
-   "precision": "spot",
-   "pointName": "V's Kress St hideout",
+   "precision": "building",
+   "pointName": "Lead Myers through the subway tunnels (near Chimera boss fight 2)",
    "place": "Kress Street hideout",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "missable",
+   "note": "At the end of Lucretia My Reflection, once Myers and Reed have left the Kress Street hideout, the Hawk is left leaning against the wall by the entrance. Pick it up there; it stays in the hideout.",
+   "missHow": "never picking it up from the hideout (it stays there)",
+   "drop": {
+    "x": -2229.3,
+    "y": -2563.0,
+    "label": "By the entrance of the Kress Street hideout, Dogtown"
+   },
+   "start": {
+    "x": -2084.62,
+    "y": -2427.79,
+    "label": "Lead Myers through the subway tunnels (near Chimera boss fight 2)",
+    "text": "Lead Myers through the subway tunnels.",
+    "phone": false,
+    "caller": null
+   }
   }
  },
  {
@@ -4051,13 +4385,13 @@
    "ft": "",
    "x": -1655.49,
    "y": -2793.96,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Locked storage room in Slider's hideout, Dogtown)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Sources conflict on base position; subdistrict is a guess.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Locked storage room in Slider's hideout, Dogtown",
    "place": "Slider's hideout",
    "sameSpotAs": [],
    "before_game": [
@@ -4067,7 +4401,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Quasar_Baron"
-   }
+   },
+   "kind": "missable",
+   "note": "The Gig Treating Symptoms gets you the key to the locked storage room (the graffiti room) in Slider's hideout. Open the room and take the Gris-Gris from inside.",
+   "missHow": "never opening the storage room with the gig's key"
   }
  },
  {
@@ -4113,15 +4450,15 @@
    "subdistrict": "Longshore Stacks",
    "spot": "Weapon case on the table by the diving gear at the end.",
    "ft": "",
-   "x": -2428.93,
-   "y": -2663.81,
-   "prec": "the building (Where the hand-over scene plays (Meet with Reed at The Moth.))",
+   "x": -1587.39,
+   "y": -2342.46,
+   "prec": "where the quest starts (Talk to Mr. Hands (near The Heavy Hearts Club))",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Other sources claim different jobs; subdistrict is a guess.",
    "precision": "building",
-   "pointName": "Where the hand-over scene plays (Meet with Reed at The Moth.)",
+   "pointName": "Talk to Mr. Hands (near The Heavy Hearts Club)",
    "place": "Alex's safehouse (The Moth)",
    "sameSpotAs": [],
    "before_game": [
@@ -4131,6 +4468,21 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene q303_05_safehouse.scene (Get It Together: Meet with Reed at The Moth.)"
+   },
+   "kind": "guaranteed",
+   "note": "During Get It Together, you get Her Majesty at Alex's safehouse in The Moth, from the weapon case on the table by the diving gear near the end; the scene adds it to your inventory.",
+   "drop": {
+    "x": -2428.93,
+    "y": -2663.81,
+    "label": "Where the hand-over scene plays (Meet with Reed at The Moth.)"
+   },
+   "start": {
+    "x": -1587.39,
+    "y": -2342.46,
+    "label": "Talk to Mr. Hands (near The Heavy Hearts Club)",
+    "text": "Talk to Mr. Hands.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -4187,7 +4539,9 @@
    "precision": "spot",
    "pointName": "Sniper nest",
    "place": "Black Sapphire",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "guaranteed",
+   "note": "During You Know My Name, after the fight on top of the Black Sapphire, you take the Rasetsu from the sniper nest; it is added to your inventory automatically."
   }
  },
  {
@@ -4234,17 +4588,33 @@
    "subdistrict": "Longshore Stacks",
    "spot": "Weapon case in the armory of Alena Xenakis' safehouse. If missed, go back later through the safehouse's back entrance (a camera scans V and opens the door).",
    "ft": "",
-   "x": -2439.0,
-   "y": -2661.5,
-   "prec": "exact spot (Alex safehouse)",
+   "x": -1697.27,
+   "y": -2648.97,
+   "prec": "where the quest starts (Meet Songbird between 11:00 PM and 1:00 AM (near Somi's special spot))",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Wiki confirms armory weapon case and back entrance. Safehouse subdistrict and nearest fast travel not confirmed. Vendor: Herold Lowe at the stadium. Spot is fixed so oneAndDone true; first visit comes during the job.",
-   "precision": "spot",
-   "pointName": "Alex safehouse",
+   "precision": "building",
+   "pointName": "Meet Songbird between 11:00 PM and 1:00 AM (near Somi's special spot)",
    "place": "Alex's safehouse (The Moth)",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "missable",
+   "note": "During Birds with Broken Wings, when you go to Alex's safehouse for the briefing, loot the NDI Osprey from the weapon case in the weapons room. If you miss it, come back later through the safehouse's back entrance, where a camera scans you and opens the door.",
+   "missHow": "skip the weapon case (the back entrance gives a second chance)",
+   "drop": {
+    "x": -2439.0,
+    "y": -2661.5,
+    "label": "Weapon case in Alex's safehouse, The Moth"
+   },
+   "start": {
+    "x": -1697.27,
+    "y": -2648.97,
+    "label": "Meet Songbird between 11:00 PM and 1:00 AM (near Somi's special spot)",
+    "text": "Meet Songbird between 11:00 PM and 1:00 AM.",
+    "phone": false,
+    "caller": null
+   }
   }
  },
  {
@@ -4291,9 +4661,9 @@
    "subdistrict": "EBM Petrochem Stadium",
    "spot": "Looted from Kurt Hansen in the stadium market area (boss fight at the market entrance).",
    "ft": "EBM Petrochem Stadium",
-   "x": -1393.41,
-   "y": -2119.66,
-   "prec": "exact spot (Kurt Hansen's spawn point (drops it))",
+   "x": -1452.9,
+   "y": -2015.4,
+   "prec": "where the quest starts (Take the elevator to the ground floor (near Stadium ripperdoc))",
    "approx": false,
    "line": [
     "Main Job: Dog Eat Dog — starts: Songbird, after the Phantom Liberty prologue (opens Dogtown)",
@@ -4305,8 +4675,8 @@
    ],
    "conf": "medium",
    "notes": "Hansen only fights if you betray Songbird (Reed route). If you betray Reed, Alena kills him. Wiki weapon page gives no condition. Also sold by Herold Lowe at the stadium.",
-   "precision": "spot",
-   "pointName": "Kurt Hansen's spawn point (drops it)",
+   "precision": "building",
+   "pointName": "Take the elevator to the ground floor (near Stadium ripperdoc)",
    "place": "EBM Petrochem Stadium (Black Market)",
    "sameSpotAs": [
     "Bald Eagle",
@@ -4319,6 +4689,22 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Kurt Hansen (Character.q304_kurt_miniboss), boss drop"
+   },
+   "kind": "missable",
+   "note": "During Firestarter, side with Reed. After you retrieve your gear from the locker, kill Kurt Hansen in the fight at the stadium market entrance and search his body for the Wild Dog; he also drops the Bald Eagle and Fang.",
+   "missHow": "side with Songbird, or leave Hansen's body unsearched",
+   "drop": {
+    "x": -1393.41,
+    "y": -2119.66,
+    "label": "Kurt Hansen fight, EBM Petrochem Stadium market"
+   },
+   "start": {
+    "x": -1452.9,
+    "y": -2015.4,
+    "label": "Take the elevator to the ground floor (near Stadium ripperdoc)",
+    "text": "Take the elevator to the ground floor.",
+    "phone": true,
+    "caller": null
    }
   }
  },
@@ -4366,9 +4752,9 @@
    "subdistrict": "EBM Petrochem Stadium",
    "spot": "Looted from Kurt Hansen in the stadium market area.",
    "ft": "EBM Petrochem Stadium",
-   "x": -1393.41,
-   "y": -2119.66,
-   "prec": "exact spot (Kurt Hansen's spawn point (drops it))",
+   "x": -1452.9,
+   "y": -2015.4,
+   "prec": "where the quest starts (Take the elevator to the ground floor (near Stadium ripperdoc))",
    "approx": false,
    "line": [
     "Main Job: Dog Eat Dog — starts: Songbird, after the Phantom Liberty prologue (opens Dogtown)",
@@ -4380,8 +4766,8 @@
    ],
    "conf": "medium",
    "notes": "Same drop as Wild Dog. Reed route (betray Songbird). Vendor fallback: Herold Lowe.",
-   "precision": "spot",
-   "pointName": "Kurt Hansen's spawn point (drops it)",
+   "precision": "building",
+   "pointName": "Take the elevator to the ground floor (near Stadium ripperdoc)",
    "place": "EBM Petrochem Stadium (Black Market)",
    "sameSpotAs": [
     "Wild Dog",
@@ -4394,6 +4780,22 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Kurt Hansen (Character.q304_kurt_miniboss), boss drop"
+   },
+   "kind": "missable",
+   "note": "During Firestarter, side with Reed. After you retrieve your gear from the locker, kill Kurt Hansen in the fight at the stadium market and search his body for the Bald Eagle; he also drops the Wild Dog and Fang.",
+   "missHow": "side with Songbird, or leave Hansen's body unsearched",
+   "drop": {
+    "x": -1393.41,
+    "y": -2119.66,
+    "label": "Kurt Hansen fight, EBM Petrochem Stadium market"
+   },
+   "start": {
+    "x": -1452.9,
+    "y": -2015.4,
+    "label": "Take the elevator to the ground floor (near Stadium ripperdoc)",
+    "text": "Take the elevator to the ground floor.",
+    "phone": true,
+    "caller": null
    }
   }
  },
@@ -4440,9 +4842,9 @@
    "subdistrict": "EBM Petrochem Stadium",
    "spot": "Looted from Kurt Hansen in the stadium market area.",
    "ft": "EBM Petrochem Stadium",
-   "x": -1393.41,
-   "y": -2119.66,
-   "prec": "exact spot (Kurt Hansen's spawn point (drops it))",
+   "x": -1452.9,
+   "y": -2015.4,
+   "prec": "where the quest starts (Take the elevator to the ground floor (near Stadium ripperdoc))",
    "approx": false,
    "line": [
     "Main Job: Dog Eat Dog — starts: Songbird, after the Phantom Liberty prologue (opens Dogtown)",
@@ -4454,8 +4856,8 @@
    ],
    "conf": "medium",
    "notes": "Wiki: only if you sided with Reed (betray Songbird). One guide says Songbird; trust wiki.",
-   "precision": "spot",
-   "pointName": "Kurt Hansen's spawn point (drops it)",
+   "precision": "building",
+   "pointName": "Take the elevator to the ground floor (near Stadium ripperdoc)",
    "place": "EBM Petrochem Stadium (Black Market)",
    "sameSpotAs": [
     "Wild Dog",
@@ -4468,6 +4870,22 @@
    "game": {
     "source": "the NPC's spot in the job",
     "ref": "#kurtz carries it (Firestarter, phase q304_02_deal_room)"
+   },
+   "kind": "missable",
+   "note": "During Firestarter, side with Reed. After you retrieve your gear from the locker, kill Kurt Hansen in the fight at the stadium market and search his body for the Fang; he also drops the Wild Dog and Bald Eagle.",
+   "missHow": "side with Songbird, or leave Hansen's body unsearched",
+   "drop": {
+    "x": -1393.41,
+    "y": -2119.66,
+    "label": "Kurt Hansen fight, EBM Petrochem Stadium market"
+   },
+   "start": {
+    "x": -1452.9,
+    "y": -2015.4,
+    "label": "Take the elevator to the ground floor (near Stadium ripperdoc)",
+    "text": "Take the elevator to the ground floor.",
+    "phone": true,
+    "caller": null
    }
   }
  },
@@ -4517,7 +4935,7 @@
    "ft": "EBM Petrochem Stadium",
    "x": -1411.1,
    "y": -1999.7,
-   "prec": "the building (The Black Market)",
+   "prec": "the building (Albert Murphy in the stadium market, EBM Petrochem Stadium)",
    "approx": false,
    "line": [
     "Main Job: Dog Eat Dog — starts: Songbird, after the Phantom Liberty prologue (opens Dogtown)",
@@ -4530,9 +4948,12 @@
    "conf": "medium",
    "notes": "Wiki: requires siding with Songbird. Vendor fallback has the same condition.",
    "precision": "building",
-   "pointName": "The Black Market",
+   "pointName": "Albert Murphy in the stadium market, EBM Petrochem Stadium",
    "place": "EBM Petrochem Stadium (Black Market)",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "missable",
+   "note": "During Firestarter, side with Songbird. As you escape the stadium with her, Albert Murphy arrives in the stadium market area; defeat him and loot Murphy's Law from his body. You can sneak past him, but then you miss it.",
+   "missHow": "side with Reed, or sneak past Murphy without looting him"
   }
  },
  {
@@ -4578,9 +4999,9 @@
    "subdistrict": "Morro Rock",
    "spot": "NCX Spaceport launch pad, Morro Rock: dropped by Solomon Reed when you kill him while Songbird goes to the shuttle.",
    "ft": "",
-   "x": -4693.22,
-   "y": -267.08,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "x": -2316.99,
+   "y": 306.31,
+   "prec": "where the quest starts (Meet with Songbird (near Gold Beach Marina))",
    "approx": false,
    "line": [
     "Main Job: Dog Eat Dog — starts: Songbird, after the Phantom Liberty prologue (opens Dogtown)",
@@ -4593,8 +5014,8 @@
    ],
    "conf": "medium",
    "notes": "Not a Dogtown weapon: The Killing Moon ends at the NCX Spaceport in Morro Rock (Badlands). Requires killing Reed (Songbird path). District corrected 2026-11-08.",
-   "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "precision": "building",
+   "pointName": "Meet with Songbird (near Gold Beach Marina)",
    "place": "NCX Spaceport",
    "sameSpotAs": [],
    "before_game": [
@@ -4604,6 +5025,22 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "q306 reed gun token holding Items.Preset_Ticon_Reed"
+   },
+   "kind": "missable",
+   "note": "During The Killing Moon, if you kill Solomon Reed at the NCX Spaceport launch pad while Songbird heads for the shuttle, he drops the Pariah there. Loot it before you move on.",
+   "missHow": "not killing Reed at the launch pad, or leaving without looting it",
+   "drop": {
+    "x": -4693.22,
+    "y": -267.08,
+    "label": "Launch pad at NCX Spaceport, Morro Rock"
+   },
+   "start": {
+    "x": -2316.99,
+    "y": 306.31,
+    "label": "Meet with Songbird (near Gold Beach Marina)",
+    "text": "Meet with Songbird.",
+    "phone": true,
+    "caller": "Songbird"
    }
   }
  },
@@ -4652,7 +5089,7 @@
    "ft": "",
    "x": -2113.2,
    "y": -2230.46,
-   "prec": "exact spot (The container that holds it)",
+   "prec": "exact spot (Maintenance room, Cynosure Sector 2)",
    "approx": false,
    "line": [
     "Main Job: This Corrosion — starts: Dogtown",
@@ -4661,7 +5098,7 @@
    "conf": "low",
    "notes": "Searches could not confirm; subdistrict is a guess.",
    "precision": "spot",
-   "pointName": "The container that holds it",
+   "pointName": "Maintenance room, Cynosure Sector 2",
    "place": "Cynosure facility",
    "sameSpotAs": [],
    "before_game": [
@@ -4671,7 +5108,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "document file holding LootTables.ep1_q305_haunted_deck_recipe"
-   }
+   },
+   "kind": "missable",
+   "note": "During Somewhat Damaged (Reed path only), the Erebus crafting spec is in the Cynosure maintenance room in Sector 2, close to where you destroy the firewall device to disable a subsystem. Unlocking it needs the Cerberus component and the job This Corrosion, and the component gives either the Erebus spec or the Canto deck, not both.",
+   "missHow": "choose the Canto deck instead, or skip the Reed path"
   }
  },
  {
@@ -4717,15 +5157,15 @@
    "subdistrict": "Terra Cognita",
    "spot": "Box behind one of two Body 20 doors before the jump to Cynosure.",
    "ft": "",
-   "x": -2446.19,
-   "y": -2563.87,
-   "prec": "exact spot (The container that holds it)",
+   "x": -2069.15,
+   "y": -2163.67,
+   "prec": "where the quest starts (Unplug Songbird (near Cynosure Labs))",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Searches did not confirm.",
-   "precision": "spot",
-   "pointName": "The container that holds it",
+   "precision": "building",
+   "pointName": "Unplug Songbird (near Cynosure Labs)",
    "place": "Cynosure facility (entry, Somewhat Damaged)",
    "sameSpotAs": [],
    "before_game": [
@@ -4735,6 +5175,22 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "crate small holding LootTables.q305_bunker_crowbar"
+   },
+   "kind": "missable",
+   "note": "During Somewhat Damaged (Reed path), when you follow the traces of the Blackwall left by Songbird, look for two Body 20 doors before the jump to the Cynosure facility; the Crowbar is in a small crate behind one of them. You need Body 20, and you can only loot it during the job.",
+   "missHow": "lack Body 20 or pass the doors without opening the crate",
+   "drop": {
+    "x": -2446.19,
+    "y": -2563.87,
+    "label": "Crate behind a Body 20 door, Cynosure facility"
+   },
+   "start": {
+    "x": -2069.15,
+    "y": -2163.67,
+    "label": "Unplug Songbird (near Cynosure Labs)",
+    "text": "Unplug Songbird.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -4783,7 +5239,7 @@
    "ft": "",
    "x": -1719.9,
    "y": -2487.15,
-   "prec": "the building (Angelica Whelan during the job)",
+   "prec": "the building (Angie at the boxing ring by Montezuma's Throne)",
    "approx": false,
    "line": [
     "Side Job: No Easy Way Out — starts: Coach Fred, Montezuma's Throne (Dogtown)"
@@ -4791,7 +5247,7 @@
    "conf": "low",
    "notes": "Drop depends on choices (quest page marks it dependent); the fight with Angie happens only if you refuse to cooperate.",
    "precision": "building",
-   "pointName": "Angelica Whelan during the job",
+   "pointName": "Angie at the boxing ring by Montezuma's Throne",
    "place": "Montezuma's Throne boxing ring",
    "sameSpotAs": [],
    "before_game": [
@@ -4801,7 +5257,10 @@
    "game": {
     "source": "the NPC's spot in the job",
     "ref": "Angelica Whelan carries it (#mq306_com_animals_end, phase 04b_meeting)"
-   }
+   },
+   "kind": "missable",
+   "note": "Late in No Easy Way Out, when you go to the meeting point by the boxing ring at Montezuma's Throne and talk to Angie, reject her deal and fight her and the two Animals with her. Kill Angie and loot the Cheetah from her body.",
+   "missHow": "accept Angie's deal or let her live"
   }
  },
  {
@@ -4850,13 +5309,13 @@
    "ft": "",
    "x": -2229.51,
    "y": -2274.06,
-   "prec": "exact spot (Airdrop container that holds it)",
+   "prec": "exact spot (Crate in the archive, Dodger's base (old NCPD precinct))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "This gig is in Coastview, outside the Dogtown walls. Fallback: Herold Lowe at the stadium.",
    "precision": "spot",
-   "pointName": "Airdrop container that holds it",
+   "pointName": "Crate in the archive, Dodger's base (old NCPD precinct)",
    "place": "",
    "sameSpotAs": [
     "Rosco"
@@ -4868,7 +5327,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "airdrop container no smoke holding LootTables.Loot_sts_ep1_10"
-   }
+   },
+   "kind": "missable",
+   "note": "During Gig: Waiting for Dodger, in Dodger's base in the old NCPD precinct, the Volkodav is in one of the crates in the archive room where you have to eliminate the threat (the room where Charles makes noise), before you reach the garage. Open the crates before you move on.",
+   "missHow": "move on without opening the crate"
   }
  },
  {
@@ -4916,13 +5378,13 @@
    "ft": "",
    "x": -2229.51,
    "y": -2274.06,
-   "prec": "exact spot (Airdrop container that holds it)",
+   "prec": "exact spot (Dodger, in his base (old NCPD precinct))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Gig comes from Mr. Hands (tier 2). Missable boss drop.",
    "precision": "spot",
-   "pointName": "Airdrop container that holds it",
+   "pointName": "Dodger, in his base (old NCPD precinct)",
    "place": "",
    "sameSpotAs": [
     "Volkodav"
@@ -4934,7 +5396,10 @@
    "game": {
     "source": "the NPC's spot in the job",
     "ref": "Carl \"Dodger\" Robinson carries it (#sts_ep1_10_dodger_com, phase b)"
-   }
+   },
+   "kind": "missable",
+   "note": "At the end of Gig: Waiting for Dodger, confront Dodger (Carl Robinson) in his base in the old NCPD precinct. Kill him and loot the Rosco from his body.",
+   "missHow": "don't kill Dodger, or leave without looting him"
   }
  },
  {
@@ -5001,7 +5466,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "wst ep1 05 gun holding Items.Preset_Kenshin_Spy"
-   }
+   },
+   "kind": "guaranteed",
+   "note": "In Go Your Own Way, meet Hasan Demir at his shop in the Longshore Stacks and talk to him. He gives you the Ambition; take the gun when the job asks."
   }
  },
  {
@@ -5049,13 +5516,13 @@
    "ft": "",
    "x": -1348.3,
    "y": -2511.42,
-   "prec": "exact spot (Robot R Mk.2's spawn point (drops it))",
+   "prec": "exact spot (Robot R Mk.2, server room at Luxor High Wellness Spa)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Gig from Mr. Hands; target Milko Alexis. Subdistrict inferred from the spa location.",
    "precision": "spot",
-   "pointName": "Robot R Mk.2's spawn point (drops it)",
+   "pointName": "Robot R Mk.2, server room at Luxor High Wellness Spa",
    "place": "Luxor High Wellness Spa",
    "sameSpotAs": [],
    "before_game": [
@@ -5065,7 +5532,10 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Robot R Mk.2 (Character.sts_ep1_12_droid_miniboss), boss drop"
-   }
+   },
+   "kind": "missable",
+   "note": "During Gig: Treating Symptoms, while you look for Milko Alexis in the Voodoo Boys' base at Luxor High Wellness Spa, the elite Robot R Mk.2 in the server room drops the Ogou. Destroy it and loot the pistol before you leave.",
+   "missHow": "leave without destroying and looting the robot"
   }
  },
  {
@@ -5111,17 +5581,17 @@
    "subdistrict": "Kress Street",
    "spot": "Bree Whitney drops it if neutralized; if she lives it is left on a nearby table in the lab (Cynosure Site D).",
    "ft": "",
-   "x": -2145.96,
-   "y": -2614.46,
-   "prec": "exact spot (The loot container or pickup the job uses)",
+   "x": -2345.36,
+   "y": -181.89,
+   "prec": "where the quest starts (Go to Bree's apartment in Night City (near Corporation St))",
    "approx": false,
    "line": [
     "Side Job: Shot by Both Sides — starts: Mr. Hands; Bree Whitney's apartment, then Cynosure Site D"
    ],
    "conf": "medium",
    "notes": "Either choice yields it. Subdistrict corrected 2026-11-08: the Site D lab (Bree's hideout) is in Dogtown, about 80 m from the Kress Street fast travel point, not Wellsprings (Heywood).",
-   "precision": "spot",
-   "pointName": "The loot container or pickup the job uses",
+   "precision": "building",
+   "pointName": "Go to Bree's apartment in Night City (near Corporation St)",
    "place": "Bree Whitney's hideout (Cynosure Site D lab)",
    "sameSpotAs": [
     "Ol' Reliable"
@@ -5133,6 +5603,22 @@
    "game": {
     "source": "the job's loot container or pickup",
     "ref": "#mq305_bree_gun_loot (Shot by Both Sides)"
+   },
+   "kind": "missable",
+   "note": "During Shot by Both Sides, after the showdown with Bree and Dante in Bree's lab (Cynosure Site D), Bree's pistol is left on a table in the lab if she lives; if Bree is killed, she drops it instead. Loot it before you leave the lab.",
+   "missHow": "leave the lab without looting it",
+   "drop": {
+    "x": -2145.96,
+    "y": -2614.46,
+    "label": "Table in Bree's lab, Cynosure Site D"
+   },
+   "start": {
+    "x": -2345.36,
+    "y": -181.89,
+    "label": "Go to Bree's apartment in Night City (near Corporation St)",
+    "text": "Go to Bree's apartment in Night City.",
+    "phone": true,
+    "caller": "Mr. Hands"
    }
   }
  },
@@ -5179,9 +5665,9 @@
    "subdistrict": "Kress Street",
    "spot": "Dropped by Militech agent Dante Caruso in the Cynosure Site D lab if he is killed.",
    "ft": "",
-   "x": -2146.31,
-   "y": -2612.34,
-   "prec": "the building (Where the hand-over scene plays (Kill Dante.))",
+   "x": -2345.36,
+   "y": -181.89,
+   "prec": "where the quest starts (Go to Bree's apartment in Night City (near Corporation St))",
    "approx": false,
    "line": [
     "Side Job: Shot by Both Sides — starts: Mr. Hands; Bree Whitney's apartment, then Cynosure Site D"
@@ -5189,7 +5675,7 @@
    "conf": "medium",
    "notes": "Only if Dante dies, so it depends on siding with Bree. Subdistrict corrected 2026-11-08: the Site D lab (Bree's hideout) is in Dogtown, about 80 m from the Kress Street fast travel point, not Wellsprings (Heywood).",
    "precision": "building",
-   "pointName": "Where the hand-over scene plays (Kill Dante.)",
+   "pointName": "Go to Bree's apartment in Night City (near Corporation St)",
    "place": "Bree Whitney's hideout (Cynosure Site D lab)",
    "sameSpotAs": [
     "Riskit"
@@ -5201,6 +5687,22 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene mq305_04_bunker.scene (Shot by Both Sides: Kill Dante.)"
+   },
+   "kind": "missable",
+   "note": "During Shot by Both Sides, at the showdown with Bree and Dante in Bree's lab (Cynosure Site D), kill Militech agent Dante Caruso and loot Ol' Reliable from his body.",
+   "missHow": "spare Dante, or leave without looting his body",
+   "drop": {
+    "x": -2146.31,
+    "y": -2612.34,
+    "label": "Dante Caruso in Bree's lab, Cynosure Site D"
+   },
+   "start": {
+    "x": -2345.36,
+    "y": -181.89,
+    "label": "Go to Bree's apartment in Night City (near Corporation St)",
+    "text": "Go to Bree's apartment in Night City.",
+    "phone": true,
+    "caller": "Mr. Hands"
    }
   }
  },
@@ -5248,15 +5750,15 @@
    "subdistrict": "Heavy Hearts",
    "spot": "Inside the Heavy Hearts club during the gig, in a travel bag (pink suitcase near the entrance) in VIP room 06.",
    "ft": "Golden Pacific",
-   "x": -1617.24,
-   "y": -2352.29,
-   "prec": "exact spot (The container that holds it)",
+   "x": -1718.92,
+   "y": -2344.58,
+   "prec": "where the quest starts (Meet with Michael (near The Black Sapphire))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Picked up mid-gig, so marked false (multi-step gig). Fast travel is a guess: guides put Heavy Hearts a short drive north of Golden Pacific.",
-   "precision": "spot",
-   "pointName": "The container that holds it",
+   "precision": "building",
+   "pointName": "Meet with Michael (near The Black Sapphire)",
    "place": "Heavy Hearts",
    "sameSpotAs": [],
    "before_game": [
@@ -5266,6 +5768,22 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "common suitcase small holding LootTables.sts_ep1_06_gun_loot_table"
+   },
+   "kind": "missable",
+   "note": "During Gig: Heaviest of Hearts, find a way into Georgina Zembinsky's room (VIP Room 6) at the Heavy Hearts club. The Crimestopper is in a small pink suitcase near the room's entrance; loot it before you leave the club.",
+   "missHow": "leave VIP Room 6 without opening the suitcase",
+   "drop": {
+    "x": -1617.24,
+    "y": -2352.29,
+    "label": "Suitcase in VIP Room 6, Heavy Hearts"
+   },
+   "start": {
+    "x": -1718.92,
+    "y": -2344.58,
+    "label": "Meet with Michael (near The Black Sapphire)",
+    "text": "Meet with Michael.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -5333,7 +5851,9 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene mq304_02_hands_briefing.scene (Run This Town: Meet with Mr. Hands.)"
-   }
+   },
+   "kind": "guaranteed",
+   "note": "Early in Run This Town, Mr. Hands gives you the Mancinella replica during his briefing in his suite at Heavy Hearts."
   }
  },
  {
@@ -5381,13 +5901,13 @@
    "ft": "Terra Cognita",
    "x": -2262.95,
    "y": -2916.99,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Gated cache at the ESC Explorer, Terra Cognita)",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Missable. Rpgsite and wiki agree. Fast travel inferred from guides.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Gated cache at the ESC Explorer, Terra Cognita",
    "place": "Terra Cognita (ESC Explorer)",
    "sameSpotAs": [],
    "before_game": [
@@ -5397,7 +5917,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Grad_Scav"
-   }
+   },
+   "kind": "no_job",
+   "note": "At the Scavengers' Increased Criminal Activity by the ESC Explorer shuttle model in Terra Cognita, get the key from the Arasaka drone. Then go up to the upper level and open the gated cache to take the Sparky."
   }
  },
  {
@@ -5445,13 +5967,13 @@
    "ft": "",
    "x": -1438.31,
    "y": -2648.87,
-   "prec": "exact spot (Ayo Zarin's spawn point (drops it))",
+   "prec": "exact spot (Ayo Zarin, south side of Luxor High Wellness Spa)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Missable. Fast travel unconfirmed.",
    "precision": "spot",
-   "pointName": "Ayo Zarin's spawn point (drops it)",
+   "pointName": "Ayo Zarin, south side of Luxor High Wellness Spa",
    "place": "Luxor High Wellness Spa (Voodoo Boys base)",
    "sameSpotAs": [],
    "before_game": [
@@ -5461,7 +5983,9 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Ayo Zarin (Character.we_ep1_05_mini_boss), boss drop"
-   }
+   },
+   "kind": "no_job",
+   "note": "At the Voodoo Boys' Increased Criminal Activity on the south side of Luxor High Wellness Spa, defeat Ayo Zarin, the boss there, and loot the Agaou from the body."
   }
  },
  {
@@ -5509,13 +6033,13 @@
    "ft": "Kress Street",
    "x": -2430.06,
    "y": -2364.78,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Gated cache in the Barghest tunnel, west of Kress Street)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Missable. Wiki places it at the Dogtown Tunnel to West Wind Estate, guides at Kress Street; Ulmer's key opens the cache.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Gated cache in the Barghest tunnel, west of Kress Street",
    "place": "Barghest stronghold west of Kress Street",
    "sameSpotAs": [],
    "before_game": [
@@ -5525,7 +6049,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Senkoh_Prototype"
-   }
+   },
+   "kind": "no_job",
+   "note": "At the Barghest's Increased Criminal Activity in the smuggling tunnel toward West Wind Estate, west of Kress Street, neutralize Ross Ulmer and take the key. Then open the gated cache to get the Raiju."
   }
  },
  {
@@ -5573,13 +6099,13 @@
    "ft": "Golden Pacific",
    "x": -1846.23,
    "y": -2498.39,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Flooded pit south of Golden Pacific fast travel)",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Flooded pit south of Golden Pacific fast travel",
    "place": "Golden Pacific",
    "sameSpotAs": [],
    "before_game": [
@@ -5589,7 +6115,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Kyubi_Legendary"
-   }
+   },
+   "kind": "no_job",
+   "note": "Cross the street south of the Golden Pacific fast travel point to the large round flooded pit below street level. Swim to the bottom; the rifle lies under a body tied to a cement block."
   }
  },
  {
@@ -5637,7 +6165,7 @@
    "ft": "Terra Cognita",
    "x": -2289.16,
    "y": -2867.31,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Bed in the Wild Blue hotel, Terra Cognita)",
    "approx": false,
    "line": [
     "Main Job: Lucretia My Reflection — starts: Dogtown, Kress Street hideout area, after Dog Eat Dog; the first airdrop at Wild Blue Hotel is part of it"
@@ -5645,7 +6173,7 @@
    "conf": "low",
    "notes": "The input says it appears 24 hours after the first Lucretia airdrop; guides stress a time-of-day window instead. The wiki puts Wild Blue in Luxor Heights behind the Akebono Hotel. Unresolved.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Bed in the Wild Blue hotel, Terra Cognita",
    "place": "Wild Blue hotel",
    "sameSpotAs": [],
    "before_game": [
@@ -5655,7 +6183,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Umbra_Collectible"
-   }
+   },
+   "kind": "no_job",
+   "note": "In the Wild Blue hotel just north-west of Terra Cognita, enter through the parking garage and follow the power cables into a small cubby; the rifle is on the bed. It appears 24 hours after you claim the first airdrop in Lucretia My Reflection, and one guide says the way in opens early in the morning (04:00-05:00)."
   }
  },
  {
@@ -5703,13 +6233,13 @@
    "ft": "Kress Street",
    "x": -2257.6,
    "y": -2641.22,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Top container home, Longshore Stacks)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Sources differ on the door check (Body 10 vs 20). The window route avoids it.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Top container home, Longshore Stacks",
    "place": "Longshore Stacks container homes",
    "sameSpotAs": [],
    "before_game": [
@@ -5719,7 +6249,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Guillotine_Collectible"
-   }
+   },
+   "kind": "no_job",
+   "note": "Climb the big stairs and ladders to the container homes at the top of the Longshore Stacks, south-west of Kress Street. Open the top home's Body 10 or Tech 10 door, or shoot out the barred window to the right of it, stand on the barrels and take the SMG from the table."
   }
  },
  {
@@ -5767,13 +6299,13 @@
    "ft": "Kress Street",
    "x": -2163.75,
    "y": -2542.21,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Hidden party room near Kress Street, Longshore Stacks)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Time window conflict: eip.gg says 04:00-05:00, the input data says 01:00-05:00. Safest to arrive about 04:30.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Hidden party room near Kress Street, Longshore Stacks",
    "place": "derelict building near Kress Street",
    "sameSpotAs": [],
    "before_game": [
@@ -5783,7 +6315,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Pozhar_Legendary"
-   }
+   },
+   "kind": "no_job",
+   "note": "Near Kress Street in the Longshore Stacks, cross the giant crane sky bridge, jump onto the cement slab on top and go left past the trash by the wall that reads 'Where's Johnny?'. The party-room door there only opens at night (01:00-05:00); the shotgun is in the back corner."
   }
  },
  {
@@ -5831,13 +6365,13 @@
    "ft": "Golden Pacific",
    "x": -1693.78,
    "y": -2210.66,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Walkway by Heavy Hearts, near the Black Sapphire)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "The wiki ties it to the Black Sapphire; guides mention the pyramid. Verify.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Walkway by Heavy Hearts, near the Black Sapphire",
    "place": "Black Sapphire",
    "sameSpotAs": [],
    "before_game": [
@@ -5847,7 +6381,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Baseball_Bat_Legendary"
-   }
+   },
+   "kind": "no_job",
+   "note": "Go to the walkway beside the Heavy Hearts club pyramid, near the Black Sapphire. The bat lies behind the bedrolls, past the people there."
   }
  },
  {
@@ -5895,13 +6431,13 @@
    "ft": "Terra Cognita",
    "x": -2347.59,
    "y": -3009.61,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Ravine dead end, south of Terra Cognita)",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Ravine dead end, south of Terra Cognita",
    "place": "Terra Cognita",
    "sameSpotAs": [],
    "before_game": [
@@ -5911,7 +6447,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Chainsword_Legendary"
-   }
+   },
+   "kind": "no_job",
+   "note": "South of Terra Cognita, between the ESC Explorer and Digimmortal, go past the rocket statue and the yellow scaffolding and turn left into the small ravine with concrete beams and a stream. At the dead end the chainsword is stuck in John Blum's head."
   }
  },
  {
@@ -5960,13 +6498,13 @@
    "ft": "Golden Pacific",
    "x": -2065.26,
    "y": -2655.02,
-   "prec": "exact spot (Airdrop container that holds it)",
+   "prec": "exact spot (Airdrop across from the Brave Atlas bar)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Wiki (sa_ep1_306) says across from Brave Atlas, which the Borzaya page places in Golden Pacific; the input said Longshore Stacks, likely wrong or at the border. Same area as Borzaya.",
    "precision": "spot",
-   "pointName": "Airdrop container that holds it",
+   "pointName": "Airdrop across from the Brave Atlas bar",
    "place": "Brave Atlas",
    "sameSpotAs": [],
    "before_game": [
@@ -5976,7 +6514,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "airdrop container holding LootTables.Airdrop_sa_ep1_306"
-   }
+   },
+   "kind": "no_job",
+   "note": "After the first airdrop, a scripted airdrop lands across the street from the Brave Atlas bar. Loot the Alabai from the crate; one guide says it sits on a building you reach by climbing (Reinforced Tendons or a parkour route)."
   }
  },
  {
@@ -6025,13 +6565,13 @@
    "ft": "",
    "x": -1668.22,
    "y": -2450.7,
-   "prec": "exact spot (Airdrop container that holds it)",
+   "prec": "exact spot (Airdrop on the north-east tower of Montezuma's Throne)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Guides call Taigan a random airdrop reward, and it is vendor-sold since 2.1. A fixed tower spot is not confirmed for Taigan specifically.",
    "precision": "spot",
-   "pointName": "Airdrop container that holds it",
+   "pointName": "Airdrop on the north-east tower of Montezuma's Throne",
    "place": "Montezuma's Throne (Capitan Caliente)",
    "sameSpotAs": [],
    "before_game": [
@@ -6041,7 +6581,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "airdrop container holding LootTables.Airdrop_sa_ep1_304"
-   }
+   },
+   "kind": "no_job",
+   "note": "A scripted airdrop lands on the north-east (northernmost) tower of Montezuma's Throne. Get up to the crate and loot the Taigan."
   }
  },
  {
@@ -6090,13 +6632,13 @@
    "ft": "Golden Pacific",
    "x": -1973.66,
    "y": -2625.81,
-   "prec": "exact spot (Airdrop container that holds it)",
+   "prec": "exact spot (Airdrop in the Los Osos Motel pool)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Wiki lists it as sa_ep1_33. The input calls it the first airdrop, but the wiki's tutorial drop is at the Wild Blue Hotel. Fast travel name is a guess.",
    "precision": "spot",
-   "pointName": "Airdrop container that holds it",
+   "pointName": "Airdrop in the Los Osos Motel pool",
    "place": "Los Osos Motel",
    "sameSpotAs": [],
    "before_game": [
@@ -6106,7 +6648,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "airdrop container holding LootTables.Airdrop_sa_ep1_33"
-   }
+   },
+   "kind": "no_job",
+   "note": "The first scripted airdrop in Dogtown lands in the swimming pool of the Los Osos Motel. Loot the crate to get the Laika."
   }
  },
  {
@@ -6155,13 +6699,13 @@
    "ft": "Golden Pacific",
    "x": -1819.55,
    "y": -2631.33,
-   "prec": "exact spot (Airdrop container that holds it)",
+   "prec": "exact spot (Airdrop in front of the Brave Atlas, Golden Pacific)",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Wiki airdrop list (sa_ep1_38) and Borzaya page agree. Fixed one-time spot so marked oneAndDone, but gated behind Main Job: Lucretia My Reflection.",
    "precision": "spot",
-   "pointName": "Airdrop container that holds it",
+   "pointName": "Airdrop in front of the Brave Atlas, Golden Pacific",
    "place": "Brave Atlas",
    "sameSpotAs": [],
    "before_game": [
@@ -6171,7 +6715,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "airdrop container no smoke holding LootTables.Airdrop_sa_ep1_38"
-   }
+   },
+   "kind": "no_job",
+   "note": "Once you have finished Main Job: Lucretia My Reflection and dealt with the cyberjunkie Garry Bates, a one-time airdrop lands in front of the Brave Atlas bar in Golden Pacific. Open the airdrop container and take the rifle."
   }
  },
  {
@@ -6219,13 +6765,13 @@
    "ft": "EBM Petrochem Stadium",
    "x": -1400.66,
    "y": -2007.36,
-   "prec": "the building (Herold Lowe's stall)",
+   "prec": "the building (Herold Lowe's stall, EBM Petrochem Stadium)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Vendor stock per guides; exact stall inside the stadium and fast travel label not verified.",
    "precision": "building",
-   "pointName": "Herold Lowe's stall",
+   "pointName": "Herold Lowe's stall, EBM Petrochem Stadium",
    "place": "EBM Petrochem Stadium (Black Market)",
    "sameSpotAs": [],
    "before_game": [
@@ -6235,7 +6781,9 @@
    "game": {
     "source": "the vendor's spot",
     "ref": "Herold Lowe sells it"
-   }
+   },
+   "kind": "no_job",
+   "note": "Buy it from Herold Lowe, the black market vendor at the EBM Petrochem Stadium in Dogtown."
   }
  },
  {
@@ -6281,15 +6829,15 @@
    "subdistrict": "Terra Cognita",
    "spot": "Boris Ribakov's body inside Organitopia, an old natural history museum.",
    "ft": "Terra Cognita",
-   "x": -2122.81,
-   "y": -3074.5,
-   "prec": "the building (Boris Ribakov's spawn point (drops it))",
+   "x": -2457.23,
+   "y": -2783.8,
+   "prec": "where the quest starts (Go to Room 203 (near Paradise Rm 203))",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Mr. Hands gig, tier 3; briefing at the Paradise Hotel, Longshore Stacks.",
    "precision": "building",
-   "pointName": "Boris Ribakov's spawn point (drops it)",
+   "pointName": "Go to Room 203 (near Paradise Rm 203)",
    "place": "Organitopia",
    "sameSpotAs": [],
    "before_game": [
@@ -6299,6 +6847,22 @@
    "game": {
     "source": "the boss's spawn point",
     "ref": "Boris Ribakov (Character.sts_ep1_08_kgb_boss), boss drop"
+   },
+   "kind": "missable",
+   "note": "During Gig: Spy in the Jungle, you fight Boris Ribakov inside Organitopia, the old natural history museum. After you defeat him, loot the SMG from his body.",
+   "missHow": "leave Organitopia without looting Ribakov's body",
+   "drop": {
+    "x": -2122.81,
+    "y": -3074.5,
+    "label": "Boris Ribakov's body, Organitopia, Terra Cognita"
+   },
+   "start": {
+    "x": -2457.23,
+    "y": -2783.8,
+    "label": "Go to Room 203 (near Paradise Rm 203)",
+    "text": "Go to Room 203.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -6348,7 +6912,7 @@
    "ft": "Terra Cognita",
    "x": -2217.6,
    "y": -2921.24,
-   "prec": "exact spot (The container that holds it)",
+   "prec": "exact spot (Weapon case in Leon Rinder's garage, Terra Cognita)",
    "approx": false,
    "line": [
     "Gig: The Man Who Killed Jason Foreman — starts: Dogtown gig; spare Leon Rinder",
@@ -6357,7 +6921,7 @@
    "conf": "medium",
    "notes": "Garage location per wiki: Terra Cognita. Door is unpowered until the gig is started.",
    "precision": "spot",
-   "pointName": "The container that holds it",
+   "pointName": "Weapon case in Leon Rinder's garage, Terra Cognita",
    "place": "Leon Rinder's garage",
    "sameSpotAs": [],
    "before_game": [
@@ -6367,7 +6931,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "weapon case medium holding LootTables.wst_ep1_04_reward_loot_table"
-   }
+   },
+   "kind": "missable",
+   "note": "During Side Job: Addicted to Chaos, spare or intimidate Leon Rinder instead of just killing him; he then texts you the code to his garage. Open the garage with code 1975 and take the shotgun from the weapon case inside.",
+   "missHow": "kill Rinder instead of sparing or intimidating him"
   }
  },
  {
@@ -6413,17 +6980,17 @@
    "subdistrict": "Longshore Stacks",
    "spot": "Left by Lina on the counter after the braindance, at the Brainporium (Eden Plaza).",
    "ft": "",
-   "x": -1715.85,
-   "y": -2417.99,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "x": -2210.45,
+   "y": -2652.02,
+   "prec": "where the quest starts (Find Lina at her residence (near Lina Malina Apt))",
    "approx": false,
    "line": [
     "Side Job: Dazed and Confused — starts: Mr. Hands; rescue Lina Malina at the Brainporium"
    ],
    "conf": "low",
    "notes": "Sources differ on which dialogue branch (not reading Tool's letter, sister option, or FIA clone) gives it. Brainporium closes afterward.",
-   "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "precision": "building",
+   "pointName": "Find Lina at her residence (near Lina Malina Apt)",
    "place": "Brainporium",
    "sameSpotAs": [],
    "before_game": [
@@ -6433,6 +7000,22 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "mq303 bat token holding Items.Preset_Baseball_Bat_Malina"
+   },
+   "kind": "missable",
+   "note": "During Side Job: Dazed and Confused, don't read Tool's letter. After the braindance shoot, Lina leaves the bat for you on the counter at the Brainporium; go there when the job asks you to collect Lina's gift and pick it up.",
+   "missHow": "read Tool's letter",
+   "drop": {
+    "x": -1715.85,
+    "y": -2417.99,
+    "label": "Counter in the Brainporium, Dogtown"
+   },
+   "start": {
+    "x": -2210.45,
+    "y": -2652.02,
+    "label": "Find Lina at her residence (near Lina Malina Apt)",
+    "text": "Find Lina at her residence.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -6482,13 +7065,13 @@
    "ft": "EBM Petrochem Stadium",
    "x": -1371.6,
    "y": -1972.13,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Shooting-range warehouse, Nighthawks Rehabilitation Center, EBM Petrochem Stadium)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Vendor fallback: Herold Lowe. Some guides spell it Road to Redemption.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Shooting-range warehouse, Nighthawks Rehabilitation Center, EBM Petrochem Stadium",
    "place": "EBM Petrochem Stadium (Nighthawks Rehabilitation Center)",
    "sameSpotAs": [],
    "before_game": [
@@ -6498,7 +7081,10 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "long distance single item holding Items.Preset_Hercules_Prototype"
-   }
+   },
+   "kind": "missable",
+   "note": "During Gig: Roads to Redemption, get into the stadium's weapons factory with the code 1701. The rifle lies in the shooting-range warehouse of the Nighthawks Rehabilitation Center, close to where you upload the software to the Net-nuke; pick it up before you leave the factory.",
+   "missHow": "leave the factory without picking it up"
   }
  },
  {
@@ -6547,7 +7133,7 @@
    "ft": "",
    "x": -1826.62,
    "y": -2399.28,
-   "prec": "exact spot (The loot container or pickup the job uses)",
+   "prec": "exact spot (Paco and Babs's tent in front of the Black Sapphire, Dogtown)",
    "approx": false,
    "line": [
     "Side Job: Balls to the Wall — starts: Marker at the Barghest garrison by the Black Sapphire hotel, Dogtown"
@@ -6555,7 +7141,7 @@
    "conf": "medium",
    "notes": "Only if you help Paco (or kill him before starting). Framing Yuri or Paco's death loses it. Meeting Yuri is under The Needle. Corrected 2026-11-08 from the precise-spot pass: Balls to the Wall is in Dogtown, not at the Afterlife (Prima Games).",
    "precision": "spot",
-   "pointName": "The loot container or pickup the job uses",
+   "pointName": "Paco and Babs's tent in front of the Black Sapphire, Dogtown",
    "place": "The Black Sapphire",
    "sameSpotAs": [],
    "before_game": [
@@ -6565,7 +7151,10 @@
    "game": {
     "source": "the job's loot container or pickup",
     "ref": "#mq301_loot_paco_reward (Balls to the Wall)"
-   }
+   },
+   "kind": "missable",
+   "note": "During Side Job: Balls to the Wall, choose to help Paco. After you message your contacts to find help for Paco and Babs, the pair leave the rifle in their tent in front of the Black Sapphire; loot it there. If you kill Paco before you start the job, loot it from his body instead.",
+   "missHow": "don't help Paco"
   }
  },
  {
@@ -6612,13 +7201,13 @@
    "ft": "Golden Pacific",
    "x": -1694.37,
    "y": -2175.32,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Hidden room across from the Black Sapphire, Golden Pacific)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Sources split between Black Sapphire and the pyramid building.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Hidden room across from the Black Sapphire, Golden Pacific",
    "place": "near Heavy Hearts",
    "sameSpotAs": [],
    "before_game": [
@@ -6628,7 +7217,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Achilles_Collectible"
-   }
+   },
+   "kind": "no_job",
+   "note": "Cross the rotten boardwalk (or the beams) across from the Black Sapphire to reach a hidden room in a bunk-bed house. The rifle lies inside."
   }
  },
  {
@@ -6673,9 +7264,9 @@
    "subdistrict": "Arroyo",
    "spot": "Night City prison, across the road from BuryGer: smuggled package under a bench in the bathroom at the end of the BD cells hallway (with King's outfit)",
    "ft": "MLK & Brandon",
-   "x": -507.84,
-   "y": -584.6,
-   "prec": "the building (Where the hand-over scene plays (Talk to Meshuga.))",
+   "x": -548.14,
+   "y": -724.32,
+   "prec": "where the quest starts (Go to the meeting point near BuryGer (near MLK & Brandon))",
    "approx": false,
    "line": [
     "Main Job: The Heist — starts: Dexter DeShawn (Afterlife)",
@@ -6685,7 +7276,7 @@
    "conf": "medium",
    "notes": "Added in the 2.5 update. Reported by guides only; wiki acquisition not checked.",
    "precision": "building",
-   "pointName": "Where the hand-over scene plays (Talk to Meshuga.)",
+   "pointName": "Go to the meeting point near BuryGer (near MLK & Brandon)",
    "place": "",
    "sameSpotAs": [],
    "before_game": [
@@ -6695,6 +7286,21 @@
    "game": {
     "source": "the hand-over scene's location",
     "ref": "scene mq062_07_stealth_bathroom_mirror.scene (Clampdown: Talk to Meshuga.)"
+   },
+   "kind": "guaranteed",
+   "note": "During Side Job: Clampdown, after you escape your cell in Night City Prison, find King's smuggled package under a bench in the bathroom at the end of the BD cells hallway. The revolver comes with King's outfit and is added to your inventory there while you talk to Meshuga.",
+   "drop": {
+    "x": -507.84,
+    "y": -584.6,
+    "label": "Where the hand-over scene plays (Talk to Meshuga.)"
+   },
+   "start": {
+    "x": -548.14,
+    "y": -724.32,
+    "label": "Go to the meeting point near BuryGer (near MLK & Brandon)",
+    "text": "Go to the meeting point near BuryGer.",
+    "phone": false,
+    "caller": null
    }
   }
  },
@@ -6742,7 +7348,7 @@
    "ft": "Megabuilding H10",
    "x": -1386.92,
    "y": 1272.21,
-   "prec": "exact spot (The container that holds it)",
+   "prec": "exact spot (Crate in V's apartment, Megabuilding H10)",
    "approx": false,
    "line": [
     "Ariadne message series — starts: Phone messages from Ariadne"
@@ -6750,7 +7356,7 @@
    "conf": "low",
    "notes": "Trigger and job name not verified; may not be a formal job.",
    "precision": "spot",
-   "pointName": "The container that holds it",
+   "pointName": "Crate in V's apartment, Megabuilding H10",
    "place": "V's apartment (Megabuilding H10)",
    "sameSpotAs": [],
    "before_game": [
@@ -6760,7 +7366,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "crate small holding LootTables.ariadne_witcher_clothes"
-   }
+   },
+   "kind": "no_job",
+   "note": "Answer Ariadne's messages; afterwards a small crate appears in V's apartment in Megabuilding H10. Open it and take the sword."
   }
  },
  {
@@ -6808,13 +7416,13 @@
    "ft": "",
    "x": 510.8,
    "y": -2316.6,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Hugo Selvig's body by a crashed AV, below the Dam Viewpoint)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "From provided text only; subdistrict and FT unverified.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Hugo Selvig's body by a crashed AV, below the Dam Viewpoint",
    "place": "",
    "sameSpotAs": [],
    "before_game": [
@@ -6824,7 +7432,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Dildo_SexShop"
-   }
+   },
+   "kind": "no_job",
+   "note": "Cross the dam below the Dam Viewpoint in Rancho Coronado and look over the edge to spot a crashed AV. Loot the club from Hugo Selvig's body beside it."
   }
  },
  {
@@ -6871,13 +7481,13 @@
    "ft": "Golden Pacific",
    "x": -1594.97,
    "y": -2345.24,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Peak of the Heavy Hearts pyramid, Dogtown)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Fast travel unverified (guide says the club is just north of the Golden Pacific marker).",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Peak of the Heavy Hearts pyramid, Dogtown",
    "place": "Heavy Hearts",
    "sameSpotAs": [],
    "before_game": [
@@ -6887,7 +7497,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_Fanged_Axe_Collectible"
-   }
+   },
+   "kind": "no_job",
+   "note": "The axe sticks out of the peak of the Heavy Hearts club pyramid. Get onto the elevated walkway around the building (stairs across the street or the scaffolding), then climb the neon bulbs on a corner to the top."
   }
  },
  {
@@ -6934,15 +7546,17 @@
    "ft": "Luxor High Wellness Spa",
    "x": -1537.9,
    "y": -2519.2,
-   "prec": "rough area only (Luxor High Wellness Spa)",
+   "prec": "rough area only (Abandoned diner south of Tranquil Terrace, Luxor Heights)",
    "approx": true,
    "line": [],
    "conf": "medium",
    "notes": "Wiki says diner south of Tranquil Terrace; eip.gg describes it southwest of the Luxor High Wellness Spa fast travel next to a statue of two legs with a ball, behind a metal sheet with a yellow circle. Probably the same area; fast travel name is the guide's, not verified in game.",
    "precision": "area",
-   "pointName": "Luxor High Wellness Spa",
+   "pointName": "Abandoned diner south of Tranquil Terrace, Luxor Heights",
    "place": "abandoned diner near Tranquil Terrace",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_job",
+   "note": "Finish Gig: Spy in the Jungle, then go to the abandoned diner just south of the Tranquil Terrace in Luxor Heights. The pistol is in a stash behind a blocked opening that needs a Body check (one guide says Body 10); one guide also says you must spare the spy so she tells you about it."
   }
  },
  {
@@ -6989,13 +7603,13 @@
    "ft": "Luxor High Wellness Spa",
    "x": -1461.43,
    "y": -2396.71,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "prec": "exact spot (Crashed Militech Valgus near Luxor High Wellness Spa)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Guides disagree on small details; one places it inside the loop of a zero-shaped highway.",
    "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "pointName": "Crashed Militech Valgus near Luxor High Wellness Spa",
    "place": "crashed Militech Valgus near Luxor High Wellness Spa",
    "sameSpotAs": [],
    "before_game": [
@@ -7005,7 +7619,9 @@
    "game": {
     "source": "the item placed in the world",
     "ref": "general single item token holding Items.Preset_MA70_Collectible"
-   }
+   },
+   "kind": "no_job",
+   "note": "From the Luxor High Wellness Spa fast travel point, go a short way around the bend past the Voodoo gig area to a crashed Militech Valgus. Go behind it and open the door (needs Body 10); the LMG is inside."
   }
  },
  {
@@ -7052,13 +7668,13 @@
    "ft": "The Needle",
    "x": -1740.45,
    "y": -2352.51,
-   "prec": "exact spot (The loot container or pickup the job uses)",
+   "prec": "exact spot (Slider's stash by Aesculapius Inc., the Needle)",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Also the reward of the Voodoo Treasure job. Code and fast travel name unverified.",
    "precision": "spot",
-   "pointName": "The loot container or pickup the job uses",
+   "pointName": "Slider's stash by Aesculapius Inc., the Needle",
    "place": "The Needle",
    "sameSpotAs": [],
    "before_game": [
@@ -7068,7 +7684,9 @@
    "game": {
     "source": "the job's loot container or pickup",
     "ref": "q304_slider_stash_loot (Voodoo Treasure, Find Slider's stash beneath the Needle and open it with the code 941229.)"
-   }
+   },
+   "kind": "no_job",
+   "note": "Open Slider's stash on the lower ring of the Needle, in front of Aesculapius Inc. (blue sign above a toppled vending machine), with the code 941229 and take the pistol. Voodoo Treasure sends you here, and the game puts the pistol in the stash at that step."
   }
  },
  {
@@ -7124,7 +7742,9 @@
    "precision": "",
    "pointName": "",
    "place": "",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "Loot Dogtown airdrops (orange crate, red smoke) once you are level 40 or higher. They hand out six iconics in a fixed order and Chesapeake is the first; it was also a 2023 Prime Gaming reward."
   }
  },
  {
@@ -7180,7 +7800,9 @@
    "precision": "",
    "pointName": "",
    "place": "",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Pit Bull is the second of the six iconics they hand out in order, so it comes once you have looted Chesapeake."
   }
  },
  {
@@ -7236,7 +7858,9 @@
    "precision": "",
    "pointName": "",
    "place": "",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Amstaff is the third of the six iconics they hand out in order, so it comes once you have looted Pit Bull."
   }
  },
  {
@@ -7292,7 +7916,9 @@
    "precision": "",
    "pointName": "",
    "place": "",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Chinook is the fourth of the six iconics they hand out in order, so it comes once you have looted Amstaff."
   }
  },
  {
@@ -7348,7 +7974,9 @@
    "precision": "",
    "pointName": "",
    "place": "",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Catahoula is the fifth of the six iconics they hand out in order, so it comes once you have looted Chinook."
   }
  },
  {
@@ -7404,7 +8032,9 @@
    "precision": "",
    "pointName": "",
    "place": "",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Foxhound is the sixth and last of the iconics they hand out in order, so it comes once you have looted Catahoula."
   }
  },
  {
@@ -7453,7 +8083,9 @@
    "precision": "",
    "pointName": "",
    "place": "",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "The sword is added to your stash if you own The Witcher 3 and Phantom Liberty on GOG (or link your GOG account)."
   }
  },
  {
@@ -7502,7 +8134,9 @@
    "precision": "",
    "pointName": "",
    "place": "",
-   "sameSpotAs": []
+   "sameSpotAs": [],
+   "kind": "no_pin",
+   "note": "The pistol is added to your stash if you own GWENT and Phantom Liberty on GOG (or link your GOG account)."
   }
  }
 ]

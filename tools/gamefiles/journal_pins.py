@@ -55,16 +55,33 @@ from worldpos import World, centre   # noqa: E402  (world index from sector_inde
 W = World(refpath if os.path.isdir(refpath) else os.environ.get("WORLD_INDEX", r"D:\Tools\cp77_extract\world\index"), load_ids=False)
 
 
-def position(ref):
-    """Position of the node a pin names. A community (story NPC) can have several spots: use their median and
-    keep how many there were, so callers can treat it as less exact."""
+def _prefix(quest):
+    m = re.match(r"^(sts_ep1_\d+|sts_[a-z]+_[a-z]+_\d+|ma_[a-z]+_[a-z]+_\d+|[a-z]+\d+)", quest or "")
+    return m.group(1) if m else None
+
+
+def _phase(detail):
+    if " @" in detail: return detail.split(" @", 1)[1]
+    if ":" in detail: return detail.split(":", 1)[1]
+    return ""
+
+
+def position(ref, quest=None):
+    """Position of the node a pin names. A story NPC (community) has spots in many quest phases: keep the spots in
+    phases of this job (phase names start with the job's key, e.g. sq011_...), then take their median."""
     hits = W.ref(ref)
     if not hits:
         return None
-    if len(hits) == 1 or hits[0][3] in ("ref", "tail"):
+    if len(hits) == 1 or hits[0][3] in ("tail",) or (hits[0][3] == "ref" and ":" not in hits[0][4]):
         h = hits[0]
         return [round(h[0], 2), round(h[1], 2), round(h[2], 2)]
-    c, spread = centre(hits)
+    pre = _prefix(quest)
+    mine = [h for h in hits if pre and _phase(h[4]).lower().startswith(pre)]
+    if not mine:
+        return None            # an NPC with no spot in this job: no honest position
+    c, spread = centre(mine)
+    if spread > 100:
+        return None            # the NPC stands in several places during this job: we can't tell which one this pin means
     return [round(c[0], 2), round(c[1], 2), round(c[2], 2)]
 
 
@@ -83,7 +100,7 @@ def walk(o, src, quest=None, obj=None):
             jobs[quest]["objectives"].setdefault(obj, {"text": text(o.get("description")), "pins": []})
         elif t == "gameJournalQuestMapPin" and quest:
             ref = ((o.get("reference") or {}).get("reference") or {}).get("$value", "0")
-            p = position(ref)
+            p = position(ref, quest)
             o_ = jobs[quest]["objectives"].setdefault(obj or "?", {"text": "", "pins": []})
             o_["pins"].append({"id": o.get("id"), "ref": ref, "pos": p})
         for v in o.values():

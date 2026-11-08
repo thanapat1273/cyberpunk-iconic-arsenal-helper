@@ -20,6 +20,10 @@ export default async function ({ page, shot, check, note, state }) {
   check("selected pin in view", s.selectedPinInView);
   check("selected pin not covered by popup", !s.selectedPinCoveredByPopup);
   check("map scrolled into window", s.mapInWindow, "mapTop=" + s.mapTop);
-  check("zoom k >= 3.2", s.k >= 3.2, s.k);
+  // Pariah is a missable quest weapon: the view frames its quest start and the gold drop pin (2.4 km apart)
+  const fr = await page.eval(`(() => { const v = document.querySelector("#mapView").getBoundingClientRect(), d = document.querySelector("#pins .pin.drop");
+    if (!d) return {drop: false}; const r = d.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    return {drop: true, inView: x >= v.left && x <= v.right && y >= v.top && y <= v.bottom}; })()`);
+  check("quest start and drop pin both framed", fr.drop && fr.inView && s.selectedPinInView, fr);
   await shot("map-result");
 }
