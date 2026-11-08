@@ -1,8 +1,14 @@
 {
   "_why": {
     "problem-solver": "old 'building' pin was really the Wraith Camp fast travel point; the boss is in the camp's main building 184 m away",
-    "overwatch": "shot marks where the job starts (Meet with Panam), not where she hands over the rifle; keep the Mobile Camp pin"
+    "overwatch": "shot marks where the job starts (Meet with Panam), not where she hands over the rifle; keep the Mobile Camp pin",
+    "yinglong": "game data (Stealthrunner enemy positions for ma_hey_spr_11) puts the job 490 m from the shot reading; the pick in pick_south.json is used instead"
   },
-  "apply": ["problem-solver"],
-  "reject": ["overwatch"]
+  "apply": [
+    "problem-solver"
+  ],
+  "reject": [
+    "overwatch",
+    "yinglong"
+  ]
 }
