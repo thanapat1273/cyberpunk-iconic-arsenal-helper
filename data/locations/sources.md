@@ -53,7 +53,7 @@ Decoded from the Malgalad/cyberpunk-2077-map-editor meshes and district textures
   - Subagents compared each screenshot with our vector map using `tools/wiki/locate.py view`. They used the street layout, coastline and fast travel icons, and also compared Fextralife's how-to-get text with ours.
   - Results are in `data/wiki/fextralife/found/*.json`. Each has a verdict (same, moved or no-info), the new position, a confidence level, text differences and evidence.
   - `build.py` applies only moves rated high or medium confidence.
-- **Screenshots removed (2026-11-09):** the pins now come mostly from the game's own files, so the screenshots are no longer kept: not on the cards, not in `img/wiki/`, and the raw downloads and check images are deleted (the `check_image` paths in `found/*.json` no longer exist). `shots.json`, which hid or captioned individual shots, is gone too. The position moves in `found/*.json` and `review.json` still apply.
+- **Screenshots removed (2026-11-09):** the pins now come mostly from the game's own files, so the screenshots are no longer kept: not on the cards, not in `img/wiki/`, and the raw downloads and the check images cut from them are deleted. `shots.json`, which hid or captioned individual shots, is gone too. The position moves in `found/*.json` and `review.json` still apply.
 
 ## Game files (2026-11-09)
 - **What:** pins taken from the game's own data, read with WolvenKit 10 nightly plus our own TweakDB reader, game 2.31 with Phantom Liberty.
