@@ -74,6 +74,11 @@ aside.log h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase}
 .qgroup{padding:10px 14px;border-bottom:1px solid var(--line)}
 .qgroup:last-child{border-bottom:0}
 .qgroup h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-bottom:6px}
+/* Journal without progress: greyed out under the "Custom progression" box */
+.custombox{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px;font-size:13px;color:var(--muted)}
+.custombox p{margin:0;line-height:1.45}
+.custombox .btn{justify-self:start}
+.log.free #questGroups,.log.free .showall .btn{opacity:.35;filter:grayscale(1);pointer-events:none;user-select:none}
 .qrow{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:4px 0;font-size:13.5px}
 .qrow input{margin:2px 0 0;accent-color:var(--cyan);width:15px;height:15px}
 .qrow label{min-width:0;cursor:pointer}
@@ -281,6 +286,27 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 .sitefoot p{margin:0;max-width:110ch}
 .sitefoot b{color:var(--muted);font-weight:600}
 .sitefoot a{color:var(--muted)}
+/* "How to load your saves" guide */
+.helpbtn{font-size:13px;align-self:center}
+.helpdlg{border:1px solid var(--line-2);background:var(--panel);color:var(--ink);padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto}
+.helpdlg::backdrop{background:rgba(0,0,0,.72)}
+.helpdlg .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.helpdlg h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.helpdlg .x{background:none;border:1px solid var(--line-2);width:30px;height:30px;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
+.helpdlg .bd{padding:14px 16px 18px;display:grid;gap:10px;font-size:14px;line-height:1.5}
+.helpdlg h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.helpdlg ol,.helpdlg ul{margin:0;padding-left:22px;display:grid;gap:4px}
+.helpdlg p{margin:0}
+.helpdlg .sub{color:var(--muted)}
+.helpdlg .fine{font-size:12px;color:var(--faint)}
+.helpdlg figure{margin:0;padding:12px;background:#1d2329;border:1px solid var(--line)}
+.helpdlg figure svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto}
+.helpdlg figcaption{font-size:12px;color:var(--faint);margin-top:6px;text-align:center}
+.helpdlg kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);padding:0 4px;background:var(--ground)}
+.helpdlg .mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+/* chat: connect your own AI, right in the panel */
+.connectbar{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px;color:var(--muted);line-height:1.4}
+.connectbar span{flex:1 1 200px}
 </style>
 
 <div class="wrap">
@@ -297,6 +323,7 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
         <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
         <label class="btn" for="fileInput">Pick metadata files</label>
         <input type="file" id="fileInput" accept=".json,application/json" multiple hidden>
+        <button class="linkbtn helpbtn" id="saveHelpBtn" type="button">How to load your saves?</button>
       </div>
       <div class="saveline" id="selectLine" hidden>
         <select id="saveSelect" aria-label="Choose save"></select>
@@ -319,6 +346,7 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
     <aside class="log" aria-label="Quest progress">
       <details id="logDetails" open>
         <summary><h2>Journal</h2><span class="hint" id="logCount"></span></summary>
+        <div class="custombox" id="customBox"></div>
         <div class="next" id="nextBox" hidden><h3>Finish next to unlock most</h3><ol id="nextList"></ol></div>
         <div id="questGroups"></div>
         <div class="showall"><button class="btn small" id="toggleAllQuests" type="button">Show every quest</button>
@@ -365,10 +393,42 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
   </footer>
 </div>
 
+<dialog class="helpdlg" id="saveHelp" aria-labelledby="saveHelpTitle">
+  <div class="hd"><h2 id="saveHelpTitle">How to load your saves</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="bd">
+    <p>Your saves never leave your computer. This page only reads each save's small <span class="mono">metadata.9.json</span>, right here in your browser.</p>
+    <h3>Load the whole saves folder <span class="pill available">Easiest</span></h3>
+    <p class="sub">Loads your newest save. A list appears so you can switch to another save.</p>
+    <ol>
+      <li>Click <b>Copy</b> next to the folder path on this page.</li>
+      <li>Click <b>Load saves folder</b>. A folder window opens.</li>
+      <li>Click the address bar at the top of that window, paste the path (<kbd>Ctrl</kbd>+<kbd>V</kbd>) and press <kbd>Enter</kbd>.</li>
+      <li>Click <b>Upload</b> (some browsers say <b>Select Folder</b>). Don't open a save folder first.</li>
+    </ol>
+    <figure id="mockFolder"></figure>
+    <ol start="5"><li>Your browser asks whether to "upload" the files. Click <b>Upload</b>. Nothing is sent anywhere: "upload" is just the browser's word for letting this page read them.</li></ol>
+    <figure id="mockPrompt"></figure>
+    <h3>Or pick one save</h3>
+    <ol>
+      <li>Click <b>Pick metadata files</b>.</li>
+      <li>Paste the same path into the address bar, press <kbd>Enter</kbd> and open the save you want, e.g. <span class="mono">ManualSave-2</span>.</li>
+      <li>Choose <span class="mono">metadata.9.json</span> and click <b>Open</b>.</li>
+    </ol>
+    <figure id="mockFile"></figure>
+    <p class="sub">You can also drag the <b>Cyberpunk 2077</b> saves folder from File Explorer onto this page.</p>
+    <h3>Saves somewhere else?</h3>
+    <ul>
+      <li><b>Windows</b> (Steam, GOG, Epic): <span class="mono">%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077</span></li>
+      <li><b>Steam Deck or Linux</b> (Proton): <span class="mono">~/.local/share/Steam/steamapps/compatdata/1091500/pfx/drive_c/users/steamuser/Saved Games/CD Projekt Red/Cyberpunk 2077</span></li>
+    </ul>
+    <p class="fine">The pictures are drawn for this guide, with made-up names and dates.</p>
+  </div>
+</dialog>
 <button class="btn primary askbtn" id="askOpen" type="button">Ask the fixer</button>
 <section class="chat" id="chat" hidden aria-label="Ask about iconic weapons">
   <header><div><h2>Ask the fixer</h2><button class="mode" id="askMode" type="button" aria-expanded="false" aria-controls="askSetup">Connecting…</button></div>
     <button class="x" id="askClose" type="button" aria-label="Close">×</button></header>
+  <div class="connectbar" id="connectBar" hidden></div>
   <div class="setup" id="askSetup" hidden>
     <section class="opt" id="optOR">
       <h3>Your OpenRouter account <span class="on" id="orState"></span></h3>
@@ -494,7 +554,7 @@ const S = {
   saves: [],            // parsed saves from a loaded folder (this visit)
   pid: null,            // current playthrough id
   save: null,           // current save summary (parsed or stored)
-  prog: {manual:{}, owned:{}},
+  prog: {manual:{}, owned:{}, custom:false},
   filter: {status:"available", classes:new Set(), techs:new Set(), q:"", fit:false},
   showAllQuests:false
 };
@@ -534,7 +594,16 @@ function qLabel(key, name){
   return `${t}: ${n}`;
 }
 
+/* Progress counts only once the visitor gives some: a loaded save, or "Custom progression" in the Journal (ticks).
+   Until then every iconic shows as available (except the few no one can get any more, e.g. an ended Twitch drop). */
+function tracking(){ return !!S.save || !!(S.prog && S.prog.custom); }
 function weaponStatus(w, F, A){
+  if(!tracking()){
+    const reqs = w.requires.map(r => ({...r, key: keyOf(r.id)}));
+    if(S.prog.owned && S.prog.owned[w.id]) return {status:"owned", reqs};
+    if(w.gate) return {status:"locked", reqs, why:w.gate};
+    return {status:"available", reqs, free:true};
+  }
   if(S.prog.owned && S.prog.owned[w.id]) return {status:"owned", reqs: w.requires.map(r => ({...r, st: questState(keyOf(r.id),F,A)}))};
   const reqs = w.requires.map(r => ({...r, key: keyOf(r.id), st: questState(keyOf(r.id), F, A)}));
   if(w.gate) return {status:"locked", reqs, why:w.gate};
@@ -586,7 +655,8 @@ function buildFit(w){
 
 function renderSaveChip(){
   const el = $("#saveChip");
-  if(!S.save){ el.innerHTML = '<span>No save loaded yet. Ticks in the quest log still work.</span>'; return; }
+  if(!S.save){ el.innerHTML = S.prog.custom ? '<span>No save loaded: using the jobs you ticked in the Journal.</span>'
+    : '<span>No save loaded: every iconic shows as available. Load a save, or use Custom progression in the Journal, to see what your story has unlocked.</span>'; return; }
   const s = S.save, when = s.ts ? new Date(s.ts).toLocaleString([], {dateStyle:"medium", timeStyle:"short"}) : s.tsString;
   const a = s.attrs;
   el.innerHTML = `<span><b>${esc(s.name)}</b> · ${esc(when)}</span><span>${esc(s.lifePath)} V · level <b>${s.level}</b> · Street Cred <b>${s.streetCred}</b></span>`+
@@ -619,11 +689,17 @@ function renderQuests(){
     const fromSave = saveF.has(k);
     const tag = fromSave ? '<span class="tag save">save</span>' : st === "active" ? '<span class="tag active">in progress</span>' : st === "open" ? '<span class="tag open">can start</span>' : (S.prog.manual[k] ? '<span class="tag">ticked</span>' : '');
     const sub = QUESTS[k].act && !/^Main/.test(title) ? `<span class="qsub">${esc(QUESTS[k].act === "PL" ? "Phantom Liberty" : QUESTS[k].act)}</span>` : "";
-    return `<div class="qrow ${st === "done" ? "done" : ""}"><input type="checkbox" id="q_${esc(k)}" data-key="${esc(k)}" ${st === "done" ? "checked" : ""} ${fromSave ? "disabled" : ""}>`+
+    return `<div class="qrow ${st === "done" ? "done" : ""}"><input type="checkbox" id="q_${esc(k)}" data-key="${esc(k)}" ${st === "done" ? "checked" : ""} ${fromSave || !tracking() ? "disabled" : ""}>`+
       `<label for="q_${esc(k)}"><span class="qname">${esc(qName(k))}</span>${sub}</label>${tag}</div>`;
   }).join("") + `</div>`).join("");
-  $("#logCount").textContent = `${done} / ${total} done`;
+  $("#logCount").textContent = tracking() ? `${done} / ${total} done` : "not in use";
   $("#toggleAllQuests").textContent = S.showAllQuests ? "Only jobs that unlock iconics" : "Show every job";
+  // without a save the Journal stays greyed out until the visitor asks for custom progression
+  $(".log").classList.toggle("free", !tracking());
+  $("#customBox").hidden = !!S.save;
+  $("#customBox").innerHTML = S.prog.custom
+    ? `<p>Custom progression is on: tick the jobs you've finished and the cards follow.</p><button class="btn small" type="button" id="customOff">Show everything again</button>`
+    : `<p>Every iconic shows as available. Want only what your story has unlocked? Load a save above, or tick the jobs you've finished yourself.</p><button class="btn primary small" type="button" id="customOn">Custom progression search</button>`;
 }
 
 function renderNext(statuses){
@@ -656,7 +732,7 @@ function reqLine(r){
   const ic = {done:"✓", active:"◐", open:"○", locked:"·"}[r.st] || "·";
   const verb = r.state === "active" ? "during" : "finish";
   const stTxt = {done:"done", active:"in progress", open:"can start", locked:"locked"}[r.st];
-  return `<li class="${r.st}"><span class="ic">${ic}</span><span>${verb} <b>${esc(qLabel(keyOf(r.id), r.name))}</b> <span class="hint">(${stTxt})</span></span></li>`;
+  return `<li class="${r.st || ""}"><span class="ic">${ic}</span><span>${verb} <b>${esc(qLabel(keyOf(r.id), r.name))}</b>${stTxt ? ` <span class="hint">(${stTxt})</span>` : ""}</span></li>`;
 }
 
 function jobLine(w){
@@ -764,13 +840,15 @@ function progPath(pid){ return "progress/" + String(pid || "manual").replace(/[^
 function saveSummary(s){ return {name:s.name, ts:s.ts, tsString:s.tsString, playthroughID:s.playthroughID, lifePath:s.lifePath, gender:s.gender, difficulty:s.difficulty,
   level:s.level, streetCred:s.streetCred, attrs:s.attrs, finished:s.finished, active:s.active, tracked:s.tracked, pl:s.pl, endGame:s.endGame, pointOfNoReturn:s.pointOfNoReturn}; }
 function persist(){
-  Store.set(progPath(S.pid), {manual:S.prog.manual||{}, owned:S.prog.owned||{}, save:S.save ? saveSummary(S.save) : null, updated:Date.now()});
+  Store.set(progPath(S.pid), {manual:S.prog.manual||{}, owned:S.prog.owned||{}, custom:!!S.prog.custom, save:S.save ? saveSummary(S.save) : null, updated:Date.now()});
   Store.set("app/last", {pid:S.pid || "manual"});
 }
 async function openPlaythrough(pid, save){
   S.pid = pid;
   const stored = await Store.get(progPath(pid));
-  S.prog = {manual:(stored && stored.manual) || {}, owned:(stored && stored.owned) || {}};
+  const manual = (stored && stored.manual) || {};
+  // older records have no "custom" flag: someone who ticked jobs before was using custom progression
+  S.prog = {manual, owned:(stored && stored.owned) || {}, custom: stored && stored.custom != null ? !!stored.custom : Object.values(manual).some(Boolean)};
   S.save = save || (stored && stored.save) || null;
   render();
 }
@@ -816,6 +894,67 @@ async function readEntries(entry, out, path){
   }
 }
 
+/* ===== "How to load your saves" guide. The pictures are drawn here: made-up names and dates, nobody's real files. ===== */
+const MOCK_PATH = "C:\\Users\\YourName\\Saved Games\\CD Projekt Red\\Cyberpunk 2077";
+function svgText(x, y, s, o){ return `<text x="${x}" y="${y}" ${o || ""}>${esc(s)}</text>`; }
+function mockMark(x, y, w, h, n){
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="#ff5249" stroke-width="3"/>` +
+    `<circle cx="${x + w + 2}" cy="${y - 2}" r="11" fill="#ff5249"/>` + svgText(x + w + 2, y + 2.5, String(n), 'font-size="12" font-weight="700" fill="#fff" text-anchor="middle"');
+}
+function mockIcon(x, y, folder){
+  return folder ? `<path d="M${x} ${y + 2}h5l2 2h7v9h-14z" fill="#f2c94c" stroke="#d4a72c"/>`
+    : `<path d="M${x + 1} ${y}h8l4 4v11h-12z" fill="#fff" stroke="#9aa5b1"/>`;
+}
+function mockExplorer(o){
+  const W = 560, H = 330;
+  let g = `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="8" fill="#f3f3f3" stroke="#b9b9b9"/>`;
+  g += svgText(14, 22, o.title, 'font-size="12"') + svgText(W - 22, 22, "✕", 'font-size="12" fill="#555"');
+  g += svgText(14, 53, "←   →   ↑", 'font-size="13" fill="#777"');
+  g += `<rect x="84" y="36" width="330" height="25" rx="4" fill="#fff" stroke="#c4c4c4"/>` + svgText(91, 53, o.path, 'font-size="10.5"');
+  g += `<rect x="422" y="36" width="126" height="25" rx="4" fill="#fff" stroke="#c4c4c4"/>` + svgText(430, 53, "Search", 'font-size="10.5" fill="#8a8a8a"');
+  g += `<rect x="8" y="72" width="118" height="${H - 140}" fill="#e9e9e9"/>`;
+  ["Home", "Desktop", "Downloads", "Documents", "Saved Games"].forEach((n, i) => { g += mockIcon(16, 82 + i * 24, true) + svgText(36, 94 + i * 24, n, 'font-size="11"'); });
+  g += svgText(140, 88, "Name", 'font-size="10.5" fill="#666"') + svgText(334, 88, "Date modified", 'font-size="10.5" fill="#666"') + svgText(462, 88, "Type", 'font-size="10.5" fill="#666"');
+  g += `<line x1="134" y1="94" x2="552" y2="94" stroke="#dcdcdc"/>`;
+  o.rows.forEach(([n, d, t], i) => {
+    const y = 98 + i * 23;
+    if(i === o.sel) g += `<rect x="134" y="${y}" width="418" height="21" fill="#cce4f7"/>`;
+    g += mockIcon(140, y + 3, t === "File folder") + svgText(160, y + 15, n, 'font-size="11"') + svgText(334, y + 15, d, 'font-size="10.5" fill="#555"') + svgText(462, y + 15, t, 'font-size="10.5" fill="#555"');
+  });
+  g += svgText(140, H - 52, o.field, 'font-size="11"') + `<rect x="214" y="${H - 67}" width="210" height="23" rx="3" fill="#fff" stroke="#c4c4c4"/>` + svgText(221, H - 51, o.value, 'font-size="10.5"');
+  g += `<rect x="404" y="${H - 36}" width="68" height="25" rx="4" fill="#0067c0"/>` + svgText(438, H - 19, o.primary, 'font-size="11" fill="#fff" text-anchor="middle"');
+  g += `<rect x="480" y="${H - 36}" width="68" height="25" rx="4" fill="#fff" stroke="#b9b9b9"/>` + svgText(514, H - 19, "Cancel", 'font-size="11" text-anchor="middle"');
+  (o.marks || []).forEach(m => { g += mockMark(...m); });
+  return `<svg viewBox="-4 -14 ${W + 22} ${H + 18}" role="img" aria-label="${esc(o.label)}" font-family="Segoe UI, system-ui, sans-serif" fill="#1a1a1a">${g}</svg>`;
+}
+function mockPrompt(){
+  const W = 440, H = 150;
+  let g = `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="#fff" stroke="#c9c9c9"/>`;
+  g += svgText(22, 36, "Upload 64 files to this site?", 'font-size="15" font-weight="600"');
+  g += svgText(22, 64, 'This will upload all files from "Cyberpunk 2077". Only do', 'font-size="11.5" fill="#444"');
+  g += svgText(22, 81, "this if you trust the site.", 'font-size="11.5" fill="#444"');
+  g += `<rect x="${W - 182}" y="${H - 46}" width="76" height="30" rx="15" fill="#0b57d0"/>` + svgText(W - 144, H - 26, "Upload", 'font-size="12" fill="#fff" text-anchor="middle"');
+  g += `<rect x="${W - 96}" y="${H - 46}" width="76" height="30" rx="15" fill="#fff" stroke="#9aa0a6"/>` + svgText(W - 58, H - 26, "Cancel", 'font-size="12" fill="#0b57d0" text-anchor="middle"');
+  g += mockMark(W - 186, H - 50, 84, 38, 5);
+  return `<svg viewBox="-4 -14 ${W + 22} ${H + 18}" role="img" aria-label="The browser asks: Upload 64 files to this site? Click Upload." font-family="Segoe UI, system-ui, sans-serif" fill="#1a1a1a">${g}</svg>`;
+}
+function fillSaveHelp(){
+  if($("#mockFolder").innerHTML) return;
+  const day = (d, t) => `11/${d}/2026 ${t}`;
+  $("#mockFolder").innerHTML = mockExplorer({title: "Select Folder to Upload", path: MOCK_PATH, label: "The folder window: paste the path in the address bar, then click Upload.",
+    rows: [["AutoSave-0", day("05", "9:41 PM"), "File folder"], ["AutoSave-1", day("05", "8:02 PM"), "File folder"], ["ManualSave-2", day("04", "11:15 PM"), "File folder"],
+           ["PointOfNoReturnSave-0", day("01", "7:30 PM"), "File folder"], ["QuickSave-0", day("05", "9:55 PM"), "File folder"]],
+    sel: -1, field: "Folder:", value: "Cyberpunk 2077", primary: "Upload", marks: [[82, 34, 334, 29, 3], [402, 290, 72, 29, 4]]}) +
+    `<figcaption>Step 3: paste into the address bar and press Enter. Step 4: Upload.</figcaption>`;
+  $("#mockPrompt").innerHTML = mockPrompt() + `<figcaption>Step 5: the browser's question. Nothing leaves your computer.</figcaption>`;
+  $("#mockFile").innerHTML = mockExplorer({title: "Open", path: "Saved Games  ›  CD Projekt Red  ›  Cyberpunk 2077  ›  ManualSave-2", label: "Inside a save folder: pick metadata.9.json, then click Open.",
+    rows: [["metadata.9.json", day("04", "11:15 PM"), "JSON File"], ["sav.dat", day("04", "11:15 PM"), "DAT File"], ["screenshot.png", day("04", "11:15 PM"), "PNG File"]],
+    sel: 0, field: "File name:", value: "metadata.9.json", primary: "Open", marks: [[132, 96, 422, 25, 3], [402, 290, 72, 29, 3]]}) +
+    `<figcaption>Pick metadata.9.json inside the save you want, then Open.</figcaption>`;
+}
+$("#saveHelpBtn").addEventListener("click", () => { fillSaveHelp(); $("#saveHelp").showModal(); });
+$("#saveHelp").addEventListener("click", e => { if(e.target.closest("[data-close]") || e.target === $("#saveHelp")) $("#saveHelp").close(); });
+
 /* ===== Events ===== */
 $("#folderInput").addEventListener("change", e => ingestFiles([...e.target.files]));
 $("#fileInput").addEventListener("change", e => ingestFiles([...e.target.files]));
@@ -840,6 +979,11 @@ $("#search").addEventListener("input", e => { S.filter.q = e.target.value.trim()
 $("#fitChip").addEventListener("click", e => { S.filter.fit = !S.filter.fit; e.currentTarget.setAttribute("aria-pressed", String(S.filter.fit)); render(); });
 document.querySelectorAll(".tile").forEach(t => t.addEventListener("click", () => { S.filter.status = t.dataset.status; render(); }));
 $("#toggleAllQuests").addEventListener("click", () => { S.showAllQuests = !S.showAllQuests; render(); });
+$("#customBox").addEventListener("click", e => {
+  const on = e.target.closest("#customOn"), off = e.target.closest("#customOff");
+  if(!on && !off) return;
+  S.prog.custom = !!on; persist(); render();
+});
 $("#copyPath").addEventListener("click", async () => {
   const txt = $("#pathText").textContent;
   try{ await navigator.clipboard.writeText(txt); $("#copyPath").textContent = "Copied"; setTimeout(() => $("#copyPath").textContent = "Copy", 1500); }
@@ -1651,6 +1795,11 @@ function askRefresh(){
   setAskMode();
   const onClaude = !!ASK.sample, can = orCanConnect();
   $("#optOR").hidden = onClaude;
+  // offline: say so at the top of the chat and put the Connect button right there
+  $("#connectBar").hidden = ASK.mode !== "local" || onClaude;
+  $("#connectBar").innerHTML = can.ok
+    ? `<span>Offline finder for now. For real answers, connect your own AI: a free OpenRouter account works.</span><button class="btn primary small" type="button" data-orconnect>Connect OpenRouter</button>`
+    : `<span>Offline finder. AI answers work on the website copy of this page.</span>`;
   $("#orOff").hidden = !!OR.key; $("#orOn").hidden = !OR.key;
   $("#orState").textContent = OR.key ? "● Connected" : "";
   $("#orConnect").disabled = !can.ok;
@@ -1679,7 +1828,7 @@ async function askInit(){
     $("#chat").hidden = false; $("#askOpen").hidden = true;
     addMsg("bot", `<div class="txt"><p>Connected to your OpenRouter account. Ask away.</p></div>`);
   } else if(ASK.mode === "local" && back !== "popup"){
-    addMsg("bot", `<div class="txt"><p>Right now I'm the offline finder: I match names, types and styles. For full answers, connect your own AI (${CLAUDE_EDITION ? "OpenRouter or Claude" : "a free OpenRouter account"}) from the menu under the title.</p></div>`);
+    addMsg("bot", `<div class="txt"><p>Right now I'm the offline finder: I match names, types and styles. ${orCanConnect().ok ? "For full answers, connect your own AI with the button above." : ""}</p></div>`);
   }
   if(OR.key) orLoadModels().then(() => { if(!$("#askSetup").hidden) orFillModels(); setAskMode(); });
 }
@@ -1696,6 +1845,7 @@ window.addEventListener("storage", e => {
 });
 $("#askMode").addEventListener("click", () => toggleSetup());
 $("#orConnect").addEventListener("click", orConnect);
+$("#connectBar").addEventListener("click", e => { if(e.target.closest("[data-orconnect]")) orConnect(); });
 $("#orDisconnect").addEventListener("click", () => {
   orForget();
   orNote(`Disconnected on this page. To cancel the key itself, delete "Iconic Arsenal" under <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">Keys in your OpenRouter account</a>.`);
