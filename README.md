@@ -43,7 +43,6 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
     - **Can be missed** (found, looted, a boss or NPC drop, a choice or an optional challenge): selecting it also shows a gold ◆ where you get it, linked by a dashed line. The note says when in the job it happens and what to do. If Herold Lowe sells it as a backup, the note links to his stall.
     - **No quest** (world loot, NCPD activities, airdrops): one pin at the item.
   - **Popup:** what the weapon does first (its **iconic effect** and weapon type), then where it is, the pin precision and your route. The off-map list shows the effect too.
-  - **In-game map shot:** for 37 weapons the card's Where section and the popup show the Fextralife wiki's screenshot of the in-game map at that spot. Click it to see it larger.
   - **Off the map:** weapons with no single spot are listed under the map. These are random airdrops, V's stash rewards, promo items, and job lines.
 - **Ask the fixer** (button, bottom right): ask for a weapon by name or by style, e.g. "silenced pistols I can get now", "best for stealth" or "where do I get Satori?".
   - The answer includes weapon cards with how to get each one and its **route**: the quests you still need from your current progress.
@@ -133,4 +132,4 @@ Rebuild after editing data: `python -I build.py data`
 - Cyberpunk 2077, its weapon images and its map belong to CD PROJEKT RED.
 - The vector map (`img/_mapvec.json`) and the fallback map picture are derived from the Malgalad/cyberpunk-2077-map-editor files, which have no licence. Keep this repo private while it holds them.
 - The data sources and their licences are listed in `data/locations/sources.md`.
-- The in-game map screenshots come from the Fextralife Cyberpunk 2077 wiki (cyberpunk2077.wiki.fextralife.com), whose contributions are under its own custom licence. They're credited and linked on each card. Private use only.
+- Some pins were once checked against the in-game map screenshots on the Fextralife Cyberpunk 2077 wiki (cyberpunk2077.wiki.fextralife.com, custom licence). Those screenshots are no longer kept or shown; the pins now come mostly from the game's own files.
