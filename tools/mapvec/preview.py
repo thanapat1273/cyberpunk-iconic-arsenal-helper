@@ -1,4 +1,5 @@
-"""Render mapvec.json with PIL, overlay fast-travel points, compare with full_map.png.
+"""Render mapvec.json with PIL, overlay fast-travel points, measure how far they sit from the roads, and compare with
+raw/full_map.png when there is one.
 usage: python -I preview.py <mapvecDir> <locations.json>
 """
 import base64, json, os, sys
@@ -69,7 +70,9 @@ FULL = (-8000, 8000, -8000, 8000)
 CORE = (-3300, 1300, -3400, 3300)
 
 def main():
-    ref = Image.open(os.path.join(ROOT, 'raw', 'full_map.png')).convert('RGB')
+    # optional: a reference picture of the in-game map (raw/full_map.png, 1536 px over the 16 km square) to compare with
+    ref_path = os.path.join(ROOT, 'raw', 'full_map.png')
+    ref = Image.open(ref_path).convert('RGB') if os.path.exists(ref_path) else None
 
     # --- (a) whole world, 1536 px
     # metro: only the mid zoom band, as in the reference capture (captureFlatMap.ts zoom 1 -> cameraZoom 5)
@@ -79,32 +82,33 @@ def main():
     dots(full_all, FULL, 3).save(os.path.join(ROOT, 'preview_full_vector_1536.png'))
     vec = render(FULL, 1536, 1536, ss=2, skip=MSKIP + BLD)      # same content as the PNG (no buildings)
     dots(vec.copy(), FULL, 3).save(os.path.join(ROOT, 'preview_full_vector_nobuildings_1536.png'))
-    side = Image.new('RGB', (1536 * 2 + 8, 1536), (255, 255, 255))
-    side.paste(dots(ref.copy(), FULL, 3), (0, 0)); side.paste(dots(vec.copy(), FULL, 3), (1536 + 8, 0))
-    side.save(os.path.join(ROOT, 'preview_full_side_by_side.png'))
-    Image.blend(ref, vec, 0.5).save(os.path.join(ROOT, 'preview_full_blend.png'))
+    if ref is not None:
+        side = Image.new('RGB', (1536 * 2 + 8, 1536), (255, 255, 255))
+        side.paste(dots(ref.copy(), FULL, 3), (0, 0)); side.paste(dots(vec.copy(), FULL, 3), (1536 + 8, 0))
+        side.save(os.path.join(ROOT, 'preview_full_side_by_side.png'))
+        Image.blend(ref, vec, 0.5).save(os.path.join(ROOT, 'preview_full_blend.png'))
 
-    # overlay check: reference in blue channel, vector roads in red channel
-    roads_only = render(FULL, 1536, 1536, ss=2, only=('roads', 'road_borders', 'metro_mid'))
-    rv = np.asarray(roads_only.convert('L'), np.float32)
-    rr = np.asarray(ref, np.float32)
-    refroad = np.clip((rr[:, :, 2] - rr[:, :, 0]) - 60, 0, 255)       # blue-ish road pixels in the PNG
-    ov = np.zeros((1536, 1536, 3), np.uint8)
-    ov[:, :, 0] = np.clip(rv * 2, 0, 255); ov[:, :, 1] = np.clip(refroad * 2, 0, 255); ov[:, :, 2] = np.clip(refroad * 2, 0, 255)
-    dots(Image.fromarray(ov), FULL, 2).save(os.path.join(ROOT, 'preview_full_overlay_red_vector_cyan_png.png'))
+        # overlay check: reference in blue channel, vector roads in red channel
+        roads_only = render(FULL, 1536, 1536, ss=2, only=('roads', 'road_borders', 'metro_mid'))
+        rv = np.asarray(roads_only.convert('L'), np.float32)
+        rr = np.asarray(ref, np.float32)
+        refroad = np.clip((rr[:, :, 2] - rr[:, :, 0]) - 60, 0, 255)       # blue-ish road pixels in the PNG
+        ov = np.zeros((1536, 1536, 3), np.uint8)
+        ov[:, :, 0] = np.clip(rv * 2, 0, 255); ov[:, :, 1] = np.clip(refroad * 2, 0, 255); ov[:, :, 2] = np.clip(refroad * 2, 0, 255)
+        dots(Image.fromarray(ov), FULL, 2).save(os.path.join(ROOT, 'preview_full_overlay_red_vector_cyan_png.png'))
 
-    # cross-correlation of road masks: best integer pixel shift
-    a = (rv > 40).astype(np.float32); b = (refroad > 20).astype(np.float32)
-    best = None
-    for dy in range(-6, 7):
-        for dx in range(-6, 7):
-            s = (np.roll(np.roll(a, dy, 0), dx, 1) * b).sum()
-            if best is None or s > best[0]:
-                best = (s, dx, dy)
-    s0 = (a * b).sum()
-    print('road-mask overlap: shift(0,0) score %.0f, best shift dx=%d dy=%d px score %.0f (%.1f%% of ref road px covered at 0 shift)' % (
-        s0, best[1], best[2], best[0], 100 * s0 / b.sum()))
-    print('  precision: %.1f%% of vector road px land on PNG road px' % (100 * s0 / a.sum()))
+        # cross-correlation of road masks: best integer pixel shift
+        a = (rv > 40).astype(np.float32); b = (refroad > 20).astype(np.float32)
+        best = None
+        for dy in range(-6, 7):
+            for dx in range(-6, 7):
+                s = (np.roll(np.roll(a, dy, 0), dx, 1) * b).sum()
+                if best is None or s > best[0]:
+                    best = (s, dx, dy)
+        s0 = (a * b).sum()
+        print('road-mask overlap: shift(0,0) score %.0f, best shift dx=%d dy=%d px score %.0f (%.1f%% of ref road px covered at 0 shift)' % (
+            s0, best[1], best[2], best[0], 100 * s0 / b.sum()))
+        print('  precision: %.1f%% of vector road px land on PNG road px' % (100 * s0 / a.sum()))
 
     # --- (b) city core, 4096 px on the long side
     cw, ch = CORE[1] - CORE[0], CORE[3] - CORE[2]
