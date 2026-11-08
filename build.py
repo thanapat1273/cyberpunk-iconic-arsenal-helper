@@ -451,11 +451,76 @@ if os.path.exists(GP):
         n_game += 1
 print(f"game-data pins applied: {n_game} (new: {n_new})")
 
+# quest-start pass (data/gamefiles/quest_starts.json + data/gamefiles/obtain_notes/*.json): weapons tied to a job are
+# pinned where the job starts (its first located objective, or the first place a call/message sends you). Weapons you
+# could miss ("missable") keep their real spot as loc.drop, shown and linked when selected. Notes say how to get them.
+QS = os.path.join(HERE, "data", "gamefiles", "quest_starts.json")
+ND = os.path.join(HERE, "data", "gamefiles", "obtain_notes")
+notes = {}
+for f in sorted(os.listdir(ND)) if os.path.isdir(ND) else []:
+    if f.endswith(".json"):
+        for r in json.load(open(os.path.join(ND, f), encoding="utf-8")):
+            notes[r["id"]] = r
+starts = {r["id"]: r for r in json.load(open(QS, encoding="utf-8"))} if os.path.exists(QS) else {}
+OV = os.path.join(HERE, "data", "gamefiles", "obtain_overrides.json")
+over = {k: v for k, v in (json.load(open(OV, encoding="utf-8")).items() if os.path.exists(OV) else []) if not k.startswith("_")}
+named = []                                    # fast travel points and landmarks, to name where a quest starts
+for f in ("locations.json", "dogtown.json"):
+    fp = os.path.join(LOCDIR, f)
+    for r in (json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else []):
+        if r.get("x") is not None and r.get("kind") in ("fast-travel", "landmark"):
+            named.append((pretty(r["name"]), r["x"], r["y"]))
+
+
+def near_name(x, y, limit=200.0):
+    best = min(named, key=lambda n: (n[1] - x) ** 2 + (n[2] - y) ** 2, default=None)
+    return best[0] if best and math.hypot(best[1] - x, best[2] - y) <= limit else ""
+
+
+kinds = {}
+for w in out:
+    loc = w.get("loc")
+    if not loc: continue
+    n, q, o = notes.get(w["id"]) or {}, starts.get(w["id"]) or {}, over.get(w["id"]) or {}
+    gsrc = (loc.get("game") or {}).get("source", "")
+    for k in ("district", "subdistrict"):
+        if o.get(k): loc[k] = o[k]
+    if o.get("drop"):
+        loc["x"], loc["y"] = float(o["drop"][0]), float(o["drop"][1])
+        loc["precision"] = o.get("precision", loc.get("precision"))
+    kind = n.get("kind") or ("no_pin" if loc["x"] is None else "no_job" if not q.get("job_key") else
+                             "guaranteed" if gsrc.startswith("the hand-over") and not w.get("missable") and not w.get("choiceDependent") else "missable")
+    loc["kind"] = kind; kinds[kind] = kinds.get(kind, 0) + 1
+    if n.get("note"): loc["note"] = clean(n["note"])
+    if kind == "missable" and n.get("miss_how"): loc["missHow"] = clean(n["miss_how"])
+    if n.get("drop_label") and loc["x"] is not None:
+        loc["pointName"] = clean(n["drop_label"])
+        loc["prec"] = PREC_LABEL.get(loc.get("precision") or "building", "") + f" ({loc['pointName']})"
+    show = q.get("show_start") and o.get("show_start", True) and kind in ("guaranteed", "missable") and loc["x"] is not None
+    if show and math.hypot(q["start"]["x"] - loc["x"], q["start"]["y"] - loc["y"]) <= 100:
+        show = False                          # an override moved the drop next to the start: one pin
+    if show:
+        st = q["start"]
+        place, word = near_name(st["x"], st["y"]), "near"
+        if not place:
+            place, word = near_name(st["x"], st["y"], 1000.0), "around"
+        label = st["text"].rstrip(".") + (f" ({word} {place})" if place and place.lower() not in st["text"].lower() else "")
+        loc["drop"] = {"x": loc["x"], "y": loc["y"], "label": clean(n.get("drop_label") or loc.get("pointName") or "")}
+        loc["start"] = {"x": st["x"], "y": st["y"], "label": label, "text": st["text"], "phone": bool(q.get("phone")), "caller": q.get("caller")}
+        loc["x"], loc["y"] = float(st["x"]), float(st["y"])
+        loc["precision"], loc["approx"] = "building", False
+        loc["pointName"] = label
+        loc["prec"] = "where the quest starts (" + label + ")"
+    if loc["subdistrict"] or loc["district"]:
+        w["location"] = ", ".join(x for x in (loc["place"], loc["subdistrict"], loc["district"]) if x)
+print("quest-start pass:", kinds, "| start pins:", sum(1 for w in out if (w.get("loc") or {}).get("start")), "| notes:", len(notes))
+
 MAP = None
 mp = os.path.join(HERE, "img", "_map.webp")
 if os.path.exists(mp):
     import base64
     MAP = {"img": "data:image/webp;base64," + base64.b64encode(open(mp, "rb").read()).decode("ascii"), "size": 1536, "world": 16000}
+    MAP["lowe"] = [-1400.66, -2007.36]   # Herold Lowe's stall: spawn of Character.cz_stadium_black_market_01 (world index)
     # labels drawn on the map: districts, subdistricts and fast travel points
     def lname(n): return re.sub(r"\s*\(.*?\)", "", n).replace("WestBrook", "Westbrook").strip()
     labels = [{"n": lname(p["name"]), "t": "d", "x": round(p["x"]), "y": round(p["y"])} for p in places
