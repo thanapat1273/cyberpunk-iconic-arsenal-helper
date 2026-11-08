@@ -14,6 +14,7 @@ These scripts place each iconic's pin from the game's own data: where the item i
 | 7. Quest starts | `quest_starts.py` | `journal_pins.json`, `game_pins.json` and the item events | `data/gamefiles/quest_starts.json`: each weapon's job start (its first located objective; call or message starts noted), the weapon's own step, and whether a separate start pin is shown |
 | 8. Notes | Subagents, from an evidence bundle per weapon | Steps 2–7 and our wiki-checked notes | `data/gamefiles/obtain_notes/batch_*.json`: kind (guaranteed, missable, no job, no pin), note, how it can be missed, drop label. Hand decisions are in `obtain_overrides.json` |
 | 9. Review images | `move_sheets.py 50`, `start_sheets.py` | `game_pins.json` | `data/gamefiles/moves/moves_*.png` (not committed) |
+| 10. Fast travel | `fast_travel.py` | World index (data terminals with `linkedFastTravelPoint.pointRecord`) and TweakDB (`FastTravelPoints.*`: displayName, district, SubwayStation, showOnWorldMap; `Districts.*` names) | `data/gamefiles/fast_travel.json`: 229 points (163 shown on the in-game map, 82 metro), each with its in-game name, subdistrict and district. The map's labels |
 
 - **Shared helper:** `worldpos.py` resolves NodeRefs, characters and TweakDB ids to positions.
 - **Lookup:** `where.py <query>` searches the world index.
