@@ -1,0 +1,8 @@
+{
+  "_why": {
+    "problem-solver": "old 'building' pin was really the Wraith Camp fast travel point; the boss is in the camp's main building 184 m away",
+    "overwatch": "shot marks where the job starts (Meet with Panam), not where she hands over the rifle; keep the Mobile Camp pin"
+  },
+  "apply": ["problem-solver"],
+  "reject": ["overwatch"]
+}
