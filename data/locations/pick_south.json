@@ -145,15 +145,15 @@
  {
   "name": "Yinglong",
   "place": "",
-  "x": -2302.276,
-  "y": -674.099,
-  "z": 12.859,
-  "precision": "area",
-  "pointName": "Wellsprings (derived centre)",
-  "pointSource": "locations.json",
+  "x": -2039.2,
+  "y": -1296.5,
+  "z": 7.3,
+  "precision": "building",
+  "pointName": "The Animals' spot south of Megabuilding H2, under the elevated highway",
+  "pointSource": "Stealthrunner (mod 7616) map_character_location: centre of the 11 enemies tied to QuestRewards.ma_hey_spr_11_completion",
   "sameSpotAs": [],
-  "confidence": "low",
-  "notes": "No dataset point for Living the Big Life (near the Skyline South building). The pin is the Wellsprings median centre, a computed point, not a place."
+  "confidence": "high",
+  "notes": "ma_hey_spr_11 = Suspected Organized Crime Activity: Living the Big Life (quest-ids.md). The 11 enemy spawns (incl. 2 elites, Denzel Cryer's crew) sit within 35 x 64 m around this point, ~200 m west of the Ventura & Skyline fast travel point, which fits 'near the Skyline South building'. The Fextralife-shot reading (Pumping Station waterfront) was 490 m off and is rejected in data/wiki/fextralife/review.json."
  },
  {
   "name": "Divided We Stand",
