@@ -1,0 +1,2687 @@
+[
+ {
+  "id": "kongou",
+  "name": "Kongou",
+  "job": "Main Job: The Heist",
+  "current": [
+   -2227.5,
+   1768.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2223.93,
+  "y": 1751.23,
+  "z": 308.63,
+  "precision": "spot",
+  "label": "q005 saburo av loot new holding Items.Preset_Liberty_Yorinobu",
+  "note": "nearest of 1 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 17,
+  "others": {},
+  "pointName": "Where the game places it (q005 saburo av loot new)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "chaos",
+  "name": "Chaos",
+  "job": "Main Job: The Pickup",
+  "current": [
+   -730.7,
+   2169.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -810.87,
+  "y": 2199.58,
+  "z": 52.85,
+  "precision": "spot",
+  "label": "Simon \"Royce\" Randall (Character.q003_royce_boss), boss drop",
+  "note": "nearest of 7 to the job's own pins (0 m)",
+  "spread_m": 7,
+  "moved_m": 86,
+  "others": {
+   "npc": [
+    -868.4,
+    2209.6
+   ]
+  },
+  "pointName": "Simon \"Royce\" Randall's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "plan-b",
+  "name": "Plan B",
+  "job": "World loot: Municipal Landfill",
+  "current": [
+   1543.6,
+   -1974.1
+  ],
+  "current_precision": "spot",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "apparition",
+  "name": "Apparition",
+  "job": "Side Job: War Pigs",
+  "current": [
+   -1106.1,
+   1831.1
+  ],
+  "current_precision": "spot",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "skippy",
+  "name": "Skippy",
+  "job": "Side Job: Machine Gun",
+  "current": [
+   -992.7,
+   -709.8
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true,
+   "quest": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -995.78,
+  "y": -710.86,
+  "z": 8.28,
+  "precision": "spot",
+  "label": "general single item token holding Items.mq007_skippy",
+  "note": "nearest of 1 to the job's own pins (1231 m)",
+  "spread_m": 0,
+  "moved_m": 3,
+  "others": {
+   "quest": [
+    -1154.7,
+    1582.9
+   ]
+  },
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "dying-night",
+  "name": "Dying Night",
+  "job": "Side Job: The Gun",
+  "current": [
+   -1397.3,
+   1278.1
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "lexington-x-mod2",
+  "name": "Lexington x-MOD2",
+  "job": "Side Job: Shoot to Thrill",
+  "current": [
+   -1397.3,
+   1278.1
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "pickup": true,
+   "scene": true
+  },
+  "ambiguous": [],
+  "source": "pickup",
+  "x": -1456.29,
+  "y": 1302.08,
+  "z": 120.18,
+  "precision": "spot",
+  "label": "#mq011_gun_token (Shoot To Thrill)",
+  "note": "nearest of 2 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 64,
+  "others": {
+   "scene": [
+    -1453.5,
+    1310.3
+   ]
+  },
+  "pointName": "The loot container or pickup the job uses",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "death-and-taxes",
+  "name": "Death and Taxes",
+  "job": "Side Job: Ex-Factor",
+  "current": [
+   -647.8,
+   792.4
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -651.93,
+  "y": 800.49,
+  "z": 132.77,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Nue_Maiko",
+  "note": "nearest of 2 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 9,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "la-chingona-dorada",
+  "name": "La Chingona Dorada",
+  "job": "Main Job: Heroes",
+  "current": [
+   -1259.2,
+   -991.6
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "lizzie",
+  "name": "Lizzie",
+  "job": "Main Job: Automatic Love",
+  "current": [
+   -1188.9,
+   1566.2
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "malorian-arms-3516",
+  "name": "Malorian Arms 3516",
+  "job": "Side Job: Chippin' In",
+  "current": [
+   -1555.0,
+   3090.5
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": -1511.32,
+  "y": 3064.71,
+  "z": 20.12,
+  "precision": "building",
+  "label": "scene sq031_04_grayson.scene (Chippin' In: Lower the crane.)",
+  "note": "nearest of 5 to the job's own pins (4 m)",
+  "spread_m": 0,
+  "moved_m": 51,
+  "others": {
+   "npc": [
+    -1508.9,
+    3068.9
+   ]
+  },
+  "pointName": "Where the hand-over scene plays (Lower the crane.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "pride",
+  "name": "Pride",
+  "job": "Main Job: Knockin' on Heaven's Door",
+  "current": [
+   -1441.5,
+   202.9
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1403.42,
+  "y": 148.04,
+  "z": -26.63,
+  "precision": "spot",
+  "label": "q115 take equipment holding Items.Preset_Liberty_Rogue",
+  "note": "nearest of 1 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 67,
+  "others": {
+   "npc": [
+    -1445.9,
+    1013.7
+   ]
+  },
+  "pointName": "Where the game places it (q115 take equipment)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "seraph",
+  "name": "Seraph",
+  "job": "Gig: God Bless This Mess",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "genjiroh",
+  "name": "Genjiroh",
+  "job": "",
+  "current": [
+   486.0,
+   1224.2
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "placed": false
+  },
+  "ambiguous": [
+   "placed"
+  ]
+ },
+ {
+  "id": "amnesty",
+  "name": "Amnesty",
+  "job": "Main Job: We Gotta Live Together",
+  "current": [
+   1802.3,
+   2248.6
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": 1828.99,
+  "y": 2284.62,
+  "z": 179.9,
+  "precision": "building",
+  "label": "scene q114_04b_party.scene (We Gotta Live Together: Talk to the nomads.)",
+  "note": "nearest of 11 to the job's own pins (17 m)",
+  "spread_m": 0,
+  "moved_m": 45,
+  "others": {},
+  "pointName": "Where the hand-over scene plays (Talk to the nomads.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "archangel",
+  "name": "Archangel",
+  "job": "Side Job: A Like Supreme",
+  "current": [
+   -709.9,
+   -970.0
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": -723.26,
+  "y": -989.39,
+  "z": 8.0,
+  "precision": "building",
+  "label": "scene sq011_10_concert.scene (A Like Supreme: Leave Denny's villa and wait a day for Nancy's call.)",
+  "note": "nearest of 2 to the job's own pins (3 m)",
+  "spread_m": 0,
+  "moved_m": 24,
+  "others": {
+   "npc": [
+    -725.9,
+    -1000.4
+   ]
+  },
+  "pointName": "Where the hand-over scene plays (Leave Denny's villa and wait a day for Nancy's call.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "crash",
+  "name": "Crash",
+  "job": "Side Job: Following the River",
+  "current": [
+   1239.0,
+   -449.3
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": 1241.72,
+  "y": -502.55,
+  "z": 37.07,
+  "precision": "building",
+  "label": "scene sq029_04a_dinner.scene (Following the River: Join Joss at the table.)",
+  "note": "nearest of 2 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 53,
+  "others": {
+   "npc": [
+    1239.0,
+    -504.6
+   ]
+  },
+  "pointName": "Where the hand-over scene plays (Join Joss at the table.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "doom-doom",
+  "name": "Doom Doom",
+  "job": "Side Job: Second Conflict",
+  "current": [
+   -1721.5,
+   2200.4
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": -1730.65,
+  "y": 2218.92,
+  "z": 90.4,
+  "precision": "building",
+  "label": "scene sq011_07a_royce.scene (Second Conflict: Enter the Totentanz.)",
+  "note": "nearest of 1 to the job's own pins (1 m)",
+  "spread_m": 0,
+  "moved_m": 21,
+  "others": {},
+  "pointName": "Where the hand-over scene plays (Enter the Totentanz.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "comrade-s-hammer",
+  "name": "Comrade's Hammer",
+  "job": "Suspected Organized Crime Activity: Arroyo",
+  "current": [
+   -614.9,
+   -1040.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -613.39,
+  "y": -1037.98,
+  "z": 7.45,
+  "precision": "spot",
+  "label": "Darius Miles (Character.ma_std_arr_03_outpost_miniboss), boss drop",
+  "note": "5 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 3,
+  "others": {},
+  "pointName": "Darius Miles's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "buzzsaw",
+  "name": "Buzzsaw",
+  "job": "Suspected Organized Crime Activity: Vice Control",
+  "current": [
+   -1720.2,
+   2418.4
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -1745.9,
+  "y": 2451.03,
+  "z": 7.19,
+  "precision": "spot",
+  "label": "Yelena Sidorova (Character.ma_wat_nid_01_outpost_miniboss), boss drop",
+  "note": "nearest of 5 to the job's own pins (23 m)",
+  "spread_m": 0,
+  "moved_m": 42,
+  "others": {},
+  "pointName": "Yelena Sidorova's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "fenrir",
+  "name": "Fenrir",
+  "job": "Side Job: Sacrum Profanum",
+  "current": [
+   -1928.6,
+   2771.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2148.42,
+  "y": 2880.31,
+  "z": 8.27,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Saratoga_Maelstrom",
+  "note": "nearest of 1 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 246,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "problem-solver",
+  "name": "Problem Solver",
+  "job": "Side Job: Riders on the Storm",
+  "current": [
+   3000.0,
+   -2390.0
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "boss": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": 3010.59,
+  "y": -2359.93,
+  "z": 118.48,
+  "precision": "building",
+  "label": "Wraith Boss (Character.sq004_raffen_shiv_boss_alpha), boss drop",
+  "note": "nearest of 2 to the job's own pins (9 m)",
+  "spread_m": 18,
+  "moved_m": 32,
+  "others": {
+   "npc": [
+    3010.6,
+    -2359.9
+   ]
+  },
+  "pointName": "Wraith Boss's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "prototype-shingen-mark-v",
+  "name": "Prototype: Shingen Mark V",
+  "job": "Main Job: Gimme Danger",
+  "current": [
+   -246.0,
+   -1367.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -309.87,
+  "y": -1414.69,
+  "z": 9.42,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Shingen_Prototype",
+  "note": "nearest of 1 to the job's own pins (46 m)",
+  "spread_m": 0,
+  "moved_m": 80,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "yinglong",
+  "name": "Yinglong",
+  "job": "Suspected Organized Crime Activity: Living the Big Life",
+  "current": [
+   -2039.2,
+   -1296.5
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -2056.11,
+  "y": -1325.42,
+  "z": 7.29,
+  "precision": "spot",
+  "label": "Denzel Cryer (Character.ma_hey_spr_11_outpost_miniboss), boss drop",
+  "note": "5 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 34,
+  "others": {},
+  "pointName": "Denzel Cryer's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "divided-we-stand",
+  "name": "Divided We Stand",
+  "job": "Side Job: Stadium Love",
+  "current": [
+   670.0,
+   -2140.0
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "moron-labe",
+  "name": "Moron Labe",
+  "job": "Suspected Organized Crime Activity: West Wind Estate (exact name unverified)",
+  "current": [
+   -2667.6,
+   -2473.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -2799.04,
+  "y": -2735.43,
+  "z": 21.55,
+  "precision": "spot",
+  "label": "Anton Kolev (Character.ma_pac_wwd_02_outpost_miniboss), boss drop",
+  "note": "5 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 293,
+  "others": {},
+  "pointName": "Anton Kolev's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "prejudice",
+  "name": "Prejudice",
+  "job": "Main Job: For Whom the Bell Tolls",
+  "current": [
+   -1453.7,
+   1016.4
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true,
+   "pickup": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1449.97,
+  "y": 1008.26,
+  "z": 17.32,
+  "precision": "spot",
+  "label": "q115 take equipment holding Items.Preset_Masamune_Rogue",
+  "note": "nearest of 1 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 9,
+  "others": {
+   "pickup": [
+    -1450.0,
+    1008.3
+   ]
+  },
+  "pointName": "Where the game places it (q115 take equipment)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "psalm-11-6",
+  "name": "Psalm 11:6",
+  "job": "Suspected Organized Crime Activity: Just Say No",
+  "current": [
+   -1814.6,
+   2539.8
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -1823.76,
+  "y": 2560.58,
+  "z": 26.09,
+  "precision": "spot",
+  "label": "Tom Ayer (Character.ma_wat_nid_02_outpost_miniboss), boss drop",
+  "note": "nearest of 5 to the job's own pins (11 m)",
+  "spread_m": 0,
+  "moved_m": 23,
+  "others": {},
+  "pointName": "Tom Ayer's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "guts",
+  "name": "Guts",
+  "job": "World loot: Memorial Park",
+  "current": [
+   -1466.0,
+   -120.0
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "mox",
+  "name": "Mox",
+  "job": "Side Job: Pyramid Song",
+  "current": [
+   -898.0,
+   1860.8
+  ],
+  "current_precision": "spot",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "sovereign",
+  "name": "Sovereign",
+  "job": "Suspected Organized Crime Activity: Modern Labor Market",
+  "current": [
+   -568.2,
+   510.9
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -545.9,
+  "y": 522.37,
+  "z": 18.3,
+  "precision": "spot",
+  "label": "Shinobu Imai (Character.ma_wbr_jpn_20_outpost_miniboss), boss drop",
+  "note": "5 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 25,
+  "others": {},
+  "pointName": "Shinobu Imai's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "the-headsman",
+  "name": "The Headsman",
+  "job": "Suspected Organized Crime Activity: Privacy Policy Violation",
+  "current": [
+   345.2,
+   1490.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": 345.16,
+  "y": 1490.05,
+  "z": 161.84,
+  "precision": "spot",
+  "label": "Militech Mech (Character.ma_wbr_nok_05_outpost_miniboss), boss drop",
+  "note": "5 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 0,
+  "others": {},
+  "pointName": "Militech Mech's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "bloody-maria",
+  "name": "Bloody Maria",
+  "job": "Gig: Ride Captain Ride",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "ba-xing-chong",
+  "name": "Ba Xing Chong",
+  "job": "Main Job: Nocturne Op55N1 (post-game access to the DV Ebunike)",
+  "current": [
+   -1555.0,
+   3090.5
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1566.12,
+  "y": 3104.49,
+  "z": 20.14,
+  "precision": "spot",
+  "label": "weapon case medium holding LootTables.q116_smasher_room_lt",
+  "note": "nearest of 1 to the job's own pins (1472 m)",
+  "spread_m": 0,
+  "moved_m": 18,
+  "others": {},
+  "pointName": "The container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "hypercritical",
+  "name": "Hypercritical",
+  "job": "Gig: Concrete Cage Trap",
+  "current": [
+   -1218.8,
+   1880.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1198.82,
+  "y": 1772.84,
+  "z": 28.35,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Kolac_Tiny_Mike",
+  "note": "nearest of 1 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 109,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "widow-maker",
+  "name": "Widow Maker",
+  "job": "Main Job: Ghost Town",
+  "current": [
+   1900.0,
+   50.0
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "npc",
+  "x": 1858.73,
+  "y": -5.35,
+  "z": 59.27,
+  "precision": "building",
+  "label": "Nash carries it (#q103_com_mine_ambush_raffen_shiv, phase bossfight)",
+  "note": "nearest of 1 to the job's own pins (20 m)",
+  "spread_m": 0,
+  "moved_m": 69,
+  "others": {},
+  "pointName": "Nash during the job",
+  "apply": true,
+  "apply_reason": "NPC spot in the job's own phase, within 80 m of our pin"
+ },
+ {
+  "id": "o-five",
+  "name": "O'Five",
+  "job": "Side Job: Beat on the Brat",
+  "current": [
+   -972.0,
+   -1590.0
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "overwatch",
+  "name": "Overwatch",
+  "job": "Side Job: Riders on the Storm",
+  "current": [
+   3444.6,
+   -365.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "pickup": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "pickup",
+  "x": 1849.09,
+  "y": -1067.78,
+  "z": 57.99,
+  "precision": "spot",
+  "label": "#sq004_ent_sniper (Riders on the Storm)",
+  "note": "nearest of 1 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 1743,
+  "others": {
+   "npc": [
+    1817.8,
+    -1072.9
+   ]
+  },
+  "pointName": "The loot container or pickup the job uses",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "breakthrough",
+  "name": "Breakthrough",
+  "job": "Suspected Organized Crime Activity: New Boss, New Rules",
+  "current": [
+   -160.0,
+   -2194.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -161.75,
+  "y": -2189.75,
+  "z": 1.31,
+  "precision": "spot",
+  "label": "Olga Elisabeth Longmead (Character.ma_std_rcr_08_outpost_miniboss), boss drop",
+  "note": "5 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 5,
+  "others": {},
+  "pointName": "Olga Elisabeth Longmead's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "yasha",
+  "name": "Yasha",
+  "job": "Promo: Twitch Drops (gift 2 subs, Sept-Oct 2023)",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "satori",
+  "name": "Satori",
+  "job": "Main Job: The Heist",
+  "current": [
+   -2227.5,
+   1768.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2211.71,
+  "y": 1764.29,
+  "z": 321.3,
+  "precision": "spot",
+  "label": "q005 saburo av loot new holding Items.Preset_Katana_Saburo",
+  "note": "nearest of 1 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 16,
+  "others": {},
+  "pointName": "Where the game places it (q005 saburo av loot new)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "nehan",
+  "name": "Nehan",
+  "job": "Main Job: The Heist",
+  "current": [
+   -2227.5,
+   1768.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2214.0,
+  "y": 1757.83,
+  "z": 307.6,
+  "precision": "spot",
+  "label": "ma corpse container holding LootTables.q005_loot_table_dogtag",
+  "note": "nearest of 1 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 17,
+  "others": {},
+  "pointName": "The container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "cocktail-stick",
+  "name": "Cocktail Stick",
+  "job": "Main Job: Automatic Love",
+  "current": [
+   -661.2,
+   766.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -665.47,
+  "y": 769.92,
+  "z": 133.12,
+  "precision": "spot",
+  "label": "q105 cocktail stick token holding Items.Preset_Katana_Cocktail",
+  "note": "nearest of 1 to the job's own pins (6 m)",
+  "spread_m": 0,
+  "moved_m": 5,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "cottonmouth",
+  "name": "Cottonmouth",
+  "job": "Main Job: The Space in Between",
+  "current": [
+   -588.4,
+   798.6
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "jinchu-maru",
+  "name": "Jinchu-Maru",
+  "job": "Main Job: Play It Safe",
+  "current": [
+   -553.8,
+   750.2
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -560.14,
+  "y": 738.24,
+  "z": 153.02,
+  "precision": "building",
+  "label": "Sandayu Oda (Character.Cyberninja_Oda), boss drop",
+  "note": "nearest of 10 to the job's own pins (0 m)",
+  "spread_m": 22,
+  "moved_m": 14,
+  "others": {},
+  "pointName": "Sandayu Oda's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "sir-john-phallustiff",
+  "name": "Sir John Phallustiff",
+  "job": "Side Job: Venus in Furs",
+  "current": [
+   -1202.0,
+   1333.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "scalpel",
+  "name": "Scalpel",
+  "job": "Side Job: Big in Japan",
+  "current": [
+   -1288.8,
+   2576.4
+  ],
+  "current_precision": "area",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "stinger",
+  "name": "Stinger",
+  "job": "Side Job: I'll Fly Away",
+  "current": [
+   3332.0,
+   -464.0
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": 3719.27,
+  "y": 808.46,
+  "z": 134.34,
+  "precision": "building",
+  "label": "scene mq001_03_cliff.scene (I'll Fly Away: Talk to Mitch.)",
+  "note": "nearest of 1 to the job's own pins (18 m)",
+  "spread_m": 0,
+  "moved_m": 1330,
+  "others": {},
+  "pointName": "Where the hand-over scene plays (Talk to Mitch.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "tsumetogi",
+  "name": "Tsumetogi",
+  "job": "Side Job: Pisces",
+  "current": [
+   -696.5,
+   835.3
+  ],
+  "current_precision": "spot",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "gold-plated-baseball-bat",
+  "name": "Gold-Plated Baseball Bat",
+  "job": "Side Job: Second Conflict",
+  "current": [
+   511.8,
+   1248.0
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "tinker-bell",
+  "name": "Tinker Bell",
+  "job": "Side Job: The Hunt",
+  "current": [
+   2411.3,
+   -1360.9
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "caretaker-s-spade",
+  "name": "Caretaker's Spade",
+  "job": "Main Job: Knockin' on Heaven's Door",
+  "current": [
+   -1449.3,
+   118.3
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1472.84,
+  "y": 139.84,
+  "z": 322.96,
+  "precision": "spot",
+  "label": "q115 take equipment holding Items.w_melee_shovel",
+  "note": "nearest of 1 to the job's own pins (7 m)",
+  "spread_m": 0,
+  "moved_m": 32,
+  "others": {},
+  "pointName": "Where the game places it (q115 take equipment)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "butcher-s-cleaver",
+  "name": "Butcher's Cleaver",
+  "job": "Main Job: M'ap Tann Pèlen",
+  "current": [
+   -1821.7,
+   -1984.3
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1822.76,
+  "y": -1961.43,
+  "z": 52.31,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Butchers_Knife_Iconic",
+  "note": "nearest of 1 to the job's own pins (7 m)",
+  "spread_m": 0,
+  "moved_m": 23,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "byakko",
+  "name": "Byakko",
+  "job": "Gig: Professional Widow",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "blue-fang",
+  "name": "Blue Fang",
+  "job": "Vendor: melee weapons vendor, Jackson Plains",
+  "current": [
+   133.8,
+   -4670.5
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "vendor": true
+  },
+  "ambiguous": [],
+  "source": "vendor",
+  "x": 138.3,
+  "y": -4671.77,
+  "z": 54.74,
+  "precision": "building",
+  "label": "Melee Weapon Vendor sells it",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 5,
+  "others": {},
+  "pointName": "Melee Weapon Vendor's stall",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "headhunter",
+  "name": "Headhunter",
+  "job": "Vendor: West Wind Estate melee weapon vendor",
+  "current": [
+   -2529.1,
+   -2468.5
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "vendor": true
+  },
+  "ambiguous": [],
+  "source": "vendor",
+  "x": -2531.08,
+  "y": -2465.22,
+  "z": 17.01,
+  "precision": "building",
+  "label": "Melee Weapon Vendor sells it",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 4,
+  "others": {},
+  "pointName": "Melee Weapon Vendor's stall",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "sasquatch-s-hammer",
+  "name": "Sasquatch's Hammer",
+  "job": "Main Job: I Walk the Line",
+  "current": [
+   -2342.5,
+   -2031.9
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2283.84,
+  "y": -2007.09,
+  "z": 19.99,
+  "precision": "spot",
+  "label": "long distance single item holding Items.w_melee_boss_hammer",
+  "note": "nearest of 1 to the job's own pins (13 m)",
+  "spread_m": 0,
+  "moved_m": 64,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "errata",
+  "name": "Errata",
+  "job": "Side Job: Disasterpiece",
+  "current": [
+   5.0,
+   -510.1
+  ],
+  "current_precision": "building",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "black-unicorn",
+  "name": "Black Unicorn",
+  "job": "Promo: GOG ownership or account link",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "hawk",
+  "name": "Hawk",
+  "job": "Main Job: Lucretia My Reflection",
+  "current": [
+   -2229.3,
+   -2563.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "gris-gris",
+  "name": "Gris-Gris",
+  "job": "Gig: Treating Symptoms",
+  "current": [
+   -1688.4,
+   -2727.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1655.49,
+  "y": -2793.96,
+  "z": 107.8,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Quasar_Baron",
+  "note": "nearest of 1 to the job's own pins (405 m)",
+  "spread_m": 0,
+  "moved_m": 75,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "her-majesty",
+  "name": "Her Majesty",
+  "job": "Main Job: Get It Together",
+  "current": [
+   -2439.0,
+   -2661.5
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": -2428.93,
+  "y": -2663.81,
+  "z": 9.88,
+  "precision": "building",
+  "label": "scene q303_05_safehouse.scene (Get It Together: Meet with Reed at The Moth.)",
+  "note": "nearest of 3 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 10,
+  "others": {},
+  "pointName": "Where the hand-over scene plays (Meet with Reed at The Moth.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "rasetsu",
+  "name": "Rasetsu",
+  "job": "Main Job: You Know My Name",
+  "current": [
+   -1851.0,
+   -2315.5
+  ],
+  "current_precision": "spot",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "ndi-osprey",
+  "name": "NDI Osprey",
+  "job": "Main Job: Birds with Broken Wings",
+  "current": [
+   -2439.0,
+   -2661.5
+  ],
+  "current_precision": "spot",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "wild-dog",
+  "name": "Wild Dog",
+  "job": "Main Job: Firestarter",
+  "current": [
+   -1411.1,
+   -1999.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -1393.41,
+  "y": -2119.66,
+  "z": 68.87,
+  "precision": "spot",
+  "label": "Kurt Hansen (Character.q304_kurt_miniboss), boss drop",
+  "note": "nearest of 4 to the job's own pins (9 m)",
+  "spread_m": 13,
+  "moved_m": 121,
+  "others": {
+   "npc": [
+    -1284.5,
+    -1887.2
+   ]
+  },
+  "pointName": "Kurt Hansen's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "bald-eagle",
+  "name": "Bald Eagle",
+  "job": "Main Job: Firestarter",
+  "current": [
+   -1411.1,
+   -1999.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -1393.41,
+  "y": -2119.66,
+  "z": 68.87,
+  "precision": "spot",
+  "label": "Kurt Hansen (Character.q304_kurt_miniboss), boss drop",
+  "note": "nearest of 4 to the job's own pins (9 m)",
+  "spread_m": 13,
+  "moved_m": 121,
+  "others": {
+   "npc": [
+    -1284.5,
+    -1887.2
+   ]
+  },
+  "pointName": "Kurt Hansen's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "fang",
+  "name": "Fang",
+  "job": "Main Job: Firestarter",
+  "current": [
+   -1411.1,
+   -1999.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "npc",
+  "x": -1393.41,
+  "y": -2119.66,
+  "z": 68.87,
+  "precision": "spot",
+  "label": "#kurtz carries it (Firestarter, phase q304_02_deal_room)",
+  "note": "nearest of 156 to the job's own pins (8 m)",
+  "spread_m": 37,
+  "moved_m": 121,
+  "others": {},
+  "pointName": "Kurt Hansen's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "same spot as Wild Dog (boss)"
+ },
+ {
+  "id": "murphy-s-law",
+  "name": "Murphy's Law",
+  "job": "Main Job: Firestarter",
+  "current": [
+   -1411.1,
+   -1999.7
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "npc",
+  "x": -1284.88,
+  "y": -1878.92,
+  "z": 62.95,
+  "precision": "building",
+  "label": "#kruger carries it (Firestarter, phase q304_01_deal_male)",
+  "note": "nearest of 4 to the job's own pins (4 m)",
+  "spread_m": 1,
+  "moved_m": 175,
+  "others": {},
+  "pointName": "#kruger during the job",
+  "apply": false,
+  "apply_reason": "NPC spot only; left for review"
+ },
+ {
+  "id": "pariah",
+  "name": "Pariah",
+  "job": "Main Job: The Killing Moon",
+  "current": [
+   -3560.7,
+   393.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -4693.22,
+  "y": -267.08,
+  "z": 60.13,
+  "precision": "spot",
+  "label": "q306 reed gun token holding Items.Preset_Ticon_Reed",
+  "note": "nearest of 1 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 1311,
+  "others": {
+   "npc": [
+    -4693.2,
+    -266.2
+   ]
+  },
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "erebus",
+  "name": "Erebus",
+  "job": "Main Job: Somewhat Damaged",
+  "current": [
+   -2073.7,
+   -2203.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2113.2,
+  "y": -2230.46,
+  "z": -193.08,
+  "precision": "spot",
+  "label": "document file holding LootTables.ep1_q305_haunted_deck_recipe",
+  "note": "nearest of 2 to the job's own pins (13 m)",
+  "spread_m": 0,
+  "moved_m": 48,
+  "others": {},
+  "pointName": "The container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "crowbar",
+  "name": "Crowbar",
+  "job": "Main Job: Somewhat Damaged",
+  "current": [
+   -2073.7,
+   -2203.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2446.19,
+  "y": -2563.87,
+  "z": -7.31,
+  "precision": "spot",
+  "label": "crate small holding LootTables.q305_bunker_crowbar",
+  "note": "nearest of 2 to the job's own pins (1 m)",
+  "spread_m": 0,
+  "moved_m": 518,
+  "others": {},
+  "pointName": "The container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "cheetah",
+  "name": "Cheetah",
+  "job": "Side Job: No Easy Way Out",
+  "current": [
+   -1723.8,
+   -2471.8
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "npc",
+  "x": -1719.9,
+  "y": -2487.15,
+  "z": 49.74,
+  "precision": "building",
+  "label": "Angelica Whelan carries it (#mq306_com_animals_end, phase 04b_meeting)",
+  "note": "nearest of 18 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 16,
+  "others": {},
+  "pointName": "Angelica Whelan during the job",
+  "apply": true,
+  "apply_reason": "NPC spot in the job's own phase, within 80 m of our pin"
+ },
+ {
+  "id": "volkodav",
+  "name": "Volkodav",
+  "job": "Gig: Waiting for Dodger",
+  "current": [
+   -2187.5,
+   -2206.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2229.51,
+  "y": -2274.06,
+  "z": 9.12,
+  "precision": "spot",
+  "label": "airdrop container no smoke holding LootTables.Loot_sts_ep1_10",
+  "note": "nearest of 1 to the job's own pins (13 m)",
+  "spread_m": 0,
+  "moved_m": 80,
+  "others": {},
+  "pointName": "Airdrop container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "rosco",
+  "name": "Rosco",
+  "job": "Gig: Waiting for Dodger",
+  "current": [
+   -2187.5,
+   -2206.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "npc",
+  "x": -2229.51,
+  "y": -2274.06,
+  "z": 9.12,
+  "precision": "spot",
+  "label": "Carl \"Dodger\" Robinson carries it (#sts_ep1_10_dodger_com, phase b)",
+  "note": "nearest of 6 to the job's own pins (3 m)",
+  "spread_m": 12,
+  "moved_m": 80,
+  "others": {},
+  "pointName": "Airdrop container that holds it",
+  "apply": true,
+  "apply_reason": "same spot as Volkodav (placed)"
+ },
+ {
+  "id": "ambition",
+  "name": "Ambition",
+  "job": "Side Job: Go Your Own Way",
+  "current": [
+   -2339.1,
+   -2704.2
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2339.08,
+  "y": -2707.58,
+  "z": 35.38,
+  "precision": "spot",
+  "label": "wst ep1 05 gun holding Items.Preset_Kenshin_Spy",
+  "note": "nearest of 1 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 3,
+  "others": {},
+  "pointName": "Where the game places it (wst ep1 05 gun)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "ogou",
+  "name": "Ogou",
+  "job": "Gig: Treating Symptoms",
+  "current": [
+   -1537.9,
+   -2519.2
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -1348.3,
+  "y": -2511.42,
+  "z": 85.81,
+  "precision": "spot",
+  "label": "Robot R Mk.2 (Character.sts_ep1_12_droid_miniboss), boss drop",
+  "note": "nearest of 1 to the job's own pins (10 m)",
+  "spread_m": 0,
+  "moved_m": 190,
+  "others": {
+   "npc": [
+    -1348.3,
+    -2511.4
+   ]
+  },
+  "pointName": "Robot R Mk.2's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "riskit",
+  "name": "Riskit",
+  "job": "Side Job: Shot by Both Sides",
+  "current": [
+   -2137.8,
+   -2596.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "pickup": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "pickup",
+  "x": -2145.96,
+  "y": -2614.46,
+  "z": -17.51,
+  "precision": "spot",
+  "label": "#mq305_bree_gun_loot (Shot by Both Sides)",
+  "note": "nearest of 9 to the job's own pins (4 m)",
+  "spread_m": 0,
+  "moved_m": 20,
+  "others": {
+   "npc": [
+    -2146.1,
+    -2607.0
+   ]
+  },
+  "pointName": "The loot container or pickup the job uses",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "ol-reliable",
+  "name": "Ol' Reliable",
+  "job": "Side Job: Shot by Both Sides",
+  "current": [
+   -2137.8,
+   -2596.6
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": -2146.31,
+  "y": -2612.34,
+  "z": -18.64,
+  "precision": "building",
+  "label": "scene mq305_04_bunker.scene (Shot by Both Sides: Kill Dante.)",
+  "note": "nearest of 9 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 18,
+  "others": {
+   "npc": [
+    -2328.3,
+    -174.8
+   ]
+  },
+  "pointName": "Where the hand-over scene plays (Kill Dante.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "crimestopper",
+  "name": "Crimestopper",
+  "job": "Gig: Heaviest of Hearts",
+  "current": [
+   -1668.2,
+   -2318.9
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1617.24,
+  "y": -2352.29,
+  "z": 50.87,
+  "precision": "spot",
+  "label": "common suitcase small holding LootTables.sts_ep1_06_gun_loot_table",
+  "note": "nearest of 1 to the job's own pins (4 m)",
+  "spread_m": 0,
+  "moved_m": 61,
+  "others": {},
+  "pointName": "The container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "mancinella",
+  "name": "Mancinella",
+  "job": "Side Job: Run This Town",
+  "current": [
+   -1668.2,
+   -2318.9
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true,
+   "quest": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": -1574.95,
+  "y": -2341.66,
+  "z": 45.35,
+  "precision": "building",
+  "label": "scene mq304_02_hands_briefing.scene (Run This Town: Meet with Mr. Hands.)",
+  "note": "nearest of 11 to the job's own pins (5 m)",
+  "spread_m": 0,
+  "moved_m": 96,
+  "others": {
+   "quest": [
+    -2267.6,
+    484.1
+   ]
+  },
+  "pointName": "Where the hand-over scene plays (Meet with Mr. Hands.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "sparky",
+  "name": "Sparky",
+  "job": "Increased Criminal Activity: Scavengers",
+  "current": [
+   -2139.1,
+   -2950.0
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2262.95,
+  "y": -2916.99,
+  "z": 118.75,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Grad_Scav",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 128,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "agaou",
+  "name": "Agaou",
+  "job": "Increased Criminal Activity: Voodoo Boys",
+  "current": [
+   -1458.7,
+   -2593.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -1438.31,
+  "y": -2648.87,
+  "z": 87.41,
+  "precision": "spot",
+  "label": "Ayo Zarin (Character.we_ep1_05_mini_boss), boss drop",
+  "note": "4 place(s), spread 11 m",
+  "spread_m": 11,
+  "moved_m": 59,
+  "others": {},
+  "pointName": "Ayo Zarin's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "raiju",
+  "name": "Raiju",
+  "job": "Increased Criminal Activity: Barghest",
+  "current": [
+   -2374.5,
+   -2475.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2430.06,
+  "y": -2364.78,
+  "z": 11.84,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Senkoh_Prototype",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 124,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "kyubi-x-mod2",
+  "name": "Kyubi X-MOD2",
+  "job": "",
+  "current": [
+   -1880.9,
+   -2464.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1846.23,
+  "y": -2498.39,
+  "z": 9.33,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Kyubi_Legendary",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 48,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "umbra-x-mod2",
+  "name": "Umbra X-MOD2",
+  "job": "",
+  "current": [
+   -2141.5,
+   -2855.5
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2289.16,
+  "y": -2867.31,
+  "z": 112.76,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Umbra_Collectible",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 148,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "guillotine-x-mod2",
+  "name": "Guillotine X-MOD2",
+  "job": "",
+  "current": [
+   -2212.5,
+   -2564.4
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2257.6,
+  "y": -2641.22,
+  "z": 37.17,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Guillotine_Collectible",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 89,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "pozhar-x-mod2",
+  "name": "Pozhar X-MOD2",
+  "job": "",
+  "current": [
+   -2212.5,
+   -2564.4
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2163.75,
+  "y": -2542.21,
+  "z": 45.94,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Pozhar_Legendary",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 54,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "baseball-bat-x-mod2",
+  "name": "Baseball Bat X-MOD2",
+  "job": "World loot",
+  "current": [
+   -1760.1,
+   -2315.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1693.78,
+  "y": -2210.66,
+  "z": 54.13,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Baseball_Bat_Legendary",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 124,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "cut-o-matic-x-mod2",
+  "name": "Cut-o-Matic X-MOD2",
+  "job": "",
+  "current": [
+   -2173.8,
+   -3023.9
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2347.59,
+  "y": -3009.61,
+  "z": 111.05,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Chainsword_Legendary",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 174,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "alabai",
+  "name": "Alabai",
+  "job": "",
+  "current": [
+   -1880.9,
+   -2464.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2065.26,
+  "y": -2655.02,
+  "z": 64.37,
+  "precision": "spot",
+  "label": "airdrop container holding LootTables.Airdrop_sa_ep1_306",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 265,
+  "others": {},
+  "pointName": "Airdrop container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "taigan",
+  "name": "Taigan",
+  "job": "Airdrop: Montezuma's Throne",
+  "current": [
+   -1678.7,
+   -2423.3
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1668.22,
+  "y": -2450.7,
+  "z": 78.13,
+  "precision": "spot",
+  "label": "airdrop container holding LootTables.Airdrop_sa_ep1_304",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 29,
+  "others": {},
+  "pointName": "Airdrop container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "laika",
+  "name": "Laika",
+  "job": "",
+  "current": [
+   -1880.9,
+   -2464.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1973.66,
+  "y": -2625.81,
+  "z": 47.38,
+  "precision": "spot",
+  "label": "airdrop container holding LootTables.Airdrop_sa_ep1_33",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 186,
+  "others": {},
+  "pointName": "Airdrop container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "borzaya",
+  "name": "Borzaya",
+  "job": "",
+  "current": [
+   -1880.9,
+   -2464.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1819.55,
+  "y": -2631.33,
+  "z": 39.92,
+  "precision": "spot",
+  "label": "airdrop container no smoke holding LootTables.Airdrop_sa_ep1_38",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 178,
+  "others": {},
+  "pointName": "Airdrop container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "order",
+  "name": "Order",
+  "job": "",
+  "current": [
+   -1411.1,
+   -1999.7
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "vendor": true
+  },
+  "ambiguous": [],
+  "source": "vendor",
+  "x": -1400.66,
+  "y": -2007.36,
+  "z": 71.9,
+  "precision": "building",
+  "label": "Herold Lowe sells it",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 13,
+  "others": {},
+  "pointName": "Herold Lowe's stall",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "pizdets",
+  "name": "Pizdets",
+  "job": "Gig: Spy in the Jungle",
+  "current": [
+   -2192.4,
+   -3055.8
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "boss": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "boss",
+  "x": -2122.81,
+  "y": -3074.5,
+  "z": 140.41,
+  "precision": "building",
+  "label": "Boris Ribakov (Character.sts_ep1_08_kgb_boss), boss drop",
+  "note": "nearest of 2 to the job's own pins (12 m)",
+  "spread_m": 21,
+  "moved_m": 72,
+  "others": {
+   "npc": [
+    -2154.7,
+    -3094.8
+   ]
+  },
+  "pointName": "Boris Ribakov's spawn point (drops it)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "dezerter",
+  "name": "Dezerter",
+  "job": "Side Job: Addicted to Chaos",
+  "current": [
+   -2212.8,
+   -2917.1
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2217.6,
+  "y": -2921.24,
+  "z": 108.58,
+  "precision": "spot",
+  "label": "weapon case medium holding LootTables.wst_ep1_04_reward_loot_table",
+  "note": "nearest of 1 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 6,
+  "others": {},
+  "pointName": "The container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "baby-boomer",
+  "name": "Baby Boomer",
+  "job": "Side Job: Dazed and Confused",
+  "current": [
+   -1711.2,
+   -2427.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1715.85,
+  "y": -2417.99,
+  "z": 64.33,
+  "precision": "spot",
+  "label": "mq303 bat token holding Items.Preset_Baseball_Bat_Malina",
+  "note": "nearest of 1 to the job's own pins (1 m)",
+  "spread_m": 0,
+  "moved_m": 11,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "hercules-3ax",
+  "name": "Hercules 3AX",
+  "job": "Gig: Roads to Redemption",
+  "current": [
+   -1394.2,
+   -2116.8
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1371.6,
+  "y": -1972.13,
+  "z": 87.37,
+  "precision": "spot",
+  "label": "long distance single item holding Items.Preset_Hercules_Prototype",
+  "note": "nearest of 1 to the job's own pins (11 m)",
+  "spread_m": 0,
+  "moved_m": 146,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "carmen",
+  "name": "Carmen",
+  "job": "Side Job: Balls to the Wall",
+  "current": [
+   -1760.1,
+   -2315.7
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "pickup": true,
+   "scene": true,
+   "npc": true
+  },
+  "ambiguous": [],
+  "source": "pickup",
+  "x": -1826.62,
+  "y": -2399.28,
+  "z": 40.19,
+  "precision": "spot",
+  "label": "#mq301_loot_paco_reward (Balls to the Wall)",
+  "note": "nearest of 6 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 107,
+  "others": {
+   "scene": [
+    -1809.8,
+    -2398.8
+   ],
+   "npc": [
+    -1482.9,
+    1065.4
+   ]
+  },
+  "pointName": "The loot container or pickup the job uses",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "achilles-x-mod2",
+  "name": "Achilles x-MOD2",
+  "job": "World loot",
+  "current": [
+   -1668.2,
+   -2318.9
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1694.37,
+  "y": -2175.32,
+  "z": 51.81,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Achilles_Collectible",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 146,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "coronation",
+  "name": "Coronation",
+  "job": "Side Job: Clampdown",
+  "current": [
+   -526.3,
+   -478.9
+  ],
+  "current_precision": "building",
+  "sources_found": {
+   "scene": true
+  },
+  "ambiguous": [],
+  "source": "scene",
+  "x": -507.84,
+  "y": -584.6,
+  "z": 15.23,
+  "precision": "building",
+  "label": "scene mq062_07_stealth_bathroom_mirror.scene (Clampdown: Talk to Meshuga.)",
+  "note": "nearest of 2 to the job's own pins (8 m)",
+  "spread_m": 0,
+  "moved_m": 107,
+  "others": {},
+  "pointName": "Where the hand-over scene plays (Talk to Meshuga.)",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "sihil",
+  "name": "Sihil",
+  "job": "Ariadne messages (formal job name unverified)",
+  "current": [
+   -1384.8,
+   1269.6
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1386.92,
+  "y": 1272.21,
+  "z": 123.07,
+  "precision": "spot",
+  "label": "crate small holding LootTables.ariadne_witcher_clothes",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 3,
+  "others": {},
+  "pointName": "The container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "bfc-9000",
+  "name": "BFC 9000",
+  "job": "World loot",
+  "current": [
+   772.5,
+   -2112.2
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true,
+   "boss": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": 510.8,
+  "y": -2316.6,
+  "z": 128.03,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Dildo_SexShop",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 332,
+  "others": {
+   "boss": [
+    504.8,
+    -2315.2
+   ]
+  },
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "claw-x-mod2",
+  "name": "Claw x-MOD2",
+  "job": "",
+  "current": [
+   -1668.2,
+   -2318.9
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1594.97,
+  "y": -2345.24,
+  "z": 123.23,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_Fanged_Axe_Collectible",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 78,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "kappa-x-mod2",
+  "name": "Kappa x-MOD2",
+  "job": "Gig: Spy in the Jungle",
+  "current": [
+   -1537.9,
+   -2519.2
+  ],
+  "current_precision": "area",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "ma70-hb-x-mod2",
+  "name": "MA70 HB x-MOD2",
+  "job": "",
+  "current": [
+   -1537.9,
+   -2519.2
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1461.43,
+  "y": -2396.71,
+  "z": 65.6,
+  "precision": "spot",
+  "label": "general single item token holding Items.Preset_MA70_Collectible",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 144,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "rook",
+  "name": "Rook",
+  "job": "",
+  "current": [
+   -1737.6,
+   -2351.2
+  ],
+  "current_precision": "spot",
+  "sources_found": {
+   "pickup": true
+  },
+  "ambiguous": [],
+  "source": "pickup",
+  "x": -1740.45,
+  "y": -2352.51,
+  "z": 31.77,
+  "precision": "spot",
+  "label": "q304_slider_stash_loot (Voodoo Treasure, Find Slider's stash beneath the Needle and open it with the code 941229.)",
+  "note": "2 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 3,
+  "others": {},
+  "pointName": "The loot container or pickup the job uses",
+  "apply": true,
+  "apply_reason": "direct game reference"
+ },
+ {
+  "id": "chesapeake",
+  "name": "Chesapeake",
+  "job": "",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "pit-bull",
+  "name": "Pit Bull",
+  "job": "",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "amstaff",
+  "name": "Amstaff",
+  "job": "",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "chinook",
+  "name": "Chinook",
+  "job": "",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "catahoula",
+  "name": "Catahoula",
+  "job": "",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "foxhound",
+  "name": "Foxhound",
+  "job": "",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "gwynbleidd",
+  "name": "Gwynbleidd",
+  "job": "",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ },
+ {
+  "id": "scorch",
+  "name": "Scorch",
+  "job": "",
+  "current": null,
+  "current_precision": "",
+  "sources_found": {},
+  "ambiguous": []
+ }
+]

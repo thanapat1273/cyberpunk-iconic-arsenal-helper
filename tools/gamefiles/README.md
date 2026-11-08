@@ -1,54 +1,53 @@
-# Job positions from the game files
+# Weapon pins from the game files
 
-These scripts read job map pins straight from the game's own data. That data is the same for every save; your save only decides which jobs are unlocked.
+These scripts place each iconic's pin from the game's own data: where the item is placed in the world, the container or boss that has it, or the scene or quest step that hands it over. Game files are only read. Everything is extracted to `D:\Tools\cp77_extract` (outside the game and outside git).
 
-## What the data says
-- **The quest journal** (`cooked_journal.journal`, in the base game and in `ep1`) lists every job, objective and map pin: 415 jobs and 5,948 pins.
-  - A pin doesn't hold coordinates. It names a world node, such as `#ma_wbr_jpn_20_tr_map` or a full `$/03_night_city/...` path.
-  - 128 pins name nothing. The game places those at runtime; Yinglong's job, `ma_hey_spr_11`, is one of them.
-- **The quest streaming sectors** (`quest_*.streamingsector`, 2,306 files in `basegame_3_nightcity.archive`) list node refs in `nodeRefs[i]`, with each node's world position in `nodeData[i].Position`.
-  - A journal pin resolves when its node's name, or the last `#segment` of its path, appears there.
-- **Checks:**
-  - Sovereign's and Buzzsaw's NCPD markers land 33 m from the centre of the jobs' enemies in the Stealthrunner data.
-  - 15 of our pins sit within 100 m of a pin from their own job.
+## Pipeline (game 2.31)
+| Step | Script | What it reads | Output |
+|---|---|---|---|
+| 1. World index | `sector_index.py all` (WolvenKit 10 nightly) | All 22,514 streaming sectors (city, interiors, quests, Phantom Liberty). 4 don't parse | `D:\Tools\cp77_extract\world\index\{refs,ids,templates,communities}.jsonl` |
+| 2. Item database | `tweakdb.py` | `r6/cache/tweakdb.bin` and `tweakdb_ep1.bin`; names from WolvenKit's `tweakdbstr.kark` | `data/gamefiles/tweakdb_iconics.json`: each iconic's records, in-game name, crafting spec, and the chain to every boss, loot table, vendor or airdrop that references it |
+| 3. Job pins | `journal_pins.py` | The quest journal (base + ep1) and the world index | `data/gamefiles/journal_pins.json`: 415 jobs; 5,437 of 5,948 map pins resolve |
+| 4. Quest scripts | `quest_items.py` | 3,837 `.questphase` files | `data/gamefiles/quest_item_events.json`: give, inject, stash and other actions, each with its active objective |
+| 5. Scenes | `scene_items.py` | 7,639 `.scene` files | `data/gamefiles/scene_item_events.json`: scene hand-overs, each with its quest step and the scene's world anchor |
+| 6. Per weapon | `resolve_pins.py` | Steps 1–5 | `data/gamefiles/game_pins.json`: chosen source, chain, position, precision, distance moved, and whether to apply it |
+| 7. Review images | `move_sheets.py 50` | `game_pins.json` | `data/gamefiles/moves/moves_*.png` (not committed) |
 
-## Limits (2026-11-08, game 2.31, WolvenKit 9.1.0)
-- **Exterior and interior sectors:** WolvenKit 9.1.0 can't read them for this game version; it hits an unknown world-node type. Pins whose nodes live there stay unresolved.
-- **Quest sectors:** 171 of the 2,306 hit the same error.
-- **Result:** 694 of 5,948 pins resolve, and 233 of 385 jobs have at least one resolved pin.
-- **Matching our weapons:** only weapons whose job has a title can be matched. World loot, vendors and most Phantom Liberty items have none.
+- **Shared helper:** `worldpos.py` resolves NodeRefs, characters and TweakDB ids to positions.
+- **Lookup:** `where.py <query>` searches the world index.
+- **Build:** `build.py` applies `game_pins.json` last, so it wins over all earlier sources. Rows with `"apply": false` are left for review.
+
+## Source order in `resolve_pins.py`
+A source is used only when none above it gives a position:
+
+| Source | Meaning | Precision |
+|---|---|---|
+| `placed` | The item record, or a loot table holding it, sits on a placed world object: a pickup token, crate, suitcase or airdrop container | Spot |
+| `pickup` | A quest or scene injects it into a specific container, or unlocks a specific pickup node | Spot |
+| `boss` | A character's `lootDrop` holds the item or its crafting spec, and that character has one spawn spot (NCPD and gig bosses) | Spot |
+| `scene` | A scene hands it to V | Building (the scene's `sceneLocation`) |
+| `quest` | A quest script hands it to V | Building (the active objective's map pin) |
+| `npc` | A story NPC carries it. Only spots in the phases of the weapon's own job count. Applied only if it follows a same-spot partner with a direct source (e.g. Fang follows Wild Dog), or confirms our pin within 80 m | Building |
+| `vendor` | Only for weapons we list as bought from a vendor | Building |
+
+Two filters run on top:
+- **Random loot pools:** a loot table holding 3 or more of our weapons is ignored, e.g. `LootTables.Treasure_Airdrop_Loot`, the random treasure-airdrop pool.
+- **Several positions in one source:** they're narrowed with the weapon's own job pins. If they still spread too far, the weapon is left alone.
+
+## Things learned the hard way
+- **Node names don't line up with positions by index.** In 2.31 sectors, `nodeRefs[i]` isn't aligned with `nodeData[i]`. The link is `globalNodeId = FNV-1a 64(ref with every '#' removed)`. The first version of this pipeline paired them by index; its positions were off by a median of 22 m and up to hundreds of metres, and it was removed.
+- **Story NPCs** are communities. `#paco`, `#bree` and `#kruger` are spawn-set names with one spot per quest phase.
+- **Crafting specs** are never handed over by quest scripts or scenes. They're boss loot (`Character.<job>_outpost_miniboss.lootDrop`).
+- **Missing job:** 128 journal pins name no node. The game places those at runtime (e.g. Yinglong's job). The boss spawn covers that case.
 
 ## Rebuild
-Requirements:
-- WolvenKit.Console 9.1.0 (github.com/WolvenKit/WolvenKit), which needs the .NET 10 runtime. A portable runtime works: set `DOTNET_ROOT` to its folder.
-- Game files are only read. Extract into a folder outside the game folder; `D:\Tools\cp77_extract` is used below.
-
 ```
-WK=D:\Tools\WolvenKit-9.1.0\WolvenKit.CLI.exe   (with DOTNET_ROOT=D:\Tools\dotnet-10.0.14)
-G=<game>\archive\pc
-WK unbundle G\content\basegame_4_gamedata.archive -o OUT -r "cooked_journal\.journal$"
-WK unbundle G\ep1\ep1_2_gamedata.archive        -o OUT -r "cooked_journal\.journal$"
-WK unbundle G\content\basegame_3_nightcity.archive -o OUT\sectors -r "quest_[0-9a-f]+\.streamingsector$"
-WK unbundle G\content\lang_en_text.archive      -o OUT -r "onscreens\.json$"
-WK unbundle G\ep1\lang_en_text.archive          -o OUT\ep1_lang -r "onscreens\.json$"
-WK convert s <each journal, the sectors folder, each onscreens.json>
-python -I tools/gamefiles/refindex.py OUT/sectors OUT/refindex_quest.json
-python -I tools/gamefiles/journal_pins.py OUT OUT/refindex_quest.json data/gamefiles/journal_pins.json
-python -I tools/gamefiles/crosscheck.py
+python -I tools/gamefiles/sector_index.py all          # needs WolvenKit 10 nightly + .NET 10 (portable is fine)
+python -I tools/gamefiles/tweakdb.py iconics            # see the script header for options
+python -I tools/gamefiles/journal_pins.py D:/Tools/cp77_extract D:/Tools/cp77_extract/world/index data/gamefiles/journal_pins.json
+python -I tools/gamefiles/quest_items.py
+python -I tools/gamefiles/scene_items.py
+python -I tools/gamefiles/resolve_pins.py
+python -I build.py data
+python -I tools/gamefiles/crosscheck.py                 # our pins vs their own job's pins
 ```
-
-## Output
-- **`data/gamefiles/journal_pins.json`:** per job, its in-game title, type, district and objectives, with each pin's id, node ref and position (or `null`).
-- **`data/gamefiles/crosscheck.json`:** per pinned weapon, the matched job keys and the distance to the nearest resolved pin of that job, with the objective it belongs to.
-
-Verdicts:
-
-| Verdict | Meaning |
-|---|---|
-| agrees | Within 100 m of a pin from its job |
-| near | 100–300 m |
-| far | Over 300 m |
-| no positions | The job's pins are in sectors we can't read yet |
-| no job match | The weapon has no named job |
-
-"far" usually means only other stages of a long job resolved. For example, only "Take the suit" resolved of The Heist's 116 objectives.

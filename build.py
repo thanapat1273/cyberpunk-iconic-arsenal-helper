@@ -425,6 +425,32 @@ for w in out:
         w["location"] = ", ".join(x for x in (loc["place"], loc["subdistrict"], loc["district"]) if x)
 print(f"wiki moves applied: {n_wiki} | wiki map shots: {n_shot} | moves not applied (vaguer or low confidence): {', '.join(skipped) or 'none'}")
 
+# game-data pass (data/gamefiles/game_pins.json, from tools/gamefiles/resolve_pins.py): positions read from the game's
+# own files (where the item is placed, the container or boss that has it, the scene that hands it over). It wins over
+# every earlier source; rows with "apply": false are left for review.
+GP = os.path.join(HERE, "data", "gamefiles", "game_pins.json")
+SRC_TEXT = {"placed": "the item placed in the world", "pickup": "the job's loot container or pickup", "boss": "the boss's spawn point",
+            "scene": "the hand-over scene's location", "quest": "the job objective's map pin", "npc": "the NPC's spot in the job",
+            "vendor": "the vendor's spot"}
+n_game = n_new = 0
+if os.path.exists(GP):
+    game = {r["id"]: r for r in json.load(open(GP, encoding="utf-8"))}
+    for w in out:
+        loc, g = w.get("loc"), game.get(w["id"])
+        if not loc or not g or not g.get("apply") or g.get("x") is None or loc["act"] == "Promo":
+            continue
+        loc["before_game"] = [round(loc["x"], 2), round(loc["y"], 2)] if loc["x"] is not None else None
+        n_new += loc["x"] is None
+        loc["x"], loc["y"] = float(g["x"]), float(g["y"])
+        loc["precision"] = g["precision"] if g.get("precision") in PREC_LABEL else "building"
+        loc["pointName"] = clean(g.get("pointName") or "")
+        loc["approx"] = loc["precision"] == "area"
+        loc["prec"] = PREC_LABEL[loc["precision"]] + (f" ({loc['pointName']})" if loc["pointName"] else "")
+        loc["game"] = {"source": SRC_TEXT.get(g["source"], g["source"]), "ref": clean(g.get("label") or "")[:160]}
+        loc.pop("wikiFix", None)
+        n_game += 1
+print(f"game-data pins applied: {n_game} (new: {n_new})")
+
 MAP = None
 mp = os.path.join(HERE, "img", "_map.webp")
 if os.path.exists(mp):
