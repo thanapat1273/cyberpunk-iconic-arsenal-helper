@@ -238,7 +238,6 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 @media (max-width:600px){.chat{right:0;bottom:0;width:100vw;height:100%;border:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}}
 .chat header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .chat header h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase}
-.chat header .mode{font-size:11.5px;color:var(--faint)}
 .chat .x{background:none;border:1px solid var(--line-2);width:30px;height:30px;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
 .msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:12px;min-height:0}
 .msg{max-width:100%;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
@@ -262,6 +261,29 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 .starters{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
 .composer{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
 .composer textarea{flex:1;min-width:0;resize:none;height:44px;background:var(--ground);border:1px solid var(--line-2);padding:8px 10px;font:inherit;color:inherit}
+/* which AI answers: the setup drawer under the chat header */
+.chat header .mode{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--faint);font:inherit;font-size:11.5px;text-align:left}
+.chat header .mode:hover,.chat header .mode[aria-expanded="true"]{color:var(--cyan)}
+.chat header .mode::after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
+.chat header .mode[aria-expanded="true"]::after{border-top-color:transparent;border-bottom-color:currentColor;margin:0 0 4px}
+.setup{border-bottom:1px solid var(--line);background:var(--ground);padding:10px 14px;display:grid;gap:10px;max-height:62%;overflow-y:auto}
+.setup .opt{border:1px solid var(--line-2);background:var(--panel);padding:10px 12px;display:grid;gap:6px}
+.setup h3{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.setup p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.setup .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.setup label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.setup select,.setup input{flex:1;min-width:0;background:var(--ground);border:1px solid var(--line-2);color:inherit;font:inherit;font-size:12.5px;padding:5px 6px}
+.setup .on{color:var(--ok)}
+.setup .err{color:var(--warn)}
+.setup .fine{font-size:11.5px;color:var(--faint)}
+.setup a{color:var(--cyan)}
+.setup .opt.off{border-style:dashed;background:transparent}
+.setup .opt.off h3{color:var(--faint)}
+.setup .opt.off fieldset{border:0;padding:0;margin:0;display:grid;gap:6px;opacity:.4;filter:grayscale(1);cursor:not-allowed}
+.setup .opt.off fieldset *{cursor:not-allowed}
+.setup .opt.off .pill{color:var(--faint);border-color:var(--line-2)}
+.setup .opt.off .why{color:var(--ink)}
+.msg.bot .note a{color:var(--cyan)}
 </style>
 
 <div class="wrap">
@@ -343,8 +365,35 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Enlarged in-game map screenshot"><img alt=""><p></p></div>
 <button class="btn primary askbtn" id="askOpen" type="button">Ask the fixer</button>
 <section class="chat" id="chat" hidden aria-label="Ask about iconic weapons">
-  <header><div><h2>Ask the fixer</h2><div class="mode" id="askMode">Connecting…</div></div>
+  <header><div><h2>Ask the fixer</h2><button class="mode" id="askMode" type="button" aria-expanded="false" aria-controls="askSetup">Connecting…</button></div>
     <button class="x" id="askClose" type="button" aria-label="Close">×</button></header>
+  <div class="setup" id="askSetup" hidden>
+    <section class="opt" id="optOR">
+      <h3>Your OpenRouter account <span class="on" id="orState"></span></h3>
+      <p>You sign in on OpenRouter's own page and come back connected; this page never sees your password. A free account (no card) gets free models: about 50 questions a day. With credits you can pick Claude, GPT or Gemini and pay OpenRouter directly.</p>
+      <div class="row" id="orOff"><button class="btn primary small" id="orConnect" type="button">Connect OpenRouter</button></div>
+      <div class="row" id="orOn" hidden>
+        <label>Model <select id="orModel"></select></label>
+        <button class="btn small" id="orDisconnect" type="button">Disconnect</button>
+      </div>
+      <p class="fine" id="orNote"></p>
+    </section>
+    <section class="opt" id="optClaude">
+      <h3>Your Claude account</h3>
+      <p id="claudeText">Open the Claude edition on claude.ai: the same page, and the fixer answers with your own Claude. Works on every Claude plan, Free included.</p>
+      <div class="row"><a class="btn small" id="claudeLink" href="#" target="_blank" rel="noopener">Open the Claude edition</a></div>
+    </section>
+    <section class="opt off" id="optKey" aria-disabled="true">
+      <h3>Paste your own API key <span class="pill">Turned off</span></h3>
+      <p class="why">The site owner decided it isn't trustworthy enough to ask people to paste their own API key into a web page, so this is switched off. Use Connect OpenRouter instead: you sign in on OpenRouter's page, and you can revoke that connection there at any time.</p>
+      <fieldset id="keyBox" disabled>
+        <div class="row"><label>Provider <select id="keyProvider"></select></label></div>
+        <div class="row"><label>Key <input id="keyInput" type="password" autocomplete="off" placeholder="Disabled by the site owner"></label></div>
+        <div class="row"><label>Model <input id="keyModel" type="text" autocomplete="off"></label><button class="btn small" id="keyUse" type="button">Use this key</button></div>
+      </fieldset>
+    </section>
+    <p class="fine">Your question goes to the service you connect, under your account's terms. Your save never leaves this browser: only your level, attributes and finished jobs go with a question.</p>
+  </div>
   <div class="msgs" id="msgs" aria-live="polite">
     <div class="msg bot"><div class="txt"><p>Ask me for any iconic: a name (“where do I get Satori?”) or a style (“silenced pistols”, “best for stealth”, “shotgun I can get now”). I answer from your loaded save and show the weapons with the jobs you still need.</p></div></div>
   </div>
@@ -1277,16 +1326,33 @@ function routeText(w, max){
   return parts.join(" → ") + (steps.length > (max || 6) ? ` → +${steps.length - (max || 6)} more` : "");
 }
 const cut = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
-function weaponIndex(){
+/* One line per weapon. With a focus set, only those weapons get the full 8 fields; the rest get the first 5
+   (no route, effect, how-to-get or where), which keeps the prompt about a third of the size. */
+function weaponIndex(focus){
   const F = finishedSet(), A = activeSet();
   return WEAPONS.map(w => {
+    const full = !focus || focus.has(w.id);
     const st = weaponStatus(w, F, A); let s = st.status;
     if(st.why) s += ` (${st.why})`; else if(st.viaLowe) s += " (buy from Herold Lowe)";
-    else if(st.status === "locked"){ const r = routeText(w, 4); if(r) s += ` (route: ${r})`; }
+    else if(st.status === "locked"){ const r = full ? routeText(w, 4) : ""; if(r) s += ` (route: ${r})`; }
     else if(st.status === "passed") s += st.loweLater ? " (job done; missed it? Herold Lowe sells it after Main Job: Dog Eat Dog)" : " (job done; check V's stash)";
-    return [w.id, w.name, [w.type, w.tech && w.tech !== "n/a" ? w.tech : ""].filter(Boolean).join("/"), s, wTags(w).join(","),
-      cut(w.effect, 150), cut(w.howToGet, 150), whereText(w)].join(" | ");
+    const head = [w.id, w.name, [w.type, w.tech && w.tech !== "n/a" ? w.tech : ""].filter(Boolean).join("/"), s, wTags(w).join(",")];
+    return (full ? head.concat([cut(w.effect, 150), cut(w.howToGet, 150), whereText(w)]) : head).join(" | ");
   }).join("\n");
+}
+/* The weapons a question is about: best keyword matches for it and the two questions before it, the ones the last
+   answer showed, and (when that is still few) what the player can get now. */
+function focusFor(q){
+  const ids = new Set();
+  scoreWeapons(q).slice(0, 12).forEach(x => ids.add(x.w.id));
+  ASK.turns.filter(t => t.role === "user" && t.content !== q).slice(-2).forEach(t => scoreWeapons(t.content).slice(0, 4).forEach(x => ids.add(x.w.id)));
+  const lastBot = [...ASK.turns].reverse().find(t => t.role === "assistant");
+  if(lastBot) splitShow(lastBot.content).ids.forEach(id => { if(WEAPONS.some(w => w.id === id)) ids.add(id); });
+  if(ids.size < 8){
+    const F = finishedSet(), A = activeSet();
+    WEAPONS.filter(w => !ids.has(w.id) && weaponStatus(w, F, A).status === "available").slice(0, 16 - ids.size).forEach(w => ids.add(w.id));
+  }
+  return ids;
 }
 function playerContext(){
   const s = S.save; if(!s) return "No save loaded, so progress is unknown. Statuses come only from the user's manual ticks.";
@@ -1295,9 +1361,10 @@ function playerContext(){
   return `V is ${s.lifePath}, level ${s.level}, Street Cred ${s.streetCred}. Attributes: Body ${a.Body}, Reflexes ${a.Reflexes}, Technical ${a.Technical}, Intelligence ${a.Intelligence}, Cool ${a.Cool}. Phantom Liberty: ${s.pl ? "yes" : "no"}. ` +
     `Currently tracking: ${qName(keyOf((s.tracked || "").split("/").find(x => /^(q|sq|mq)\d{3}/.test(x)) || "")) || "nothing"}. Finished story quests: ${done.join("; ") || "none yet"}.`;
 }
-function rules(){
+function rules(focus){
   return `You are "the fixer", a Cyberpunk 2077 (game 2.x with Phantom Liberty) iconic-weapon guide built into the user's personal tracker page.
-Answer ONLY from the weapon list below. Each line: id | name | type/kind | status for this player | tags | iconic effect | how to get it | where (subdistrict, district; spot; nearest fast travel point; job line; map pin).
+Answer ONLY from the weapon list below. Each line: id | name | type/kind | status for this player | tags | iconic effect | how to get it | where (subdistrict, district; spot; nearest fast travel point; job line; map pin).${focus ? `
+Short lines have only the first 5 fields: for those weapons you do not know the effect, how to get it, the route or where it is. Never guess them; say the user can ask about that weapon by name.` : ""}
 Status meanings: available = the player can get it now; locked = not yet (the route lists the jobs still needed, in order; "during X" means it is picked up while doing X); passed = the job it comes from is already done (it may be in V's stash, missed, or buyable from Herold Lowe); owned = they already have it.
 Player: ${playerContext()}
 How to answer:
@@ -1315,7 +1382,7 @@ WORDING (strict): use only words that exist in Cyberpunk 2077 itself or that the
 - Do not name perks or cyberware that are not in the data, and do not make up nicknames for anything.
 - End with one final line exactly like: SHOW: id1, id2, id3 (up to 4 ids of the weapons you talked about, best first), or SHOW: none.
 WEAPONS:
-${weaponIndex()}`;
+${weaponIndex(focus)}`;
 }
 /* safety net: keep the wording to in-game / community terms even if the model slips */
 function gameTerms(t){
@@ -1368,13 +1435,14 @@ const SYN = {silencer:"silenced",silent:"silenced",suppressor:"silenced",quiet:"
   pistols:"pistol",revolvers:"revolver",handgun:"pistol",shotguns:"shotgun",snipers:"sniper",rifles:"rifle",smgs:"smg",katanas:"katana",
   swords:"blade",knife:"throwable",knives:"throwable",throwing:"throwable",explosive:"explosive",boom:"explosive",fire:"fire",burn:"fire",poison:"poison",electric:"shock"};
 const STOP = new Set("the a an i me my want need get where do can to for with and or of is it best good some any what which how gun guns weapon weapons iconic iconics now".split(" "));
-function localAnswer(q){
-  const ql = q.toLowerCase(); const F = finishedSet(), A = activeSet();
+/* Keyword score of every weapon for a question, best first (only weapons that match at all). */
+function scoreWeapons(q){
+  const ql = String(q || "").toLowerCase(); const F = finishedSet(), A = activeSet();
   const toks = ql.split(/[^a-z0-9':-]+/).filter(t => t.length > 2 && !STOP.has(t)).map(t => SYN[t] || t);
   const wantNow = /\bnow\b|available|can get/.test(ql);
   const STYLE = new Set(TAGS.map(([n]) => n).concat(["smart","tech"]));
   const styleToks = toks.filter(t => STYLE.has(t));
-  const scored = WEAPONS.map(w => {
+  return WEAPONS.map(w => {
     const st = weaponStatus(w, F, A); const tags = wTags(w);
     const name = w.name.toLowerCase(), kind = [w.type, w.category, w.tech].join(" ").toLowerCase();
     const hay = [w.effect, w.howToGet, w.location, w.playstyle].join(" ").toLowerCase();
@@ -1384,51 +1452,323 @@ function localAnswer(q){
     for(const t of toks){ if(name.includes(t)) sc += 12; if(kind.includes(t)) sc += 5; if(tags.includes(t)) sc += 6; if(hay.includes(t)) sc += 1; }
     if(sc && st.status === "available") sc += wantNow ? 6 : 2;
     return {w, sc, st};
-  }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc).slice(0, 4);
+  }).filter(x => x.sc > 0).sort((a,b) => b.sc - a.sc);
+}
+function localAnswer(q){
+  const ql = q.toLowerCase(); const wantNow = /\bnow\b|available|can get/.test(ql);
+  const scored = scoreWeapons(q).slice(0, 4);
   if(!scored.length) return {html: `<p>No iconic matched “${esc(q)}”. Try a weapon name, a type (pistol, shotgun, katana) or a style (silenced, stealth, explosive, poison).</p>`, ids: []};
   const noneNow = wantNow && !scored.some(x => x.st.status === "available");
   return {html: noneNow ? `<p>None of these are available to you yet. Here's what matches “${esc(q)}” and the route to each:</p>` : `<p>Best matches for “${esc(q)}”:</p>`, ids: scored.map(x => x.w.id)};
 }
+/* ===== Which AI answers =====
+   claude      inside the Claude edition on claude.ai: the viewer's own Claude (window.claude "sample")
+   openrouter  the visitor's own OpenRouter account, connected with OpenRouter's sign-in (OAuth PKCE); free models by default
+   key         a pasted API key: built, but switched off by the site owner (PASTE_KEYS_ENABLED)
+   local       the offline keyword finder
+   No key of ours is involved anywhere: every question runs on the visitor's own account. */
+const CLAUDE_EDITION = "https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK";
+const OR_API = "https://openrouter.ai/api/v1";
+const OR_FREE = "openrouter/free";          // OpenRouter's router over its free models
+const OR = {key: Store.lsGet("or-key") || null, model: Store.lsGet("or-model") || OR_FREE, models: null};
+
+const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+function randomText(n){ const a = new Uint8Array(n); crypto.getRandomValues(a); return b64url(a); }
+async function pkceChallenge(verifier){ return b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)))); }
+function lsDrop(k){ try{ localStorage.removeItem("iconic-arsenal:" + k); }catch(e){} }
+
+function orCanConnect(){
+  if(ASK.sample) return {ok:false, why:""};
+  if(!/^https?:$/.test(location.protocol) || !(window.crypto && crypto.subtle))
+    return {ok:false, why:"Connecting works on the website version of this page, not on a copy opened from disk."};
+  return {ok:true, why:""};
+}
+function orNote(html){ $("#orNote").innerHTML = html || ""; }
+
+/* Start OpenRouter's sign-in: in a small window when the browser allows one (the page and your loaded save stay
+   as they are), else in this tab. The verifier waits in this browser's storage for whichever window comes back. */
+function orConnect(){
+  if(!orCanConnect().ok) return;
+  const pop = window.open("", "ia-or-auth", "popup,width=540,height=760");
+  const verifier = randomText(48), state = (pop ? "p." : "t.") + randomText(12);
+  Store.lsSet("or-pkce", {verifier, state, t: Date.now()});
+  pkceChallenge(verifier).then(challenge => {
+    const u = new URL("https://openrouter.ai/auth");
+    u.searchParams.set("callback_url", location.origin + location.pathname);
+    u.searchParams.set("code_challenge", challenge);
+    u.searchParams.set("code_challenge_method", "S256");
+    u.searchParams.set("state", state);
+    u.searchParams.set("key_label", "Iconic Arsenal");
+    if(pop && !pop.closed){ pop.location.href = u.href; orNote("Finish signing in in the OpenRouter window."); }
+    else location.href = u.href;
+  });
+}
+/* Back from OpenRouter's sign-in (?code=…&state=…): trade the code for the visitor's key. */
+async function orCallback(){
+  const p = new URLSearchParams(location.search), code = p.get("code"), state = p.get("state");
+  if(!code || !state || !/^[pt]\./.test(state)) return false;
+  history.replaceState(null, "", location.pathname + location.hash);
+  const pk = Store.lsGet("or-pkce"); let err = "";
+  if(!pk || pk.state !== state || Date.now() - pk.t > 10 * 60 * 1000) err = "this sign-in wasn't started here, or took longer than 10 minutes. Connect again from the chat.";
+  else {
+    try{
+      const r = await fetch(OR_API + "/auth/keys", {method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({code, code_verifier: pk.verifier, code_challenge_method: "S256"})});
+      const j = await r.json().catch(() => ({}));
+      if(r.ok && j.key){ Store.lsSet("or-key", j.key); OR.key = j.key; }
+      else err = (j.error && j.error.message) || ("OpenRouter answered " + r.status) ;
+    }catch(e){ err = "couldn't reach OpenRouter."; }
+    lsDrop("or-pkce");
+  }
+  if(state.startsWith("p.")){        // this is the sign-in window: say so and close it
+    const d = document.createElement("div"); d.className = "ordone";
+    d.style.cssText = "position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:var(--ground);text-align:center;font-size:16px";
+    d.innerHTML = `<p>${err ? "Couldn't connect: " + esc(err) : "Connected to OpenRouter. You can close this window."}</p>`;
+    document.body.appendChild(d);
+    if(!err) setTimeout(() => window.close(), 700);
+    return "popup";
+  }
+  if(err){ showNotice("OpenRouter: " + err); return "failed"; }
+  return "connected";
+}
+function orForget(){ lsDrop("or-key"); OR.key = null; askRefresh(); }
+async function orLoadModels(){
+  if(OR.models) return OR.models;
+  try{
+    const j = await (await fetch(OR_API + "/models")).json();
+    const textOnly = m => { const a = m.architecture || {}, o = a.output_modalities || ["text"], i = a.input_modalities || ["text"]; return o.length === 1 && o[0] === "text" && i.includes("text"); };
+    const all = (j.data || []).filter(textOnly), newest = (a, b) => (b.created || 0) - (a.created || 0);
+    const pick = pre => all.filter(m => m.id.startsWith(pre) && !m.id.includes(":")).sort(newest).slice(0, 4);
+    OR.models = {free: all.filter(m => m.id.endsWith(":free") && (m.context_length || 0) >= 32000).sort(newest).slice(0, 12),
+                 paid: [["Claude", pick("anthropic/claude")], ["GPT", pick("openai/gpt")], ["Gemini", pick("google/gemini")]]};
+  }catch(e){ OR.models = null; }
+  return OR.models;
+}
+function orModelName(id){
+  if(id === OR_FREE) return "free models";
+  const M = OR.models, m = M && M.free.concat(...M.paid.map(g => g[1])).find(x => x.id === id);
+  return m ? m.name.replace(/^[^:]+:\s*/, "") : id;
+}
+function orFillModels(){
+  const M = OR.models, opt = (id, name) => `<option value="${esc(id)}">${esc(name)}</option>`;
+  let h = `<optgroup label="Free">${opt(OR_FREE, "Free models (OpenRouter picks one)")}${M ? M.free.map(m => opt(m.id, m.name)).join("") : ""}</optgroup>`;
+  if(M) M.paid.forEach(([g, list]) => { if(list.length) h += `<optgroup label="${g} (uses your credits)">${list.map(m => opt(m.id, m.name)).join("")}</optgroup>`; });
+  if(!h.includes(`value="${esc(OR.model)}"`)) h += `<optgroup label="Your pick">${opt(OR.model, OR.model)}</optgroup>`;
+  $("#orModel").innerHTML = h; $("#orModel").value = OR.model;
+}
+
+/* Own API keys: the code is here, but the site owner switched it off; the fieldset stays disabled and keyUse() returns early. */
+const PASTE_KEYS_ENABLED = false;
+const KEY_PROVIDERS = {
+  openai:    {name:"OpenAI",                 kind:"openai",    url:"https://api.openai.com/v1/chat/completions", model:"gpt-6.1-terra"},
+  anthropic: {name:"Anthropic (Claude API)", kind:"anthropic", url:"https://api.anthropic.com/v1/messages", model:"claude-sonnet-5-5"},
+  gemini:    {name:"Google Gemini",          kind:"openai",    url:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model:"gemini-3.8-flash"},
+  groq:      {name:"Groq",                   kind:"openai",    url:"https://api.groq.com/openai/v1/chat/completions", model:"openai/gpt-oss-120b"}
+};
+const KEY = {provider:null, key:null, model:null};    // memory only, never stored; empty while switched off
+function keyRequest(p, key, model, system, turns){
+  if(p.kind === "anthropic"){
+    while(turns.length && turns[0].role !== "user") turns = turns.slice(1);
+    return {url: p.url, init: {method:"POST", headers:{"x-api-key": key, "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true", "content-type": "application/json"},
+      body: JSON.stringify({model, max_tokens: 4000, system, messages: turns, stream: true})}};
+  }
+  return {url: p.url, init: {method:"POST", headers:{"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+    body: JSON.stringify({model, messages: [{role:"system", content: system}, ...turns], stream: true})}};
+}
+async function keyChat(system, turns, {signal, onText}){
+  if(!PASTE_KEYS_ENABLED || !KEY.key) throw Object.assign(new Error("Own API keys are switched off."), {code: "not_granted"});
+  const p = KEY_PROVIDERS[KEY.provider], {url, init} = keyRequest(p, KEY.key, KEY.model || p.model, system, turns);
+  return readChat(await fetch(url, {...init, signal}), p.kind, onText);
+}
+function keyUse(){
+  if(!PASTE_KEYS_ENABLED) return;
+  const p = $("#keyProvider").value, k = $("#keyInput").value.trim();
+  if(!KEY_PROVIDERS[p] || !k) return;
+  Object.assign(KEY, {provider: p, key: k, model: $("#keyModel").value.trim() || KEY_PROVIDERS[p].model});
+  $("#keyInput").value = ""; askRefresh();
+}
+
+/* Streamed answers (server-sent events), shared by OpenRouter and the OpenAI-style and Anthropic key providers. */
+async function readSSE(body, onData){
+  const reader = body.getReader(), dec = new TextDecoder(); let buf = "", data = [];
+  const flush = () => { if(data.length){ const d = data.join("\n"); data = []; onData(d); } };
+  try{
+    for(;;){
+      const {value, done} = await reader.read();
+      if(done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while((i = buf.indexOf("\n")) >= 0){
+        const line = buf.slice(0, i).replace(/\r$/, ""); buf = buf.slice(i + 1);
+        if(line === "") flush();
+        else if(line.startsWith("data:")) data.push(line.slice(5).replace(/^ /, ""));
+        // ": comment" keep-alives and "event:" names are skipped: the data carries its own type
+      }
+    }
+    if(buf.startsWith("data:")) data.push(buf.slice(5).replace(/^ /, ""));
+    flush();
+  }catch(e){ try{ reader.cancel(); }catch(_){} throw e; }
+}
+function chatError(status, message, text){
+  const m = String(message || ""); let code = "error";
+  if(status === 401) code = "auth"; else if(status === 402) code = "credits"; else if(status === 429) code = "rate_limited";
+  else if(status === 404 && /data policy|privacy|training|publication/i.test(m)) code = "privacy";
+  else if(status === 404) code = "model"; else if(status === 403) code = "refused";
+  else if([408, 502, 503, 504].includes(status)) code = "busy";
+  return Object.assign(new Error(m || code), {code, status, text: text || ""});
+}
+async function readChat(r, kind, onText){
+  if(!r.ok){ let j = {}; try{ j = await r.json(); }catch(e){} const er = j.error || {}; throw chatError(r.status, er.message || er.type || ""); }
+  let text = "", truncated = false;
+  await readSSE(r.body, data => {
+    if(data === "[DONE]") return;
+    let j; try{ j = JSON.parse(data); }catch(e){ return; }
+    if(kind === "anthropic"){
+      if(j.type === "error") throw chatError((j.error && j.error.type) === "overloaded_error" ? 503 : 0, j.error && j.error.message, text);
+      if(j.type === "content_block_delta" && j.delta && j.delta.type === "text_delta") text += j.delta.text;
+      if(j.type === "message_delta" && j.delta && j.delta.stop_reason === "max_tokens") truncated = true;
+    } else {
+      if(j.error) throw chatError(+j.error.code || 0, j.error.message, text);
+      const c = j.choices && j.choices[0]; if(!c) return;
+      if(c.delta && typeof c.delta.content === "string") text += c.delta.content;
+      if(c.finish_reason === "length") truncated = true;
+      if(c.finish_reason === "error") throw chatError(0, "The model stopped with an error.", text);
+    }
+    if(onText) onText({text});
+  });
+  if(!noThink(text).trim()) throw chatError(0, "The model sent an empty answer.", text);
+  return {text, truncated};
+}
+async function orChat(system, turns, {signal, onText}){
+  const r = await fetch(OR_API + "/chat/completions", {method:"POST", signal,
+    headers: {"Authorization": "Bearer " + OR.key, "Content-Type": "application/json", "X-Title": "Iconic Arsenal"},
+    body: JSON.stringify({model: OR.model, messages: [{role:"system", content: system}, ...turns], stream: true, max_tokens: 4000})});
+  return readChat(r, "openai", onText);
+}
+/* some free models think out loud in <think> tags */
+const noThink = t => String(t || "").replace(/<think>[\s\S]*?(?:<\/think>|$)/gi, "").replace(/^\s+/, "");
+
 function setAskMode(){
-  $("#askMode").textContent = ASK.mode === "claude" ? "Answers by Claude, from your save" : ASK.mode === "local" ? "Offline finder (Claude isn't reachable here)" : "Connecting…";
+  const m = ASK.mode;
+  $("#askMode").textContent = m === "claude" ? "AI: your Claude"
+    : m === "openrouter" ? `AI: ${orModelName(OR.model)} · your OpenRouter`
+    : m === "key" ? `AI: ${KEY_PROVIDERS[KEY.provider].name} · your key`
+    : m === "local" ? "Offline finder · connect an AI" : "Connecting…";
+}
+function askRefresh(){
+  ASK.mode = ASK.sample ? "claude" : (PASTE_KEYS_ENABLED && KEY.key) ? "key" : OR.key ? "openrouter" : "local";
+  setAskMode();
+  const onClaude = !!ASK.sample, can = orCanConnect();
+  $("#optOR").hidden = onClaude;
+  $("#orOff").hidden = !!OR.key; $("#orOn").hidden = !OR.key;
+  $("#orState").textContent = OR.key ? "● Connected" : "";
+  $("#orConnect").disabled = !can.ok;
+  if(!can.ok && !onClaude) orNote(esc(can.why));
+  if(OR.key) orFillModels();
+  $("#claudeLink").href = CLAUDE_EDITION;
+  $("#claudeLink").parentElement.hidden = onClaude;
+  $("#claudeText").textContent = onClaude ? "You're on the Claude edition: the fixer answers with your own Claude."
+    : "Open the Claude edition on claude.ai: the same page, and the fixer answers with your own Claude. Works on every Claude plan, Free included.";
+}
+function toggleSetup(open){
+  const s = $("#askSetup"); open = open === undefined ? s.hidden : open;
+  s.hidden = !open; $("#askMode").setAttribute("aria-expanded", String(open));
+  if(!open) return;
+  askRefresh();
+  if(OR.key && !OR.models) orLoadModels().then(() => { orFillModels(); setAskMode(); });
 }
 async function askInit(){
   if(window.claude && typeof window.claude.use === "function"){ try{ ASK.sample = await window.claude.use("sample"); }catch(e){ ASK.sample = null; } }
-  ASK.mode = ASK.sample ? "claude" : "local"; setAskMode();
+  $("#keyProvider").innerHTML = Object.entries(KEY_PROVIDERS).map(([k, p]) => `<option value="${k}">${esc(p.name)}</option>`).join("");
+  $("#keyModel").placeholder = KEY_PROVIDERS.openai.model;
+  const back = await orCallback();
+  askRefresh();
+  if(back === "connected"){
+    $("#chat").hidden = false; $("#askOpen").hidden = true;
+    addMsg("bot", `<div class="txt"><p>Connected to your OpenRouter account. Ask away.</p></div>`);
+  } else if(ASK.mode === "local" && back !== "popup"){
+    addMsg("bot", `<div class="txt"><p>Right now I'm the offline finder: I match names, types and styles. For full answers, connect your own AI (OpenRouter or Claude) from the menu under the title.</p></div>`);
+  }
+  if(OR.key) orLoadModels().then(() => { if(!$("#askSetup").hidden) orFillModels(); setAskMode(); });
+}
+/* the sign-in window stores the key; this tab hears about it here */
+window.addEventListener("storage", e => {
+  if(e.key !== "iconic-arsenal:or-key") return;
+  let v = null; try{ v = JSON.parse(e.newValue); }catch(_){}
+  const was = !!OR.key; OR.key = v || null; askRefresh();
+  if(OR.key && !was){
+    orNote(""); $("#chat").hidden = false; $("#askOpen").hidden = true;
+    addMsg("bot", `<div class="txt"><p>Connected to your OpenRouter account. Ask away.</p></div>`);
+    orLoadModels().then(() => { orFillModels(); setAskMode(); });
+  }
+});
+$("#askMode").addEventListener("click", () => toggleSetup());
+$("#orConnect").addEventListener("click", orConnect);
+$("#orDisconnect").addEventListener("click", () => {
+  orForget();
+  orNote(`Disconnected on this page. To cancel the key itself, delete "Iconic Arsenal" under <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">Keys in your OpenRouter account</a>.`);
+});
+$("#orModel").addEventListener("change", e => { OR.model = e.target.value; Store.lsSet("or-model", OR.model); setAskMode(); });
+$("#keyUse").addEventListener("click", keyUse);
+
+function askErrorHtml(code, mode){
+  const menu = "the AI menu under the title";
+  if(mode === "claude") return esc(code === "rate_limited" ? "Too many questions in a short time, or your Claude usage limit was reached. Try again in a bit."
+    : code === "session_expired" ? "Your Claude session expired. Sign in again, then ask."
+    : code === "refused" ? "Claude declined that one. Try asking it differently." : "Couldn't get an answer just now. Try again.");
+  return code === "auth" ? `Your OpenRouter connection was cancelled or has expired. Connect again from ${menu}.`
+    : code === "credits" ? `Your OpenRouter account has no credits for this model. Pick a free model in ${menu}, or add credits on OpenRouter.`
+    : code === "rate_limited" ? "You've reached OpenRouter's free-model limit (about 50 questions a day, 20 a minute). Try again later, or pick a paid model."
+    : code === "privacy" ? `OpenRouter found no model that fits your account's privacy settings. Free models need you to allow them in your <a href="https://openrouter.ai/settings/privacy" target="_blank" rel="noopener">OpenRouter privacy settings</a>.`
+    : code === "model" ? `That model isn't available on OpenRouter anymore. Pick another one in ${menu}.`
+    : code === "refused" ? "The model declined that one. Try asking it differently."
+    : code === "busy" ? "The model is busy or down right now. Try again, or pick another model."
+    : "Couldn't reach the AI just now. Check your connection and try again.";
 }
 async function ask(q){
   if(ASK.busy || !q.trim()) return;
   addMsg("user", esc(q));
   $("#starters").hidden = true;
   if(ASK.mode === "pending") await ASK.ready;
-  if(ASK.mode !== "claude"){
+  if(ASK.mode === "local"){
     const r = localAnswer(q); addMsg("bot", `<div class="txt">${r.html}</div>${miniCards(r.ids)}`); return;
   }
+  const mode = ASK.mode;
   ASK.busy = true; $("#askSend").textContent = "Stop";
   const bubble = addMsg("bot", `<div class="txt">Thinking…</div>`, "thinking");
   ASK.turns.push({role:"user", content:q});
   ASK.ctl = new AbortController();
+  let shown = "";
+  const onText = ({text}) => {
+    shown = text; const body = splitShow(noThink(text)).body; if(!body.trim()) return;
+    bubble.classList.remove("thinking"); bubble.querySelector(".txt").innerHTML = mdLite(body); $("#msgs").scrollTop = $("#msgs").scrollHeight;
+  };
   try{
-    const {text, truncated} = await ASK.sample([{role:"user", content: rules()}, ...ASK.turns.slice(-12)], {
-      modelTier: "quick", cache: false, signal: ASK.ctl.signal,
-      onText: ({text}) => { bubble.classList.remove("thinking"); bubble.querySelector(".txt").innerHTML = mdLite(splitShow(text).body); $("#msgs").scrollTop = $("#msgs").scrollHeight; }
-    });
+    const turns = ASK.turns.slice(-12), opts = {signal: ASK.ctl.signal, onText};
+    const res = mode === "claude" ? await ASK.sample([{role:"user", content: rules()}, ...turns], {modelTier: "quick", cache: false, ...opts})
+      : mode === "key" ? await keyChat(rules(focusFor(q)), turns, opts)
+      : await orChat(rules(focusFor(q)), turns, opts);
+    const text = noThink(res.text);
     ASK.turns.push({role:"assistant", content:text});
     const {body, ids} = splitShow(text);
-    bubble.innerHTML = `<div class="txt">${mdLite(body)}</div>${miniCards(ids)}${truncated ? `<div class="note">Answer was cut short. Ask for less at once.</div>` : ""}`;
+    bubble.classList.remove("thinking");
+    bubble.innerHTML = `<div class="txt">${mdLite(body)}</div>${miniCards(ids)}${res.truncated ? `<div class="note">Answer was cut short. Ask for less at once.</div>` : ""}`;
   }catch(e){
     ASK.turns.pop();
-    const code = e && e.code;
-    if(code === "cancelled"){ bubble.innerHTML = `<div class="txt">${e.text ? mdLite(splitShow(e.text).body) : ""}</div><div class="note">Stopped.</div>`; }
-    else if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(code)){
-      ASK.mode = "local"; setAskMode();
+    bubble.classList.remove("thinking");
+    const code = e && (e.name === "AbortError" ? "cancelled" : e.code);
+    const partial = noThink((e && e.text) || shown);
+    const partHtml = partial ? `<div class="txt">${mdLite(splitShow(partial).body)}</div>` : "";
+    if(code === "cancelled"){ bubble.innerHTML = `${partHtml || `<div class="txt"></div>`}<div class="note">Stopped.</div>`; }
+    else if(mode === "claude" && ["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(code)){
+      ASK.sample = null; askRefresh();
       const r = localAnswer(q);
       bubble.innerHTML = `<div class="note">Claude isn't available for this page, so here's the offline finder.</div><div class="txt">${r.html}</div>${miniCards(r.ids)}`;
     } else {
-      const msg = code === "rate_limited" ? "Too many questions in a short time, or your Claude usage limit was reached. Try again in a bit."
-        : code === "session_expired" ? "Your Claude session expired. Sign in again, then ask."
-        : code === "refused" ? "Claude declined that one. Try asking it differently." : "Couldn't get an answer just now. Try again.";
-      bubble.innerHTML = `${e && e.text ? `<div class="txt">${mdLite(splitShow(e.text).body)}</div>` : ""}<div class="note">${esc(msg)}</div>`;
+      if(code === "auth" && mode === "openrouter") orForget();
+      const r = !partial && mode !== "claude" && code !== "refused" ? localAnswer(q) : null;
+      bubble.innerHTML = `${partHtml}<div class="note">${askErrorHtml(code, mode)}${r ? " Meanwhile, here's the offline finder:" : ""}</div>${r ? `<div class="txt">${r.html}</div>${miniCards(r.ids)}` : ""}`;
     }
   }finally{ ASK.busy = false; ASK.ctl = null; $("#askSend").textContent = "Send"; $("#msgs").scrollTop = $("#msgs").scrollHeight; }
 }
