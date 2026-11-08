@@ -7,24 +7,24 @@
    "q005_heist"
   ],
   "ours": [
-   -2227.5,
-   1767.9
+   -2223.9,
+   1751.2
   ],
   "precision": "spot",
-  "pins_with_pos": 1,
-  "nearest_m": 1068,
+  "pins_with_pos": 103,
+  "nearest_m": 3,
   "nearest": {
    "job": "q005_heist",
-   "objective": "loot_disguise",
-   "objective_text": "Take the suit.",
-   "pin": "suit",
+   "objective": "use_safe_switch",
+   "objective_text": "Use the switch.",
+   "pin": "q005_dvc_safe_switch",
    "pos": [
-    -1459.11,
-    1026.18,
-    16.87
+    -2225.33,
+    1753.83,
+    308.6
    ]
   },
-  "verdict": "far"
+  "verdict": "agrees"
  },
  {
   "id": "chaos",
@@ -34,12 +34,24 @@
    "q003_maelstrom"
   ],
   "ours": [
-   -730.7,
-   2169.7
+   -810.9,
+   2199.6
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 64,
+  "nearest_m": 4,
+  "nearest": {
+   "job": "q003_maelstrom",
+   "objective": "03_escape_allfoods",
+   "objective_text": "Escape from All Foods.",
+   "pin": "03_garage",
+   "pos": [
+    -812.42,
+    2195.44,
+    54.24
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "plan-b",
@@ -66,17 +78,17 @@
    1831.1
   ],
   "precision": "spot",
-  "pins_with_pos": 1,
-  "nearest_m": 1,
+  "pins_with_pos": 5,
+  "nearest_m": 28,
   "nearest": {
    "job": "mq041_corpo",
-   "objective": "02_open_the_briefcase",
-   "objective_text": "Open the briefcase.",
-   "pin": "briefcase",
+   "objective": "03_talk_with_stranger",
+   "objective_text": "Talk to the stranger.",
+   "pin": "frank",
    "pos": [
-    -1106.81,
-    1830.27,
-    35.28
+    -1133.5,
+    1835.02,
+    32.55
    ]
   },
   "verdict": "agrees"
@@ -89,12 +101,24 @@
    "mq007_smartgun"
   ],
   "ours": [
-   -992.7,
-   -709.8
+   -995.8,
+   -710.9
   ],
   "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 9,
+  "nearest_m": 1232,
+  "nearest": {
+   "job": "mq007_smartgun",
+   "objective": "01_deliver_skippy",
+   "objective_text": "Take Skippy to Regina Jones.",
+   "pin": "mq007_mp_mq036_locker",
+   "pos": [
+    -478.14,
+    406.95,
+    133.35
+   ]
+  },
+  "verdict": "far"
  },
  {
   "id": "dying-night",
@@ -108,8 +132,20 @@
    1278.1
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 9,
+  "nearest_m": 61,
+  "nearest": {
+   "job": "sq_q001_wilson",
+   "objective": "02_talk_to_wilson",
+   "objective_text": "Talk to Wilson.",
+   "pin": "wilson_static_mp_greets",
+   "pos": [
+    -1446.45,
+    1313.8,
+    119.07
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "lexington-x-mod2",
@@ -119,12 +155,24 @@
    "mq011_wilson"
   ],
   "ours": [
-   -1397.3,
-   1278.1
+   -1456.3,
+   1302.1
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 8,
+  "nearest_m": 1,
+  "nearest": {
+   "job": "mq011_wilson",
+   "objective": "000_wait",
+   "objective_text": "Get into position.",
+   "pin": "area",
+   "pos": [
+    -1455.66,
+    1302.32,
+    119.06
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "death-and-taxes",
@@ -134,21 +182,21 @@
    "sq026_02_maiko"
   ],
   "ours": [
-   -647.8,
-   792.4
+   -651.9,
+   800.5
   ],
   "precision": "spot",
-  "pins_with_pos": 14,
-  "nearest_m": 5,
+  "pins_with_pos": 24,
+  "nearest_m": 2,
   "nearest": {
    "job": "sq026_02_maiko",
-   "objective": "meet_megabuilding",
-   "objective_text": "Meet Judy on Clouds' terrace in early morning.",
-   "pin": "balcony_02",
+   "objective": "enter_office",
+   "objective_text": "Enter office.",
+   "pin": "office",
    "pos": [
-    -647.75,
-    797.73,
-    133.74
+    -650.01,
+    799.06,
+    132.25
    ]
   },
   "verdict": "agrees"
@@ -165,17 +213,17 @@
    -991.6
   ],
   "precision": "building",
-  "pins_with_pos": 2,
-  "nearest_m": 79,
+  "pins_with_pos": 22,
+  "nearest_m": 6,
   "nearest": {
    "job": "sq018_jackie",
-   "objective": "01_got_to_jackies_storage",
-   "objective_text": "Go to Jackie's garage.",
-   "pin": "sq018_tr_jackies_storage",
+   "objective": "02a_sit_down",
+   "objective_text": "Sit.",
+   "pin": "sq018_mp_sit_down",
    "pos": [
-    -1180.05,
-    -995.22,
-    13.33
+    -1252.95,
+    -991.46,
+    13.22
    ]
   },
   "verdict": "agrees"
@@ -192,8 +240,20 @@
    1566.2
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 66,
+  "nearest_m": 6,
+  "nearest": {
+   "job": "q105_dollhouse",
+   "objective": "go_lizzies",
+   "objective_text": "Find Evelyn at Lizzie's Bar.",
+   "pin": "receptionist",
+   "pos": [
+    -1194.67,
+    1563.54,
+    17.74
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "malorian-arms-3516",
@@ -203,21 +263,21 @@
    "sq031_rogue"
   ],
   "ours": [
-   -1555.0,
-   3090.5
+   -1511.3,
+   3064.7
   ],
-  "precision": "spot",
-  "pins_with_pos": 1,
-  "nearest_m": 19,
+  "precision": "building",
+  "pins_with_pos": 33,
+  "nearest_m": 5,
   "nearest": {
    "job": "sq031_rogue",
-   "objective": "02_seach_ebunike_deck",
-   "objective_text": "Look for Smasher on the Ebunike.",
-   "pin": "deck",
+   "objective": "03_defeat_grayson",
+   "objective_text": "Defeat Grayson.",
+   "pin": "grayson",
    "pos": [
-    -1548.11,
-    3072.86,
-    12.56
+    -1508.89,
+    3068.94,
+    20.12
    ]
   },
   "verdict": "agrees"
@@ -230,21 +290,21 @@
    "q115_rogues_last_flight"
   ],
   "ours": [
-   -1441.5,
-   202.9
+   -1403.4,
+   148.0
   ],
-  "precision": "building",
-  "pins_with_pos": 5,
-  "nearest_m": 52,
+  "precision": "spot",
+  "pins_with_pos": 79,
+  "nearest_m": 0,
   "nearest": {
    "job": "q115_rogues_last_flight",
-   "objective": "12_jump_into_elev",
-   "objective_text": "Jump into the elevator.",
-   "pin": "elevator",
+   "objective": "02b_rogue_gun",
+   "objective_text": "Pick up Rogue's gun.",
+   "pin": "gun",
    "pos": [
-    -1447.7,
-    150.83,
-    323.35
+    -1403.63,
+    148.27,
+    -26.63
    ]
   },
   "verdict": "agrees"
@@ -270,12 +330,24 @@
    "q114_01_nomad_initiation"
   ],
   "ours": [
-   1802.3,
-   2248.6
+   1829.0,
+   2284.6
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 50,
+  "nearest_m": 18,
+  "nearest": {
+   "job": "q114_01_nomad_initiation",
+   "objective": "party",
+   "objective_text": "Talk to the nomads.",
+   "pin": "mp_singer",
+   "pos": [
+    1812.36,
+    2291.18,
+    202.15
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "archangel",
@@ -285,12 +357,24 @@
    "sq011_concert"
   ],
   "ours": [
-   -709.8,
-   -970.0
+   -723.3,
+   -989.4
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 9,
+  "nearest_m": 3,
+  "nearest": {
+   "job": "sq011_concert",
+   "objective": "01_red_dirt",
+   "objective_text": "Go to Red Dirt in the evening.",
+   "pin": "01_red_dirt",
+   "pos": [
+    -725.06,
+    -991.85,
+    9.3
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "crash",
@@ -300,21 +384,21 @@
    "sq029_sobchak_romance"
   ],
   "ours": [
-   1239.1,
-   -449.3
+   1241.7,
+   -502.6
   ],
-  "precision": "spot",
-  "pins_with_pos": 10,
-  "nearest_m": 1,
+  "precision": "building",
+  "pins_with_pos": 68,
+  "nearest_m": 2,
   "nearest": {
    "job": "sq029_sobchak_romance",
-   "objective": "06_round_3",
-   "objective_text": "Eliminate all targets in the AR combat area.",
-   "pin": "combat_area_3a_mp",
+   "objective": "01_go_to_table",
+   "objective_text": "Join Joss at the table.",
+   "pin": "dinner_mp",
    "pos": [
-    1237.99,
-    -449.52,
-    65.53
+    1239.55,
+    -502.46,
+    37.29
    ]
   },
   "verdict": "agrees"
@@ -327,24 +411,24 @@
    "sq011_johnny"
   ],
   "ours": [
-   -1721.5,
-   2200.4
+   -1730.7,
+   2218.9
   ],
   "precision": "building",
-  "pins_with_pos": 1,
-  "nearest_m": 2383,
+  "pins_with_pos": 39,
+  "nearest_m": 1,
   "nearest": {
    "job": "sq011_johnny",
-   "objective": "02_find_denny",
-   "objective_text": "Find Denny and Henry.",
-   "pin": "denny",
+   "objective": "01_get_to_totentanz",
+   "objective_text": "Enter the Totentanz.",
+   "pin": "totentanzelevator1",
    "pos": [
-    495.46,
-    1325.81,
-    230.22
+    -1731.75,
+    2218.43,
+    91.11
    ]
   },
-  "verdict": "far"
+  "verdict": "agrees"
  },
  {
   "id": "comrade-s-hammer",
@@ -352,10 +436,10 @@
   "job": "Suspected Organized Crime Activity: Arroyo",
   "keys": [],
   "ours": [
-   -650.0,
-   -895.0
+   -613.4,
+   -1038.0
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -367,21 +451,21 @@
    "ma_wat_nid_01"
   ],
   "ours": [
-   -1720.1,
-   2418.4
+   -1745.9,
+   2451.0
   ],
-  "precision": "building",
+  "precision": "spot",
   "pins_with_pos": 1,
-  "nearest_m": 10,
+  "nearest_m": 24,
   "nearest": {
    "job": "ma_wat_nid_01",
    "objective": "kill",
    "objective_text": "Defeat the scavengers.",
    "pin": "area",
    "pos": [
-    -1713.09,
-    2410.84,
-    7.19
+    -1727.68,
+    2435.63,
+    7.29
    ]
   },
   "verdict": "agrees"
@@ -394,21 +478,21 @@
    "mq032_sacrum"
   ],
   "ours": [
-   -1928.6,
-   2771.0
+   -2148.4,
+   2880.3
   ],
   "precision": "spot",
-  "pins_with_pos": 1,
-  "nearest_m": 11,
+  "pins_with_pos": 4,
+  "nearest_m": 3,
   "nearest": {
    "job": "mq032_sacrum",
-   "objective": "02_maelstrom",
-   "objective_text": "Defeat the gangoons.",
-   "pin": "area_mp",
+   "objective": "04_loot",
+   "objective_text": "Take Maelstrom's gear.",
+   "pin": "cyberware",
    "pos": [
-    -1919.44,
-    2765.04,
-    7.21
+    -2148.72,
+    2883.16,
+    8.35
    ]
   },
   "verdict": "agrees"
@@ -421,21 +505,21 @@
    "sq004_riders_on_the_storm"
   ],
   "ours": [
-   3000.0,
-   -2390.0
+   3010.6,
+   -2359.9
   ],
-  "precision": "street",
-  "pins_with_pos": 7,
-  "nearest_m": 25,
+  "precision": "building",
+  "pins_with_pos": 54,
+  "nearest_m": 9,
   "nearest": {
    "job": "sq004_riders_on_the_storm",
-   "objective": "security_room",
-   "objective_text": "Find info on Saul.",
-   "pin": "security_room_mp",
+   "objective": "drone_gate",
+   "objective_text": "Observe the camp gate and perimeter.",
+   "pin": "01_gate_mp",
    "pos": [
-    2980.03,
-    -2404.34,
-    118.55
+    3012.13,
+    -2350.99,
+    123.07
    ]
   },
   "verdict": "agrees"
@@ -448,24 +532,24 @@
    "q112_02_industrial_park"
   ],
   "ours": [
-   -246.0,
-   -1367.0
+   -309.9,
+   -1414.7
   ],
-  "precision": "building",
-  "pins_with_pos": 8,
-  "nearest_m": 113,
+  "precision": "spot",
+  "pins_with_pos": 35,
+  "nearest_m": 46,
   "nearest": {
    "job": "q112_02_industrial_park",
-   "objective": "02c_observe",
-   "objective_text": "Scan the area.",
-   "pin": "04_nomad_mp",
+   "objective": "04d2_get_warehouse",
+   "objective_text": "Get inside the warehouse.",
+   "pin": "barge_mp",
    "pos": [
-    -251.28,
-    -1479.82,
-    7.39
+    -263.58,
+    -1411.76,
+    8.9
    ]
   },
-  "verdict": "near"
+  "verdict": "agrees"
  },
  {
   "id": "yinglong",
@@ -475,10 +559,10 @@
    "ma_hey_spr_11"
   ],
   "ours": [
-   -2039.2,
-   -1296.5
+   -2056.1,
+   -1325.4
   ],
-  "precision": "building",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no positions"
  },
@@ -494,8 +578,20 @@
    -2140.0
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 18,
+  "nearest_m": 88,
+  "nearest": {
+   "job": "mq008_party",
+   "objective": "05_shoot_bottles4",
+   "objective_text": "Hit as many targets as you can in 12 seconds.",
+   "pin": "bottles1_mp",
+   "pos": [
+    589.68,
+    -2174.96,
+    48.81
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "moron-labe",
@@ -503,10 +599,10 @@
   "job": "Suspected Organized Crime Activity: West Wind Estate (exact name unverified)",
   "keys": [],
   "ours": [
-   -2667.6,
-   -2473.7
+   -2799.0,
+   -2735.4
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -518,12 +614,24 @@
    "q115_afterlife"
   ],
   "ours": [
-   -1453.7,
-   1016.4
+   -1450.0,
+   1008.3
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 20,
+  "nearest_m": 0,
+  "nearest": {
+   "job": "q115_afterlife",
+   "objective": "01c_grab_equipment",
+   "objective_text": "Gear up.",
+   "pin": "equipment",
+   "pos": [
+    -1450.0,
+    1008.07,
+    16.4
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "psalm-11-6",
@@ -533,21 +641,21 @@
    "ma_wat_nid_02"
   ],
   "ours": [
-   -1814.6,
-   2539.8
+   -1823.8,
+   2560.6
   ],
-  "precision": "building",
+  "precision": "spot",
   "pins_with_pos": 1,
-  "nearest_m": 27,
+  "nearest_m": 12,
   "nearest": {
    "job": "ma_wat_nid_02",
    "objective": "kill",
    "objective_text": "Defeat all the gangoons.",
    "pin": "area",
    "pos": [
-    -1822.42,
-    2566.02,
-    37.02
+    -1815.99,
+    2551.78,
+    26.01
    ]
   },
   "verdict": "agrees"
@@ -577,20 +685,20 @@
    1860.8
   ],
   "precision": "spot",
-  "pins_with_pos": 16,
-  "nearest_m": 5582,
+  "pins_with_pos": 38,
+  "nearest_m": 13,
   "nearest": {
    "job": "sq030_judy_romance",
-   "objective": "swim_circle",
-   "objective_text": "Circle around Judy.",
-   "pin": "back",
+   "objective": "check_judy",
+   "objective_text": "Check on Judy.",
+   "pin": "judy",
    "pos": [
-    1179.81,
-    -3320.62,
-    125.42
+    -908.52,
+    1852.91,
+    42.36
    ]
   },
-  "verdict": "far"
+  "verdict": "agrees"
  },
  {
   "id": "sovereign",
@@ -598,10 +706,10 @@
   "job": "Suspected Organized Crime Activity: Modern Labor Market",
   "keys": [],
   "ours": [
-   -568.2,
-   510.9
+   -545.9,
+   522.4
   ],
-  "precision": "building",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -628,12 +736,24 @@
    "02_sickness"
   ],
   "ours": [
-   -1555.0,
-   3090.5
+   -1566.1,
+   3104.5
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 27,
+  "nearest_m": 1473,
+  "nearest": {
+   "job": "02_sickness",
+   "objective": "12a_talk_takemura",
+   "objective_text": "Talk to Hellman and Takemura.",
+   "pin": "takemura",
+   "pos": [
+    -2208.45,
+    1779.44,
+    315.93
+   ]
+  },
+  "verdict": "far"
  },
  {
   "id": "hypercritical",
@@ -643,24 +763,24 @@
    "sts_wat_kab_01"
   ],
   "ours": [
-   -1218.8,
-   1880.1
+   -1198.8,
+   1772.8
   ],
-  "precision": "street",
-  "pins_with_pos": 8,
-  "nearest_m": 106,
+  "precision": "spot",
+  "pins_with_pos": 17,
+  "nearest_m": 0,
   "nearest": {
    "job": "sts_wat_kab_01",
-   "objective": "use_fire_stairs",
-   "objective_text": "Use emergency stairs.",
-   "pin": "vending_machines",
+   "objective": "pick_up_weapon",
+   "objective_text": "Take gun.",
+   "pin": "weapon_mappin",
    "pos": [
-    -1203.4,
-    1775.07,
-    23.28
+    -1198.82,
+    1772.84,
+    28.35
    ]
   },
-  "verdict": "near"
+  "verdict": "agrees"
  },
  {
   "id": "widow-maker",
@@ -670,21 +790,21 @@
    "q103_warhead"
   ],
   "ours": [
-   1900.0,
-   50.0
+   1858.7,
+   -5.3
   ],
-  "precision": "street",
-  "pins_with_pos": 8,
-  "nearest_m": 25,
+  "precision": "building",
+  "pins_with_pos": 56,
+  "nearest_m": 21,
   "nearest": {
    "job": "q103_warhead",
    "objective": "defeat_boss",
    "objective_text": "Defeat Nash and his people.",
    "pin": "raffen_shiv_boss",
    "pos": [
-    1886.83,
-    70.97,
-    55.71
+    1869.17,
+    12.38,
+    54.6
    ]
   },
   "verdict": "agrees"
@@ -701,8 +821,20 @@
    -1590.0
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 20,
+  "nearest_m": 7,
+  "nearest": {
+   "job": "mq025_psycho_brawl",
+   "objective": "fin_arroyo",
+   "objective_text": "Find the ring in Arroyo.",
+   "pin": "mp",
+   "pos": [
+    -979.18,
+    -1589.49,
+    10.93
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "overwatch",
@@ -712,24 +844,24 @@
    "sq004_riders_on_the_storm"
   ],
   "ours": [
-   3444.6,
-   -365.6
+   1849.1,
+   -1067.8
   ],
-  "precision": "building",
-  "pins_with_pos": 7,
-  "nearest_m": 1765,
+  "precision": "spot",
+  "pins_with_pos": 54,
+  "nearest_m": 0,
   "nearest": {
    "job": "sq004_riders_on_the_storm",
-   "objective": "stealth_out",
-   "objective_text": "Find a safe way out.",
-   "pin": "01_mp_fence",
+   "objective": "reward",
+   "objective_text": "Take the sniper rifle.",
+   "pin": "rifle_mp",
    "pos": [
-    2208.87,
-    -1626.34,
-    59.06
+    1849.09,
+    -1067.78,
+    57.99
    ]
   },
-  "verdict": "far"
+  "verdict": "agrees"
  },
  {
   "id": "breakthrough",
@@ -737,10 +869,10 @@
   "job": "Suspected Organized Crime Activity: New Boss, New Rules",
   "keys": [],
   "ours": [
-   -160.0,
-   -2194.0
+   -161.8,
+   -2189.8
   ],
-  "precision": "building",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -752,24 +884,24 @@
    "q005_heist"
   ],
   "ours": [
-   -2227.5,
-   1767.9
+   -2211.7,
+   1764.3
   ],
-  "precision": "building",
-  "pins_with_pos": 1,
-  "nearest_m": 1068,
+  "precision": "spot",
+  "pins_with_pos": 103,
+  "nearest_m": 1,
   "nearest": {
    "job": "q005_heist",
-   "objective": "loot_disguise",
-   "objective_text": "Take the suit.",
-   "pin": "suit",
+   "objective": "00d_check_av",
+   "objective_text": "Examine the AV.",
+   "pin": "saburo_av",
    "pos": [
-    -1459.11,
-    1026.18,
-    16.87
+    -2211.43,
+    1763.34,
+    321.06
    ]
   },
-  "verdict": "far"
+  "verdict": "agrees"
  },
  {
   "id": "nehan",
@@ -779,24 +911,24 @@
    "q005_heist"
   ],
   "ours": [
-   -2227.5,
-   1767.9
+   -2214.0,
+   1757.8
   ],
   "precision": "spot",
-  "pins_with_pos": 1,
-  "nearest_m": 1068,
+  "pins_with_pos": 103,
+  "nearest_m": 3,
   "nearest": {
    "job": "q005_heist",
-   "objective": "loot_disguise",
-   "objective_text": "Take the suit.",
-   "pin": "suit",
+   "objective": "hide",
+   "objective_text": "Hide inside the maintenance shaft.",
+   "pin": "hack_on_door",
    "pos": [
-    -1459.11,
-    1026.18,
-    16.87
+    -2211.85,
+    1755.86,
+    308
    ]
   },
-  "verdict": "far"
+  "verdict": "agrees"
  },
  {
   "id": "cocktail-stick",
@@ -806,12 +938,24 @@
    "q105_dollhouse"
   ],
   "ours": [
-   -661.2,
-   766.6
+   -665.5,
+   769.9
   ],
   "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 66,
+  "nearest_m": 7,
+  "nearest": {
+   "job": "q105_dollhouse",
+   "objective": "leave",
+   "objective_text": "Leave Clouds.",
+   "pin": "q105_mp_dollhouse_to_exit_hostile_03",
+   "pos": [
+    -660.21,
+    774.5,
+    129.47
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "cottonmouth",
@@ -825,17 +969,17 @@
    798.6
   ],
   "precision": "building",
-  "pins_with_pos": 2,
-  "nearest_m": 14,
+  "pins_with_pos": 13,
+  "nearest_m": 5,
   "nearest": {
    "job": "q105_02_jigjig",
-   "objective": "defeat_goons",
-   "objective_text": "Defeat the thugs.",
-   "pin": "mp_goons",
+   "objective": "talk_goons",
+   "objective_text": "Talk to the thugs.",
+   "pin": "goon1",
    "pos": [
-    -574.86,
-    796.8,
-    24.93
+    -583.73,
+    797.7,
+    20.29
    ]
   },
   "verdict": "agrees"
@@ -848,12 +992,24 @@
    "q112_03_dashi_parade"
   ],
   "ours": [
-   -553.8,
-   750.2
+   -560.1,
+   738.2
   ],
-  "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "building",
+  "pins_with_pos": 32,
+  "nearest_m": 8,
+  "nearest": {
+   "job": "q112_03_dashi_parade",
+   "objective": "05d2_jack_out",
+   "objective_text": "Disconnect the netrunner from the net.",
+   "pin": "netrunner",
+   "pos": [
+    -553.97,
+    733.46,
+    147.0
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "sir-john-phallustiff",
@@ -867,8 +1023,20 @@
    1333.7
   ],
   "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 2,
+  "nearest_m": 3,
+  "nearest": {
+   "job": "q003_stout",
+   "objective": "01_go_to_notell",
+   "objective_text": "Go to the first floor of the No-Tell Motel.",
+   "pin": "notell",
+   "pos": [
+    -1201.91,
+    1330.93,
+    21.27
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "scalpel",
@@ -882,8 +1050,20 @@
    2576.4
   ],
   "precision": "area",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 8,
+  "nearest_m": 561,
+  "nearest": {
+   "job": "mq038_neweridentity",
+   "objective": "06_deliver_northside",
+   "objective_text": "Deliver the body to the specified coordinates.",
+   "pin": "mp_northside",
+   "pos": [
+    -1333.43,
+    2016.98,
+    18.18
+   ]
+  },
+  "verdict": "far"
  },
  {
   "id": "stinger",
@@ -893,12 +1073,24 @@
    "mq001_scorpion"
   ],
   "ours": [
-   3332.0,
-   -464.0
+   3719.3,
+   808.5
   ],
-  "precision": "area",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "building",
+  "pins_with_pos": 8,
+  "nearest_m": 18,
+  "nearest": {
+   "job": "mq001_scorpion",
+   "objective": "06_take_gascan",
+   "objective_text": "Take the gas container.",
+   "pin": "mp_gascan",
+   "pos": [
+    3736.37,
+    815.5,
+    134.38
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "tsumetogi",
@@ -912,17 +1104,17 @@
    835.3
   ],
   "precision": "spot",
-  "pins_with_pos": 7,
-  "nearest_m": 4,
+  "pins_with_pos": 22,
+  "nearest_m": 2,
   "nearest": {
    "job": "sq026_04_hiromi",
-   "objective": "access_roof",
-   "objective_text": "Get to the roof.",
-   "pin": "elevator_roof",
+   "objective": "defeat_tc",
+   "objective_text": "Defeat Tyger Claw bosses.",
+   "pin": "area",
    "pos": [
-    -693.25,
-    837.57,
-    327.3
+    -696.61,
+    837.6,
+    327.21
    ]
   },
   "verdict": "agrees"
@@ -939,17 +1131,17 @@
    1248.0
   ],
   "precision": "building",
-  "pins_with_pos": 1,
-  "nearest_m": 80,
+  "pins_with_pos": 39,
+  "nearest_m": 1,
   "nearest": {
    "job": "sq011_johnny",
-   "objective": "02_find_denny",
-   "objective_text": "Find Denny and Henry.",
-   "pin": "denny",
+   "objective": "01_visit",
+   "objective_text": "Go to Denny's mansion.",
+   "pin": "01_dennys_house",
    "pos": [
-    495.46,
-    1325.81,
-    230.22
+    512.1,
+    1249.2,
+    230.52
    ]
   },
   "verdict": "agrees"
@@ -966,20 +1158,20 @@
    -1360.9
   ],
   "precision": "building",
-  "pins_with_pos": 7,
-  "nearest_m": 1437,
+  "pins_with_pos": 55,
+  "nearest_m": 4,
   "nearest": {
    "job": "sq021_sick_dreams",
-   "objective": "investigation",
-   "objective_text": "Look for clues to help find Randy.",
-   "pin": "investigation_mp",
+   "objective": "10_security_computer",
+   "objective_text": "Disable security on the computer.",
+   "pin": "comp_mp",
    "pos": [
-    1246.81,
-    -518.93,
-    37.37
+    2414.86,
+    -1358.19,
+    69.99
    ]
   },
-  "verdict": "far"
+  "verdict": "agrees"
  },
  {
   "id": "caretaker-s-spade",
@@ -989,21 +1181,21 @@
    "q115_rogues_last_flight"
   ],
   "ours": [
-   -1449.3,
-   118.3
+   -1472.8,
+   139.8
   ],
   "precision": "spot",
-  "pins_with_pos": 5,
-  "nearest_m": 17,
+  "pins_with_pos": 79,
+  "nearest_m": 7,
   "nearest": {
    "job": "q115_rogues_last_flight",
-   "objective": "08_get_to_elevator",
-   "objective_text": "Get in the elevator.",
-   "pin": "elevator_area",
+   "objective": "02b_connect_alt",
+   "objective_text": "Connect Alt to the system.",
+   "pin": "alt_tag_01",
    "pos": [
-    -1449.79,
-    101.42,
-    319.88
+    -1466.91,
+    135.69,
+    244.61
    ]
   },
   "verdict": "agrees"
@@ -1016,12 +1208,24 @@
    "q110_01_voodooboys"
   ],
   "ours": [
-   -1821.7,
-   -1984.3
+   -1822.8,
+   -1961.4
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 15,
+  "nearest_m": 7,
+  "nearest": {
+   "job": "q110_01_voodooboys",
+   "objective": "06c_look_at_camera",
+   "objective_text": "Look into the camera.",
+   "pin": "q110_butcher_shop_scan_camera",
+   "pos": [
+    -1822.01,
+    -1968.64,
+    54.93
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "blue-fang",
@@ -1029,10 +1233,10 @@
   "job": "Vendor: melee weapons vendor, Jackson Plains",
   "keys": [],
   "ours": [
-   133.8,
-   -4670.5
+   138.3,
+   -4671.8
   ],
-  "precision": "spot",
+  "precision": "building",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1042,10 +1246,10 @@
   "job": "Vendor: West Wind Estate melee weapon vendor",
   "keys": [],
   "ours": [
-   -2529.1,
-   -2468.5
+   -2531.1,
+   -2465.2
   ],
-  "precision": "spot",
+  "precision": "building",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1057,12 +1261,24 @@
    "q110_voodoo"
   ],
   "ours": [
-   -2342.5,
-   -2031.9
+   -2283.8,
+   -2007.1
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 48,
+  "nearest_m": 14,
+  "nearest": {
+   "job": "q110_voodoo",
+   "objective": "05_find_netwatch_agent",
+   "objective_text": "Find the agent in the cinema.",
+   "pin": "q110_placide_gate_hack2",
+   "pos": [
+    -2282.46,
+    -1993.43,
+    22.15
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "errata",
@@ -1076,8 +1292,20 @@
    -510.1
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 51,
+  "nearest_m": 8,
+  "nearest": {
+   "job": "q105_03_braindance_studio",
+   "objective": "meet_judy",
+   "objective_text": "Meet Judy in front of the old power plant in Charter Hill.",
+   "pin": "meeting_area",
+   "pos": [
+    12.74,
+    -506.87,
+    7.54
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "hawk",
@@ -1091,8 +1319,20 @@
    -2563.0
   ],
   "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 103,
+  "nearest_m": 6,
+  "nearest": {
+   "job": "q302_reed",
+   "objective": "follow_myers1",
+   "objective_text": "Wait for Myers.",
+   "pin": "area",
+   "pos": [
+    -2225.75,
+    -2567.47,
+    79.96
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "gris-gris",
@@ -1102,12 +1342,24 @@
    "sts_ep1_12"
   ],
   "ours": [
-   -1688.4,
-   -2727.0
+   -1655.5,
+   -2794.0
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 22,
+  "nearest_m": 405,
+  "nearest": {
+   "job": "sts_ep1_12",
+   "objective": "find_target",
+   "objective_text": "Find Milko Alexis.",
+   "pin": "mp_after_droid",
+   "pos": [
+    -1370.05,
+    -2506.53,
+    81.0
+   ]
+  },
+  "verdict": "far"
  },
  {
   "id": "her-majesty",
@@ -1117,12 +1369,24 @@
    "q303_hands"
   ],
   "ours": [
-   -2439.0,
-   -2661.5
+   -2428.9,
+   -2663.8
   ],
-  "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "building",
+  "pins_with_pos": 18,
+  "nearest_m": 2,
+  "nearest": {
+   "job": "q303_hands",
+   "objective": "04_talk_alex",
+   "objective_text": "Talk to Alex and Reed.",
+   "pin": "alex",
+   "pos": [
+    -2430.14,
+    -2665.71,
+    27.97
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "rasetsu",
@@ -1136,8 +1400,20 @@
    -2315.5
   ],
   "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 52,
+  "nearest_m": 6,
+  "nearest": {
+   "job": "q303_songbird",
+   "objective": "12_lobby_combat",
+   "objective_text": "Exit the Black Sapphire.",
+   "pin": "mp_gates",
+   "pos": [
+    -1856.54,
+    -2315.78,
+    41.18
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "ndi-osprey",
@@ -1151,8 +1427,20 @@
    -2661.5
   ],
   "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 45,
+  "nearest_m": 5,
+  "nearest": {
+   "job": "q304_stadium",
+   "objective": "01_go_to_safehouse",
+   "objective_text": "Go to Alex's safehouse.",
+   "pin": "q304_mp_safehouse",
+   "pos": [
+    -2435.76,
+    -2658.24,
+    13.15
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "wild-dog",
@@ -1162,12 +1450,24 @@
    "q304_deal"
   ],
   "ours": [
-   -1411.1,
-   -1999.7
+   -1393.4,
+   -2119.7
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 58,
+  "nearest_m": 14,
+  "nearest": {
+   "job": "q304_deal",
+   "objective": "04bb_defeat_kurt_and_soldiers",
+   "objective_text": "Neutralize Hansen and his soldiers.",
+   "pin": "area_fight_mappin",
+   "pos": [
+    -1384.38,
+    -2109.44,
+    70.03
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "bald-eagle",
@@ -1177,12 +1477,24 @@
    "q304_deal"
   ],
   "ours": [
-   -1411.1,
-   -1999.7
+   -1393.4,
+   -2119.7
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 58,
+  "nearest_m": 14,
+  "nearest": {
+   "job": "q304_deal",
+   "objective": "04bb_defeat_kurt_and_soldiers",
+   "objective_text": "Neutralize Hansen and his soldiers.",
+   "pin": "area_fight_mappin",
+   "pos": [
+    -1384.38,
+    -2109.44,
+    70.03
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "fang",
@@ -1192,12 +1504,24 @@
    "q304_deal"
   ],
   "ours": [
-   -1411.1,
-   -1999.7
+   -1393.4,
+   -2119.7
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 58,
+  "nearest_m": 14,
+  "nearest": {
+   "job": "q304_deal",
+   "objective": "04bb_defeat_kurt_and_soldiers",
+   "objective_text": "Neutralize Hansen and his soldiers.",
+   "pin": "area_fight_mappin",
+   "pos": [
+    -1384.38,
+    -2109.44,
+    70.03
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "murphy-s-law",
@@ -1211,8 +1535,20 @@
    -1999.7
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 58,
+  "nearest_m": 22,
+  "nearest": {
+   "job": "q304_deal",
+   "objective": "03_cross_the_market",
+   "objective_text": "Reach the market exit with Songbird.",
+   "pin": "q304_mp_escape_market_mid_way",
+   "pos": [
+    -1398.34,
+    -1981.17,
+    72.04
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "pariah",
@@ -1222,12 +1558,24 @@
    "q306_devils_bargain"
   ],
   "ours": [
-   -3560.7,
-   393.0
+   -4693.2,
+   -267.1
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 121,
+  "nearest_m": 1,
+  "nearest": {
+   "job": "q306_devils_bargain",
+   "objective": "02a_put_songbird_down",
+   "objective_text": "Lay Songbird on the ground.",
+   "pin": "mp_point",
+   "pos": [
+    -4692.61,
+    -267.82,
+    60.1
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "erebus",
@@ -1237,12 +1585,24 @@
    "q305_bunker"
   ],
   "ours": [
-   -2073.7,
-   -2203.7
+   -2113.2,
+   -2230.5
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 95,
+  "nearest_m": 13,
+  "nearest": {
+   "job": "q305_bunker",
+   "objective": "06d_destroy_firewalls",
+   "objective_text": "Destroy the firewall device to disable the subsystem.",
+   "pin": "datafort_firewall_03_mappin",
+   "pos": [
+    -2126.02,
+    -2232.97,
+    -194.05
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "crowbar",
@@ -1252,12 +1612,24 @@
    "q305_bunker"
   ],
   "ours": [
-   -2073.7,
-   -2203.7
+   -2446.2,
+   -2563.9
   ],
-  "precision": "area",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 95,
+  "nearest_m": 1,
+  "nearest": {
+   "job": "q305_bunker",
+   "objective": "chase_songbird_02",
+   "objective_text": "Follow traces of the Blackwall left by Songbird.",
+   "pin": "search_mappin",
+   "pos": [
+    -2445.32,
+    -2563.13,
+    -5.19
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "cheetah",
@@ -1267,12 +1639,24 @@
    "mq306_dumpster"
   ],
   "ours": [
-   -1723.8,
-   -2471.8
+   -1719.9,
+   -2487.2
   ],
-  "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "building",
+  "pins_with_pos": 26,
+  "nearest_m": 1,
+  "nearest": {
+   "job": "mq306_dumpster",
+   "objective": "02a_consider_talking_to_aaron",
+   "objective_text": "Consider Aaron’s proposal.",
+   "pin": "aaron",
+   "pos": [
+    -1719.8,
+    -2486.24,
+    50.69
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "volkodav",
@@ -1282,12 +1666,24 @@
    "sts_ep1_10"
   ],
   "ours": [
-   -2187.5,
-   -2206.0
+   -2229.5,
+   -2274.1
   ],
-  "precision": "street",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 36,
+  "nearest_m": 13,
+  "nearest": {
+   "job": "sts_ep1_10",
+   "objective": "12_defeat_enemies_in_archive",
+   "objective_text": "Eliminate the threat.",
+   "pin": "archives",
+   "pos": [
+    -2216.94,
+    -2278.25,
+    8.04
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "rosco",
@@ -1297,12 +1693,24 @@
    "sts_ep1_10"
   ],
   "ours": [
-   -2187.5,
-   -2206.0
+   -2229.5,
+   -2274.1
   ],
-  "precision": "street",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 36,
+  "nearest_m": 13,
+  "nearest": {
+   "job": "sts_ep1_10",
+   "objective": "12_defeat_enemies_in_archive",
+   "objective_text": "Eliminate the threat.",
+   "pin": "archives",
+   "pos": [
+    -2216.94,
+    -2278.25,
+    8.04
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "ambition",
@@ -1313,11 +1721,23 @@
   ],
   "ours": [
    -2339.1,
-   -2704.2
+   -2707.6
   ],
   "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 3,
+  "nearest_m": 0,
+  "nearest": {
+   "job": "wst_ep1_05",
+   "objective": "take_the_gun",
+   "objective_text": "Take the gun.",
+   "pin": "gun",
+   "pos": [
+    -2339.08,
+    -2707.58,
+    35.38
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "ogou",
@@ -1327,12 +1747,24 @@
    "sts_ep1_12"
   ],
   "ours": [
-   -1537.9,
-   -2519.2
+   -1348.3,
+   -2511.4
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 22,
+  "nearest_m": 11,
+  "nearest": {
+   "job": "sts_ep1_12",
+   "objective": "find_target",
+   "objective_text": "Find Milko Alexis.",
+   "pin": "mappin_on_door",
+   "pos": [
+    -1340.69,
+    -2518.8,
+    85.43
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "riskit",
@@ -1342,12 +1774,24 @@
    "mq305_combat_zone_report"
   ],
   "ours": [
-   -2137.8,
-   -2596.6
+   -2146.0,
+   -2614.5
   ],
   "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 37,
+  "nearest_m": 5,
+  "nearest": {
+   "job": "mq305_combat_zone_report",
+   "objective": "step_aside",
+   "objective_text": "Move out of the line of fire.",
+   "pin": "step_aside_mp",
+   "pos": [
+    -2145.49,
+    -2609.95,
+    -17.82
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "ol-reliable",
@@ -1357,12 +1801,24 @@
    "mq305_combat_zone_report"
   ],
   "ours": [
-   -2137.8,
-   -2596.6
+   -2146.3,
+   -2612.3
   ],
-  "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "building",
+  "pins_with_pos": 37,
+  "nearest_m": 3,
+  "nearest": {
+   "job": "mq305_combat_zone_report",
+   "objective": "step_aside",
+   "objective_text": "Move out of the line of fire.",
+   "pin": "step_aside_mp",
+   "pos": [
+    -2145.49,
+    -2609.95,
+    -17.82
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "crimestopper",
@@ -1372,12 +1828,24 @@
    "sts_ep1_06"
   ],
   "ours": [
-   -1668.2,
-   -2318.9
+   -1617.2,
+   -2352.3
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 27,
+  "nearest_m": 4,
+  "nearest": {
+   "job": "sts_ep1_06",
+   "objective": "find_way_inside_booth_6",
+   "objective_text": "Find a way to enter Georgina’s room.",
+   "pin": "booth_6",
+   "pos": [
+    -1615.1,
+    -2348.69,
+    50.87
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "mancinella",
@@ -1387,12 +1855,24 @@
    "mq304_succession"
   ],
   "ours": [
-   -1668.2,
-   -2318.9
+   -1575.0,
+   -2341.7
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 50,
+  "nearest_m": 6,
+  "nearest": {
+   "job": "mq304_succession",
+   "objective": "01_meet_hands",
+   "objective_text": "Meet with Mr. Hands.",
+   "pin": "hands_mp",
+   "pos": [
+    -1579.94,
+    -2339.09,
+    59.68
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "sparky",
@@ -1400,10 +1880,10 @@
   "job": "Increased Criminal Activity: Scavengers",
   "keys": [],
   "ours": [
-   -2139.1,
-   -2950.0
+   -2262.9,
+   -2917.0
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1413,10 +1893,10 @@
   "job": "Increased Criminal Activity: Voodoo Boys",
   "keys": [],
   "ours": [
-   -1458.7,
-   -2593.7
+   -1438.3,
+   -2648.9
   ],
-  "precision": "building",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1426,10 +1906,10 @@
   "job": "Increased Criminal Activity: Barghest",
   "keys": [],
   "ours": [
-   -2374.5,
-   -2475.6
+   -2430.1,
+   -2364.8
   ],
-  "precision": "building",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1439,10 +1919,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -1880.9,
-   -2464.6
+   -1846.2,
+   -2498.4
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1452,10 +1932,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -2141.5,
-   -2855.5
+   -2289.2,
+   -2867.3
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1465,10 +1945,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -2212.5,
-   -2564.4
+   -2257.6,
+   -2641.2
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1478,10 +1958,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -2212.5,
-   -2564.4
+   -2163.8,
+   -2542.2
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1491,10 +1971,10 @@
   "job": "World loot",
   "keys": [],
   "ours": [
-   -1760.1,
-   -2315.7
+   -1693.8,
+   -2210.7
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1504,10 +1984,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -2173.8,
-   -3023.9
+   -2347.6,
+   -3009.6
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1517,10 +1997,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -1880.9,
-   -2464.6
+   -2065.3,
+   -2655.0
   ],
-  "precision": "area",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1530,10 +2010,10 @@
   "job": "Airdrop: Montezuma's Throne",
   "keys": [],
   "ours": [
-   -1678.7,
-   -2423.3
+   -1668.2,
+   -2450.7
   ],
-  "precision": "building",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1543,10 +2023,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -1880.9,
-   -2464.6
+   -1973.7,
+   -2625.8
   ],
-  "precision": "area",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1556,10 +2036,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -1880.9,
-   -2464.6
+   -1819.5,
+   -2631.3
   ],
-  "precision": "area",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1569,8 +2049,8 @@
   "job": "",
   "keys": [],
   "ours": [
-   -1411.1,
-   -1999.7
+   -1400.7,
+   -2007.4
   ],
   "precision": "building",
   "pins_with_pos": 0,
@@ -1584,12 +2064,24 @@
    "sts_ep1_08"
   ],
   "ours": [
-   -2192.4,
-   -3055.8
+   -2122.8,
+   -3074.5
   ],
-  "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "building",
+  "pins_with_pos": 24,
+  "nearest_m": 15,
+  "nearest": {
+   "job": "sts_ep1_08",
+   "objective": "07_leave_the_area",
+   "objective_text": "Leave the area.",
+   "pin": "area",
+   "pos": [
+    -2134.25,
+    -3064.05,
+    121.21
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "dezerter",
@@ -1599,12 +2091,24 @@
    "wst_ep1_04"
   ],
   "ours": [
-   -2212.8,
-   -2917.1
+   -2217.6,
+   -2921.2
   ],
   "precision": "spot",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 3,
+  "nearest_m": 0,
+  "nearest": {
+   "job": "wst_ep1_04",
+   "objective": "loot_the_box",
+   "objective_text": "Take Rinder’s things.",
+   "pin": "main_loot",
+   "pos": [
+    -2217.6,
+    -2921.24,
+    108.58
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "baby-boomer",
@@ -1614,12 +2118,24 @@
    "mq303_addict"
   ],
   "ours": [
-   -1711.2,
-   -2427.6
+   -1715.8,
+   -2418.0
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 39,
+  "nearest_m": 2,
+  "nearest": {
+   "job": "mq303_addict",
+   "objective": "00b_go_to_bdhead",
+   "objective_text": "Rescue Lina from the BD store.",
+   "pin": "store",
+   "pos": [
+    -1716.49,
+    -2419.65,
+    63.58
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "hercules-3ax",
@@ -1629,12 +2145,24 @@
    "sts_ep1_07"
   ],
   "ours": [
-   -1394.2,
-   -2116.8
+   -1371.6,
+   -1972.1
   ],
-  "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 18,
+  "nearest_m": 12,
+  "nearest": {
+   "job": "sts_ep1_07",
+   "objective": "plant_gps",
+   "objective_text": "Upload the software to the Net-nuke.",
+   "pin": "target_device",
+   "pos": [
+    -1373.67,
+    -1960.66,
+    88.33
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "carmen",
@@ -1644,12 +2172,24 @@
    "mq301_bomb"
   ],
   "ours": [
-   -1760.1,
-   -2315.7
+   -1826.6,
+   -2399.3
   ],
-  "precision": "street",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "precision": "spot",
+  "pins_with_pos": 34,
+  "nearest_m": 2,
+  "nearest": {
+   "job": "mq301_bomb",
+   "objective": "01_meet_paco_babs",
+   "objective_text": "Meet Paco and Babs in the underpass tomorrow evening.",
+   "pin": "basketball_court",
+   "pos": [
+    -1825.74,
+    -2401.17,
+    40.11
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "achilles-x-mod2",
@@ -1657,10 +2197,10 @@
   "job": "World loot",
   "keys": [],
   "ours": [
-   -1668.2,
-   -2318.9
+   -1694.4,
+   -2175.3
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1672,12 +2212,24 @@
    "mq062_clampdown"
   ],
   "ours": [
-   -526.3,
-   -478.9
+   -507.8,
+   -584.6
   ],
   "precision": "building",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 55,
+  "nearest_m": 9,
+  "nearest": {
+   "job": "mq062_clampdown",
+   "objective": "mq062_stealth_objective_13",
+   "objective_text": "Defeat the guard.",
+   "pin": "mq062_stealth_mappin_01",
+   "pos": [
+    -506.72,
+    -593.46,
+    14.72
+   ]
+  },
+  "verdict": "agrees"
  },
  {
   "id": "sihil",
@@ -1685,8 +2237,8 @@
   "job": "Ariadne messages (formal job name unverified)",
   "keys": [],
   "ours": [
-   -1384.7,
-   1269.6
+   -1386.9,
+   1272.2
   ],
   "precision": "spot",
   "pins_with_pos": 0,
@@ -1698,10 +2250,10 @@
   "job": "World loot",
   "keys": [],
   "ours": [
-   772.5,
-   -2112.2
+   510.8,
+   -2316.6
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1711,10 +2263,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -1668.2,
-   -2318.9
+   -1595.0,
+   -2345.2
   ],
-  "precision": "building",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1730,8 +2282,20 @@
    -2519.2
   ],
   "precision": "area",
-  "pins_with_pos": 0,
-  "verdict": "no positions"
+  "pins_with_pos": 24,
+  "nearest_m": 808,
+  "nearest": {
+   "job": "sts_ep1_08",
+   "objective": "07_leave_the_area",
+   "objective_text": "Leave the area.",
+   "pin": "area",
+   "pos": [
+    -2134.25,
+    -3064.05,
+    121.21
+   ]
+  },
+  "verdict": "far"
  },
  {
   "id": "ma70-hb-x-mod2",
@@ -1739,10 +2303,10 @@
   "job": "",
   "keys": [],
   "ours": [
-   -1537.9,
-   -2519.2
+   -1461.4,
+   -2396.7
   ],
-  "precision": "street",
+  "precision": "spot",
   "pins_with_pos": 0,
   "verdict": "no job match"
  },
@@ -1752,8 +2316,8 @@
   "job": "",
   "keys": [],
   "ours": [
-   -1737.6,
-   -2351.2
+   -1740.5,
+   -2352.5
   ],
   "precision": "spot",
   "pins_with_pos": 0,
