@@ -704,6 +704,11 @@ tpl = tpl.replace("<!--__ICONS__-->", ICONS)
 html = (tpl.replace("/*__WEAPONS__*/[]", js(out)).replace("/*__QUESTS__*/{}", js(quests))
            .replace("/*__MAIN_ORDER__*/[]", js(MAIN_ORDER)).replace("/*__PL_ORDER__*/[]", js(PL_ORDER))
            .replace("/*__MAP__*/null", js(MAP)))
+# A full HTML document: the template is a fragment (meta, title, styles, then the page), which browsers render in
+# quirks mode and which gives Cloudflare Web Analytics no </head> or </body> to add its beacon to.
+head_end = html.index("</style>\n") + len("</style>\n")
+html = ('<!doctype html>\n<html lang="en">\n<head>\n' + html[:head_end] + "</head>\n<body>\n"
+        + html[head_end:].lstrip("\n") + "</body>\n</html>\n")
 print(f"located {sum(1 for w in out if w.get('loc'))} | pinned {sum(1 for w in out if w.get('loc') and w['loc']['x'] is not None)} | approx {sum(1 for w in out if w.get('loc') and w['loc']['approx'])}")
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8", newline="\n").write(html)
 json.dump(out, open(os.path.join(HERE, "weapons.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
