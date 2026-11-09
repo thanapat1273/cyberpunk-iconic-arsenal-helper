@@ -64,8 +64,8 @@ export default async function ({ page, shot, check, note }) {
   // the chat on a file copy: connect bar says where AI answers work
   await page.click("#askOpen");
   await page.waitFor(`ASK.mode !== "pending"`);
-  const bar = await page.eval(`({ shown: !$("#connectBar").hidden, text: $("#connectBar").textContent })`);
-  check("chat shows the connect bar at the top", bar.shown && /website/.test(bar.text), bar);
+  const bar = await page.eval(`({ state: $("#aiBox").dataset.state, text: $("#aiBox").textContent, row: $("#connectBar").hidden })`);
+  check("chat's AI box says AI answers work on the website copy", bar.state === "na" && /website/.test(bar.text) && bar.row, bar);
   await shot("chat-file-copy");
 
   // phone: the guide fits

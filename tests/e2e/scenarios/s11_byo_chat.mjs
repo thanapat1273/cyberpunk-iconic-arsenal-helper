@@ -10,14 +10,18 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import { PAGE_FILE } from "../driver.mjs";
 
-export const meta = { title: "Chat: connect your own OpenRouter (with guide), or your own API key under a cover", viewport: { width: 1440, height: 900 } };
+export const meta = { title: "Chat: the AI box (Connect OpenRouter, free), the guide, and your own API key under a cover", viewport: { width: 1440, height: 900 } };
 
+const T = ["text"], price = (i, o) => ({ prompt: String(i / 1e6), completion: String(o / 1e6) });
 const MODELS = [
-  { id: "google/gemma-4-31b-it:free", name: "Google: Gemma 4 31B (free)", created: 2, context_length: 262144, architecture: { input_modalities: ["text", "image"], output_modalities: ["text"] } },
-  { id: "liquid/tiny:free", name: "Liquid: Tiny (free)", created: 3, context_length: 16000, architecture: { input_modalities: ["text"], output_modalities: ["text"] } },
-  { id: "anthropic/claude-sonnet-5.5", name: "Anthropic: Claude Sonnet 5.5", created: 5, context_length: 1000000, architecture: { input_modalities: ["text"], output_modalities: ["text"] } },
-  { id: "google/gemini-nano-banana-2.1", name: "Google: Nano Banana 2.1", created: 6, context_length: 32000, architecture: { input_modalities: ["text"], output_modalities: ["image", "text"] } },
-  { id: "openai/gpt-6.1-terra", name: "OpenAI: GPT-6.1 Terra", created: 4, context_length: 400000, architecture: { input_modalities: ["text"], output_modalities: ["text"] } },
+  { id: "google/gemma-4-31b-it:free", name: "Google: Gemma 4 31B (free)", created: 2, context_length: 262144, pricing: price(0, 0), architecture: { input_modalities: ["text", "image"], output_modalities: T } },
+  { id: "liquid/tiny:free", name: "Liquid: Tiny (free)", created: 3, context_length: 16000, pricing: price(0, 0), architecture: { input_modalities: T, output_modalities: T } },
+  { id: "anthropic/claude-sonnet-5.5", name: "Anthropic: Claude Sonnet 5.5", created: 5, context_length: 1000000, pricing: price(2, 10), architecture: { input_modalities: T, output_modalities: T } },
+  { id: "anthropic/claude-haiku-5.5", name: "Anthropic: Claude Haiku 5.5", created: 7, context_length: 1000000, pricing: price(0.1, 0.5), architecture: { input_modalities: T, output_modalities: T } },
+  { id: "google/gemini-nano-banana-2.1", name: "Google: Nano Banana 2.1", created: 6, context_length: 32000, pricing: price(1, 1), architecture: { input_modalities: T, output_modalities: ["image", "text"] } },
+  { id: "openai/gpt-6.1-terra", name: "OpenAI: GPT-6.1 Terra", created: 4, context_length: 400000, pricing: price(1, 5), architecture: { input_modalities: T, output_modalities: T } },
+  { id: "openai/gpt-6.1-terra-pro", name: "OpenAI: GPT-6.1 Terra Pro", created: 8, context_length: 400000, pricing: price(0.01, 0.01), architecture: { input_modalities: T, output_modalities: T } },
+  { id: "openai/gpt-5-nano", name: "OpenAI: GPT-5 Nano", created: 1, context_length: 400000, pricing: price(0.05, 0.4), architecture: { input_modalities: T, output_modalities: T } },
 ];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const b64url = buf => buf.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -92,14 +96,17 @@ export default async function ({ page, shot, check, note }) {
     satori = await page.eval(`WEAPONS.find(w => w.name === "Satori").id`);
     await page.click("#askOpen");
     await settle(`ASK.mode !== "pending"`);
-    check("starts as the offline finder", (await page.eval(`$("#askMode").textContent`)).includes("Offline finder"), await page.eval(`$("#askMode").textContent`));
-    const bar = await page.eval(`(() => { const a = document.querySelector("#connectBar [data-orconnect]").getBoundingClientRect(), c = document.querySelector("#connectBar [data-keycover]").getBoundingClientRect();
-      return { shown: !$("#connectBar").hidden, btn: !!document.querySelector("#connectBar [data-orconnect]"), text: $("#connectBar").textContent, guide: !!document.querySelector("#connectBar [data-orhelp]"),
-        covered: !!document.querySelector("#connectBar [data-keycover]:not(.lifted) [data-keylift]"), keyBtnOff: document.querySelector("#connectBar [data-keyopen]").disabled,
-        sameRow: Math.abs(a.top - c.top) < 2 && Math.abs(a.height - c.height) < 2 && Math.abs(a.width - c.width) < 2 }; })()`);
-    check("Connect OpenRouter button right in the chat panel, with a How to connect? link", bar.shown && bar.btn && bar.guide, bar);
-    check("own API key beside it, just as big, greyed out under an I know what I'm doing cover", bar.covered && bar.keyBtnOff === true && bar.sameRow && /I know what I'm doing/.test(bar.text), bar);
-    await shot("chat-connect-bar");
+    const box = await page.eval(`(() => { const b = $("#aiBox"), r = b.getBoundingClientRect(), cs = getComputedStyle(b);
+      return { state: b.dataset.state, title: $("#aiTitle").textContent, sub: $("#aiSub").textContent, bg: cs.backgroundColor, w: Math.round(r.width), h: Math.round(r.height),
+        panel: Math.round($("#chat").getBoundingClientRect().width) }; })()`);
+    check("offline: a cyan box under the title says Connect OpenRouter (free) to use the chatbot", box.state === "off" && box.title === "Connect OpenRouter (free) to use the chatbot"
+      && /no card/.test(box.sub) && box.bg === "rgb(83, 225, 230)" && box.w > box.panel - 40 && box.h >= 44, box);
+    const bar = await page.eval(`({ shown: !$("#connectBar").hidden, text: $("#connectBar").textContent, guide: !!document.querySelector("#connectBar [data-orhelp]"),
+      covered: !!document.querySelector("#connectBar [data-keycover]:not(.lifted) [data-keylift]"), keyBtnOff: document.querySelector("#connectBar [data-keyopen]").disabled,
+      cover: document.querySelector("#connectBar .cover").innerText.replace(/\\s+/g, " ") })`);
+    check("under it: How to connect? and the covered own-key option", bar.shown && bar.guide && bar.covered && bar.keyBtnOff === true, bar);
+    check("the cover says what it opens: Use my own API key, I know what I'm doing", /use my own api key/i.test(bar.cover) && /I know what I'm doing/.test(bar.cover), bar.cover);
+    await shot("chat-ai-box");
 
     // ---- the OpenRouter guide ----
     await page.click("#connectBar [data-orhelp]");
@@ -107,8 +114,9 @@ export default async function ({ page, shot, check, note }) {
     const g = await page.eval(`({ open: $("#orHelp").open, svgs: document.querySelectorAll("#orHelp figure svg").length, marks: document.querySelectorAll("#orHelp figure circle").length,
       text: $("#orHelp").textContent, auth: $("#mockOrAuth").textContent })`);
     check("How to connect? opens the guide with three drawn pictures", g.open && g.svgs === 3 && g.marks >= 6, { open: g.open, svgs: g.svgs, marks: g.marks });
-    check("guide walks through sign-in, the credit limit and Authorize", ["Connect OpenRouter", "Sign up or sign in", "GitHub", "Credit limit", "Authorize", "Disconnect"].every(t => g.text.includes(t)), g.text.slice(0, 160));
-    check("the authorize picture shows this site's own address", g.auth.includes(new URL(ORIGIN).host), g.auth.slice(0, 200));
+    check("guide walks through sign-in, the credit limit and Authorize", ["Connect OpenRouter (free)", "Sign up or sign in", "GitHub", "Credit limit", "Expiration", "orange box", "Authorize", "Disconnect"].every(t => g.text.includes(t)), g.text.slice(0, 160));
+    check("the authorize picture matches OpenRouter's page and shows this site's own address", g.auth.includes(new URL(ORIGIN).host)
+      && ["Iconic Arsenal requests access to your account", "Key label (optional)", "Expiration", "Reset limit every", "Deny", "Authorize"].every(t => g.auth.includes(t)), g.auth.slice(0, 300));
     await shot("guide-top");
     await page.eval(`$("#mockOrSignup").scrollIntoView({block: "center"})`); await page.frames(200);
     await shot("guide-sign-in");
@@ -127,7 +135,7 @@ export default async function ({ page, shot, check, note }) {
     check("AI menu opens", menu.open);
     check("Connect OpenRouter is enabled on a web address", menu.connect);
     check("no Claude edition slot on the website (it can't be shared publicly)", menu.claudeSlot === true, menu.claudeSlot);
-    check("own-key form is greyed out under its cover", menu.covered && menu.keyBox && menu.keyFields.length === 5 && menu.keyFields.every(Boolean), menu);
+    check("own-key form is greyed out under its cover", menu.covered && menu.keyBox && menu.keyFields.length === 7 && menu.keyFields.every(Boolean), menu);
     check("own-key slot says the site owner doesn't recommend it", /site owner/.test(menu.why) && /isn't trustworthy enough/.test(menu.why) && /never saved/.test(menu.why), menu.why);
     check("own-key code is built (providers listed)", menu.providers === 4, menu.providers);
     await shot("ai-menu");
@@ -141,7 +149,7 @@ export default async function ({ page, shot, check, note }) {
 
     // ---- connect (same-tab sign-in: no popup allowed) ----
     await page.eval(`window.open = () => null`);
-    await page.click("#connectBar [data-orconnect]");
+    await page.click("#aiMain");
     await settle(`location.search === "" && typeof ASK !== "undefined" && ASK.mode === "openrouter" && document.querySelector("#count") && $("#count").textContent.includes(" of ")`);
     await page.frames(300);
     const a = seen.auth, k = seen.keys[0] || {};
@@ -153,12 +161,11 @@ export default async function ({ page, shot, check, note }) {
         && b64url(crypto.createHash("sha256").update(k.code_verifier || "").digest()) === a.searchParams.get("code_challenge"), { k: Object.keys(k) });
     }
     const after = await page.eval(`({ stored: localStorage.getItem("iconic-arsenal:or-key"), pkce: localStorage.getItem("iconic-arsenal:or-pkce"),
-      chat: !$("#chat").hidden, bar: $("#connectBar").hidden, msg: ${lastBot}.textContent, mode: $("#askMode").textContent })`);
+      chat: !$("#chat").hidden, bar: $("#connectBar").hidden, msg: ${lastBot}.textContent, state: $("#aiBox").dataset.state, mode: $("#aiBox").textContent })`);
     check("key stored in this browser", after.stored === JSON.stringify("sk-or-v1-test"));
     check("PKCE verifier cleaned up", after.pkce === null);
     check("chat reopens with a connected message", after.chat && /Connected to your OpenRouter account/.test(after.msg), after.msg);
-    check("connect bar goes away once connected", after.bar === true);
-    note("mode line: " + after.mode);
+    check("connected: the box turns green and says what answers", after.bar === true && after.state === "on" && /Free models/.test(after.mode) && /your OpenRouter account/.test(after.mode), after);
     await shot("connected");
 
     // ---- model menu ----
@@ -166,7 +173,9 @@ export default async function ({ page, shot, check, note }) {
     await settle(`$("#orModel").options.length > 1`);
     const models = await page.eval(`({ value: $("#orModel").value, ids: [...$("#orModel").options].map(o => o.value),
       groups: [...$("#orModel").querySelectorAll("optgroup")].map(g => g.label), state: $("#orState").textContent })`);
-    check("default model is OpenRouter's free router", models.value === "openrouter/free", models.value);
+    check("default model is OpenRouter's free router (the cheapest)", models.value === "openrouter/free", models.value);
+    const claudeOrder = await page.eval(`[...$("#orModel").options].filter(o => o.value.startsWith("anthropic/")).map(o => o.textContent)`);
+    check("paid models cheapest first, each with a price", claudeOrder.length === 2 && /Haiku/.test(claudeOrder[0]) && /Sonnet/.test(claudeOrder[1]) && claudeOrder.every(t => /¢ a question/.test(t)), claudeOrder);
     check("free and paid models listed, tiny-context and image models left out",
       models.ids.includes("google/gemma-4-31b-it:free") && models.ids.includes("anthropic/claude-sonnet-5.5") && !models.ids.includes("liquid/tiny:free") && !models.ids.includes("google/gemini-nano-banana-2.1"), models);
     check("shows Connected", /Connected/.test(models.state), models.state);
@@ -224,26 +233,30 @@ export default async function ({ page, shot, check, note }) {
 
     // ---- own API key: lift the cover, paste an OpenAI key, ask ----
     await page.click("#connectBar [data-keylift]");
-    await page.frames(500);
-    const lift = await page.eval(`({ lifted: document.querySelector("#connectBar [data-keycover]").classList.contains("lifted"), btnOff: document.querySelector("#connectBar [data-keyopen]").disabled,
-      box: $("#keyBox").disabled, menuLifted: $("#optKey [data-keycover]").classList.contains("lifted") })`);
-    check("I know what I'm doing lifts the cover, in the bar and in the menu", lift.lifted && lift.btnOff === false && lift.box === false && lift.menuLifted, lift);
-    await shot("cover-lifted");
-    await page.click("#connectBar [data-keyopen]");
+    await settle(`$("#keyModel").options.length > 2 && /GPT-5 Nano/.test($("#keyModel").options[0].textContent)`);
     await page.frames(300);
-    const form = await page.eval(`({ menu: !$("#askSetup").hidden, focus: document.activeElement === $("#keyInput"), get: $("#keyGet").href, getText: $("#keyGet").textContent, model: $("#keyModel").placeholder })`);
-    check("Use my own API key opens the key form, ready to paste, with a Get a key link", form.menu && form.focus && /platform\.openai\.com/.test(form.get) && /Get an OpenAI key/.test(form.getText) && form.model === "gpt-6.1-terra", form);
+    const lift = await page.eval(`({ lifted: document.querySelector("#connectBar [data-keycover]").classList.contains("lifted"), btnOff: document.querySelector("#connectBar [data-keyopen]").disabled,
+      box: $("#keyBox").disabled, menuLifted: $("#optKey [data-keycover]").classList.contains("lifted"), menu: !$("#askSetup").hidden, view: $("#askSetup").dataset.view,
+      orShown: !!$("#optOR").offsetParent, keyShown: !!$("#optKey").offsetParent, focus: document.activeElement === $("#keyInput") })`);
+    check("one click on the cover lifts it and opens the key form on its own, ready to paste", lift.lifted && lift.btnOff === false && lift.box === false && lift.menuLifted
+      && lift.menu && lift.view === "key" && !lift.orShown && lift.keyShown && lift.focus, lift);
+    const form = await page.eval(`({ get: $("#keyGet").href, getText: $("#keyGet").textContent, model: $("#keyModel").value, first: $("#keyModel").options[0].textContent,
+      opts: [...$("#keyModel").options].map(o => o.value), other: $("#keyOtherRow").hidden })`);
+    check("model is a dropdown, cheapest first and picked (Pro builds left out), with a price and a Get a key link", /platform\.openai\.com/.test(form.get) && /Get an OpenAI key/.test(form.getText)
+      && form.model === "gpt-5-nano" && /GPT-5 Nano · cheapest · <0\.1¢ a question/.test(form.first) && !form.opts.includes("gpt-6.1-terra-pro") && form.opts.at(-1) === "__other" && form.other, form);
     await shot("key-form");
     await page.type("sk-test-openai");
     await page.click("#keyUse");
     await page.frames(200);
-    const using = await page.eval(`({ mode: ASK.mode, line: $("#askMode").textContent, menu: !$("#askSetup").hidden, input: $("#keyInput").value, msg: ${lastBot}.textContent,
+    const using = await page.eval(`({ mode: ASK.mode, line: $("#aiBox").textContent, state: $("#aiBox").dataset.state, menu: !$("#askSetup").hidden, input: $("#keyInput").value, msg: ${lastBot}.textContent,
       saved: [localStorage, sessionStorage].some(st => Object.keys(st).some(k => String(st.getItem(k)).includes("sk-test-openai"))) })`);
-    check("key in use, in memory only: nothing saved in the browser", using.mode === "key" && /your OpenAI key/.test(using.line) && !using.saved && using.input === "" && /stays in this tab only/.test(using.msg), using);
+    check("key in use: the box turns green with the model and the key; nothing saved in the browser", using.mode === "key" && using.state === "on" && /GPT-5 Nano/.test(using.line) && /your OpenAI key/.test(using.line)
+      && !using.menu && !using.saved && using.input === "" && /stays in this tab only/.test(using.msg), using);
+    await shot("key-in-use");
     await page.click("#askInput"); await page.type("where do I get Satori?"); await page.click("#askSend");
     await settle(`${lastBot}.querySelector('[data-goto="${satori}"]') && !ASK.busy`);
     const kc = seen.keyChats.at(-1) || { headers: {}, body: {} };
-    check("asks OpenAI directly with the pasted key", kc.host === "api.openai.com" && hdr(kc.headers, "authorization") === "Bearer sk-test-openai" && kc.body.model === "gpt-6.1-terra"
+    check("asks OpenAI directly with the pasted key", kc.host === "api.openai.com" && hdr(kc.headers, "authorization") === "Bearer sk-test-openai" && kc.body.model === "gpt-5-nano"
       && kc.body.stream === true && (kc.body.messages || [])[0].role === "system", { host: kc.host, model: kc.body.model });
     await shot("key-answer");
 
@@ -257,15 +270,20 @@ export default async function ({ page, shot, check, note }) {
 
     // ---- an Anthropic key: its own headers and answer format ----
     await page.click("#askMode");
+    await page.eval(`$("#keyProvider").value = "gemini"; $("#keyProvider").dispatchEvent(new Event("change"))`);
+    const gem = await page.eval(`({ model: $("#keyModel").value, first: $("#keyModel").options[0].textContent })`);
+    check("Gemini (not in the price list here): the built-in list, cheapest first: Gemini 2.5 Flash Lite", gem.model === "gemini-2.5-flash-lite" && /cheapest/.test(gem.first), gem);
+    await page.eval(`$("#keyModel").value = "__other"; $("#keyModel").dispatchEvent(new Event("change"))`);
+    check("Other model shows a name box", await page.eval(`!$("#keyOtherRow").hidden && document.activeElement === $("#keyModelOther")`));
     await page.eval(`$("#keyProvider").value = "anthropic"; $("#keyProvider").dispatchEvent(new Event("change"))`);
-    const ant = await page.eval(`({ get: $("#keyGet").href, model: $("#keyModel").placeholder })`);
-    check("Anthropic: its own key link and model", /platform\.claude\.com/.test(ant.get) && ant.model === "claude-sonnet-5-5", ant);
+    const ant = await page.eval(`({ get: $("#keyGet").href, model: $("#keyModel").value, other: $("#keyOtherRow").hidden })`);
+    check("Anthropic: its own key link, cheapest model (Haiku 5.5, in Anthropic's own naming)", /platform\.claude\.com/.test(ant.get) && ant.model === "claude-haiku-5-5" && ant.other, ant);
     await page.click("#keyInput"); await page.type("sk-ant-test"); await page.click("#keyUse");
     await page.click("#askInput"); await page.type("where do I get Satori?"); await page.click("#askSend");
     await settle(`${lastBot}.querySelector('[data-goto="${satori}"]') && !ASK.busy`);
     const ac = seen.keyChats.at(-1) || { headers: {}, body: {} };
     check("Anthropic key: x-api-key, the browser-access header, system prompt apart", ac.host === "api.anthropic.com" && hdr(ac.headers, "x-api-key") === "sk-ant-test"
-      && hdr(ac.headers, "anthropic-dangerous-direct-browser-access") === "true" && typeof ac.body.system === "string" && (ac.body.messages || [])[0].role === "user" && ac.body.model === "claude-sonnet-5-5",
+      && hdr(ac.headers, "anthropic-dangerous-direct-browser-access") === "true" && typeof ac.body.system === "string" && (ac.body.messages || [])[0].role === "user" && ac.body.model === "claude-haiku-5-5",
       { host: ac.host, model: ac.body.model });
     const antAns = await page.eval(`${lastBot}.querySelector(".txt").textContent`);
     check("Anthropic's streamed answer shows", /Satori is a katana/.test(antAns), antAns);
@@ -285,12 +303,13 @@ export default async function ({ page, shot, check, note }) {
     await page.click("#askOpen");
     await settle(`ASK.mode !== "pending"`);
     await page.frames(200);
-    const ph = await page.eval(`(() => { const a = document.querySelector("#connectBar [data-orconnect]").getBoundingClientRect(), c = document.querySelector("#connectBar [data-keycover]").getBoundingClientRect(),
-      sp = document.querySelector("#connectBar .cover span");
-      return { mode: ASK.mode, key: KEY.key, covered: !document.querySelector("#connectBar [data-keycover]").classList.contains("lifted"), sameRow: Math.abs(a.top - c.top) < 2,
-        right: Math.round(c.right), vw: innerWidth, sw: document.documentElement.scrollWidth, label: sp.scrollWidth <= sp.clientWidth + 1 && sp.getBoundingClientRect().right <= c.right + 1 }; })()`);
-    check("after a reload the key is gone and the cover is back", ph.mode === "local" && ph.key === null && ph.covered, ph);
-    check("phone: both buttons in one row, cover label fits", ph.sameRow && ph.right <= ph.vw && ph.sw <= ph.vw && ph.label, ph);
+    const ph = await page.eval(`(() => { const a = $("#aiBox").getBoundingClientRect(), c = document.querySelector("#connectBar [data-keycover]").getBoundingClientRect(),
+      l = document.querySelector("#connectBar [data-orhelp]").getBoundingClientRect(), sp = document.querySelector("#connectBar .cover>span");
+      return { mode: ASK.mode, key: KEY.key, state: $("#aiBox").dataset.state, covered: !document.querySelector("#connectBar [data-keycover]").classList.contains("lifted"),
+        boxRight: Math.round(a.right), right: Math.round(c.right), sameRow: Math.abs((l.top + l.bottom) / 2 - (c.top + c.bottom) / 2) < 12, vw: innerWidth, sw: document.documentElement.scrollWidth,
+        label: sp.scrollWidth <= sp.clientWidth + 1 && sp.getBoundingClientRect().right <= c.right + 1 }; })()`);
+    check("after a reload the key is gone and the cover is back", ph.mode === "local" && ph.key === null && ph.covered && ph.state === "off", ph);
+    check("phone: the box, the guide link and the cover fit, cover label not cut", ph.boxRight <= ph.vw && ph.right <= ph.vw && ph.sw <= ph.vw && ph.sameRow && ph.label, ph);
     await shot("phone-connect-bar");
     await page.click("#connectBar [data-orhelp]");
     await page.frames(300);
