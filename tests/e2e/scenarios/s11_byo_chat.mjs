@@ -36,7 +36,7 @@ export default async function ({ page, shot, check, note }) {
   const seen = { auth: null, keys: [], chats: [], keyChats: [], preflights: 0 };
   let chatMode = "ok", keyMode = "ok", satori = "";
   const CORS = [{ name: "Access-Control-Allow-Origin", value: "*" }, { name: "Access-Control-Allow-Methods", value: "GET,POST,OPTIONS" },
-    { name: "Access-Control-Allow-Headers", value: "Authorization,Content-Type,X-Title,x-api-key,anthropic-version,anthropic-dangerous-direct-browser-access" }];
+    { name: "Access-Control-Allow-Headers", value: "Authorization,Content-Type,X-Title,HTTP-Referer,X-OpenRouter-Title,X-OpenRouter-App-Visibility,x-api-key,anthropic-version,anthropic-dangerous-direct-browser-access" }];
   page.on.set("Fetch.requestPaused", [async ev => {
     const { requestId, request } = ev, u = new URL(request.url);
     const reply = (status, body, type = "application/json", extra = []) => page.send("Fetch.fulfillRequest", {
@@ -193,6 +193,8 @@ export default async function ({ page, shot, check, note }) {
     const sizes = await page.eval(`({ full: rules().length, sent: ${JSON.stringify(sys.content || "")}.length })`);
     const ans = await page.eval(`${lastBot}.querySelector(".txt").textContent`);
     check("asks with the visitor's key", (c.headers.Authorization || c.headers.authorization) === "Bearer sk-or-v1-test");
+    check("names the site to OpenRouter (attribution, kept out of public rankings)", hdr(c.headers, "http-referer") === "https://iconic-arsenal.pages.dev" && hdr(c.headers, "x-openrouter-app-visibility") === "hidden",
+      { referer: hdr(c.headers, "http-referer"), visibility: hdr(c.headers, "x-openrouter-app-visibility") });
     check("streams from the chosen model", c.body.model === "openrouter/free" && c.body.stream === true, { model: c.body.model, stream: c.body.stream });
     check("system prompt first, then the question", sys.role === "system" && (c.body.messages || []).at(-1).content === "where do I get Satori?");
     check("prompt is trimmed to well under half", sizes.sent > 0 && sizes.sent < sizes.full * 0.5, sizes);

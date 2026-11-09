@@ -172,11 +172,15 @@ Rebuild after editing data: `python -I build.py data`
 **What the page adds for the open web:** CD PROJEKT RED's fan-content rules ask for an "unofficial fan work" line in an obvious place. It is under the title and in the footer, along with credits and a privacy note.
 
 **`site/_headers`:** written by the build. It holds the Content-Security-Policy, which:
-- lets the page run only its own script (by its SHA-256 hash, so the header changes with every build);
+- lets the page run only its own script (by its SHA-256 hash, so the header changes with every build), plus Cloudflare's Web Analytics beacon from `static.cloudflareinsights.com`;
 - loads Google Fonts and shows `data:` images;
-- talks only to `openrouter.ai` and the four own-key providers (`api.openai.com`, `api.anthropic.com`, `generativelanguage.googleapis.com`, `api.groq.com`).
+- talks only to `openrouter.ai`, the four own-key providers (`api.openai.com`, `api.anthropic.com`, `generativelanguage.googleapis.com`, `api.groq.com`), and, for the page-view counts, its own domain and `cloudflareinsights.com`.
 
 Any other host is blocked. `KEY_HOSTS` in `build.py` must match `KEY_PROVIDERS` in `template.html`; the build stops if one is missing.
+
+**Traffic and usage** (nothing about saves is ever counted):
+- **Page views:** Cloudflare Web Analytics. The owner turns it on once in the dashboard: **Workers & Pages** → `iconic-arsenal` → **Metrics** → **Enable** under Web Analytics; Cloudflare adds its beacon on the next deploy. It shows visits, page views, referrers, countries, browsers and devices, and load speed. No cookies, no query strings; full detail for 7 days, summaries for 6 months; no custom events, so it can't count save loads or searches.
+- **Chatbot:** each chat request names the site to OpenRouter (`HTTP-Referer: https://iconic-arsenal.pages.dev`, title "Iconic Arsenal"), so OpenRouter keeps a usage page for the site: tokens per model over time, totals across everyone who connects. `X-OpenRouter-App-Visibility: hidden` keeps it out of OpenRouter's public rankings; that setting only applies when the app page is first created.
 
 **One-time setup** (the owner does this; nothing here needs a key or secret):
 1. Create a free account at dash.cloudflare.com.

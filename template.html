@@ -461,7 +461,7 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
   <footer class="sitefoot">
     <p><b>Iconic Arsenal</b> is an unofficial fan work and is not approved or endorsed by CD PROJEKT RED. Cyberpunk 2077 and everything from it (names, weapon pictures, the map) belong to CD PROJEKT S.A. Free to use, no ads.</p>
     <p><b>Credits:</b> weapon facts (stats, how to get each one, the jobs it needs) are checked against and summarized from the <a href="https://cyberpunk.fandom.com/wiki/Cyberpunk_Wiki" target="_blank" rel="noopener">Cyberpunk Wiki</a> on Fandom, whose text is licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; each card links its wiki page, and text adapted from the wiki is shared under the same licence. Weapon pictures, the map and the pin positions are read from the game's own files.</p>
-    <p><b>Privacy:</b> your saves are read inside this page and never uploaded; your ticks stay in this browser (in the Claude edition, in your Claude tracker). The chat sends your question, level, attributes and finished jobs only to the AI account you connect.</p>
+    <p><b>Privacy:</b> your saves are read inside this page and never uploaded; your ticks stay in this browser (in the Claude edition, in your Claude tracker). The chat sends your question, level, attributes, finished jobs and the iconics you have only to the AI account you connect; OpenRouter also counts this site's total chat tokens. Page views are counted by Cloudflare Web Analytics, without cookies.</p>
   </footer>
 </div>
 
@@ -2374,9 +2374,12 @@ async function readChat(r, kind, onText){
   if(!noThink(text).trim()) throw chatError(0, "The model sent an empty answer.", text);
   return {text, truncated};
 }
+/* App attribution: OpenRouter counts this site's chat tokens (totals per model, nothing about who asked or what) on a
+   usage page for the site, kept out of its public rankings ("hidden" only takes effect when that page is first made). */
+const OR_APP = {"HTTP-Referer": "https://iconic-arsenal.pages.dev", "X-OpenRouter-Title": "Iconic Arsenal", "X-Title": "Iconic Arsenal", "X-OpenRouter-App-Visibility": "hidden"};
 async function orChat(system, turns, {signal, onText}){
   const r = await fetch(OR_API + "/chat/completions", {method:"POST", signal,
-    headers: {"Authorization": "Bearer " + OR.key, "Content-Type": "application/json", "X-Title": "Iconic Arsenal"},
+    headers: {"Authorization": "Bearer " + OR.key, "Content-Type": "application/json", ...OR_APP},
     body: JSON.stringify({model: OR.model, messages: [{role:"system", content: system}, ...turns], stream: true, max_tokens: 4000})});
   return readChat(r, "openai", onText);
 }
