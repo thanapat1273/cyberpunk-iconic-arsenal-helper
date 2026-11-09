@@ -45,17 +45,13 @@ Every x/y was copied from a dataset; none were averaged or offset. Per-weapon re
 - **Before that:** decoded from the Malgalad/cyberpunk-2077-map-editor copies of the same files (no licence), with labels from `locations.json`.
 - `locations.json` and `dogtown.json` are still used to research pins (anchors for weapons without a game-data pin), but not drawn on the map.
 
-## Wiki pass (2026-11-08): Fextralife
-- **Fetched** with `tools/wiki/fxl_fetch.py`: one request at a time, a pause between requests, an honest client name.
-- **Coverage:**
-  - 87 of our 115 iconics have a Fextralife page.
-  - 38 of those pages have an in-game map screenshot.
-- **Licence:** "Contributions to Fextralife Wikis are licensed under a Custom License". The screenshots used to be shown, credited, on the cards; they're no longer kept (see below).
-- **Pin checks:**
-  - Subagents compared each screenshot with our vector map using `tools/wiki/locate.py view`. They used the street layout, coastline and fast travel icons, and also compared Fextralife's how-to-get text with ours.
-  - Results are in `data/wiki/fextralife/found/*.json`. Each has a verdict (same, moved or no-info), the new position, a confidence level, text differences and evidence.
-  - `build.py` applies only moves rated high or medium confidence.
-- **Screenshots removed (2026-11-09):** the pins now come mostly from the game's own files, so the screenshots are no longer kept: not on the cards, not in `img/wiki/`, and the raw downloads and the check images cut from them are deleted. `shots.json`, which hid or captioned individual shots, is gone too. The position moves in `found/*.json` and `review.json` still apply.
+## Removed: a second wiki's map screenshots (2026-11-08 to 2026-11-09)
+For a day, some pins were checked against the in-game map screenshots on another fan wiki (Fextralife, custom licence). All of it is gone:
+- the screenshots, the downloaded pages, the extracted data and the scripts are deleted;
+- the last three pins it had moved (Divided We Stand, Guts, O'Five) now come from the game's own files (`data/gamefiles/anchor_pins.json`);
+- the subdistricts it had filled in now come from the game's fast travel points.
+
+The page shows and links only the game's files and the Cyberpunk Wiki (Fandom, CC BY-SA 3.0).
 
 ## Game files (2026-11-09)
 - **What:** pins taken from the game's own data, read with WolvenKit 10 nightly plus our own TweakDB reader, game 2.31 with Phantom Liberty.

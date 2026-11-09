@@ -48,7 +48,6 @@
   "coords": null,
   "questLine": [],
   "sources": [
-   "https://cyberpunk2077.wiki.fextralife.com/Butcher's+Cleaver",
    "https://www.gamepressure.com/cyberpunk-2077/map-tann-pelen/zfdfa4"
   ],
   "confidence": "medium",
@@ -322,8 +321,7 @@
    }
   ],
   "sources": [
-   "https://segmentnext.com/cyberpunk-2077-problem-solver",
-   "https://cyberpunk2077.wiki.fextralife.com/Riders+on+the+Storm"
+   "https://segmentnext.com/cyberpunk-2077-problem-solver"
   ],
   "confidence": "low",
   "notes": "Subdistrict is a guess; sources describe the carrier differently."
