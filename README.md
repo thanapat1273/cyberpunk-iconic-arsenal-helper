@@ -4,7 +4,7 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 
 - **Open it:** https://iconic-arsenal.pages.dev (the public site, see Public site below). You can also double-click `index.html` (Chrome or Edge), or use the Claude edition (https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK, the owner's organization only). The Claude edition remembers your ticks across devices; the site and the local file remember them in that browser only.
 - **First visit:** every iconic shows as **available** until you give the page some progress. The four no one can get any more (ended Twitch drops and the like) stay locked.
-- **Load saves:** click **Load saves folder** and pick `%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077`, or drag that folder onto the page. Only each save's `metadata.9.json` is read, inside the page. The newest save is picked automatically, and the dropdown switches saves or playthroughs.
+- **Load saves:** click **Load saves folder** and pick `%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077`, or drag that folder onto the page. Each save's `metadata.9.json` is read, plus the `sav.dat` of the save you pick (only for which iconics are in V's inventory). All of it stays inside the page. The newest save is picked automatically, and the dropdown switches saves or playthroughs.
   - **How to load your saves?** (next to the buttons) opens a step-by-step guide with drawn pictures of the folder window and the browser's "upload" question. The pictures use made-up names and dates.
 - **Statuses:**
 
@@ -12,8 +12,10 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   |---|---|
   | Available now | Requirements met; get it during an open quest or from the world/vendor. |
   | Locked | Shows the next quest you need. Under **Needs**, a short note says how the job comes to you (fixer call, NCPD scanner, which district to go to). |
-  | Quest passed | Missable, and its quest is finished. Check your stash. |
-  | Owned | You ticked "I have it". |
+  | Missed / Job done | Missable, and its job is finished. With the save's inventory read: **Missed**, it isn't in V's backpack or stash (missed, sold or dismantled), with Herold Lowe where he sells it. Without it: **Job done**, check your stash. |
+  | Owned | In the save's inventory (V's backpack, the stash or V's other storage), or you ticked "I have it". |
+
+- **Owned from the save:** the page unpacks the chosen save's `sav.dat` in the browser (LZ4 blocks, then its node table), walks the `inventory` node's lists (V's backpack, the stash, a few small others) and looks up each item's ID against the iconics' item records from the game's item database (`data/gamefiles/tweakdb_iconics.json`; NPC test loadouts and crafting specs don't count). About 0.1 s for a 3.4 MB save. The result is remembered with the save, so a reload keeps it. "I have it" ticks made before any save was loaded carry over into the first playthrough you open.
 
 - **Journal (quest log):** ticks come from the save automatically. Tick anything the save doesn't record. The "Finish next" list shows which quests unlock the most iconics.
   - **Ticks open the next jobs** the way the game's quest scripts gate them: tick *The Heist* and Act 2's jobs and the open world open; tick *Transmission* and Phantom Liberty and Dogtown open. Unticking closes them again. Gigs and NCPD Scanner jobs that unlock an iconic have their own groups.
