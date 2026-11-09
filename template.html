@@ -161,6 +161,8 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
 .reqs li{display:flex;gap:6px;align-items:baseline}
 .reqs .ic{font-family:var(--mono);width:14px;flex:none}
 .reqs .done .ic{color:var(--ok)} .reqs .active .ic,.reqs .open .ic{color:var(--warn)} .reqs .locked .ic{color:var(--faint)}
+.reqs .note{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.reqs .note i{font-style:normal;color:var(--faint)}
 .why{font-size:13px;color:var(--muted)}
 .why b{color:var(--ink);font-weight:600}
 .card .foot{border-top:1px solid var(--line);padding:8px 14px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -666,18 +668,27 @@ const S = {
 function finishedSet(){
   const F = new Set(S.save ? S.save.finished.map(keyOf) : []);
   Object.entries(S.prog.manual||{}).forEach(([k,v]) => { if(v) F.add(k); });
+  // a job a save never records on its own (the point of no return) counts as done once a job after it is
+  Object.entries(QUESTS).forEach(([k, q]) => { if(q.doneIf && q.doneIf.some(j => F.has(j))) F.add(k); });
   return F;
 }
 function activeSet(){ return new Set(S.save ? S.save.active : []); }
 function hasPL(){ return S.save ? S.save.pl : true; }
 
+/* When a job opens comes from the game's own quest scripts, checked against real saves (data/gamefiles/unlocks.json):
+   q.pre is a list of gates, each "any of these jobs", either "done" or just "started". A started job counts once it
+   is open, because story jobs start by themselves when the one before ends. Ticking a job in the Journal feeds the
+   same check, so its follow-ups open exactly as they would in the game. */
+const DEFAULT_PRE = [{any:["q101"], kind:"started"}];
+function gateMet(g, F, A, seen){
+  return g.any.some(j => F.has(j) || (g.kind === "started" && (A.has(j) || unlocked(j, F, A, new Set(seen)))));
+}
 function unlocked(key, F, A, seen){
   if(F.has(key) || A.has(key)) return true;
   seen = seen || new Set(); if(seen.has(key)) return false; seen.add(key);
   const q = QUESTS[key];
   if(q && (q.act === "PL" || String(q.type).startsWith("ep1")) && !hasPL()) return false;
-  if(!q || !q.prereqs) return F.has("q101");
-  return q.prereqs.every(p => F.has(p));
+  return (q && q.pre ? q.pre : DEFAULT_PRE).every(g => gateMet(g, F, A, seen));
 }
 function questState(key, F, A){
   if(F.has(key)) return "done";
@@ -690,6 +701,7 @@ function qType(key){
   const t = String((QUESTS[key] || {}).type || "");
   if(/main/.test(t)) return "Main Job";
   if(/side|minor/.test(t)) return "Side Job";
+  if(/gig/.test(t)) return "Gig";
   return "";
 }
 function qLabel(key, name){
@@ -715,7 +727,10 @@ function weaponStatus(w, F, A){
   if(w.minLevel && S.save && S.save.level < w.minLevel) return {status:"locked", reqs, why:`Needs level ${w.minLevel} (you're ${S.save.level})`};
   let ok = true, passed = false, firstMiss = null;
   for(const r of reqs){
-    if(r.state === "active"){
+    if(r.state === "open"){              // opened by its area: the job only has to have started (never "Job done")
+      if(r.st === "open" || r.st === "active" || r.st === "done") continue;
+      ok = false; firstMiss = firstMiss || r;
+    } else if(r.state === "active"){
       if(r.st === "open" || r.st === "active") continue;
       if(r.st === "done"){ if(w.missable) passed = true; continue; }
       ok = false; firstMiss = firstMiss || r;
@@ -740,8 +755,10 @@ function frontier(key, F, A, seen){
   if(st === "open" || st === "active") return key;
   if(st === "done") return null;
   const q = QUESTS[key];
-  const pre = q && q.prereqs && q.prereqs.length ? q.prereqs : (key === "q101" ? [] : ["q101"]);
-  for(const p of pre){ if(!F.has(p)){ const f = frontier(p, F, A, seen); if(f) return f; } }
+  for(const g of (q && q.pre ? q.pre : DEFAULT_PRE)){
+    if(gateMet(g, F, A, new Set())) continue;
+    for(const p of g.any){ const f = frontier(p, F, A, seen); if(f) return f; }
+  }
   return null;
 }
 
@@ -785,8 +802,8 @@ function renderQuests(){
   const sideKeys = [...(S.showAllQuests ? Object.keys(QUESTS) : ref)].filter(k => !shown.has(k) && QUESTS[k]);
   const byType = {};
   sideKeys.forEach(k => { const t = QUESTS[k].type || "other"; const n = qName(k);
-    const g = /^Gig:/.test(n) ? "Gigs" : /side|minor/.test(t) ? "Side Jobs" : /^Cyberpsycho Sighting/.test(n) ? "Cyberpsycho Sightings" : "Other jobs"; (byType[g] = byType[g] || []).push(k); });
-  ["Side Jobs","Gigs","Cyberpsycho Sightings","Other jobs"].forEach(g => { if(byType[g]) groups.push([g + (S.showAllQuests ? "" : " that unlock iconics"), byType[g].sort((a,b) => qName(a).localeCompare(qName(b)))]); });
+    const g = /^Gig:/.test(n) || /gig/.test(t) ? "Gigs" : /side|minor/.test(t) ? "Side Jobs" : /^Cyberpsycho Sighting/.test(n) ? "Cyberpsycho Sightings" : /ncpd/.test(t) ? "NCPD Scanner jobs" : "Other jobs"; (byType[g] = byType[g] || []).push(k); });
+  ["Side Jobs","Gigs","NCPD Scanner jobs","Cyberpsycho Sightings","Other jobs"].forEach(g => { if(byType[g]) groups.push([g + (S.showAllQuests ? "" : " that unlock iconics"), byType[g].sort((a,b) => qName(a).localeCompare(qName(b)))]); });
   let done = 0, total = 0;
   $("#questGroups").innerHTML = groups.map(([title, keys]) => `<div class="qgroup"><h3>${esc(title)}</h3>` + keys.filter(k => QUESTS[k]).map(k => {
     total++; const st = questState(k, F, A); if(st === "done") done++;
@@ -950,11 +967,32 @@ function matches(w, st){
   return true;
 }
 
-function reqLine(r){
+/* "after X and once Y starts": a job's gates in words */
+function gateText(q){
+  return (q.pre || []).map(g => {
+    const names = g.any.map(j => qLabel(j)).join(" or ");
+    return g.kind === "done" ? `after ${names}` : `once ${names} starts`;
+  }).join(" and ");
+}
+/* the small note under a requirement: how the job comes to you, and whether when it opens is our best reading of the
+   game files (no story gate in the scripts, so it follows the story's stage and the player goes to the area) */
+function reqNote(r, w){
+  if(r.st === "done" && r.state !== "open") return "";      // world loot: where to go stays useful
+  const q = QUESTS[keyOf(r.id)] || {}, l = w.loc || {};
+  const place = crumbs(w).slice(0, 2).join(" › ") || w.areaGate || "";
+  if(r.state === "open" && w.areaGate)
+    return `No job of its own: from that point on, go to ${esc(place)} to pick it up.`;
+  const when = q.est && q.pre && q.pre.length ? `Opens ${esc(gateText(q))} <i title="The game's scripts set no story gate for this job, so it follows the story's stage (checked against real saves)">(best guess)</i>. ` : "";
+  if(q.how) return when + hesc(q.how);
+  if(when) return when + (l.district ? `Then look for it around ${hesc(l.district)}, or wait for a call or text.` : "It may come as a call or text.");
+  return "";
+}
+function reqLine(r, w){
   const ic = {done:"✓", active:"◐", open:"○", locked:"·"}[r.st] || "·";
-  const verb = r.state === "active" ? "during" : "finish";
+  const verb = {open:"reach", active:"during", done:"finish"}[r.state] || "finish";
   const stTxt = {done:"done", active:"in progress", open:"can start", locked:"locked"}[r.st];
-  return `<li class="${r.st || ""}"><span class="ic">${ic}</span><span>${verb} <b>${hesc(qLabel(keyOf(r.id), r.name))}</b>${stTxt ? ` <span class="hint">(${stTxt})</span>` : ""}</span></li>`;
+  const note = w ? reqNote(r, w) : "";
+  return `<li class="${r.st || ""}"><span class="ic">${ic}</span><span>${verb} <b>${hesc(qLabel(keyOf(r.id), r.name))}</b>${stTxt ? ` <span class="hint">(${stTxt})</span>` : ""}${note ? `<span class="note">${note}</span>` : ""}</span></li>`;
 }
 
 function jobLine(w){
@@ -1007,7 +1045,7 @@ function card(w, st, note){
       <dl class="kv">
         <dt>Get it</dt><dd>${hesc(w.howToGet)}</dd>
         ${whereHTML(w)}
-        ${w.requires.length ? `<dt>Needs</dt><dd><ul class="reqs">${st.reqs.map(reqLine).join("")}</ul></dd>` : `<dt>Needs</dt><dd>${hesc(w.unlockSummary || "Nothing special")}</dd>`}
+        ${w.requires.length ? `<dt>Needs</dt><dd><ul class="reqs">${st.reqs.map(r => reqLine(r, w)).join("")}</ul></dd>` : `<dt>Needs</dt><dd>${hesc(w.unlockSummary || "Nothing special")}</dd>`}
         ${w.playstyle ? `<dt>Play</dt><dd>${hesc(w.playstyle)}</dd>` : ""}
         ${w.build ? `<dt>Build</dt><dd>${hesc(w.build)}</dd>` : ""}
       </dl>
@@ -1790,27 +1828,37 @@ function wTags(w){
   if(w.missable) t.push("missable"); if(w.lowe) t.push("lowe-backup"); if(w.dlc === "PL") t.push("phantom-liberty");
   return [...new Set(t)];
 }
-function questRoute(key, F, out, seen){
+/* the jobs to play, in order, before a job opens: each unmet gate's first job, finished ("done") or just started */
+function gateRoute(key, F, A, out, seen){
+  const q = QUESTS[key];
+  for(const g of (q && q.pre ? q.pre : (key === "q101" ? [] : DEFAULT_PRE))){
+    if(gateMet(g, F, A, new Set())) continue;
+    const j = g.any[0];
+    if(g.kind === "done") questRoute(j, F, A, out, seen);
+    else if(!seen.has(j)){ seen.add(j); gateRoute(j, F, A, out, seen); out.push({key:j, kind:"start"}); }
+  }
+  return out;
+}
+function questRoute(key, F, A, out, seen){
   if(F.has(key) || seen.has(key)) return out; seen.add(key);
-  const q = QUESTS[key]; const pre = q && q.prereqs ? q.prereqs : (key === "q101" ? [] : ["q101"]);
-  pre.forEach(p => questRoute(p, F, out, seen)); out.push({key, during:false}); return out;
+  gateRoute(key, F, A, out, seen); out.push({key, kind:"finish"}); return out;
 }
 function weaponRoute(w){
-  const F = finishedSet(), steps = [], seen = new Set();
+  const F = finishedSet(), A = activeSet(), steps = [], seen = new Set();
   w.requires.forEach(r => {
     const k = keyOf(r.id);
-    if(r.state === "active"){
-      if(F.has(k)) return;
-      const q = QUESTS[k]; (q && q.prereqs ? q.prereqs : []).forEach(p => questRoute(p, F, steps, seen));
-      if(!seen.has(k)){ seen.add(k); steps.push({key:k, during:true}); }
-    } else questRoute(k, F, steps, seen);
+    if(r.state === "active" || r.state === "open"){
+      if(F.has(k) || seen.has(k)) return;
+      gateRoute(k, F, A, steps, seen); seen.add(k);
+      steps.push({key:k, kind: r.state === "open" ? "reach" : "during"});
+    } else questRoute(k, F, A, steps, seen);
   });
   return steps;
 }
 function routeText(w, max){
   const A = activeSet(); const steps = weaponRoute(w);
   if(!steps.length) return "";
-  const parts = steps.slice(0, max || 6).map(s => `${s.during ? "during" : "finish"} ${qLabel(s.key)}${A.has(s.key) ? " (in progress)" : ""}`);
+  const parts = steps.slice(0, max || 6).map(s => `${s.kind} ${qLabel(s.key)}${A.has(s.key) ? " (in progress)" : ""}`);
   return parts.join(" → ") + (steps.length > (max || 6) ? ` → +${steps.length - (max || 6)} more` : "");
 }
 const cut = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
