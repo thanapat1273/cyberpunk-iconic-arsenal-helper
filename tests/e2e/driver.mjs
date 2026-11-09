@@ -148,7 +148,7 @@ export class Page {
   async wheel(x, y, deltaY) { await this.send("Input.dispatchMouseEvent", { type: "mouseWheel", x, y, deltaX: 0, deltaY }); await this.frames(); }
   async type(text) { await this.send("Input.insertText", { text }); await this.frames(50); }
   async key(key) {
-    const codes = { Enter: 13, Escape: 27, Tab: 9 };
+    const codes = { Enter: 13, Escape: 27, Tab: 9, ArrowDown: 40, ArrowUp: 38 };
     for (const type of ["keyDown", "keyUp"])
       await this.send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: codes[key] || 0, text: type === "keyDown" && key === "Enter" ? "\r" : undefined });
     await this.frames();
