@@ -167,6 +167,7 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
 .own{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:13px}
 .own input{accent-color:var(--gold);width:15px;height:15px}
 .src{font-size:12px;color:var(--faint)}
+.src .lic{font-size:10.5px;letter-spacing:.04em;border:1px solid var(--line-2);padding:0 4px;margin-left:4px;color:var(--faint)}
 .empty{border:1px dashed var(--line-2);padding:28px;text-align:center;color:var(--muted)}
 .store-note{font-size:12px;color:var(--faint);margin-top:6px}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--line-2)}}
@@ -456,7 +457,7 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
   </div>
   <footer class="sitefoot">
     <p><b>Iconic Arsenal</b> is an unofficial fan work and is not approved or endorsed by CD PROJEKT RED. Cyberpunk 2077 and everything from it (names, weapon pictures, the map) belong to CD PROJEKT S.A. Free to use, no ads.</p>
-    <p><b>Credits:</b> weapon pictures and facts checked against the <a href="https://cyberpunk.fandom.com/wiki/Cyberpunk_Wiki" target="_blank" rel="noopener">Cyberpunk Wiki</a> (Fandom; text under CC BY-SA). Pin positions mostly read from the game's own files.</p>
+    <p><b>Credits:</b> weapon facts (stats, how to get each one, the jobs it needs) are checked against and summarized from the <a href="https://cyberpunk.fandom.com/wiki/Cyberpunk_Wiki" target="_blank" rel="noopener">Cyberpunk Wiki</a> on Fandom, whose text is licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; each card links its wiki page, and text adapted from the wiki is shared under the same licence. Weapon pictures, the map and the pin positions are read from the game's own files.</p>
     <p><b>Privacy:</b> your saves are read inside this page and never uploaded; your ticks stay in this browser (in the Claude edition, in your Claude tracker). The chat sends your question, level, attributes and finished jobs only to the AI account you connect.</p>
   </footer>
 </div>
@@ -993,7 +994,7 @@ function card(w, st, note){
     ? `<div class="why">You finished the job it comes from. Missed it? <b>Herold Lowe</b> sells it at the EBM Petrochem Stadium once Dogtown opens (after Main Job: Dog Eat Dog).</div>`
     : `<div class="why">You finished the job it comes from. If it isn't in V's stash, it may be missed${w.missableNote ? ": " + esc(w.missableNote) : "."}</div>`;
   if(st.viaLowe) why = `<div class="why">Missed it during the job? Buy it from <b>Herold Lowe</b> at the EBM Petrochem Stadium.</div>`;
-  const src = (w.sources||[]).slice(0,2).map((u,i) => `<a href="${esc(u)}" target="_blank" rel="noopener">source${w.sources.length > 1 ? " " + (i+1) : ""}</a>`).join(" · ");
+  const src = (w.sources||[]).slice(0,1).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener" title="This weapon's page on the Cyberpunk Wiki (Fandom), text under CC BY-SA 3.0">Wiki page</a> <span class="lic">CC BY-SA</span>`).join("");
   return `<article class="card ${st.status}" data-id="${esc(w.id)}">
     ${w.img ? `<div class="shot"><img src="${esc(w.img)}" alt="${esc(w.name)}" loading="lazy" decoding="async"></div>` : `<div class="shot none"><span>${esc(w.type || w.category)}</span></div>`}
     <div class="head"><div><h3>${hesc(w.name, true)}</h3><div class="kind">${hesc([w.type, w.tech && w.tech !== "n/a" ? w.tech : "", w.damageType, w.manufacturer].filter(Boolean).join(" · "))}</div></div>

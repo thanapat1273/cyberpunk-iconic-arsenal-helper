@@ -89,7 +89,7 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 | `build.py` | Merges `data/` into `template.html` → `index.html`, `site/` and `weapons.json` |
 | `data/weapons_*.json` | First-pass research (5 groups, 99 weapons) |
 | `data/verified.json` | Wiki-checked corrections and the 17 added iconics (applied on top) |
-| `img/` | Weapon pictures from the wiki (embedded into `index.html` at build) |
+| `img/` | Weapon pictures: the game's inventory icons, cut by `tools/gamefiles/icons.py` (embedded into `index.html` at build) |
 | `data/quest_prereqs.json` | Quest unlock graph (219 quest keys) |
 | `data/quest-ids.md` | Journal ID → quest name list (modding wiki) |
 | `data/locations/result_1..5.json` | Per-weapon location research: activity type, job, district, subdistrict, spot, nearest fast travel, job line |
@@ -105,7 +105,7 @@ Rebuild after editing data: `python -I build.py data`
 ## Accuracy
 - **115 iconics.** On 2026-11-08, 114 were checked page by page against the Cyberpunk Wiki (Fandom) and are marked **Wiki-checked**. The only exception is Yasha, an ended Twitch drop.
 - **Card data:** stats (damage per hit, attacks/s, magazine, pellets), manufacturer, type, how to get it and the quest gates come from the wiki. Effects are in my own words.
-- **Pictures** are the wiki's infobox images (`img/`, 400 px WebP). They're embedded in `index.html`, so the page is one self-contained file.
+- **Pictures** are the game's own inventory icons (`img/`): cut from its icon atlases, trimmed, at most 400 px wide, WebP with transparency, about 6 KB each (651 KB for all 115, against 1,038 KB for the wiki pictures they replaced). They're embedded in `index.html`, so the page is one self-contained file.
 - **Herold Lowe backup:** 34 weapons can be bought from Herold Lowe (EBM Petrochem Stadium, Dogtown) if you missed them. The page counts them as available again once *Dog Eat Dog* is done.
 - **Fixes from the check:**
   - Removed a non-existent entry.
@@ -189,4 +189,6 @@ Any other host is blocked. `KEY_HOSTS` in `build.py` must match `KEY_PROVIDERS` 
 - The map (`img/_mapvec.json`, `img/_map.webp`) and its labels are built from the game's own files with `tools/mapvec/` and `tools/gamefiles/fast_travel.py`. Until 2026-11-09 the map was decoded from the Malgalad/cyberpunk-2077-map-editor files (no licence); none of those are used any more.
 - The public site follows CD PROJEKT RED's fan content guidelines: free, no ads or paywall, the "unofficial fan work" notice under the title and in the footer, and no game or company name in the domain.
 - The data sources and their licences are listed in `data/locations/sources.md`.
-- Some pins were once checked against the in-game map screenshots on the Fextralife Cyberpunk 2077 wiki (cyberpunk2077.wiki.fextralife.com, custom licence). Those screenshots are no longer kept or shown; the pins now come mostly from the game's own files.
+- **Weapon pictures** are the game's own inventory icons, cut from its icon atlases with `tools/gamefiles/icons.py` (since 2026-11-09; before that, the wiki's infobox images).
+- **Wiki text:** weapon facts are checked against and summarized from the Cyberpunk Wiki on Fandom, licensed CC BY-SA 3.0. Text adapted from it (in `data/` and on the page) is shared under the same licence. Each card links its wiki page, and the footer credits the wiki with the licence.
+- **Only the game and the Cyberpunk Wiki:** the page shows and links nothing else. On 2026-11-09 the last pins that had been moved after comparing Fextralife wiki screenshots were re-placed from the game's own files (`data/gamefiles/anchor_pins.json`), and that wiki's data, tools and downloaded copies were deleted. Other sites' links were also dropped from the research data.

@@ -1,0 +1,926 @@
+{
+ "source": "TweakDB (game 2.31) UIIcon records; atlases listed from the game archives with WolvenKit 10",
+ "icons": {
+  "kongou": {
+   "name": "Kongou",
+   "record": "Items.Preset_Liberty_Yorinobu",
+   "icon": "UIIcon.weapon_Preset_Liberty_Rogue_None__Yorinobu_Liberty",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Liberty_Rogue_None__Yorinobu_Liberty"
+  },
+  "chaos": {
+   "name": "Chaos",
+   "record": "Items.Preset_Kenshin_Royce",
+   "icon": "UIIcon.weapon_Preset_Kenshin_Default_None__Royce_Kenshin",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Kenshin_Default_None__Royce_Kenshin"
+  },
+  "plan-b": {
+   "name": "Plan B",
+   "record": "Items.Preset_Liberty_Dex",
+   "icon": "UIIcon.weapon_Preset_Liberty_Rogue_None__Dex_Liberty",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Liberty_Rogue_None__Dex_Liberty"
+  },
+  "apparition": {
+   "name": "Apparition",
+   "record": "Items.Preset_Kenshin_Frank",
+   "icon": "UIIcon.weapon_Preset_Kenshin_Default_None__Frank_Kenshin",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Kenshin_Default_None__Frank_Kenshin"
+  },
+  "skippy": {
+   "name": "Skippy",
+   "record": "Items.Preset_Yukimura_Skippy",
+   "icon": "UIIcon.weapon_Preset_Yukimura_Default_None__Skippy_Yukimura",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Yukimura_Default_None__Skippy_Yukimura"
+  },
+  "dying-night": {
+   "name": "Dying Night",
+   "record": "Items.Preset_Lexington_Wilson",
+   "icon": "UIIcon.weapon_Preset_Base_Lexington_None__Wilson_Lexington",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Base_Lexington_None__Wilson_Lexington"
+  },
+  "lexington-x-mod2": {
+   "name": "Lexington x-MOD2",
+   "record": "Items.Preset_Lexington_Shooting_Competition",
+   "icon": "UIIcon.weapon_Preset_Base_Lexington_None__Competition_Lexington",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Base_Lexington_None__Competition_Lexington"
+  },
+  "death-and-taxes": {
+   "name": "Death and Taxes",
+   "record": "Items.Preset_Nue_Maiko",
+   "icon": "UIIcon.weapon_Preset_Nue_Default_None__Fingers_Nue",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Nue_Default_None__Fingers_Nue"
+  },
+  "la-chingona-dorada": {
+   "name": "La Chingona Dorada",
+   "record": "Items.Preset_Nue_Jackie",
+   "icon": "UIIcon.weapon_Preset_Nue_Jackie_None__Jackie_Nue",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Nue_Jackie_None__Jackie_Nue"
+  },
+  "lizzie": {
+   "name": "Lizzie",
+   "record": "Items.Preset_Omaha_Suzie",
+   "icon": "UIIcon.weapon_Preset_Omaha_Default_None__Suzie_Omaha",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Omaha_Default_None__Suzie_Omaha"
+  },
+  "malorian-arms-3516": {
+   "name": "Malorian Arms 3516",
+   "record": "Items.Preset_Silverhand_3516",
+   "icon": "UIIcon.weapon_Preset_Silverhand_3516_None__Silverhand_Malorian",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Silverhand_3516_None__Silverhand_Malorian"
+  },
+  "pride": {
+   "name": "Pride",
+   "record": "Items.Preset_Liberty_Rogue",
+   "icon": "UIIcon.weapon_Preset_Liberty_Rogue_None__Rogue_Liberty",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Liberty_Rogue_None__Rogue_Liberty"
+  },
+  "seraph": {
+   "name": "Seraph",
+   "record": "Items.Preset_Liberty_Padre",
+   "icon": "UIIcon.weapon_Preset_Liberty_Rogue_None__Padre_Pistol",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Liberty_Rogue_None__Padre_Pistol"
+  },
+  "genjiroh": {
+   "name": "Genjiroh",
+   "record": "Items.Preset_Yukimura_Kiji",
+   "icon": "UIIcon.weapon_Preset_Yukimura_Default_None__Kiji_Yukimura",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Yukimura_Default_None__Kiji_Yukimura"
+  },
+  "amnesty": {
+   "name": "Amnesty",
+   "record": "Items.Preset_Overture_Cassidy",
+   "icon": "UIIcon.weapon_Preset_Overture_Default_None__Cassidy_Overture",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Overture_Default_None__Cassidy_Overture"
+  },
+  "archangel": {
+   "name": "Archangel",
+   "record": "Items.Preset_Overture_Kerry",
+   "icon": "UIIcon.weapon_Preset_Overture_Default_None__Kerry_Overture",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Overture_Default_None__Kerry_Overture"
+  },
+  "crash": {
+   "name": "Crash",
+   "record": "Items.Preset_Overture_River",
+   "icon": "UIIcon.weapon_Preset_Overture_Default_None__River_Overture",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Overture_Default_None__River_Overture"
+  },
+  "doom-doom": {
+   "name": "Doom Doom",
+   "record": "Items.Preset_Nova_Doom_Doom",
+   "icon": "UIIcon.weapon_Preset_Nova_Default_None__Doom_Doom_Nova",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Nova_Default_None__Doom_Doom_Nova"
+  },
+  "comrade-s-hammer": {
+   "name": "Comrade's Hammer",
+   "record": "Items.Preset_Burya_Comrade",
+   "icon": "UIIcon.weapon_Preset_Burya_Default_None__Comrade_Burya",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Burya_Default_None__Comrade_Burya"
+  },
+  "buzzsaw": {
+   "name": "Buzzsaw",
+   "record": "Items.Preset_Pulsar_Buzzsaw",
+   "icon": "UIIcon.weapon_Preset_Pulsar_Default_None__Buzzsaw_Pulsar",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Pulsar_Default_None__Buzzsaw_Pulsar"
+  },
+  "fenrir": {
+   "name": "Fenrir",
+   "record": "Items.Preset_Saratoga_Maelstrom",
+   "icon": "UIIcon.weapon_Preset_Saratoga_Default_None__Maelstrom_Saratoga",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Saratoga_Default_None__Maelstrom_Saratoga"
+  },
+  "problem-solver": {
+   "name": "Problem Solver",
+   "record": "Items.Preset_Saratoga_Raffen",
+   "icon": "UIIcon.weapon_Preset_Saratoga_Default_None__Raffen_Saratoga",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Saratoga_Default_None__Raffen_Saratoga"
+  },
+  "prototype-shingen-mark-v": {
+   "name": "Prototype: Shingen Mark V",
+   "record": "Items.Preset_Shingen_Prototype",
+   "icon": "UIIcon.weapon_Preset_Shingen_Default_None__Prototype_Shingen",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Shingen_Default_None__Prototype_Shingen"
+  },
+  "yinglong": {
+   "name": "Yinglong",
+   "record": "Items.Preset_Dian_Yinglong",
+   "icon": "UIIcon.weapon_Preset_Dian_Default_None__Yinglong_Dian",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Dian_Default_None__Yinglong_Dian"
+  },
+  "divided-we-stand": {
+   "name": "Divided We Stand",
+   "record": "Items.Preset_Sidewinder_Divided",
+   "icon": "UIIcon.weapon_Preset_Sidewinder_Default_None__Divided_Sidewinder",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Sidewinder_Default_None__Divided_Sidewinder"
+  },
+  "moron-labe": {
+   "name": "Moron Labe",
+   "record": "Items.Preset_Ajax_Moron",
+   "icon": "UIIcon.weapon_Preset_Ajax_Default_None__Moron_Ajax",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Ajax_Default_None__Moron_Ajax"
+  },
+  "prejudice": {
+   "name": "Prejudice",
+   "record": "Items.Preset_Masamune_Rogue",
+   "icon": "UIIcon.weapon_Preset_Base_Masamune_None__Rogue_Masamune",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Base_Masamune_None__Rogue_Masamune"
+  },
+  "psalm-11-6": {
+   "name": "Psalm 11:6",
+   "record": "Items.Preset_Copperhead_Genesis",
+   "icon": "UIIcon.weapon_Preset_Base_Copperhead_None__Genesis_Copperhead",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Base_Copperhead_None__Genesis_Copperhead"
+  },
+  "guts": {
+   "name": "Guts",
+   "record": "Items.Preset_Carnage_Edgerunners",
+   "icon": "UIIcon.weapon_Preset_Carnage_Default_None__Edgerunners_Carnage",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Carnage_Default_None__Edgerunners_Carnage"
+  },
+  "mox": {
+   "name": "Mox",
+   "record": "Items.Preset_Carnage_Mox",
+   "icon": "UIIcon.weapon_Preset_Carnage_Default_None__Mox_Carnage",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Carnage_Default_None__Mox_Carnage"
+  },
+  "sovereign": {
+   "name": "Sovereign",
+   "record": "Items.Preset_Igla_Sovereign",
+   "icon": "UIIcon.weapon_Preset_Igla_Default_None__Sovereign_Igla",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Igla_Default_None__Sovereign_Igla"
+  },
+  "the-headsman": {
+   "name": "The Headsman",
+   "record": "Items.Preset_Tactician_Headsman",
+   "icon": "UIIcon.weapon_Preset_Tactician_Default_None__Headsman_Tactician",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Tactician_Default_None__Headsman_Tactician"
+  },
+  "bloody-maria": {
+   "name": "Bloody Maria",
+   "record": "Items.Preset_Tactician_Dino",
+   "icon": "UIIcon.weapon_Preset_Tactician_Default_None__Dino_Shotgun",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Tactician_Default_None__Dino_Shotgun"
+  },
+  "ba-xing-chong": {
+   "name": "Ba Xing Chong",
+   "record": "Items.Preset_Zhuo_Eight_Star",
+   "icon": "UIIcon.weapon_Preset_Zhuo_Default_None__Star_Cannon_Zhuo",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Zhuo_Default_None__Star_Cannon_Zhuo"
+  },
+  "hypercritical": {
+   "name": "Hypercritical",
+   "record": "Items.Preset_Kolac_Tiny_Mike",
+   "icon": "UIIcon.weapon_Preset_Kolac_Default_None__Legendary",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Kolac_Default_None__Legendary"
+  },
+  "widow-maker": {
+   "name": "Widow Maker",
+   "record": "Items.Preset_Achilles_Nash",
+   "icon": "UIIcon.weapon_Preset_Achilles_Default_None__Nash_Achilles",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Achilles_Default_None__Nash_Achilles"
+  },
+  "o-five": {
+   "name": "O'Five",
+   "record": "Items.Preset_Grad_Buck",
+   "icon": "UIIcon.weapon_Preset_Grad_Default_None__Buck_Grad",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Grad_Default_None__Buck_Grad"
+  },
+  "overwatch": {
+   "name": "Overwatch",
+   "record": "Items.Preset_Grad_Panam",
+   "icon": "UIIcon.weapon_Preset_Grad_Default_None__Panam_Grad",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Grad_Default_None__Panam_Grad"
+  },
+  "breakthrough": {
+   "name": "Breakthrough",
+   "record": "Items.Preset_Nekomata_Breakthrough",
+   "icon": "UIIcon.weapon_Preset_Nekomata_Default_None__Breakthrough_Nekomata",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Nekomata_Default_None__Breakthrough_Nekomata"
+  },
+  "yasha": {
+   "name": "Yasha",
+   "record": "Items.Preset_Ashura_Twitch",
+   "icon": "UIIcon.weapon_Preset_Ashura_Default_None__Ashura_Twitch",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Ashura_Default_None__Ashura_Twitch"
+  },
+  "satori": {
+   "name": "Satori",
+   "record": "Items.Preset_Katana_Saburo",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Saburo_Katana",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Saburo_Katana"
+  },
+  "nehan": {
+   "name": "Nehan",
+   "record": "Items.Preset_Tanto_Saburo",
+   "icon": "UIIcon.weapon_Preset_Tanto_Default_None__Saburo_Katana",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Tanto_Default_None__Saburo_Katana"
+  },
+  "cocktail-stick": {
+   "name": "Cocktail Stick",
+   "record": "Items.Preset_Katana_Cocktail",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Cocktail_Stick",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Cocktail_Stick"
+  },
+  "cottonmouth": {
+   "name": "Cottonmouth",
+   "record": "Items.Preset_Cane_Fingers",
+   "icon": "UIIcon.weapon_Preset_Cane_Fingers_None__Fingers_Cane",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Cane_Fingers_None__Fingers_Cane"
+  },
+  "jinchu-maru": {
+   "name": "Jinchu-Maru",
+   "record": "Items.Preset_Katana_Takemura",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Takemura_Katana",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Takemura_Katana"
+  },
+  "sir-john-phallustiff": {
+   "name": "Sir John Phallustiff",
+   "record": "Items.Preset_Dildo_Stout",
+   "icon": "UIIcon.weapon_Preset_Dildo_Stout_None__Stout_Dildo",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Dildo_Stout_None__Stout_Dildo"
+  },
+  "scalpel": {
+   "name": "Scalpel",
+   "record": "Items.Preset_Katana_Surgeon",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Surgeon_Katana",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Surgeon_Katana"
+  },
+  "stinger": {
+   "name": "Stinger",
+   "record": "Items.Preset_Knife_Stinger",
+   "icon": "UIIcon.weapon_Preset_Knife_Default_None__Scorpion_Knife",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Knife_Default_None__Scorpion_Knife"
+  },
+  "tsumetogi": {
+   "name": "Tsumetogi",
+   "record": "Items.Preset_Katana_Hiromi",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Hiromi_Katana",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Hiromi_Katana"
+  },
+  "gold-plated-baseball-bat": {
+   "name": "Gold-Plated Baseball Bat",
+   "record": "Items.Preset_Baseball_Bat_Denny",
+   "icon": "UIIcon.weapon_Preset_Baseball_Bat_Default_None__Denny_Bat",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Baseball_Bat_Default_None__Denny_Bat"
+  },
+  "tinker-bell": {
+   "name": "Tinker Bell",
+   "record": "Items.Preset_Baton_Tinker_Bell",
+   "icon": "UIIcon.weapon_Preset_Cattle_Prod_Default_None__PeterPan_Baton",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Cattle_Prod_Default_None__PeterPan_Baton"
+  },
+  "caretaker-s-spade": {
+   "name": "Caretaker's Spade",
+   "record": "Items.Preset_Shovel_Caretaker",
+   "icon": "UIIcon.weapon_Preset_Shovel_Caretaker_None__Caretaker_Shovel",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Shovel_Caretaker_None__Caretaker_Shovel"
+  },
+  "butcher-s-cleaver": {
+   "name": "Butcher's Cleaver",
+   "record": "Items.Preset_Butchers_Knife_Iconic",
+   "icon": "UIIcon.weapon_Preset_Butchers_Knife_Default_None__Butchers_Cleaver",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Butchers_Knife_Default_None__Butchers_Cleaver"
+  },
+  "byakko": {
+   "name": "Byakko",
+   "record": "Items.Preset_Katana_Wakako",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Wakako_Katana",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Wakako_Katana"
+  },
+  "blue-fang": {
+   "name": "Blue Fang",
+   "record": "Items.Preset_Neurotoxin_Knife_Iconic",
+   "icon": "UIIcon.weapon_Preset_Combat_Knife_Default_None__Neurotoxin_Knife_Iconic",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Combat_Knife_Default_None__Neurotoxin_Knife_Iconic"
+  },
+  "headhunter": {
+   "name": "Headhunter",
+   "record": "Items.Preset_Punk_Knife_Iconic",
+   "icon": "UIIcon.weapon_Preset_Punk_Knife_Default_None__Punk_Knife_Iconic",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Punk_Knife_Default_None__Punk_Knife_Iconic"
+  },
+  "sasquatch-s-hammer": {
+   "name": "Sasquatch's Hammer",
+   "record": "Items.w_melee_boss_hammer",
+   "icon": "UIIcon.weapon_Preset_Hammer_Default_None__Sasquatch_Hammer",
+   "how": "name in tag",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Hammer_Default_None__Sasquatch_Hammer"
+  },
+  "errata": {
+   "name": "Errata",
+   "record": "Items.Preset_Katana_E3",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Thermal_Katana",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Thermal_Katana"
+  },
+  "black-unicorn": {
+   "name": "Black Unicorn",
+   "record": "Items.Preset_Katana_GoG",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Witcher_Katana",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Witcher_Katana"
+  },
+  "hawk": {
+   "name": "Hawk",
+   "record": "Items.Preset_Kyubi_Myers",
+   "icon": "UIIcon.weapon_Preset_Kyubi_Default_None__Myers_Kyubi",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Kyubi_Default_None__Myers_Kyubi"
+  },
+  "gris-gris": {
+   "name": "Gris-Gris",
+   "record": "Items.Preset_Quasar_Baron",
+   "icon": "UIIcon.weapon_Preset_Quasar_Default_None__Baron_Quasar",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Quasar_Default_None__Baron_Quasar"
+  },
+  "her-majesty": {
+   "name": "Her Majesty",
+   "record": "Items.Preset_Unity_Agent",
+   "icon": "UIIcon.weapon_Preset_V_Unity_None__Agent_Unity",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_V_Unity_None__Agent_Unity"
+  },
+  "rasetsu": {
+   "name": "Rasetsu",
+   "record": "Items.Preset_Rasetsu_Prototype",
+   "icon": "UIIcon.weapon_Preset_Tech_Sniper_Rifle_Default_None__Default",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Tech_Sniper_Rifle_Default_None__Default"
+  },
+  "ndi-osprey": {
+   "name": "NDI Osprey",
+   "record": "Items.Preset_Osprey_Prototype",
+   "icon": "UIIcon.weapon_Preset_Osprey_Default_None__Default",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Osprey_Default_None__Default"
+  },
+  "wild-dog": {
+   "name": "Wild Dog",
+   "record": "Items.Preset_Defender_Kurt",
+   "icon": "UIIcon.weapon_Preset_Defender_Default_None__Kurt_Defender",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Defender_Default_None__Kurt_Defender"
+  },
+  "bald-eagle": {
+   "name": "Bald Eagle",
+   "record": "Items.Preset_Metel_Kurt",
+   "icon": "UIIcon.weapon_Preset_Metel_Default_None__Kurtz_Metel",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Metel_Default_None__Kurtz_Metel"
+  },
+  "fang": {
+   "name": "Fang",
+   "record": "Items.Preset_Knife_Kurtz_1",
+   "icon": "UIIcon.weapon_Preset_Knife_Kurtz_1_None__Kurtz_Knife",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Knife_Kurtz_1_None__Kurtz_Knife"
+  },
+  "murphy-s-law": {
+   "name": "Murphy's Law",
+   "record": "Items.Preset_Baton_Murphy",
+   "icon": "UIIcon.weapon_Preset_Baton_Alpha_None__Murphy_Baton",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Baton_Alpha_None__Murphy_Baton"
+  },
+  "pariah": {
+   "name": "Pariah",
+   "record": "Items.Preset_Ticon_Reed",
+   "icon": "UIIcon.weapon_Preset_Ticon_Default_None__Reed_Ticon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Ticon_Default_None__Reed_Ticon"
+  },
+  "erebus": {
+   "name": "Erebus",
+   "record": "Items.Preset_Borg4a_HauntedGun",
+   "icon": "UIIcon.weapon_Preset_Borg4a_Default_None__Haunted_Midnight",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Borg4a_Default_None__Haunted_Midnight"
+  },
+  "crowbar": {
+   "name": "Crowbar",
+   "record": "Items.Preset_Crowbar_Bunker",
+   "icon": "UIIcon.weapon_Preset_Crowbar_Default_None__Bunker_Crowbar",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Crowbar_Default_None__Bunker_Crowbar"
+  },
+  "cheetah": {
+   "name": "Cheetah",
+   "record": "Items.Preset_Unity_Angelica",
+   "icon": "UIIcon.weapon_Preset_V_Unity_None__Angelica_Unity",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_V_Unity_None__Angelica_Unity"
+  },
+  "volkodav": {
+   "name": "Volkodav",
+   "record": "Items.Preset_Machete_Borg_AirDrop",
+   "icon": "UIIcon.weapon_Preset_Machete_Borg_Default_None__AirDrop_Weapon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Machete_Borg_Default_None__AirDrop_Weapon"
+  },
+  "rosco": {
+   "name": "Rosco",
+   "record": "Items.Preset_Overture_Dodger",
+   "icon": "UIIcon.weapon_Preset_Overture_Default_None__Dodger_Overture",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Overture_Default_None__Dodger_Overture"
+  },
+  "ambition": {
+   "name": "Ambition",
+   "record": "Items.Preset_Kenshin_Spy",
+   "icon": "UIIcon.weapon_Preset_Kenshin_Default_None__Spy_Kenshin",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Kenshin_Default_None__Spy_Kenshin"
+  },
+  "ogou": {
+   "name": "Ogou",
+   "record": "Items.Preset_Chao_VooDoo",
+   "icon": "UIIcon.weapon_Preset_Chao_Default_None__VooDoo_Chao",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Chao_Default_None__VooDoo_Chao"
+  },
+  "riskit": {
+   "name": "Riskit",
+   "record": "Items.Preset_Nue_Bree",
+   "icon": "UIIcon.weapon_Preset_Nue_Default_None__Bree_Nue",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Nue_Default_None__Bree_Nue"
+  },
+  "ol-reliable": {
+   "name": "Ol' Reliable",
+   "record": "Items.Preset_Overture_Dante",
+   "icon": "UIIcon.weapon_Preset_Overture_Default_None__Cassidy_Overture",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Overture_Default_None__Cassidy_Overture"
+  },
+  "crimestopper": {
+   "name": "Crimestopper",
+   "record": "Items.Preset_Kappa_George",
+   "icon": "UIIcon.weapon_Preset_Kappa_Default_None__George_Kappa",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Kappa_Default_None__George_Kappa"
+  },
+  "mancinella": {
+   "name": "Mancinella",
+   "record": "Items.Preset_Nova_Hitman",
+   "icon": "UIIcon.weapon_Preset_Nova_Default_None__Hitman_Nova",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Nova_Default_None__Hitman_Nova"
+  },
+  "sparky": {
+   "name": "Sparky",
+   "record": "Items.Preset_Grad_Scav",
+   "icon": "UIIcon.weapon_Preset_Grad_Default_None__Scav_Grad",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Grad_Default_None__Scav_Grad"
+  },
+  "agaou": {
+   "name": "Agaou",
+   "record": "Items.Preset_VB_Axe",
+   "icon": "UIIcon.weapon_Preset_Tomahawk_Default_None__VooDoo_Melee",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Tomahawk_Default_None__VooDoo_Melee"
+  },
+  "raiju": {
+   "name": "Raiju",
+   "record": "Items.Preset_Senkoh_Prototype",
+   "icon": "UIIcon.weapon_Preset_Senkoh_Default_None__Legendary",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Senkoh_Default_None__Legendary"
+  },
+  "kyubi-x-mod2": {
+   "name": "Kyubi X-MOD2",
+   "record": "Items.Preset_Kyubi_Legendary",
+   "icon": "UIIcon.weapon_Preset_Kyubi_Default_None__Legendary",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Kyubi_Default_None__Legendary"
+  },
+  "umbra-x-mod2": {
+   "name": "Umbra X-MOD2",
+   "record": "Items.Preset_Umbra_Collectible",
+   "icon": "UIIcon.weapon_Preset_Umbra_Default_None__Legendary",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Umbra_Default_None__Legendary"
+  },
+  "guillotine-x-mod2": {
+   "name": "Guillotine X-MOD2",
+   "record": "Items.Preset_Guillotine_Collectible",
+   "icon": "UIIcon.weapon_Preset_Guillotine_Default_None__Legendary",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Guillotine_Default_None__Legendary"
+  },
+  "pozhar-x-mod2": {
+   "name": "Pozhar X-MOD2",
+   "record": "Items.Preset_Pozhar_Legendary",
+   "icon": "UIIcon.weapon_Preset_Pozhar_Default_None__Legendary",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Pozhar_Default_None__Legendary"
+  },
+  "baseball-bat-x-mod2": {
+   "name": "Baseball Bat X-MOD2",
+   "record": "Items.Preset_Baseball_Bat_Legendary",
+   "icon": "UIIcon.weapon_Preset_Baseball_Bat_Default_None__Legendary",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Baseball_Bat_Default_None__Legendary"
+  },
+  "cut-o-matic-x-mod2": {
+   "name": "Cut-o-Matic X-MOD2",
+   "record": "Items.Preset_Chainsword_Legendary",
+   "icon": "UIIcon.weapon_Preset_Chainsword_Default_None__Legendary",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Chainsword_Default_None__Legendary"
+  },
+  "alabai": {
+   "name": "Alabai",
+   "record": "Items.Preset_Pozhar_AirDrop",
+   "icon": "UIIcon.weapon_Preset_Pozhar_Default_None__AirDrop_Weapon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Pozhar_Default_None__AirDrop_Weapon"
+  },
+  "taigan": {
+   "name": "Taigan",
+   "record": "Items.Preset_Metel_AirDrop",
+   "icon": "UIIcon.weapon_Preset_Metel_Default_None__AirDrop_Weapon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Metel_Default_None__AirDrop_Weapon"
+  },
+  "laika": {
+   "name": "Laika",
+   "record": "Items.Preset_Burya_AirDrop",
+   "icon": "UIIcon.weapon_Preset_Burya_Default_None__AirDrop_Weapon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons0.inkatlas",
+   "part": "weapon_Preset_Burya_Default_None__AirDrop_Weapon"
+  },
+  "borzaya": {
+   "name": "Borzaya",
+   "record": "Items.Preset_Grad_AirDrop",
+   "icon": "UIIcon.weapon_Preset_Grad_Default_None__AirDrop_Weapon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Grad_Default_None__AirDrop_Weapon"
+  },
+  "order": {
+   "name": "Order",
+   "record": "Items.Preset_Satara_Brick",
+   "icon": "UIIcon.weapon_Preset_Satara_Default_None__Brick_Satara",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Satara_Default_None__Brick_Satara"
+  },
+  "pizdets": {
+   "name": "Pizdets",
+   "record": "Items.Preset_Warden_Boris",
+   "icon": "UIIcon.weapon_Preset_Warden_Default_None__Boris_Warden",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Warden_Default_None__Boris_Warden"
+  },
+  "dezerter": {
+   "name": "Dezerter",
+   "record": "Items.Preset_Testera_Nicolas",
+   "icon": "UIIcon.weapon_Preset_Testera_Default_None__Nicolas_Testera",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Testera_Default_None__Nicolas_Testera"
+  },
+  "baby-boomer": {
+   "name": "Baby Boomer",
+   "record": "Items.Preset_Baseball_Bat_Malina",
+   "icon": "UIIcon.weapon_Preset_Baseball_Bat_Default_None__Malina_Bat",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Baseball_Bat_Default_None__Malina_Bat"
+  },
+  "hercules-3ax": {
+   "name": "Hercules 3AX",
+   "record": "Items.Preset_Hercules_Prototype",
+   "icon": "UIIcon.weapon_Preset_Hercules_Default_None__Default",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Hercules_Default_None__Default"
+  },
+  "carmen": {
+   "name": "Carmen",
+   "record": "Items.Preset_Umbra_Bebe",
+   "icon": "UIIcon.weapon_Preset_Umbra_Default_None__Paco_Umbra",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Umbra_Default_None__Paco_Umbra"
+  },
+  "achilles-x-mod2": {
+   "name": "Achilles x-MOD2",
+   "record": "Items.Preset_Achilles_Collectible",
+   "icon": "UIIcon.weapon_Preset_Achilles_Default_None__XMOD2",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Achilles_Default_None__XMOD2"
+  },
+  "coronation": {
+   "name": "Coronation",
+   "record": "Items.Preset_Burya_King",
+   "icon": "UIIcon.weapon_Preset_Burya_Default_None__King_Gun",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Burya_Default_None__King_Gun"
+  },
+  "sihil": {
+   "name": "Sihil",
+   "record": "Items.Preset_Sword_Sihil",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Witcher_Sigil",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Witcher_Sigil"
+  },
+  "bfc-9000": {
+   "name": "BFC 9000",
+   "record": "Items.Preset_Dildo_SexShop",
+   "icon": "UIIcon.weapon_Preset_Dildo_Stout_None__SexShop_Dildo",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Dildo_Stout_None__SexShop_Dildo"
+  },
+  "claw-x-mod2": {
+   "name": "Claw x-MOD2",
+   "record": "Items.Preset_Fanged_Axe_Collectible",
+   "icon": "UIIcon.weapon_Preset_Fanged_Axe_Default_None__XMOD2",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Fanged_Axe_Default_None__XMOD2"
+  },
+  "kappa-x-mod2": {
+   "name": "Kappa x-MOD2",
+   "record": "Items.Preset_Kappa_Legendary",
+   "icon": "UIIcon.weapon_Preset_Kappa_Default_None__Legendary",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Kappa_Default_None__Legendary"
+  },
+  "ma70-hb-x-mod2": {
+   "name": "MA70 HB x-MOD2",
+   "record": "Items.Preset_MA70_Collectible",
+   "icon": "UIIcon.weapon_Preset_MA70_Default_None__XMOD2",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_MA70_Default_None__XMOD2"
+  },
+  "rook": {
+   "name": "Rook",
+   "record": "Items.Preset_Lexington_Rook",
+   "icon": "UIIcon.weapon_Preset_Base_Lexington_None__Rook_Lexington",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Base_Lexington_None__Rook_Lexington"
+  },
+  "chesapeake": {
+   "name": "Chesapeake",
+   "record": "Items.Preset_Warden_Amazon",
+   "icon": "UIIcon.weapon_Preset_Warden_Default_None__Amazon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Warden_Default_None__Amazon"
+  },
+  "pit-bull": {
+   "name": "Pit Bull",
+   "record": "Items.Preset_Ajax_Amazon",
+   "icon": "UIIcon.weapon_Preset_Ajax_Default_None__Amazon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Ajax_Default_None__Amazon"
+  },
+  "amstaff": {
+   "name": "Amstaff",
+   "record": "Items.Preset_Crusher_Amazon",
+   "icon": "UIIcon.weapon_Preset_Crusher_Default_None__Amazon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+   "part": "weapon_Preset_Crusher_Default_None__Amazon"
+  },
+  "chinook": {
+   "name": "Chinook",
+   "record": "Items.Preset_Kyubi_Amazon",
+   "icon": "UIIcon.weapon_Preset_Kyubi_Default_None__Amazon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Kyubi_Default_None__Amazon"
+  },
+  "catahoula": {
+   "name": "Catahoula",
+   "record": "Items.Preset_Grit_Amazon",
+   "icon": "UIIcon.weapon_Preset_Grit_Default_None__Amazon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons14.inkatlas",
+   "part": "weapon_Preset_Grit_Default_None__Amazon"
+  },
+  "foxhound": {
+   "name": "Foxhound",
+   "record": "Items.Preset_Nekomata_Amazon",
+   "icon": "UIIcon.weapon_Preset_Nekomata_Default_None__Amazon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons3.inkatlas",
+   "part": "weapon_Preset_Nekomata_Default_None__Amazon"
+  },
+  "gwynbleidd": {
+   "name": "Gwynbleidd",
+   "record": "Items.Preset_Sword_Witcher",
+   "icon": "UIIcon.weapon_Preset_Katana_Default_None__Witcher_Sword",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons4.inkatlas",
+   "part": "weapon_Preset_Katana_Default_None__Witcher_Sword"
+  },
+  "scorch": {
+   "name": "Scorch",
+   "record": "Items.Preset_Ticon_Gwent",
+   "icon": "UIIcon.weapon_Preset_Ticon_Default_None__Gwent_Ticon",
+   "how": "rule",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "weapon_Preset_Ticon_Default_None__Gwent_Ticon"
+  }
+ },
+ "missing": []
+}
