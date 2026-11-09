@@ -50,11 +50,14 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 - **Ask the fixer** (button, bottom right): ask for a weapon by name or by style, e.g. "silenced pistols I can get now", "best for stealth" or "where do I get Satori?".
   - The answer includes weapon cards with how to get each one and its **route**: the quests you still need from your current progress.
   - **Which AI answers.** Every question runs on the visitor's own account; the site has no AI key of its own.
-    - While the chat is the offline finder, a bar at the top of the chat panel says so and holds the **Connect OpenRouter** button.
+    - While the chat is the offline finder, a bar at the top of the chat panel says so. It holds two equal buttons: **Connect OpenRouter**, and **Use my own API key** under a striped "I know what I'm doing" cover. Its **How to connect?** link opens a step-by-step guide with drawn pictures (made-up details): Connect, get past OpenRouter's sign-in page any way, set a small credit limit as a safe guard, check the address, Authorize.
     - The line under the chat title opens the full menu: the model choice, Disconnect, and the switched-off key slot.
     - **Your OpenRouter account:** Connect OpenRouter opens OpenRouter's own sign-in (OAuth with PKCE) and brings back a key for that visitor, kept in their browser. The default model is OpenRouter's free router (a free account gets about 50 questions a day); with credits you can pick Claude, GPT or Gemini. Works on a web address (the hosted site, or `localhost`), not on a file opened from disk. Disconnect forgets the key here; deleting it under Keys on OpenRouter cancels it.
     - **Your Claude account:** the Claude edition on claude.ai answers with the viewer's own Claude usage (it asks permission the first time). It can only be shared inside the owner's organization, so the website doesn't link it. `CLAUDE_EDITION` in `template.html` is `null`; a public claude.ai link there would bring the slot back.
-    - **Paste your own API key:** built (OpenAI, Anthropic, Gemini, Groq), but switched off by the site owner because asking people to paste keys into a web page isn't trustworthy enough. `PASTE_KEYS_ENABLED` in `template.html` keeps it off.
+    - **Your own API key** (OpenAI, Anthropic, Gemini, Groq): works, but the site owner doesn't recommend pasting keys into a web page, so it's greyed out under a cover until the visitor clicks **I know what I'm doing** (for that page load only).
+      - The key stays in memory only (never saved), goes straight to the provider, and is forgotten on reload, on **Forget key**, or when the provider rejects it.
+      - Each provider has a **Get a key** link.
+      - `PASTE_KEYS_ENABLED` in `template.html` removes the option entirely.
     - **Offline finder:** with no AI connected, a keyword finder answers with the same cards and routes.
   - The prompt sent to OpenRouter is trimmed: full lines only for the weapons the question is about (plus the last answer's and what's available now), short lines for the rest. That's about 14 K characters instead of 86 K.
 
@@ -141,9 +144,9 @@ Rebuild after editing data: `python -I build.py data`
 **`site/_headers`:** written by the build. It holds the Content-Security-Policy, which:
 - lets the page run only its own script (by its SHA-256 hash, so the header changes with every build);
 - loads Google Fonts and shows `data:` images;
-- talks only to `openrouter.ai`.
+- talks only to `openrouter.ai` and the four own-key providers (`api.openai.com`, `api.anthropic.com`, `generativelanguage.googleapis.com`, `api.groq.com`).
 
-Any other AI host, such as the switched-off pasted-key providers, is blocked. Enabling those would also mean adding their hosts to `connect-src` in `build.py`.
+Any other host is blocked. `KEY_HOSTS` in `build.py` must match `KEY_PROVIDERS` in `template.html`; the build stops if one is missing.
 
 **One-time setup** (the owner does this; nothing here needs a key or secret):
 1. Create a free account at dash.cloudflare.com.

@@ -97,12 +97,15 @@ export default async function ({ page, shot, check, note, state }) {
     check("chat answers through openrouter.ai under the CSP", chats.length === 1);
     await shot("chat-under-csp");
 
-    // the CSP stops the page from talking to any other AI host
-    const other = await page.eval(`fetch("https://api.openai.com/v1/models").then(() => "reached", () => "blocked")`);
+    // the CSP lets the page reach OpenRouter and the four own-key providers, and nothing else
+    const csp = headers["Content-Security-Policy"] || "";
+    const keyHosts = ["https://api.openai.com", "https://api.anthropic.com", "https://generativelanguage.googleapis.com", "https://api.groq.com"];
+    check("CSP allows OpenRouter and the four own-key providers", /connect-src https:\/\/openrouter\.ai /.test(csp) && keyHosts.every(h => csp.includes(h)), csp.match(/connect-src[^;]*/)?.[0]);
+    const other = await page.eval(`fetch("https://api.mistral.ai/v1/models").then(() => "reached", () => "blocked")`);
     await sleep(200);
     const v = await page.eval(`window.__csp`);
-    check("CSP blocks other AI hosts", other === "blocked" && v.some(x => /^connect-src https:\/\/api\.openai\.com/.test(x)), { other, v });
-    const unexpected = v.filter(x => !/api\.openai\.com/.test(x));
+    check("CSP blocks any other AI host", other === "blocked" && v.some(x => /^connect-src https:\/\/api\.mistral\.ai/.test(x)), { other, v });
+    const unexpected = v.filter(x => !/api\.mistral\.ai/.test(x));
     check("no other CSP violations", unexpected.length === 0, unexpected);
   } finally {
     try { await page.send("Fetch.disable"); } catch { }
