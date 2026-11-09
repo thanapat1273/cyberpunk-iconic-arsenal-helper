@@ -1,0 +1,14 @@
+{
+ "about": "Hand-picked pins from the game's own files for weapons the automatic pass (resolve_pins.py) can't place: a job objective's map pin from the quest journal (journal_pins.json), or a placed world object the weapon lies next to (sector index, where.py). build.py applies these after game_pins.json. Checked 2026-11-09, game 2.31.",
+ "pins": [
+  {"id": "divided-we-stand", "x": 495.72, "y": -2143.43, "precision": "building", "source": "quest",
+   "label": "Stadium Love: Return to the 6th Street leader (#mq008_com_representative)",
+   "why": "The prize for the shooting game; the journal pins the 6th Street leader at the stadium."},
+  {"id": "o-five", "x": -985.38, "y": -1605.1, "precision": "building", "source": "quest",
+   "label": "Beat on the Brat: Arroyo, Defeat Buck (#mq025_com_buck)",
+   "why": "Comes from Buck's crew after the Arroyo fight; the journal pins Buck in the ring."},
+  {"id": "guts", "x": -1447.79, "y": -125.87, "precision": "building", "source": "landmark",
+   "label": "the three praying monks, south Memorial Park (#cs_monks_com_006)",
+   "why": "World loot in the bushes next to the three praying monks in the south of Memorial Park; the monks' spot is in the world index (corpo_plaza openworld community cs_monks_001)."}
+ ]
+}
