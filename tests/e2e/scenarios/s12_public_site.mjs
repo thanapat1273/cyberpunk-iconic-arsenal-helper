@@ -63,6 +63,9 @@ export default async function ({ page, shot, check, note, state }) {
       notice: document.querySelector(".brand .unofficial").textContent, foot: document.querySelector(".sitefoot").textContent })`);
     check("map in the public copy, with game-file labels", base.vec && base.layers === 12 && base.labels > 150 && base.viewRow === false, { layers: base.layers, labels: base.labels });
     check("no wiki screenshots in the data", base.shots === 0, base.shots);
+    const raw = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+    check("full HTML document (standards mode, and a </head> and </body> for Cloudflare's analytics beacon)",
+      await page.eval(`document.compatMode`) === "CSS1Compat" && /^<!doctype html>/i.test(raw) && raw.includes("</head>") && raw.includes("</body>"));
     check("fan-work notice under the title", /unofficial fan work and is not approved or endorsed by CD PROJEKT RED/.test(base.notice), base.notice);
     check("footer: fan notice, credits, privacy", /CD PROJEKT S\.A\./.test(base.foot) && /Cyberpunk Wiki/.test(base.foot) && /never uploaded/.test(base.foot));
 

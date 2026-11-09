@@ -165,7 +165,7 @@ Rebuild after editing data: `python -I build.py data`
 - **Editing:** correct entries in `data/verified.json` and run `python -I build.py data`.
 
 ## Public site (Cloudflare Pages)
-`python -I build.py data` writes the page twice: `index.html` and `site/index.html`. Cloudflare Pages serves the `site/` folder as it is, with no build step on their side.
+`python -I build.py data` writes the page twice: `index.html` and `site/index.html`. Both are full HTML documents (doctype, `<head>`, `<body>`) built around the template, which is a fragment: browsers render them in standards mode, and Cloudflare Web Analytics can add its beacon. Cloudflare Pages serves the `site/` folder as it is, with no build step on their side.
 
 **Both copies are the same page.** The map, its labels and the pins come from the game files, and no third-party screenshots are kept.
 
