@@ -17,6 +17,15 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 
 - **Journal (quest log):** ticks come from the save automatically. Tick anything the save doesn't record. The "Finish next" list shows which quests unlock the most iconics.
   - **Without a save,** the Journal is greyed out under **Custom progression search**. That button turns on ticking by hand, and the page remembers it. **Show everything again** turns it off; your ticks are kept.
+- **Find (search):** type a name, a type, a maker, an effect, a district or a quest.
+  - **Words match from their start:** "side" finds "Side Job" or "south side", not "Northside" or "outside". In a weapon's name a word may match anywhere ("xing" finds Ba Xing Chong).
+  - **Forgiving:**
+    - one typo in a name ("satory" finds Satori);
+    - capitals, accents and punctuation don't matter ("o five" finds O'Five);
+    - word endings and a few synonyms count ("silencer" finds silenced pistols, "fire" finds Burn).
+  - **Ranked by where it matched,** in labelled groups: **In the name** first, then **Type or maker**, **In the effect**, **Play style or build**, **Where it is**, and **How to get it and quests**. Within a group, available weapons come first. The matched words are highlighted on the cards.
+  - **Every status:** a search shows every matching iconic, whatever **Show** is set to (the Show chips dim). The class, kind and **Fits my build** filters still apply.
+  - **Name suggestions:** while you type, matching names drop down under the box, with their type and status. Pick one with the mouse, or with the arrow keys and Enter, to jump to its card (or its pin, on the map). Esc closes the list.
 - **Where:** every card has a **Where** row:
   - the subdistrict and district (e.g. *Kabuki, Watson*), the exact spot and the nearest fast travel point;
   - the job line, for weapons that come at the end of several jobs;
