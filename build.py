@@ -725,11 +725,15 @@ open(os.path.join(SITE, "index.html"), "w", encoding="utf-8", newline="\n").writ
 # Response headers for Cloudflare Pages. The page may only run its own script (by hash), load Google Fonts, show
 # data: images, and talk to OpenRouter (the visitor's own AI account) or, under the "I know what I'm doing" cover, the
 # four pasted-key providers in template.html's KEY_PROVIDERS. Any other host is blocked.
+# Cloudflare Web Analytics (turned on in the Pages project's Metrics tab) injects its beacon script from
+# static.cloudflareinsights.com and reports page views to this site's own /cdn-cgi/rum ('self'); the manual setup
+# reports to cloudflareinsights.com. No cookies; the saves are never part of it.
 KEY_HOSTS = ["https://api.openai.com", "https://api.anthropic.com", "https://generativelanguage.googleapis.com", "https://api.groq.com"]
 for h in KEY_HOSTS: assert h in site_html, "KEY_PROVIDERS and KEY_HOSTS disagree: " + h
+ANALYTICS_SCRIPT, ANALYTICS_CONNECT = "https://static.cloudflareinsights.com", "'self' https://cloudflareinsights.com"
 CSP = "; ".join([
-    "default-src 'none'", f"script-src 'sha256-{script_sha}'", "style-src 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src https://fonts.gstatic.com", "img-src data:", "connect-src https://openrouter.ai " + " ".join(KEY_HOSTS),
+    "default-src 'none'", f"script-src 'sha256-{script_sha}' {ANALYTICS_SCRIPT}", "style-src 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com", "img-src data:", "connect-src https://openrouter.ai " + " ".join(KEY_HOSTS) + " " + ANALYTICS_CONNECT,
     "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'"])
 open(os.path.join(SITE, "_headers"), "w", encoding="utf-8", newline="\n").write(
     "# Written by build.py: Cloudflare Pages response headers for the public site. Don't edit by hand.\n"
