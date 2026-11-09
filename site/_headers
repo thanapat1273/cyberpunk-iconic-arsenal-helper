@@ -1,6 +1,6 @@
 # Written by build.py: Cloudflare Pages response headers for the public site. Don't edit by hand.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-Jiu6UxkyjgNZSLGHfAuxKtg0QrCm90/oiCF/Uai0phc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://openrouter.ai https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://api.groq.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-M8MvgxHRz++YKjuf+xPYyWjG6uFHnfRZi5rDe9a0hrw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://openrouter.ai https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://api.groq.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

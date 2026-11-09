@@ -50,7 +50,7 @@ export default async function ({ page, shot, check, note }) {
   const dlg = await page.eval(`({ open: $("#saveHelp").open, svgs: document.querySelectorAll("#saveHelp figure svg").length,
     marks: document.querySelectorAll("#saveHelp figure circle").length, text: $("#saveHelp").textContent })`);
   check("guide opens with three drawn pictures", dlg.open && dlg.svgs === 3 && dlg.marks >= 5, { open: dlg.open, svgs: dlg.svgs, marks: dlg.marks });
-  check("guide walks through Copy, Load saves folder, address bar, Upload", ["Copy", "Load saves folder", "address bar", "Upload", "Pick metadata files", "metadata.9.json"].every(t => dlg.text.includes(t)));
+  check("guide walks through Copy, Load saves folder, address bar, Upload", ["Copy", "Load saves folder", "address bar", "Upload", "Pick save files", "metadata.9.json", "sav.dat"].every(t => dlg.text.includes(t)));
   check("pictures use made-up names only", /YourName/.test(dlg.text + await page.eval(`$("#mockFolder").innerHTML`)) && !/\\\\Users\\\\User\\\\/.test(await page.eval(`$("#saveHelp").innerHTML`)));
   await shot("save-guide-top");
   await page.eval(`$("#mockPrompt").scrollIntoView({block: "center"})`); await page.frames(200);
