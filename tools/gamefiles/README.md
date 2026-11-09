@@ -17,6 +17,7 @@ These scripts place each iconic's pin from the game's own data: where the item i
 | 10. Fast travel | `fast_travel.py` | World index (data terminals with `linkedFastTravelPoint.pointRecord`) and TweakDB (`FastTravelPoints.*`: displayName, district, SubwayStation, showOnWorldMap; `Districts.*` names) | `data/gamefiles/fast_travel.json`: 229 points (163 shown on the in-game map, 82 metro), each with its in-game name, subdistrict and district. The map's labels |
 | 11. Weapon pictures | `icons.py find`, `extract`, `cut` | TweakDB (each weapon's `appearanceResourceName`, `appearanceName`, `visualTags` -> `UIIcon.weapon_<resource>_<appearance>__<tag>`: atlas path hash + part name), the `item_icons*.inkatlas` atlases and their textures (WolvenKit 10) | `data/gamefiles/icons.json` and `img/<id>.webp`: each icon cut from the 4K atlas, trimmed, at most 400 px wide, WebP with transparency |
 | 12. Hand-picked pins | `data/gamefiles/anchor_pins.json` (by hand) | Journal pins (`journal_pins.json`) and the world index (`where.py`) | Pins for the few weapons the automatic pass can't place (Divided We Stand, O'Five: their job objective's journal pin; Guts: the praying monks it lies next to). `build.py` applies them after `game_pins.json` |
+| 13. Job unlocks | `quest_graph.py index`, `graph`, `unlocks` | The 3,837 `.questphase` files (fact checks, fact sets, phase loads, journal conditions) and the saves' `finishedQuests` lists only | `data/gamefiles/quest_graph.json` (what each of 718 jobs waits for) and `data/gamefiles/unlocks.json` (those gates checked against the saves, with district and fixer per gig). `build.py` turns them into each job's gates |
 
 - **Shared helper:** `worldpos.py` resolves NodeRefs, characters and TweakDB ids to positions.
 - **Lookup:** `where.py <query>` searches the world index.
@@ -53,6 +54,7 @@ python -I tools/gamefiles/journal_pins.py D:/Tools/cp77_extract D:/Tools/cp77_ex
 python -I tools/gamefiles/quest_items.py
 python -I tools/gamefiles/scene_items.py
 python -I tools/gamefiles/resolve_pins.py
+python -I tools/gamefiles/quest_graph.py index           # then: graph, unlocks
 python -I build.py data
 python -I tools/gamefiles/crosscheck.py                 # our pins vs their own job's pins
 ```
@@ -64,3 +66,11 @@ python -I tools/gamefiles/crosscheck.py                 # our pins vs their own 
   - the start is within 100 m of the weapon; or
   - the weapon comes before the job's first place, e.g. finding Skippy starts Machine Gun.
 - **Story NPCs in job pins** (communities): only their spots in the job's own phases count. If those spread more than 100 m, the pin has no position. This avoids averaging an NPC's spots across the whole story, as happened with Dum Dum in Second Conflict.
+
+## Job unlocks (2026-11-09)
+- **How a gate is found:** `quest_graph.py` walks back from where a job starts (the manager phase that loads it, or the journal node that opens it) and collects the fact checks and the jobs that must run first. A fact counts as "job X done" when its name says so (`q005_done`), or when X's script sets it in the same step that sets `X_done`.
+- **Example:** `ep1_active` is set in `q110b.questphase` together with `q110_done`, so Phantom Liberty opens once *Transmission* is done. All 52 saves with *Dog Eat Dog* done also have *Transmission* done.
+- **Checked against saves:** a "done" gate is dropped when any save finished the job without it (115 dropped). "Started" gates can't be contradicted by a list of finished jobs, so they are only kept for the story.
+- **The build adds:** story jobs can't wait on later story jobs or (base game) on Phantom Liberty; the endings open with the point of no return (`02_sickness`, which a save never records: the page counts it done once an ending is); circular options are dropped.
+- **Best-guess rules** where the scripts give nothing (marked on the card): Watson NCPD jobs while `q001` runs (a save has them done before `q001`); other Watson content after `q001`; Dogtown once `q301` can start; the rest after `q101` starts.
+- **Not decoded:** side-job lines loaded at game start that wait inside their own scripts (`sq011`, `sq031`, `sq029`, `sq030`). The saves' `activeQuests` list is 64-bit hashes that don't match FNV-1a 64 or Murmur64A of journal paths, job codes or quest file paths, so jobs in progress aren't read from saves.

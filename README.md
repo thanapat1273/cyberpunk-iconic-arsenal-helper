@@ -11,11 +11,12 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   | Status | Meaning |
   |---|---|
   | Available now | Requirements met; get it during an open quest or from the world/vendor. |
-  | Locked | Shows the next quest you need. |
+  | Locked | Shows the next quest you need. Under **Needs**, a short note says how the job comes to you (fixer call, NCPD scanner, which district to go to). |
   | Quest passed | Missable, and its quest is finished. Check your stash. |
   | Owned | You ticked "I have it". |
 
 - **Journal (quest log):** ticks come from the save automatically. Tick anything the save doesn't record. The "Finish next" list shows which quests unlock the most iconics.
+  - **Ticks open the next jobs** the way the game's quest scripts gate them: tick *The Heist* and Act 2's jobs and the open world open; tick *Transmission* and Phantom Liberty and Dogtown open. Unticking closes them again. Gigs and NCPD Scanner jobs that unlock an iconic have their own groups.
   - **Without a save,** the Journal is greyed out under **Custom progression search**. That button turns on ticking by hand, and the page remembers it. **Show everything again** turns it off; your ticks are kept.
 - **Find (search):** type a name, a type, a maker, an effect, a district or a quest.
   - **Words match from their start:** "side" finds "Side Job" or "south side", not "Northside" or "outside". In a weapon's name a word may match anywhere ("xing" finds Ba Xing Chong).
@@ -90,7 +91,9 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 | `data/weapons_*.json` | First-pass research (5 groups, 99 weapons) |
 | `data/verified.json` | Wiki-checked corrections and the 17 added iconics (applied on top) |
 | `img/` | Weapon pictures: the game's inventory icons, cut by `tools/gamefiles/icons.py` (embedded into `index.html` at build) |
-| `data/quest_prereqs.json` | Quest unlock graph (219 quest keys) |
+| `data/quest_prereqs.json` | Quest names, types and the story order (its old unlock guesses are no longer used) |
+| `data/gamefiles/quest_graph.json` | What each job waits for, read from the game's quest scripts (`tools/gamefiles/quest_graph.py`) |
+| `data/gamefiles/unlocks.json` | The same gates checked against real saves' finished-job lists: kept, dropped when a save contradicts them, or a best-guess rule |
 | `data/quest-ids.md` | Journal ID → quest name list (modding wiki) |
 | `data/locations/result_1..5.json` | Per-weapon location research: activity type, job, district, subdistrict, spot, nearest fast travel, job line |
 | `data/locations/locations.json`, `dogtown.json` | World coordinates of fast travel points and landmarks (Night City/Badlands; Dogtown). Sources and licenses in `sources.md` |
@@ -104,14 +107,19 @@ Rebuild after editing data: `python -I build.py data`
 
 ## Accuracy
 - **115 iconics.** On 2026-11-08, 114 were checked page by page against the Cyberpunk Wiki (Fandom) and are marked **Wiki-checked**. The only exception is Yasha, an ended Twitch drop.
-- **Card data:** stats (damage per hit, attacks/s, magazine, pellets), manufacturer, type, how to get it and the quest gates come from the wiki. Effects are in my own words.
+- **Card data:** stats (damage per hit, attacks/s, magazine, pellets), manufacturer, type and how to get it come from the wiki. Effects are in my own words. When each job opens comes from the game files (below).
 - **Pictures** are the game's own inventory icons (`img/`): cut from its icon atlases, trimmed, at most 400 px wide, WebP with transparency, about 6 KB each (651 KB for all 115, against 1,038 KB for the wiki pictures they replaced). They're embedded in `index.html`, so the page is one self-contained file.
 - **Herold Lowe backup:** 34 weapons can be bought from Herold Lowe (EBM Petrochem Stadium, Dogtown) if you missed them. The page counts them as available again once *Dog Eat Dog* is done.
 - **Fixes from the check:**
   - Removed a non-existent entry.
   - Added 17 iconics the first pass missed: Coronation, Sihil, BFC 9000, the Dogtown x-MOD2s, Rook, Order, the level-40 Barghest airdrop chain, and the GOG promo items.
   - Nehan, Stinger, Blue Fang, Headhunter, Fang, Agaou and Claw are throwing weapons.
-- **Still estimates:** side-quest and gig *unlock* order (in `quest_prereqs.json`). The main story chain is solid.
+- **When jobs open (since 2026-11-09):** read from the game's quest scripts (`quest_graph.py`), then checked against the finished-job lists of 223 saves. A gate a save contradicts is dropped.
+  - **From the scripts:** the main story and Phantom Liberty, e.g. Phantom Liberty opens once *Transmission* is done (the script sets `ep1_active` in the same step as `q110_done`).
+  - **Best guess** (marked on the card): jobs the scripts set no gate for. Watson NCPD jobs and Wilson's gun open while the prologue's main job runs; other Watson gigs after it; Dogtown content once *Dog Eat Dog* can start; the rest of the city with Act 2. The endings open with the point of no return.
+  - **World loot** (no job of its own) opens with its area, and the card says where to go.
+  - **Not decoded yet:** side-job lines the game starts from inside their own scripts (Kerry, *Chippin' In*, River, Judy). They follow the best-guess rule.
+  - **Test:** every job finished in those 223 saves is open given the rest of its save (`s15_unlocks`).
 - **Map pins:** 102 of 115 weapons have a pin. Every coordinate comes from a dataset (AMM teleport points, quest-NPC positions, fast travel points); none were typed in by hand.
 
   | Pin precision | Weapons |
