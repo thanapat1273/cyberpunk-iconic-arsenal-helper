@@ -304,34 +304,9 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 .helpdlg figcaption{font-size:12px;color:var(--faint);margin-top:6px;text-align:center}
 .helpdlg kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);padding:0 4px;background:var(--ground)}
 .helpdlg .mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
-/* chat: pick your AI (Claude, GPT or free models, all on the visitor's own OpenRouter), right in the panel */
-.connectbar{display:grid;gap:8px;padding:10px 14px 11px;border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px;color:var(--muted);line-height:1.4}
-.connectbar .lead{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between}
-.connectbar .lead b{font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
-.connectbar .lead span{font-size:12px;color:var(--faint)}
-.aipick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.aipick button{--c:var(--cyan);position:relative;display:grid;gap:1px;align-content:start;text-align:left;min-width:0;padding:8px 10px 8px 13px;cursor:pointer;
-  background:var(--ground);border:1px solid var(--line-2);color:var(--ink);line-height:1.25;
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
-.aipick button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
-.aipick button:hover{border-color:var(--c);background:var(--panel)}
-.aipick button[aria-pressed="true"]{border-color:var(--c);background:var(--panel);box-shadow:inset 0 0 0 1px var(--c)}
-.aipick button[aria-pressed="true"]::after{content:"";position:absolute;right:8px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
-.aipick button:disabled{opacity:.45;cursor:not-allowed}
-.aipick .nm{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--c)}
-.aipick .by{font-size:12px;color:var(--ink);overflow-wrap:anywhere}
-@media (max-width:360px){.aipick button{padding:7px 7px 7px 10px}.aipick .nm{font-size:14px}}
-.aipick .cost{font-size:11px;color:var(--faint)}
-.aipick [data-ai="claude"]{--c:var(--gold)}
-.aipick [data-ai="gpt"]{--c:var(--ok)}
-.aipick [data-ai="free"]{--c:var(--cyan)}
-.aiwhy{font-size:12px;color:var(--faint)}
-.aiwhy summary{cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center}
-.aiwhy summary::-webkit-details-marker{display:none}
-.aiwhy summary::after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
-.aiwhy[open] summary::after{border-top-color:transparent;border-bottom-color:currentColor;margin:0 0 4px}
-.aiwhy summary:hover{color:var(--cyan)}
-.aiwhy p{margin:6px 0 0;color:var(--muted);line-height:1.45}
+/* chat: connect your own AI, right in the panel */
+.connectbar{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px;color:var(--muted);line-height:1.4}
+.connectbar span{flex:1 1 200px}
 </style>
 
 <div class="wrap">
@@ -453,20 +428,14 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 <section class="chat" id="chat" hidden aria-label="Ask about iconic weapons">
   <header><div><h2>Ask the fixer</h2><button class="mode" id="askMode" type="button" aria-expanded="false" aria-controls="askSetup">Connecting…</button></div>
     <button class="x" id="askClose" type="button" aria-label="Close">×</button></header>
-  <div class="connectbar" id="connectBar" hidden>
-    <div class="lead"><b id="connectTitle">Pick your AI</b><span id="connectLead"></span></div>
-    <div class="aipick" id="aiPickBar" role="group" aria-label="Pick your AI"></div>
-    <details class="aiwhy" id="aiWhy"><summary>All three sign in through OpenRouter. Why?</summary>
-      <p>Claude and ChatGPT logins only work in their own apps: Anthropic doesn't let other websites use a Claude plan, and OpenAI keeps "Sign in with ChatGPT" for approved partners. OpenRouter lets this page ask for your permission instead, so you never paste a key. You sign in on OpenRouter's own page. Claude and GPT are paid from credits you add there; free models cost nothing (about 50 questions a day). You can cancel the connection on OpenRouter at any time.</p>
-    </details>
-  </div>
+  <div class="connectbar" id="connectBar" hidden></div>
   <div class="setup" id="askSetup" hidden>
     <section class="opt" id="optOR">
-      <h3>Your AI, through OpenRouter <span class="on" id="orState"></span></h3>
-      <p>Claude, GPT and free models all run on your own OpenRouter account. You sign in on OpenRouter's page; this page never sees your password. Free models need no card (about 50 questions a day). Claude and GPT use credits you add on OpenRouter.</p>
-      <div class="aipick" id="aiPickMenu" role="group" aria-label="Pick your AI"></div>
+      <h3>Your OpenRouter account <span class="on" id="orState"></span></h3>
+      <p>You sign in on OpenRouter's own page and come back connected; this page never sees your password. A free account (no card) gets free models: about 50 questions a day. With credits you can pick Claude, GPT or Gemini and pay OpenRouter directly.</p>
+      <div class="row" id="orOff"><button class="btn primary small" id="orConnect" type="button">Connect OpenRouter</button></div>
       <div class="row" id="orOn" hidden>
-        <label>Exact model <select id="orModel"></select></label>
+        <label>Model <select id="orModel"></select></label>
         <button class="btn small" id="orDisconnect" type="button">Disconnect</button>
       </div>
       <p class="fine" id="orNote"></p>
@@ -478,7 +447,7 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
     </section>
     <section class="opt off" id="optKey" aria-disabled="true">
       <h3>Paste your own API key <span class="pill">Turned off</span></h3>
-      <p class="why">The site owner decided it isn't trustworthy enough to ask people to paste their own API key into a web page, so this is switched off. Use the Claude, GPT or Free buttons above instead: you sign in on OpenRouter's page, and you can revoke that connection there at any time.</p>
+      <p class="why">The site owner decided it isn't trustworthy enough to ask people to paste their own API key into a web page, so this is switched off. Use Connect OpenRouter instead: you sign in on OpenRouter's page, and you can revoke that connection there at any time.</p>
       <fieldset id="keyBox" disabled>
         <div class="row"><label>Provider <select id="keyProvider"></select></label></div>
         <div class="row"><label>Key <input id="keyInput" type="password" autocomplete="off" placeholder="Disabled by the site owner"></label></div>
@@ -1702,15 +1671,13 @@ async function orLoadModels(){
   try{
     const j = await (await fetch(OR_API + "/models")).json();
     const textOnly = m => { const a = m.architecture || {}, o = a.output_modalities || ["text"], i = a.input_modalities || ["text"]; return o.length === 1 && o[0] === "text" && i.includes("text"); };
-    const newest = (a, b) => (b.created || 0) - (a.created || 0), all = (j.data || []).filter(textOnly).sort(newest);
-    const pick = pre => all.filter(m => m.id.startsWith(pre) && !m.id.includes(":")).slice(0, 4);
-    OR.models = {all, free: all.filter(m => m.id.endsWith(":free") && (m.context_length || 0) >= 32000).slice(0, 12),
+    const all = (j.data || []).filter(textOnly), newest = (a, b) => (b.created || 0) - (a.created || 0);
+    const pick = pre => all.filter(m => m.id.startsWith(pre) && !m.id.includes(":")).sort(newest).slice(0, 4);
+    OR.models = {free: all.filter(m => m.id.endsWith(":free") && (m.context_length || 0) >= 32000).sort(newest).slice(0, 12),
                  paid: [["Claude", pick("anthropic/claude")], ["GPT", pick("openai/gpt")], ["Gemini", pick("google/gemini")]]};
   }catch(e){ OR.models = null; }
   return OR.models;
 }
-/* warm the model list (public, no key) so the AI buttons can show what a question costs */
-function orWarm(){ if(!OR.models && orCanConnect().ok) orLoadModels().then(M => { if(M) askRefresh(); }); }
 function orModelName(id){
   if(id === OR_FREE) return "free models";
   const M = OR.models, m = M && M.free.concat(...M.paid.map(g => g[1])).find(x => x.id === id);
@@ -1720,80 +1687,8 @@ function orFillModels(){
   const M = OR.models, opt = (id, name) => `<option value="${esc(id)}">${esc(name)}</option>`;
   let h = `<optgroup label="Free">${opt(OR_FREE, "Free models (OpenRouter picks one)")}${M ? M.free.map(m => opt(m.id, m.name)).join("") : ""}</optgroup>`;
   if(M) M.paid.forEach(([g, list]) => { if(list.length) h += `<optgroup label="${g} (uses your credits)">${list.map(m => opt(m.id, m.name)).join("")}</optgroup>`; });
-  if(!h.includes(`value="${esc(OR.model)}"`)) h += `<optgroup label="Your pick">${opt(OR.model, orModelName(OR.model))}</optgroup>`;
+  if(!h.includes(`value="${esc(OR.model)}"`)) h += `<optgroup label="Your pick">${opt(OR.model, OR.model)}</optgroup>`;
   $("#orModel").innerHTML = h; $("#orModel").value = OR.model;
-}
-
-/* Pick your AI: Claude, GPT or free models. All three run on the visitor's own OpenRouter account, because Claude and
-   ChatGPT logins can't be used by other websites (Anthropic forbids it; OpenAI keeps it for approved partners with a
-   server). A pick made before signing in waits in this browser's storage until the sign-in comes back. */
-const AI_FAMILIES = {
-  claude: {name:"Claude", by:"Anthropic",   pre:"anthropic/claude", fallback:"anthropic/claude-sonnet-5.5"},
-  gpt:    {name:"GPT",    by:"OpenAI",      pre:"openai/gpt",       fallback:"openai/gpt-6.1-terra"},
-  free:   {name:"Free",   by:"Open models"}
-};
-function aiFamily(id){
-  id = String(id || "");
-  if(id === OR_FREE || id.endsWith(":free")) return "free";
-  return Object.keys(AI_FAMILIES).find(f => AI_FAMILIES[f].pre && id.startsWith(AI_FAMILIES[f].pre)) || "";
-}
-const perMillion = (m, k) => +(((m || {}).pricing || {})[k]) * 1e6;
-const aiModel = id => ((OR.models && OR.models.all) || []).find(m => m.id === id) || null;
-/* a family's everyday model: the newest mid-priced one (Sonnet-class), not the priciest, the smallest or a special build */
-function aiDefault(fam){
-  const a = AI_FAMILIES[fam], all = (OR.models && OR.models.all) || [];
-  if(!a || !a.pre) return null;
-  const plain = all.filter(m => m.id.startsWith(a.pre) && !m.id.includes(":") && !/codex|search|audio|image|realtime|oss|-pro$|-chat/.test(m.id));
-  const mid = plain.filter(m => perMillion(m, "prompt") >= 0.5 && perMillion(m, "prompt") <= 3);
-  return mid[0] || plain[0] || null;          // the list is newest first
-}
-/* rough price of one question: the trimmed prompt (~20k characters, ~5k tokens) plus an answer (~600 tokens), in cents */
-function aiCost(m){
-  const c = (5000 * perMillion(m, "prompt") + 600 * perMillion(m, "completion")) / 1e4;
-  if(!m || !(c > 0)) return "";
-  return c < 1 ? "under 1¢ a question" : `~${Math.round(c)}¢ a question`;
-}
-function aiTiles(){
-  const can = orCanConnect().ok, cur = OR.key ? aiFamily(OR.model) : "";
-  return Object.entries(AI_FAMILIES).map(([f, a]) => {
-    let by = a.by, cost;
-    if(f === "free"){
-      cost = "no card · ~50 a day";
-      if(cur === "free" && OR.model !== OR_FREE) by = orModelName(OR.model).replace(/\s*\(free\)$/i, "");
-    } else {
-      const m = f === cur ? aiModel(OR.model) : aiDefault(f);
-      if(m) by = orModelName(m.id).replace(/^Claude\s+/, "");
-      cost = aiCost(m) || "paid per question";
-    }
-    const tip = f === "free" ? "Free models on your OpenRouter account: no card needed" : `${a.name} on your OpenRouter account, paid from your OpenRouter credits`;
-    return `<button type="button" data-ai="${f}" aria-pressed="${f === cur}" title="${esc(tip)}"${can ? "" : " disabled"}>`
-      + `<span class="nm">${a.name}</span><span class="by">${esc(by)}</span><span class="cost">${esc(cost)}</span></button>`;
-  }).join("");
-}
-/* a click on Claude, GPT or Free: sign in first if needed, else switch right away */
-async function orPick(fam){
-  if(!AI_FAMILIES[fam] || !orCanConnect().ok) return;
-  if(!OR.key){ Store.lsSet("or-pick", {fam, t: Date.now()}); orConnect(); return; }
-  if(aiFamily(OR.model) === fam) return;        // already on it: keep the exact model they chose
-  await orUse(fam);
-  addMsg("bot", `<div class="txt"><p>Now answering with <b>${esc(orModelName(OR.model))}</b>${fam === "free" ? " (free)." : `, paid from your OpenRouter credits (${aiCost(aiModel(OR.model)) || "a little per question"}).`}</p></div>`);
-}
-async function orUse(fam){
-  let id = OR_FREE;
-  if(fam !== "free"){ await orLoadModels(); const m = aiDefault(fam); id = m ? m.id : AI_FAMILIES[fam].fallback; }
-  OR.model = id; Store.lsSet("or-model", id);
-  askRefresh();
-}
-/* back from signing in: use the pick made before it */
-async function orPendingPick(){
-  const p = Store.lsGet("or-pick"); lsDrop("or-pick");
-  if(p && AI_FAMILIES[p.fam] && Date.now() - p.t < 10 * 60 * 1000) await orUse(p.fam);
-}
-function connectedHtml(){
-  const fam = aiFamily(OR.model), name = orModelName(OR.model);
-  if(fam === "free") return `<div class="txt"><p>Connected to your OpenRouter account. Answers come from ${OR.model === OR_FREE ? "free models" : `<b>${esc(name)}</b>`} (about 50 free questions a day). Ask away.</p></div>`;
-  return `<div class="txt"><p>Connected to your OpenRouter account. Answers come from <b>${esc(name)}</b>, paid from your OpenRouter credits (${aiCost(aiModel(OR.model)) || "a little per question"}).</p>`
-    + `<p>No credits yet? <a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Add some on OpenRouter</a>, or <button class="linkbtn" type="button" data-ai="free">switch to free models</button>.</p></div>`;
 }
 
 /* Own API keys: the code is here, but the site owner switched it off; the fieldset stays disabled and keyUse() returns early. */
@@ -1893,22 +1788,21 @@ function setAskMode(){
   $("#askMode").textContent = m === "claude" ? "AI: your Claude"
     : m === "openrouter" ? `AI: ${orModelName(OR.model)} · your OpenRouter`
     : m === "key" ? `AI: ${KEY_PROVIDERS[KEY.provider].name} · your key`
-    : m === "local" ? "Offline finder · pick an AI" : "Connecting…";
+    : m === "local" ? "Offline finder · connect an AI" : "Connecting…";
 }
 function askRefresh(){
   ASK.mode = ASK.sample ? "claude" : (PASTE_KEYS_ENABLED && KEY.key) ? "key" : OR.key ? "openrouter" : "local";
   setAskMode();
   const onClaude = !!ASK.sample, can = orCanConnect();
   $("#optOR").hidden = onClaude;
-  // offline: say so at the top of the chat, with the Claude / GPT / Free buttons right there (the AI menu has the same ones)
-  $("#connectBar").hidden = ASK.mode !== "local" || onClaude || !$("#askSetup").hidden;
-  $("#connectTitle").textContent = can.ok ? "Pick your AI" : "Offline finder";
-  $("#connectLead").textContent = can.ok ? "The offline finder answers until you do" : "AI answers work on the website copy of this page.";
-  const tiles = can.ok ? aiTiles() : "";
-  $("#aiPickBar").innerHTML = tiles; $("#aiPickMenu").innerHTML = tiles;
-  $("#aiPickBar").hidden = $("#aiPickMenu").hidden = $("#aiWhy").hidden = !can.ok;
-  $("#orOn").hidden = !OR.key;
+  // offline: say so at the top of the chat and put the Connect button right there
+  $("#connectBar").hidden = ASK.mode !== "local" || onClaude;
+  $("#connectBar").innerHTML = can.ok
+    ? `<span>Offline finder for now. For real answers, connect your own AI: a free OpenRouter account works.</span><button class="btn primary small" type="button" data-orconnect>Connect OpenRouter</button>`
+    : `<span>Offline finder. AI answers work on the website copy of this page.</span>`;
+  $("#orOff").hidden = !!OR.key; $("#orOn").hidden = !OR.key;
   $("#orState").textContent = OR.key ? "● Connected" : "";
+  $("#orConnect").disabled = !can.ok;
   if(!can.ok && !onClaude) orNote(esc(can.why));
   if(OR.key) orFillModels();
   $("#optClaude").hidden = !onClaude && !CLAUDE_EDITION;      // on claude.ai it says so; elsewhere only with a public link
@@ -1920,44 +1814,43 @@ function askRefresh(){
 function toggleSetup(open){
   const s = $("#askSetup"); open = open === undefined ? s.hidden : open;
   s.hidden = !open; $("#askMode").setAttribute("aria-expanded", String(open));
+  if(!open) return;
   askRefresh();
-  if(open) orWarm();
+  if(OR.key && !OR.models) orLoadModels().then(() => { orFillModels(); setAskMode(); });
 }
 async function askInit(){
   if(window.claude && typeof window.claude.use === "function"){ try{ ASK.sample = await window.claude.use("sample"); }catch(e){ ASK.sample = null; } }
   $("#keyProvider").innerHTML = Object.entries(KEY_PROVIDERS).map(([k, p]) => `<option value="${k}">${esc(p.name)}</option>`).join("");
   $("#keyModel").placeholder = KEY_PROVIDERS.openai.model;
   const back = await orCallback();
-  if(back === "connected") await orPendingPick();
   askRefresh();
   if(back === "connected"){
     $("#chat").hidden = false; $("#askOpen").hidden = true;
-    addMsg("bot", connectedHtml());
+    addMsg("bot", `<div class="txt"><p>Connected to your OpenRouter account. Ask away.</p></div>`);
   } else if(ASK.mode === "local" && back !== "popup"){
-    addMsg("bot", `<div class="txt"><p>Right now I'm the offline finder: I match names, types and styles. ${orCanConnect().ok ? "For full answers, pick Claude, GPT or Free above." : ""}</p></div>`);
+    addMsg("bot", `<div class="txt"><p>Right now I'm the offline finder: I match names, types and styles. ${orCanConnect().ok ? "For full answers, connect your own AI with the button above." : ""}</p></div>`);
   }
-  if(OR.key) orLoadModels().then(() => askRefresh());
+  if(OR.key) orLoadModels().then(() => { if(!$("#askSetup").hidden) orFillModels(); setAskMode(); });
 }
 /* the sign-in window stores the key; this tab hears about it here */
-window.addEventListener("storage", async e => {
+window.addEventListener("storage", e => {
   if(e.key !== "iconic-arsenal:or-key") return;
   let v = null; try{ v = JSON.parse(e.newValue); }catch(_){}
   const was = !!OR.key; OR.key = v || null; askRefresh();
   if(OR.key && !was){
     orNote(""); $("#chat").hidden = false; $("#askOpen").hidden = true;
-    await orPendingPick();
-    addMsg("bot", connectedHtml());
-    orLoadModels().then(() => askRefresh());
+    addMsg("bot", `<div class="txt"><p>Connected to your OpenRouter account. Ask away.</p></div>`);
+    orLoadModels().then(() => { orFillModels(); setAskMode(); });
   }
 });
 $("#askMode").addEventListener("click", () => toggleSetup());
-/* Claude / GPT / Free: in the bar, in the AI menu, and the "switch to free models" links in answers */
-$("#chat").addEventListener("click", e => { const b = e.target.closest("[data-ai]"); if(b && !b.disabled) orPick(b.dataset.ai); });
+$("#orConnect").addEventListener("click", orConnect);
+$("#connectBar").addEventListener("click", e => { if(e.target.closest("[data-orconnect]")) orConnect(); });
 $("#orDisconnect").addEventListener("click", () => {
   orForget();
   orNote(`Disconnected on this page. To cancel the key itself, delete "Iconic Arsenal" under <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">Keys in your OpenRouter account</a>.`);
 });
-$("#orModel").addEventListener("change", e => { OR.model = e.target.value; Store.lsSet("or-model", OR.model); askRefresh(); });
+$("#orModel").addEventListener("change", e => { OR.model = e.target.value; Store.lsSet("or-model", OR.model); setAskMode(); });
 $("#keyUse").addEventListener("click", keyUse);
 
 function askErrorHtml(code, mode){
@@ -1965,8 +1858,8 @@ function askErrorHtml(code, mode){
   if(mode === "claude") return esc(code === "rate_limited" ? "Too many questions in a short time, or your Claude usage limit was reached. Try again in a bit."
     : code === "session_expired" ? "Your Claude session expired. Sign in again, then ask."
     : code === "refused" ? "Claude declined that one. Try asking it differently." : "Couldn't get an answer just now. Try again.");
-  return code === "auth" ? `Your OpenRouter connection was cancelled or has expired. Pick Claude, GPT or Free at the top of the chat to connect again.`
-    : code === "credits" ? `Your OpenRouter account has no credits for ${esc(orModelName(OR.model))}. <a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Add credits on OpenRouter</a> (${aiCost(aiModel(OR.model)) || "a little per question"}), or <button class="linkbtn" type="button" data-ai="free">switch to free models</button>.`
+  return code === "auth" ? `Your OpenRouter connection was cancelled or has expired. Connect again from ${menu}.`
+    : code === "credits" ? `Your OpenRouter account has no credits for this model. Pick a free model in ${menu}, or add credits on OpenRouter.`
     : code === "rate_limited" ? "You've reached OpenRouter's free-model limit (about 50 questions a day, 20 a minute). Try again later, or pick a paid model."
     : code === "privacy" ? `OpenRouter found no model that fits your account's privacy settings. Free models need you to allow them in your <a href="https://openrouter.ai/settings/privacy" target="_blank" rel="noopener">OpenRouter privacy settings</a>.`
     : code === "model" ? `That model isn't available on OpenRouter anymore. Pick another one in ${menu}.`
@@ -2023,7 +1916,7 @@ async function ask(q){
 ["Silenced pistols I can get now","Best weapons for stealth","Shotguns I can get now","Where do I get Satori?"].forEach(t => {
   const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t; b.onclick = () => ask(t); $("#starters").appendChild(b);
 });
-$("#askOpen").addEventListener("click", () => { $("#chat").hidden = false; $("#askOpen").hidden = true; $("#askInput").focus(); orWarm(); });
+$("#askOpen").addEventListener("click", () => { $("#chat").hidden = false; $("#askOpen").hidden = true; $("#askInput").focus(); });
 $("#askClose").addEventListener("click", () => { $("#chat").hidden = true; $("#askOpen").hidden = false; });
 $("#askForm").addEventListener("submit", e => { e.preventDefault();
   if(ASK.busy){ ASK.ctl && ASK.ctl.abort(); return; }
