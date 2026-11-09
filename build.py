@@ -672,6 +672,15 @@ def js(o): return json.dumps(o, ensure_ascii=False, separators=(",", ":")).repla
 # the page links only the Cyberpunk Wiki (CC BY-SA), where its facts were checked; research notes may cite other sites
 for w in out:
     w["sources"] = [s for s in w.get("sources") or [] if s.startswith("https://cyberpunk.fandom.com/wiki/")][:1]
+# tab icon (img/favicon.svg, PNGs from tools/favicon.mjs): embedded so the page stays one file; the CSP allows data: images
+def data_uri(name, mime):
+    p = os.path.join(HERE, "img", name)
+    return f"data:{mime};base64," + base64.b64encode(open(p, "rb").read()).decode("ascii") if os.path.exists(p) else ""
+ICONS = chr(10).join(f'<link rel="{rel}"{extra} href="{u}">' for rel, extra, u in (
+    ("icon", ' sizes="32x32"', data_uri("favicon-32.png", "image/png")),
+    ("icon", ' type="image/svg+xml"', data_uri("favicon.svg", "image/svg+xml")),
+    ("apple-touch-icon", "", data_uri("apple-touch-icon.png", "image/png"))) if u)
+tpl = tpl.replace("<!--__ICONS__-->", ICONS)
 html = (tpl.replace("/*__WEAPONS__*/[]", js(out)).replace("/*__QUESTS__*/{}", js(quests))
            .replace("/*__MAIN_ORDER__*/[]", js(MAIN_ORDER)).replace("/*__PL_ORDER__*/[]", js(PL_ORDER))
            .replace("/*__MAP__*/null", js(MAP)))

@@ -66,6 +66,11 @@ export default async function ({ page, shot, check, note, state }) {
     check("fan-work notice under the title", /unofficial fan work and is not approved or endorsed by CD PROJEKT RED/.test(base.notice), base.notice);
     check("footer: fan notice, credits, privacy", /CD PROJEKT S\.A\./.test(base.foot) && /Cyberpunk Wiki/.test(base.foot) && /never uploaded/.test(base.foot));
 
+    // tab icon: SVG plus a 32 px PNG, and a 180 px home-screen PNG, all embedded and loading under the CSP
+    const icons = await page.eval(`Promise.all([...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')].map(l =>
+      new Promise(ok => { const im = new Image(); im.onload = () => ok(l.rel + " " + (l.type || l.sizes.value || "") + " " + im.naturalWidth); im.onerror = () => ok(l.rel + " failed"); im.src = l.href; })))`);
+    check("tab icon: SVG, 32 px and home-screen PNGs load under the CSP", icons.length === 3 && icons.some(x => /^icon image\/svg\+xml [1-9]/.test(x)) &&icons.includes("icon 32x32 32") && icons.includes("apple-touch-icon  180"), icons);
+
     // every card: no screenshots, Show on map buttons
     await page.click("#statusChips .chip", "All");
     await page.frames(400);
