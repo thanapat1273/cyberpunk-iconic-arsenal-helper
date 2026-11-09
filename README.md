@@ -2,8 +2,10 @@
 
 A standalone page that reads your Cyberpunk 2077 saves and shows which iconic weapons your current story progress has unlocked. No mod, CET or game needed.
 
-- **Open it:** double-click `index.html` (Chrome or Edge). Or use the online copy: https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK. The online copy remembers your ticks across devices; the local file remembers them in that browser only.
+- **Open it:** https://iconic-arsenal.pages.dev (the public site, see Public site below). You can also double-click `index.html` (Chrome or Edge), or use the Claude edition (https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK, the owner's organization only). The Claude edition remembers your ticks across devices; the site and the local file remember them in that browser only.
+- **First visit:** every iconic shows as **available** until you give the page some progress. The four no one can get any more (ended Twitch drops and the like) stay locked.
 - **Load saves:** click **Load saves folder** and pick `%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077`, or drag that folder onto the page. Only each save's `metadata.9.json` is read, inside the page. The newest save is picked automatically, and the dropdown switches saves or playthroughs.
+  - **How to load your saves?** (next to the buttons) opens a step-by-step guide with drawn pictures of the folder window and the browser's "upload" question. The pictures use made-up names and dates.
 - **Statuses:**
 
   | Status | Meaning |
@@ -13,7 +15,8 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   | Quest passed | Missable, and its quest is finished. Check your stash. |
   | Owned | You ticked "I have it". |
 
-- **Quest log:** ticks come from the save automatically. Tick anything the save doesn't record. The "Finish next" list shows which quests unlock the most iconics.
+- **Journal (quest log):** ticks come from the save automatically. Tick anything the save doesn't record. The "Finish next" list shows which quests unlock the most iconics.
+  - **Without a save,** the Journal is greyed out under **Custom progression search**. That button turns on ticking by hand, and the page remembers it. **Show everything again** turns it off; your ticks are kept.
 - **Where:** every card has a **Where** row:
   - the subdistrict and district (e.g. *Kabuki, Watson*), the exact spot and the nearest fast travel point;
   - the job line, for weapons that come at the end of several jobs;
@@ -46,10 +49,24 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   - **Off the map:** weapons with no single spot are listed under the map. These are random airdrops, V's stash rewards, promo items, and job lines.
 - **Ask the fixer** (button, bottom right): ask for a weapon by name or by style, e.g. "silenced pistols I can get now", "best for stealth" or "where do I get Satori?".
   - The answer includes weapon cards with how to get each one and its **route**: the quests you still need from your current progress.
-  - **Which AI answers** (the line under the chat title opens the menu). Every question runs on the visitor's own account; the site has no AI key of its own.
-    - **Your OpenRouter account:** Connect OpenRouter opens OpenRouter's own sign-in (OAuth with PKCE) and brings back a key for that visitor, kept in their browser. The default model is OpenRouter's free router (a free account gets about 50 questions a day); with credits you can pick Claude, GPT or Gemini. Works on a web address (the hosted site, or `localhost`), not on a file opened from disk. Disconnect forgets the key here; deleting it under Keys on OpenRouter cancels it.
+  - **Which AI answers.** Every question runs on the visitor's own account; the site has no AI key of its own.
+    - **The AI box** under the chat title shows what answers, and is the way to connect:
+      - Offline, it's a cyan box: **Connect OpenRouter (free) to use the chatbot**. One click opens OpenRouter's sign-in.
+      - Under it sit **How to connect?** and the striped **Use my own API key · I know what I'm doing** cover.
+      - Once an AI is connected, the box turns green and names the model and the account or key.
+      - The arrow on its right opens the full menu: OpenRouter (model, Disconnect) and the own-key form.
+    - **How to connect?** opens a step-by-step guide with drawn pictures (made-up details): click the cyan box, get past OpenRouter's sign-in page any way, set a small credit limit (and an expiration, if you like) as a safe guard, check the address in the orange box, Authorize.
+    - **Your OpenRouter account:** OpenRouter's own sign-in (OAuth with PKCE) brings back a key for that visitor, kept in their browser.
+      - The default model is OpenRouter's free router, the cheapest (a free account gets about 50 questions a day).
+      - With credits you can pick Claude, GPT or Gemini, listed cheapest first with a rough price per question.
+      - Works on a web address (the hosted site, or `localhost`), not on a file opened from disk.
+      - Disconnect forgets the key here; deleting it under Keys on OpenRouter cancels it.
     - **Your Claude account:** the Claude edition on claude.ai answers with the viewer's own Claude usage (it asks permission the first time). It can only be shared inside the owner's organization, so the website doesn't link it. `CLAUDE_EDITION` in `template.html` is `null`; a public claude.ai link there would bring the slot back.
-    - **Paste your own API key:** built (OpenAI, Anthropic, Gemini, Groq), but switched off by the site owner because asking people to paste keys into a web page isn't trustworthy enough. `PASTE_KEYS_ENABLED` in `template.html` keeps it off.
+    - **Your own API key** (OpenAI, Anthropic, Gemini, Groq): works, but the site owner doesn't recommend pasting keys into a web page, so it's under a cover. One click on **Use my own API key · I know what I'm doing** lifts it (for that page load only) and opens the key form on its own.
+      - The key stays in memory only (never saved), goes straight to the provider, and is forgotten on reload, on **Forget key**, or when the provider rejects it.
+      - Each provider has a **Get a key** link.
+      - **Model** is a dropdown: the provider's chat models cheapest first, priced from OpenRouter's public list, with the cheapest picked. "Other model…" takes any name. Groq, which OpenRouter doesn't price, has a short built-in list; so does every provider if the price list can't load.
+      - `PASTE_KEYS_ENABLED` in `template.html` removes the option entirely.
     - **Offline finder:** with no AI connected, a keyword finder answers with the same cards and routes.
   - The prompt sent to OpenRouter is trimmed: full lines only for the weapons the question is about (plus the last answer's and what's available now), short lines for the rest. That's about 14 K characters instead of 86 K.
 
@@ -136,9 +153,9 @@ Rebuild after editing data: `python -I build.py data`
 **`site/_headers`:** written by the build. It holds the Content-Security-Policy, which:
 - lets the page run only its own script (by its SHA-256 hash, so the header changes with every build);
 - loads Google Fonts and shows `data:` images;
-- talks only to `openrouter.ai`.
+- talks only to `openrouter.ai` and the four own-key providers (`api.openai.com`, `api.anthropic.com`, `generativelanguage.googleapis.com`, `api.groq.com`).
 
-Any other AI host, such as the switched-off pasted-key providers, is blocked. Enabling those would also mean adding their hosts to `connect-src` in `build.py`.
+Any other host is blocked. `KEY_HOSTS` in `build.py` must match `KEY_PROVIDERS` in `template.html`; the build stops if one is missing.
 
 **One-time setup** (the owner does this; nothing here needs a key or secret):
 1. Create a free account at dash.cloudflare.com.

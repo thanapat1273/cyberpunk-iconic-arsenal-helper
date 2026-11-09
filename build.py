@@ -550,10 +550,13 @@ script_sha = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest(
 os.makedirs(SITE, exist_ok=True)
 open(os.path.join(SITE, "index.html"), "w", encoding="utf-8", newline="\n").write(site_html)
 # Response headers for Cloudflare Pages. The page may only run its own script (by hash), load Google Fonts, show
-# data: images, and talk to OpenRouter (the visitor's own AI account). Any other host, e.g. a pasted-key provider, is blocked.
+# data: images, and talk to OpenRouter (the visitor's own AI account) or, under the "I know what I'm doing" cover, the
+# four pasted-key providers in template.html's KEY_PROVIDERS. Any other host is blocked.
+KEY_HOSTS = ["https://api.openai.com", "https://api.anthropic.com", "https://generativelanguage.googleapis.com", "https://api.groq.com"]
+for h in KEY_HOSTS: assert h in site_html, "KEY_PROVIDERS and KEY_HOSTS disagree: " + h
 CSP = "; ".join([
     "default-src 'none'", f"script-src 'sha256-{script_sha}'", "style-src 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src https://fonts.gstatic.com", "img-src data:", "connect-src https://openrouter.ai",
+    "font-src https://fonts.gstatic.com", "img-src data:", "connect-src https://openrouter.ai " + " ".join(KEY_HOSTS),
     "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'"])
 open(os.path.join(SITE, "_headers"), "w", encoding="utf-8", newline="\n").write(
     "# Written by build.py: Cloudflare Pages response headers for the public site. Don't edit by hand.\n"
