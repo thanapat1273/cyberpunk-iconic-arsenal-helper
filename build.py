@@ -123,7 +123,7 @@ def qname(qid):
 
 def apply_ver(w, v, is_new=False):
     if v.get("wiki"):
-        w["sources"] = ["https://cyberpunk.fandom.com/wiki/" + v["wiki"]] + [s for s in w.get("sources", []) if "fandom.com" not in s][:1]
+        w["sources"] = ["https://cyberpunk.fandom.com/wiki/" + v["wiki"]]
     if v.get("type"): w["type"] = v["type"]
     cat = v.get("cat") or CAT_BY_TYPE.get(str(v.get("type", "")).lower())
     if cat: w["category"] = cat
@@ -337,56 +337,6 @@ for w in out:
         w["location"] = ", ".join(x for x in (loc["place"], loc["subdistrict"], loc["district"]) if x)
 print(f"precise picks applied: {n_pick}")
 
-# wiki pass (data/wiki/<site>/found/*.json): positions read off the wikis' in-game map shots, checked by hand;
-# only high/medium-confidence moves are applied. The map shots themselves are no longer kept.
-WIKIDIR = os.path.join(HERE, "data", "wiki")
-wiki = {}
-for site in sorted(os.listdir(WIKIDIR)) if os.path.isdir(WIKIDIR) else []:
-    fd = os.path.join(WIKIDIR, site, "found")
-    for f in sorted(os.listdir(fd)) if os.path.isdir(fd) else []:
-        if f.endswith(".json"):
-            for r in json.load(open(os.path.join(fd, f), encoding="utf-8")):
-                wiki.setdefault(r["id"], []).append(dict(r, _site=site))
-
-SITE_NAME = {"fextralife": "Fextralife"}
-RANK = {"spot": 0, "building": 1, "street": 2, "area": 3, "": 4}
-# review.json: my calls on individual wiki moves: "apply" overrides the rules below, "reject" ignores a move
-review = {}
-for site in sorted(os.listdir(WIKIDIR)) if os.path.isdir(WIKIDIR) else []:
-    rp = os.path.join(WIKIDIR, site, "review.json")
-    if os.path.exists(rp):
-        for k, v in json.load(open(rp, encoding="utf-8")).items():
-            if isinstance(v, list): review.setdefault(k, []).extend(v)
-n_wiki = 0
-skipped = []
-for w in out:
-    loc = w.get("loc")
-    if not loc: continue
-    for r in wiki.get(w["id"], []):
-        nw = r.get("new") or {}
-        if r.get("verdict") != "moved" or nw.get("x") is None or nw.get("y") is None or loc["act"] == "Promo":
-            continue
-        # never trade a precise pin for a vaguer one (e.g. a job's start instead of the hand-over spot)
-        forced = w["id"] in review.get("apply", [])
-        if w["id"] in review.get("reject", []) or not forced and (r.get("confidence") not in ("high", "medium") or
-                RANK.get(nw.get("precision"), 4) > RANK.get(loc.get("precision") or "", 4)):
-            skipped.append(w["name"]); continue
-        if True:
-            loc["x"], loc["y"] = float(nw["x"]), float(nw["y"])
-            loc["precision"] = nw.get("precision") if nw.get("precision") in PREC_LABEL else "building"
-            loc["pointName"] = clean(nw.get("pointName") or "")
-            for k in ("district", "subdistrict", "place"):
-                if clean(nw.get(k)): loc[k] = clean(nw.get(k))
-            loc["approx"] = loc["precision"] == "area"
-            loc["prec"] = PREC_LABEL[loc["precision"]] + (f" ({loc['pointName']})" if loc["pointName"] else "")
-            loc["sameSpotAs"] = []          # the old shared point no longer applies
-            loc["wikiFix"] = SITE_NAME.get(r["_site"], r["_site"])
-            n_wiki += 1
-            break
-    if loc["subdistrict"] or loc["district"]:
-        w["location"] = ", ".join(x for x in (loc["place"], loc["subdistrict"], loc["district"]) if x)
-print(f"wiki moves applied: {n_wiki} | moves not applied (vaguer or low confidence): {', '.join(skipped) or 'none'}")
-
 # game-data pass (data/gamefiles/game_pins.json, from tools/gamefiles/resolve_pins.py): positions read from the game's
 # own files (where the item is placed, the container or boss that has it, the scene that hands it over). It wins over
 # every earlier source; rows with "apply": false are left for review.
@@ -409,9 +359,43 @@ if os.path.exists(GP):
         loc["approx"] = loc["precision"] == "area"
         loc["prec"] = PREC_LABEL[loc["precision"]] + (f" ({loc['pointName']})" if loc["pointName"] else "")
         loc["game"] = {"source": SRC_TEXT.get(g["source"], g["source"]), "ref": clean(g.get("label") or "")[:160]}
-        loc.pop("wikiFix", None)
         n_game += 1
 print(f"game-data pins applied: {n_game} (new: {n_new})")
+
+# hand-picked game-data pins (data/gamefiles/anchor_pins.json) for the few weapons the automatic pass can't place:
+# a job objective's journal pin, or the placed world object the weapon lies next to
+AP = os.path.join(HERE, "data", "gamefiles", "anchor_pins.json")
+SRC_TEXT["landmark"] = "a placed spot next to it"
+n_anchor = 0
+for a in json.load(open(AP, encoding="utf-8"))["pins"] if os.path.exists(AP) else []:
+    w = next((x for x in out if x["id"] == a["id"]), None); loc = w and w.get("loc")
+    if not loc: continue
+    loc["before_game"] = [round(loc["x"], 2), round(loc["y"], 2)] if loc["x"] is not None else None
+    loc["x"], loc["y"] = float(a["x"]), float(a["y"])
+    loc["precision"] = a["precision"] if a.get("precision") in PREC_LABEL else "building"
+    loc["pointName"] = ""; loc["approx"] = loc["precision"] == "area"; loc["sameSpotAs"] = []
+    loc["prec"] = PREC_LABEL[loc["precision"]]
+    loc["game"] = {"source": SRC_TEXT.get(a["source"], a["source"]), "ref": clean(a["label"])[:160]}
+    n_anchor += 1
+print(f"hand-picked game-data pins applied: {n_anchor}")
+
+# a blank subdistrict: the game's own, from the nearest fast travel point (data/gamefiles/fast_travel.json) within 300 m of
+# where you get the weapon, if it lies in the same district
+FTP = os.path.join(HERE, "data", "gamefiles", "fast_travel.json")
+ft_pts = [p for p in json.load(open(FTP, encoding="utf-8")) if p.get("subdistrict")] if os.path.exists(FTP) else []
+BADLANDS = {"Northern Badlands", "Southern Badlands"}
+n_sub = 0
+for w in out:
+    loc = w.get("loc")
+    if not loc or loc.get("subdistrict") or not loc.get("district") or not ft_pts: continue
+    src = loc["drop"] if (loc.get("drop") or {}).get("x") is not None else loc
+    if src.get("x") is None: continue
+    p = min(ft_pts, key=lambda q: math.hypot(q["x"] - src["x"], q["y"] - src["y"]))
+    pd = p.get("district") or ("Badlands" if p["subdistrict"] in BADLANDS else None)
+    if math.hypot(p["x"] - src["x"], p["y"] - src["y"]) <= 300 and pd == loc["district"]:
+        loc["subdistrict"] = p["subdistrict"]; n_sub += 1
+        w["location"] = ", ".join(x for x in (loc["place"], loc["subdistrict"], loc["district"]) if x)
+print(f"subdistricts filled from the game's fast travel points: {n_sub}")
 
 # quest-start pass (data/gamefiles/quest_starts.json + data/gamefiles/obtain_notes/*.json): weapons tied to a job are
 # pinned where the job starts (its first located objective, or the first place a call/message sends you). Weapons you
@@ -528,6 +512,9 @@ for w in out:
 
 tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 def js(o): return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+# the page links only the Cyberpunk Wiki (CC BY-SA), where its facts were checked; research notes may cite other sites
+for w in out:
+    w["sources"] = [s for s in w.get("sources") or [] if s.startswith("https://cyberpunk.fandom.com/wiki/")][:1]
 html = (tpl.replace("/*__WEAPONS__*/[]", js(out)).replace("/*__QUESTS__*/{}", js(quests))
            .replace("/*__MAIN_ORDER__*/[]", js(MAIN_ORDER)).replace("/*__PL_ORDER__*/[]", js(PL_ORDER))
            .replace("/*__MAP__*/null", js(MAP)))
