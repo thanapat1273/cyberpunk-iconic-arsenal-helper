@@ -232,7 +232,7 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
   width:min(440px,calc(100vw - 32px));height:min(680px,calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));
   background:var(--panel);border:1px solid var(--line-2);display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.6)}
 @media (max-width:600px){.chat{right:0;bottom:0;width:100vw;height:100%;border:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}}
-.chat header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.chat header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px 9px}
 .chat header h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase}
 .chat .x{background:none;border:1px solid var(--line-2);width:30px;height:30px;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
 .msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:12px;min-height:0}
@@ -258,10 +258,29 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 .composer{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
 .composer textarea{flex:1;min-width:0;resize:none;height:44px;background:var(--ground);border:1px solid var(--line-2);padding:8px 10px;font:inherit;color:inherit}
 /* which AI answers: the setup drawer under the chat header */
-.chat header .mode{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--faint);font:inherit;font-size:11.5px;text-align:left}
-.chat header .mode:hover,.chat header .mode[aria-expanded="true"]{color:var(--cyan)}
-.chat header .mode::after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
-.chat header .mode[aria-expanded="true"]::after{border-top-color:transparent;border-bottom-color:currentColor;margin:0 0 4px}
+/* the AI box under the chat title: cyan "Connect OpenRouter (free)" while offline, green status once an AI is connected */
+.aihead{border-bottom:1px solid var(--line);padding:0 14px 10px;display:grid;gap:8px}
+.aibox{display:flex;min-height:46px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+.aibox button{border:0;cursor:pointer;font:inherit;color:inherit;background:none}
+.aibox .main{flex:1;min-width:0;display:grid;gap:1px;align-content:center;text-align:left;padding:6px 11px;line-height:1.3}
+.aibox .main .t{font-family:var(--display);font-weight:600;font-size:13.5px;letter-spacing:.03em;overflow-wrap:anywhere}
+.aibox .main .s{font-size:11.5px}
+.aibox .main .s:empty{display:none}
+.aibox .more{width:40px;flex:none;display:grid;place-items:center;border-left:1px solid}
+.aibox .more::after{content:"";border:5px solid transparent;border-top-color:currentColor;margin-top:5px}
+.aibox .more[aria-expanded="true"]::after{border-top-color:transparent;border-bottom-color:currentColor;margin:0 0 5px}
+.aibox[data-state="off"]{background:var(--cyan);color:#062a2c}
+.aibox[data-state="off"] .more{border-left-color:rgba(6,42,44,.25)}
+.aibox[data-state="off"] button:hover{background:#86eef1}
+.aibox[data-state="off"] .main .s{color:#0b4a4d}
+.aibox[data-state="on"]{box-shadow:inset 0 0 0 1px var(--ok);color:var(--ok)}
+.aibox[data-state="on"] .more{border-left-color:rgba(99,221,143,.35)}
+.aibox[data-state="on"] button:hover{background:rgba(99,221,143,.07)}
+.aibox[data-state="on"] .main .t::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px}
+.aibox[data-state="on"] .main .s,.aibox[data-state="na"] .main .s,.aibox[data-state="pending"] .main .s{color:var(--muted)}
+.aibox[data-state="na"],.aibox[data-state="pending"]{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--muted)}
+.aibox[data-state="na"] .more,.aibox[data-state="pending"] .more{border-left-color:var(--line-2)}
+.aibox[data-state="na"] button:hover{color:var(--cyan)}
 .setup{border-bottom:1px solid var(--line);background:var(--ground);padding:10px 14px;display:grid;gap:10px;max-height:62%;overflow-y:auto}
 .setup .opt{border:1px solid var(--line-2);background:var(--panel);padding:10px 12px;display:grid;gap:6px}
 .setup h3{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -277,7 +296,10 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 .setup .opt.risky .pill{color:var(--gold);border-color:rgba(240,195,90,.45)}
 .setup .opt.risky fieldset{border:0;padding:0;margin:0;display:grid;gap:6px;min-width:0}
 .setup .opt.risky fieldset:disabled *{cursor:not-allowed}
-.setup .opt.risky .keycover .cover span{font-size:12px;padding:6px 12px}
+.setup .opt.risky .keycover .cover>span{padding:6px 14px}
+.setup .opt.risky .keycover .cover b{font-size:12px}
+.setup[data-view="key"]>:not(#optKey){display:none}
+#keyBox .acts{justify-content:flex-end}
 .setup .opt .row a{font-size:12px}
 #keyBox .row label{flex-basis:170px}
 .msg.bot .note a{color:var(--cyan)}
@@ -306,19 +328,20 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 .helpdlg kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);padding:0 4px;background:var(--ground)}
 .helpdlg .mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
 /* chat: connect your own AI, right in the panel */
-.connectbar{display:grid;gap:9px;padding:10px 14px 12px;border-bottom:1px solid var(--line);background:var(--panel-2);font-size:13px;color:var(--muted);line-height:1.4}
-.connectbar p{margin:0}
-.connectbar .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.connectbar .acts .btn{width:100%;justify-content:center}
+.connectbar{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.connectbar .keycover{display:inline-grid}
+.connectbar .keycover .btn{justify-content:center}
 /* a striped safety cover over the own-key option: "I know what I'm doing" lifts it */
 .keycover{position:relative;display:grid;min-width:0}
 .keycover>*{grid-area:1/1;min-width:0}
 .keycover .cover{position:relative;z-index:1;display:grid;place-items:center;padding:4px;border:0;cursor:pointer;
   background:repeating-linear-gradient(-45deg,var(--gold) 0 6px,#17130b 6px 12px);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);transform-origin:50% 0;transition:transform .35s ease,opacity .3s ease}
-.keycover .cover span{background:var(--ground);color:var(--gold);font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
-  padding:4px 9px;white-space:nowrap;border:1px solid rgba(240,195,90,.45)}
-.keycover .cover:hover span{color:var(--ink);border-color:var(--gold)}
+.keycover .cover>span{display:grid;justify-items:center;gap:0;background:var(--ground);padding:3px 10px;white-space:nowrap;border:1px solid rgba(240,195,90,.45);line-height:1.25}
+.keycover .cover b{color:var(--gold);font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.keycover .cover small{color:#c9b27a;font-size:11px}
+.keycover .cover:hover>span{border-color:var(--gold)}
+.keycover .cover:hover b{color:var(--ink)}
 .keycover.lifted .cover{transform:perspective(320px) rotateX(82deg) translateY(-8px);opacity:0;pointer-events:none}
 .keycover:not(.lifted) .btn,.keycover:not(.lifted) fieldset{opacity:.35;filter:grayscale(1)}
 @media (prefers-reduced-motion:reduce){.keycover .cover{transition:none}}
@@ -444,18 +467,18 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
   <div class="bd">
     <p>OpenRouter runs AI models on your own account: free ones, and paid ones such as Claude, GPT and Gemini. You sign in on OpenRouter's own page, so this page never sees your password. It takes about a minute.</p>
     <h3>1 · Start in the chat</h3>
-    <ol><li>Open <b>Ask the fixer</b> and click <b>Connect OpenRouter</b>. OpenRouter opens in a small window (or in this tab, if your browser blocks pop-ups).</li></ol>
+    <ol><li>Open <b>Ask the fixer</b> and click the cyan <b>Connect OpenRouter (free)</b> box at the top. OpenRouter opens in a small window (or in this tab, if your browser blocks pop-ups).</li></ol>
     <figure id="mockOrStart"></figure>
     <h3>2 · Get past the sign-in page</h3>
     <ol start="2"><li>Sign up or sign in, any way you like: <b>GitHub</b>, <b>Google</b>, <b>MetaMask</b>, or email and password. Already have an account? Click <b>Sign in</b> at the bottom. A new account needs no card.</li></ol>
     <figure id="mockOrSignup"></figure>
     <h3>3 · Set a limit and authorize <span class="pill available">Safe guard</span></h3>
     <ol start="3">
-      <li><b>Credit limit (optional):</b> if your OpenRouter account has credits, type a small number, for example <span class="mono">1</span> (US dollars). This page can then never spend more than that. No credits? Leave it empty.</li>
-      <li>Check the address under it reads <span class="mono" id="orHelpHost">iconic-arsenal.pages.dev</span>, then click <b>Authorize</b>.</li>
+      <li><b>Credit limit (optional):</b> if your OpenRouter account has credits, type a small number, for example <span class="mono">1</span> (US dollars). This page can then never spend more than that. No credits? Leave it empty. You can also pick an <b>Expiration</b>, such as 30 days, so the connection ends by itself.</li>
+      <li>Check the address in the orange box reads <span class="mono" id="orHelpHost">iconic-arsenal.pages.dev</span>, then click <b>Authorize</b>.</li>
     </ol>
     <figure id="mockOrAuth"></figure>
-    <ol start="5"><li>You're back here, and the chat says <b>Connected</b> (the small window closes by itself). Ask away: free models answer about 50 questions a day. With credits, pick Claude, GPT or Gemini in the menu under the chat title.</li></ol>
+    <ol start="5"><li>You're back here, and the box turns green: <b>Connected</b> (the small window closes by itself). Ask away: free models answer about 50 questions a day. With credits, pick Claude, GPT or Gemini with the arrow beside the box.</li></ol>
     <h3>Good to know</h3>
     <ul>
       <li><b>Free models refused?</b> If the chat says no model fits your privacy settings, allow free models in your <a href="https://openrouter.ai/settings/privacy" target="_blank" rel="noopener">OpenRouter privacy settings</a>.</li>
@@ -466,9 +489,14 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
 </dialog>
 <button class="btn primary askbtn" id="askOpen" type="button">Ask the fixer</button>
 <section class="chat" id="chat" hidden aria-label="Ask about iconic weapons">
-  <header><div><h2>Ask the fixer</h2><button class="mode" id="askMode" type="button" aria-expanded="false" aria-controls="askSetup">Connecting…</button></div>
-    <button class="x" id="askClose" type="button" aria-label="Close">×</button></header>
-  <div class="connectbar" id="connectBar" hidden></div>
+  <header><h2>Ask the fixer</h2><button class="x" id="askClose" type="button" aria-label="Close">×</button></header>
+  <div class="aihead">
+    <div class="aibox" id="aiBox" data-state="pending">
+      <button class="main" id="aiMain" type="button"><span class="t" id="aiTitle">Connecting…</span><span class="s" id="aiSub"></span></button>
+      <button class="more" id="askMode" type="button" aria-expanded="false" aria-controls="askSetup" aria-label="AI options"></button>
+    </div>
+    <div class="connectbar" id="connectBar" hidden></div>
+  </div>
   <div class="setup" id="askSetup" hidden>
     <section class="opt" id="optOR">
       <h3>Your OpenRouter account <span class="on" id="orState"></span></h3>
@@ -492,9 +520,11 @@ input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 
         <fieldset id="keyBox" disabled>
           <div class="row"><label>Provider <select id="keyProvider"></select></label><a id="keyGet" href="#" target="_blank" rel="noopener">Get a key</a></div>
           <div class="row"><label>Key <input id="keyInput" type="password" autocomplete="off" spellcheck="false"></label></div>
-          <div class="row"><label>Model <input id="keyModel" type="text" autocomplete="off" spellcheck="false"></label><button class="btn small" id="keyUse" type="button">Use this key</button><button class="btn small" id="keyForget" type="button" hidden>Forget key</button></div>
+          <div class="row"><label>Model <select id="keyModel"></select></label></div>
+          <div class="row" id="keyOtherRow" hidden><label>Name <input id="keyModelOther" type="text" autocomplete="off" spellcheck="false" placeholder="the provider's model name"></label></div>
+          <div class="row acts"><button class="btn small" id="keyCancel" type="button">Cancel</button><button class="btn small" id="keyForget" type="button" hidden>Forget key</button><button class="btn primary small" id="keyUse" type="button">Use this key</button></div>
         </fieldset>
-        <button class="cover" type="button" data-keylift aria-label="I know what I'm doing: uncover the own API key option"><span>I know what I'm doing</span></button>
+        <button class="cover" type="button" data-keylift aria-label="Use my own API key: I know what I'm doing"><span><b>Use my own API key</b><small>I know what I'm doing</small></span></button>
       </div>
     </section>
     <p class="fine">Your question goes to the service you connect, under your account's terms. Your save never leaves this browser: only your level, attributes and finished jobs go with a question.</p>
@@ -1010,22 +1040,22 @@ function mockBrowser(W, H, url, inner, label){
 }
 const mockField = (x, y, w, h, text, o) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#0e1316" stroke="#2c353b"/>` + svgText(x + 8, y + h / 2 + 4, text, o || 'font-size="10.5" fill="#6f7a82"');
 function mockOrStart(){
-  const W = 440, H = 176, F = "Chakra Petch, Bahnschrift, Segoe UI, sans-serif";
+  const W = 440, H = 150, F = "Chakra Petch, Bahnschrift, Segoe UI, sans-serif", bw = W - 32;
   let g = `<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="#111a20" stroke="#2f4450"/>`;
   g += svgText(16, 30, "ASK THE FIXER", `font-family="${F}" font-size="15" font-weight="700" letter-spacing="1.2" fill="#e4ecef"`);
-  g += svgText(16, 47, "Offline finder · connect an AI  ▾", 'font-size="10" fill="#5f727c"');
-  g += `<rect x="${W - 42}" y="14" width="26" height="26" fill="none" stroke="#2f4450"/>` + svgText(W - 29, 31, "×", 'font-size="13" fill="#8fa2ac" text-anchor="middle"');
-  g += `<rect x="1" y="60" width="${W - 2}" height="${H - 61}" fill="#16222a"/><line x1="1" y1="60" x2="${W - 1}" y2="60" stroke="#24343e"/>`;
-  g += svgText(16, 82, "Offline finder for now. For real answers, connect your own AI:", 'font-size="11" fill="#8fa2ac"');
-  g += svgText(16, 97, "a free OpenRouter account works.", 'font-size="11" fill="#8fa2ac"') + svgText(186, 97, "How to connect?", 'font-size="11" fill="#53e1e6" text-decoration="underline"');
-  const bw = (W - 32 - 8) / 2;
-  g += `<path d="M16 112h${bw}v22l-7 7h-${bw - 7}z" fill="#ff5249"/>` + svgText(16 + bw / 2, 131, "CONNECT OPENROUTER", `font-family="${F}" font-size="11" font-weight="600" letter-spacing=".8" fill="#160606" text-anchor="middle"`);
-  const cx = 24 + bw;
+  g += `<rect x="${W - 42}" y="12" width="26" height="26" fill="none" stroke="#2f4450"/>` + svgText(W - 29, 29, "×", 'font-size="13" fill="#8fa2ac" text-anchor="middle"');
+  g += `<path d="M16 46h${bw}v37l-8 8h-${bw - 8}z" fill="#53e1e6"/><line x1="${W - 56}" y1="46" x2="${W - 56}" y2="91" stroke="#2aa9ad"/>`;
+  g += svgText(28, 65, "Connect OpenRouter (free) to use the chatbot", `font-family="${F}" font-size="13" font-weight="600" fill="#062a2c"`);
+  g += svgText(28, 81, "One minute, no card · the offline finder answers until then", 'font-size="10.5" fill="#0b4a4d"');
+  g += `<path d="M${W - 41} 66h10l-5 6z" fill="#062a2c"/>`;
+  g += svgText(16, 124, "How to connect?", 'font-size="11" fill="#53e1e6" text-decoration="underline"');
   g += `<defs><pattern id="mockStripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#f0c35a"/><rect x="6" width="6" height="12" fill="#17130b"/></pattern></defs>`;
-  g += `<path d="M${cx} 112h${bw}v22l-7 7h-${bw - 7}z" fill="url(#mockStripes)"/><rect x="${cx + 20}" y="117" width="${bw - 40}" height="19" fill="#0b1014" stroke="#7d6a3c"/>`;
-  g += svgText(cx + bw / 2, 130.5, "I KNOW WHAT I'M DOING", `font-family="${F}" font-size="9.5" font-weight="600" letter-spacing=".6" fill="#f0c35a" text-anchor="middle"`);
-  g += mockMark(12, 108, bw + 8, 37, 1);
-  return `<svg viewBox="-4 -14 ${W + 22} ${H + 18}" role="img" aria-label="The chat panel: click Connect OpenRouter." font-family="Barlow, Segoe UI, sans-serif">${g}</svg>`;
+  const cx = W - 16 - 150;
+  g += `<path d="M${cx} 102h150v32l-7 7h-143z" fill="url(#mockStripes)"/><rect x="${cx + 12}" y="107" width="126" height="29" fill="#0b1014" stroke="#7d6a3c"/>`;
+  g += svgText(cx + 75, 119, "USE MY OWN API KEY", `font-family="${F}" font-size="9.5" font-weight="600" letter-spacing=".6" fill="#f0c35a" text-anchor="middle"`);
+  g += svgText(cx + 75, 131, "I know what I'm doing", 'font-size="9.5" fill="#c9b27a" text-anchor="middle"');
+  g += mockMark(12, 42, bw - 32, 53, 1);
+  return `<svg viewBox="-4 -14 ${W + 22} ${H + 18}" role="img" aria-label="The chat panel: click the cyan Connect OpenRouter (free) box." font-family="Barlow, Segoe UI, sans-serif">${g}</svg>`;
 }
 function mockOrSignup(){
   const W = 560, H = 372, cx = W / 2, x0 = cx - 120;
@@ -1042,29 +1072,40 @@ function mockOrSignup(){
   g += mockMark(x0 + 10, 110, 220, 34, 2) + mockMark(cx + 21, 329, 46, 19, 2);
   return mockBrowser(W, H, "openrouter.ai/sign-up", g, "OpenRouter's sign-up page: sign up with GitHub, Google, MetaMask or email, or click Sign in.");
 }
+/* OpenRouter's Authorization Request, as it looks in November 2026; the account and avatar are made up */
 function mockOrAuth(){
-  const W = 560, H = 340, cx = W / 2;
-  let g = svgText(18, 54, "openrouter", 'font-size="13" font-weight="700" fill="#fff"');
-  g += `<rect x="${cx - 160}" y="70" width="320" height="258" rx="8" fill="#0b0f12" stroke="#22292e"/>`;
-  g += svgText(cx, 102, "Authorization Request", 'font-size="16" font-weight="600" fill="#fff" text-anchor="middle"');
-  g += `<text x="${cx}" y="124" font-size="10.5" fill="#c9d1d6" text-anchor="middle"><tspan fill="#8b8cf8">${esc(OR_HOST)}</tspan> is requesting to use your models</text>`;
-  g += svgText(cx, 148, "Credit limit (optional)", 'font-size="10" fill="#e8ecef" text-anchor="middle"');
-  g += mockField(cx - 60, 161, 120, 26, "1", 'font-size="11" fill="#fff"');
-  g += svgText(cx, 210, "Clicking Authorize will allow it to create an API key for", 'font-size="9.5" fill="#9aa5ad" text-anchor="middle"');
-  g += svgText(cx, 223, "you. Make sure you recognize its URL:", 'font-size="9.5" fill="#9aa5ad" text-anchor="middle"');
-  g += svgText(cx, 245, `https://${OR_HOST}/`, 'font-size="10" font-weight="700" fill="#fff" text-anchor="middle"');
-  g += `<line x1="${cx - 140}" y1="262" x2="${cx + 140}" y2="262" stroke="#22292e"/>`;
-  g += `<rect x="${cx - 92}" y="278" width="86" height="28" rx="5" fill="#6366f1"/>` + svgText(cx - 49, 296, "Authorize", 'font-size="11" fill="#fff" text-anchor="middle"');
-  g += `<rect x="${cx + 8}" y="278" width="76" height="28" rx="5" fill="#8f1d1d"/>` + svgText(cx + 46, 296, "Deny", 'font-size="11" fill="#fff" text-anchor="middle"');
-  g += mockMark(cx - 66, 156, 132, 36, 3) + mockMark(cx - 112, 232, 224, 19, 4) + mockMark(cx - 97, 273, 96, 38, 4);
-  return mockBrowser(W, H, "openrouter.ai/auth", g, "OpenRouter's Authorization Request: type a credit limit, check the address, then click Authorize.");
+  const W = 560, H = 594, cx = W / 2, x0 = cx - 150, fw = 300, half = 146;
+  const label = (x, y, s) => svgText(x, y, s, 'font-size="10.5" fill="#d6dce0"');
+  const chev = (x, y) => `<path d="M${x} ${y}l4 4l4-4" fill="none" stroke="#8a949b" stroke-width="1.4"/>`;
+  const avatar = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#5b45c9"/>` + svgText(x, y + 3.5, "Y", 'font-size="9.5" fill="#fff" text-anchor="middle"');
+  let g = svgText(18, 54, "openrouter", 'font-size="13" font-weight="700" fill="#fff"') + avatar(W - 102, 50) + svgText(W - 88, 54, "Personal", 'font-size="11" fill="#fff"') + chev(W - 34, 47);
+  g += `<circle cx="${cx - 5}" cy="80" r="7" fill="none" stroke="#fff" stroke-width="2"/><path d="M${cx} 85l11 11m-4-4l3-3m-6-1l3-3" fill="none" stroke="#fff" stroke-width="2"/>`;
+  g += svgText(cx, 124, "Authorization Request", 'font-size="16" font-weight="700" fill="#fff" text-anchor="middle"');
+  g += `<text x="${cx}" y="146" font-size="11" fill="#d6dce0" text-anchor="middle"><tspan font-weight="700" fill="#fff">Iconic Arsenal</tspan> requests access to your account</text>`;
+  g += svgText(cx, 166, "You will be sent to", 'font-size="10" fill="#9aa5ad" text-anchor="middle"');
+  g += svgText(cx, 180, `https://${OR_HOST}`, 'font-size="10" font-weight="700" fill="#fff" text-anchor="middle" text-decoration="underline"');
+  g += label(x0, 206, "Account") + mockField(x0, 213, fw, 26, "") + avatar(x0 + 16, 226) + svgText(x0 + 30, 230, "Personal", 'font-size="10.5" fill="#fff"');
+  g += label(x0, 258, "Key label (optional)") + mockField(x0, 265, fw, 26, "Iconic Arsenal", 'font-size="10.5" fill="#fff"');
+  g += label(x0, 310, "Expiration") + mockField(x0, 317, fw, 26, "No expiration", 'font-size="10.5" fill="#d6dce0"') + chev(x0 + fw - 20, 328);
+  g += label(x0, 362, "Credit limit (optional)") + label(x0 + fw - 136, 362, "Reset limit every…");
+  g += mockField(x0, 369, 128, 26, "1", 'font-size="11" fill="#fff"') + mockField(x0 + fw - 136, 369, 136, 26, "N/A") + chev(x0 + fw - 20, 380);
+  g += `<rect x="${x0}" y="412" width="${fw}" height="106" rx="7" fill="#231807" stroke="#7a5414"/>`;
+  ["Authorizing this request will allow an external app to", "create an API key. The app will be able to use your", "credits and make requests on your behalf."]
+    .forEach((s, i) => { g += svgText(x0 + 12, 431 + i * 13, s, 'font-size="9.5" fill="#f5a524"'); });
+  g += svgText(x0 + 12, 478, "Make sure you recognize this URL before proceeding:", 'font-size="9.5" fill="#b9c0c5"');
+  g += `<rect x="${x0 + 10}" y="486" width="${fw - 20}" height="22" rx="4" fill="#0b0f12"/>` + svgText(x0 + 18, 501, `https://${OR_HOST}/`, 'font-size="9" font-weight="700" fill="#fff" font-family="Consolas, monospace"');
+  g += `<line x1="${x0}" y1="532" x2="${x0 + fw}" y2="532" stroke="#22292e"/>`;
+  g += `<rect x="${x0}" y="546" width="${half}" height="30" rx="5" fill="#e11d48"/>` + svgText(x0 + half / 2, 565, "Deny", 'font-size="11" fill="#fff" text-anchor="middle"');
+  g += `<rect x="${x0 + fw - half}" y="546" width="${half}" height="30" rx="5" fill="#c8f031"/>` + svgText(x0 + fw - half / 2, 565, "Authorize", 'font-size="11" fill="#111" text-anchor="middle"');
+  g += mockMark(x0 - 4, 365, 136, 34, 3) + mockMark(x0 - 4, 313, fw + 8, 34, 3) + mockMark(x0 + 6, 482, fw - 12, 30, 4) + mockMark(x0 + fw - half - 4, 542, half + 8, 38, 4);
+  return mockBrowser(W, H, "openrouter.ai/auth", g, "OpenRouter's Authorization Request: set a credit limit (and an expiration if you like), check the address in the orange box, then click Authorize.");
 }
 function fillOrHelp(){
   if($("#mockOrStart").innerHTML) return;
   $("#orHelpHost").textContent = OR_HOST;
-  $("#mockOrStart").innerHTML = mockOrStart() + `<figcaption>Step 1: Connect OpenRouter, at the top of the chat.</figcaption>`;
+  $("#mockOrStart").innerHTML = mockOrStart() + `<figcaption>Step 1: the cyan box at the top of the chat.</figcaption>`;
   $("#mockOrSignup").innerHTML = mockOrSignup() + `<figcaption>Step 2: any sign-up or sign-in works. Just get past this page.</figcaption>`;
-  $("#mockOrAuth").innerHTML = mockOrAuth() + `<figcaption>Step 3: a small credit limit as a safe guard. Step 4: check the address, then Authorize.</figcaption>`;
+  $("#mockOrAuth").innerHTML = mockOrAuth() + `<figcaption>Step 3: a small credit limit (and an expiration, if you like) as a safe guard. Step 4: check the address, then Authorize.</figcaption>`;
 }
 
 /* ===== Events ===== */
@@ -1784,22 +1825,32 @@ async function orLoadModels(){
     const j = await (await fetch(OR_API + "/models")).json();
     const textOnly = m => { const a = m.architecture || {}, o = a.output_modalities || ["text"], i = a.input_modalities || ["text"]; return o.length === 1 && o[0] === "text" && i.includes("text"); };
     const all = (j.data || []).filter(textOnly), newest = (a, b) => (b.created || 0) - (a.created || 0);
-    const pick = pre => all.filter(m => m.id.startsWith(pre) && !m.id.includes(":")).sort(newest).slice(0, 4);
-    OR.models = {free: all.filter(m => m.id.endsWith(":free") && (m.context_length || 0) >= 32000).sort(newest).slice(0, 12),
+    const pick = pre => familyModels(all, pre).slice(0, 4);
+    OR.models = {all, free: all.filter(m => m.id.endsWith(":free") && (m.context_length || 0) >= 32000).sort(newest).slice(0, 12),
                  paid: [["Claude", pick("anthropic/claude")], ["GPT", pick("openai/gpt")], ["Gemini", pick("google/gemini")]]};
   }catch(e){ OR.models = null; }
   return OR.models;
 }
+/* Prices: a rough cost of one question (the trimmed prompt, ~5k tokens, plus a ~600-token answer), in cents. */
+const perMillion = (m, k) => +(((m || {}).pricing || {})[k]) * 1e6;
+const qCents = m => (5000 * perMillion(m, "prompt") + 600 * perMillion(m, "completion")) / 1e4;
+function centsText(c){ return !(c > 0) ? "" : c < 0.1 ? "<0.1¢ a question" : c < 1 ? `~${c.toFixed(1)}¢ a question` : `~${Math.round(c)}¢ a question`; }
+/* a family's chat models, cheapest first (no special builds: coding, search, audio, image, previews, Pro) */
+const MODEL_SKIP = /codex|search|audio|image|realtime|oss|-pro$|-chat|preview|deep-research|customtools/;
+function familyModels(all, pre){
+  return all.filter(m => m.id.startsWith(pre) && !m.id.includes(":") && !MODEL_SKIP.test(m.id) && qCents(m) > 0)
+    .sort((a, b) => qCents(a) - qCents(b) || (b.created || 0) - (a.created || 0));
+}
 function orModelName(id){
   if(id === OR_FREE) return "free models";
-  const M = OR.models, m = M && M.free.concat(...M.paid.map(g => g[1])).find(x => x.id === id);
+  const M = OR.models, m = M && M.all.find(x => x.id === id);
   return m ? m.name.replace(/^[^:]+:\s*/, "") : id;
 }
 function orFillModels(){
   const M = OR.models, opt = (id, name) => `<option value="${esc(id)}">${esc(name)}</option>`;
-  let h = `<optgroup label="Free">${opt(OR_FREE, "Free models (OpenRouter picks one)")}${M ? M.free.map(m => opt(m.id, m.name)).join("") : ""}</optgroup>`;
-  if(M) M.paid.forEach(([g, list]) => { if(list.length) h += `<optgroup label="${g} (uses your credits)">${list.map(m => opt(m.id, m.name)).join("")}</optgroup>`; });
-  if(!h.includes(`value="${esc(OR.model)}"`)) h += `<optgroup label="Your pick">${opt(OR.model, OR.model)}</optgroup>`;
+  let h = `<optgroup label="Free (cheapest)">${opt(OR_FREE, "Free models · OpenRouter picks one")}${M ? M.free.map(m => opt(m.id, m.name)).join("") : ""}</optgroup>`;
+  if(M) M.paid.forEach(([g, list]) => { if(list.length) h += `<optgroup label="${g}, cheapest first (uses your credits)">${list.map(m => opt(m.id, m.name.replace(/^[^:]+:\s*/, "") + " · " + centsText(qCents(m)))).join("")}</optgroup>`; });
+  if(!h.includes(`value="${esc(OR.model)}"`)) h += `<optgroup label="Your pick">${opt(OR.model, orModelName(OR.model))}</optgroup>`;
   $("#orModel").innerHTML = h; $("#orModel").value = OR.model;
 }
 
@@ -1807,13 +1858,38 @@ function orFillModels(){
    page, so the option stays greyed out until the visitor clicks "I know what I'm doing" (for this page load only).
    The key lives in memory, never in storage, and goes only to the provider's own address (the site's CSP allows just these). */
 const PASTE_KEYS_ENABLED = true;      // the owner's off switch for the whole option
+/* Models: the dropdown lists each provider's chat models cheapest first, priced from OpenRouter's public list (no key
+   needed), and picks the cheapest. `or` maps an OpenRouter id to the provider's own; `models` is the fallback list
+   (cheapest first, cents per question, November 2026) for when that list can't load, and Groq's only list. */
 const KEY_PROVIDERS = {
-  openai:    {name:"OpenAI",                 short:"OpenAI",    kind:"openai",    url:"https://api.openai.com/v1/chat/completions", model:"gpt-6.1-terra", get:"https://platform.openai.com/api-keys"},
-  anthropic: {name:"Anthropic (Claude API)", short:"Anthropic", kind:"anthropic", url:"https://api.anthropic.com/v1/messages", model:"claude-sonnet-5-5", get:"https://platform.claude.com/settings/keys"},
-  gemini:    {name:"Google Gemini",          short:"Gemini",    kind:"openai",    url:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model:"gemini-3.8-flash", get:"https://aistudio.google.com/apikey"},
-  groq:      {name:"Groq",                   short:"Groq",      kind:"openai",    url:"https://api.groq.com/openai/v1/chat/completions", model:"openai/gpt-oss-120b", get:"https://console.groq.com/keys"}
+  openai:    {name:"OpenAI",                 short:"OpenAI",    kind:"openai",    url:"https://api.openai.com/v1/chat/completions", get:"https://platform.openai.com/api-keys",
+              or:["openai/gpt", id => id.slice(7)],
+              models:[["gpt-5-nano", "GPT-5 Nano", .05], ["gpt-4.1-nano", "GPT-4.1 Nano", .07], ["gpt-6-luna", "GPT-6 Luna", .08], ["gpt-6.1-terra", "GPT-6.1 Terra", .8]]},
+  anthropic: {name:"Anthropic (Claude API)", short:"Anthropic", kind:"anthropic", url:"https://api.anthropic.com/v1/messages", get:"https://platform.claude.com/settings/keys",
+              or:["anthropic/claude", id => id.slice(10).replace(/\./g, "-")],
+              models:[["claude-haiku-5-5", "Claude Haiku 5.5", .08], ["claude-haiku-4-5", "Claude Haiku 4.5", .8], ["claude-sonnet-5-5", "Claude Sonnet 5.5", 1.6]]},
+  gemini:    {name:"Google Gemini",          short:"Gemini",    kind:"openai",    url:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", get:"https://aistudio.google.com/apikey",
+              or:["google/gemini", id => id.slice(7)],
+              models:[["gemini-2.5-flash-lite", "Gemini 2.5 Flash Lite", .07], ["gemini-3.1-flash-lite", "Gemini 3.1 Flash Lite", .21], ["gemini-3.5-flash-lite", "Gemini 3.5 Flash Lite", .3], ["gemini-2.5-flash", "Gemini 2.5 Flash", .3]]},
+  groq:      {name:"Groq",                   short:"Groq",      kind:"openai",    url:"https://api.groq.com/openai/v1/chat/completions", get:"https://console.groq.com/keys",
+              models:[["openai/gpt-oss-20b", "GPT-OSS 20B", .06], ["openai/gpt-oss-120b", "GPT-OSS 120B", .11], ["qwen/qwen3.8-27b", "Qwen3.8 27B (preview)", .64]]}
 };
-const KEY = {provider:null, key:null, model:null, unlocked:false};    // memory only, never stored
+Object.values(KEY_PROVIDERS).forEach(p => { p.model = p.models[0][0]; });       // the cheapest, if nothing else is picked
+const KEY = {provider:null, key:null, model:null, modelName:null, unlocked:false};    // memory only, never stored
+function keyModels(pk){
+  const p = KEY_PROVIDERS[pk], all = (OR.models && OR.models.all) || [];
+  const live = p && p.or ? familyModels(all, p.or[0]).slice(0, 8).map(m => ({id: p.or[1](m.id), name: m.name.replace(/^[^:]+:\s*/, ""), cents: qCents(m)})) : [];
+  return live.length ? live : p.models.map(([id, name, cents]) => ({id, name, cents}));
+}
+function fillKeyModels(){
+  const pk = $("#keyProvider").value, sel = $("#keyModel"), list = keyModels(pk);
+  const keep = sel.dataset.p === pk && sel.value ? sel.value : "";
+  sel.innerHTML = list.map((m, i) => `<option value="${esc(m.id)}">${esc(m.name)}${i === 0 ? " · cheapest" : ""}${m.cents > 0 ? " · " + centsText(m.cents) : ""}</option>`).join("")
+    + `<option value="__other">Other model (type its name)…</option>`;
+  sel.dataset.p = pk;
+  sel.value = keep && [...sel.options].some(o => o.value === keep) ? keep : list[0].id;
+  $("#keyOtherRow").hidden = sel.value !== "__other";
+}
 function keyRequest(p, key, model, system, turns){
   if(p.kind === "anthropic"){
     while(turns.length && turns[0].role !== "user") turns = turns.slice(1);
@@ -1830,12 +1906,14 @@ async function keyChat(system, turns, {signal, onText}){
   return readChat(await fetch(url, {...init, signal}), p.kind, onText);
 }
 const keyReady = () => PASTE_KEYS_ENABLED && KEY.unlocked && !!KEY.key && !!KEY_PROVIDERS[KEY.provider];
-/* "I know what I'm doing": lift every cover (the chat bar's and the menu's) and enable the option */
+/* "Use my own API key · I know what I'm doing": lift every cover (the one under the AI box and the menu's) and
+   open the key form right away */
 function keyLift(){
   if(!PASTE_KEYS_ENABLED) return;
   KEY.unlocked = true;
   document.querySelectorAll("[data-keycover]").forEach(c => c.classList.add("lifted"));
   keySync();
+  keyOpen();
 }
 function keySync(){
   const on = PASTE_KEYS_ENABLED && KEY.unlocked, p = KEY_PROVIDERS[$("#keyProvider").value];
@@ -1844,24 +1922,28 @@ function keySync(){
   document.querySelectorAll("[data-keycover]").forEach(c => c.classList.toggle("lifted", on));
   $("#keyForget").hidden = !KEY.key; $("#keyState").textContent = KEY.key ? "● In use" : "";
   $("#keyInput").placeholder = KEY.key ? "A key is in use (hidden)" : on ? "Paste your key" : "Covered";
-  if(p){ $("#keyModel").placeholder = p.model; $("#keyGet").href = p.get; $("#keyGet").textContent = `Get a${/^[AEIOU]/.test(p.short) ? "n" : ""} ${p.short} key`; }
+  if(p){ $("#keyGet").href = p.get; $("#keyGet").textContent = `Get a${/^[AEIOU]/.test(p.short) ? "n" : ""} ${p.short} key`; }
+  if($("#keyModel").dataset.p !== $("#keyProvider").value) fillKeyModels();
 }
-/* the chat bar's "Use my own API key" (after lifting): open the menu at the key form */
+/* open the key form on its own, just under the AI box (the full menu is the ▾) */
 function keyOpen(){
   if(!KEY.unlocked) return;
-  toggleSetup(true);
-  $("#optKey").scrollIntoView({block: "nearest"});
+  toggleSetup(true, "key");
   $("#keyInput").focus();
+  if(!OR.models && orCanConnect().ok) orLoadModels().then(M => { if(M) fillKeyModels(); });
 }
 function keyUse(){
   if(!PASTE_KEYS_ENABLED || !KEY.unlocked) return;
-  const p = $("#keyProvider").value, k = $("#keyInput").value.trim();
+  const p = $("#keyProvider").value, k = $("#keyInput").value.trim(), sel = $("#keyModel");
+  const model = sel.value === "__other" ? $("#keyModelOther").value.trim() : sel.value;
   if(!KEY_PROVIDERS[p] || !k){ $("#keyInput").focus(); return; }
-  Object.assign(KEY, {provider: p, key: k, model: $("#keyModel").value.trim() || KEY_PROVIDERS[p].model});
+  if(!model){ $("#keyModelOther").focus(); return; }
+  const listed = keyModels(p).find(m => m.id === model);
+  Object.assign(KEY, {provider: p, key: k, model, modelName: listed ? listed.name : model});
   $("#keyInput").value = ""; askRefresh(); toggleSetup(false);
-  addMsg("bot", `<div class="txt"><p>Using your ${esc(KEY_PROVIDERS[p].short)} key with <b>${esc(KEY.model)}</b>. It stays in this tab only: reload or close the page, or click Forget key in the menu, and it's gone.</p></div>`);
+  addMsg("bot", `<div class="txt"><p>Using your ${esc(KEY_PROVIDERS[p].short)} key with <b>${esc(KEY.modelName)}</b>. It stays in this tab only: reload or close the page, or click Forget key in the menu, and it's gone.</p></div>`);
 }
-function keyForget(){ Object.assign(KEY, {provider: null, key: null, model: null}); askRefresh(); }
+function keyForget(){ Object.assign(KEY, {provider: null, key: null, model: null, modelName: null}); askRefresh(); }
 
 /* Streamed answers (server-sent events), shared by OpenRouter and the OpenAI-style and Anthropic key providers. */
 async function readSSE(body, onData){
@@ -1923,27 +2005,29 @@ async function orChat(system, turns, {signal, onText}){
 /* some free models think out loud in <think> tags */
 const noThink = t => String(t || "").replace(/<think>[\s\S]*?(?:<\/think>|$)/gi, "").replace(/^\s+/, "");
 
+/* the AI box under the title: what answers now, or the way to connect */
 function setAskMode(){
-  const m = ASK.mode;
-  $("#askMode").textContent = m === "claude" ? "AI: your Claude"
-    : m === "openrouter" ? `AI: ${orModelName(OR.model)} · your OpenRouter`
-    : m === "key" ? `AI: ${KEY.model} · your ${KEY_PROVIDERS[KEY.provider].short} key`
-    : m === "local" ? "Offline finder · connect an AI" : "Connecting…";
+  const m = ASK.mode, cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const [state, title, sub] = m === "claude" ? ["on", "Your Claude", "the Claude edition"]
+    : m === "openrouter" ? ["on", cap(orModelName(OR.model)), "your OpenRouter account"]
+    : m === "key" ? ["on", KEY.modelName || KEY.model, `your ${KEY_PROVIDERS[KEY.provider].short} key · this tab only`]
+    : m === "local" ? (orCanConnect().ok ? ["off", "Connect OpenRouter (free) to use the chatbot", "One minute, no card · the offline finder answers until then"]
+                                         : ["na", "Offline finder", "AI answers work on the website copy of this page"])
+    : ["pending", "Connecting…", ""];
+  $("#aiBox").dataset.state = state; $("#aiTitle").textContent = title; $("#aiSub").textContent = sub;
+  $("#aiMain").title = state === "off" ? "Opens OpenRouter's sign-in" : "Show the AI options";
 }
 function askRefresh(){
   ASK.mode = ASK.sample ? "claude" : keyReady() ? "key" : OR.key ? "openrouter" : "local";
   setAskMode();
   const onClaude = !!ASK.sample, can = orCanConnect();
   $("#optOR").hidden = $("#optKey").hidden = onClaude;
-  // offline: say so at the top of the chat, with Connect OpenRouter and the covered own-key option side by side
-  $("#connectBar").hidden = ASK.mode !== "local" || onClaude || !$("#askSetup").hidden;     // the open menu has the same options
+  // offline: under the AI box, the guide link and the covered own-key option (the open menu has both, so it steps aside)
+  $("#connectBar").hidden = ASK.mode !== "local" || onClaude || !can.ok || !$("#askSetup").hidden;
   const lifted = PASTE_KEYS_ENABLED && KEY.unlocked;
-  $("#connectBar").innerHTML = !can.ok ? `<p>Offline finder. AI answers work on the website copy of this page.</p>`
-    : `<p>Offline finder for now. For real answers, connect your own AI: a free OpenRouter account works. <button class="linkbtn" type="button" data-orhelp>How to connect?</button></p>`
-      + `<div class="acts"><button class="btn primary small" type="button" data-orconnect>Connect OpenRouter</button>`
-      + (PASTE_KEYS_ENABLED ? `<div class="keycover${lifted ? " lifted" : ""}" data-keycover><button class="btn small" type="button" data-keyopen${lifted ? "" : " disabled"}>Use my own API key</button>`
-        + `<button class="cover" type="button" data-keylift aria-label="I know what I'm doing: uncover the own API key option"><span>I know what I'm doing</span></button></div>` : "")
-      + `</div>`;
+  $("#connectBar").innerHTML = `<button class="linkbtn" type="button" data-orhelp>How to connect?</button>`
+    + (PASTE_KEYS_ENABLED ? `<div class="keycover${lifted ? " lifted" : ""}" data-keycover><button class="btn small" type="button" data-keyopen${lifted ? "" : " disabled"}>Use my own API key</button>`
+      + `<button class="cover" type="button" data-keylift aria-label="Use my own API key: I know what I'm doing"><span><b>Use my own API key</b><small>I know what I'm doing</small></span></button></div>` : "");
   keySync();
   $("#orOff").hidden = !!OR.key; $("#orOn").hidden = !OR.key;
   $("#orState").textContent = OR.key ? "● Connected" : "";
@@ -1956,12 +2040,13 @@ function askRefresh(){
   $("#claudeText").textContent = onClaude ? "You're on the Claude edition: the fixer answers with your own Claude."
     : "Open the Claude edition on claude.ai: the same page, and the fixer answers with your own Claude. Works on every Claude plan, Free included.";
 }
-function toggleSetup(open){
-  const s = $("#askSetup"); open = open === undefined ? s.hidden : open;
-  s.hidden = !open; $("#askMode").setAttribute("aria-expanded", String(open));
+/* the AI menu under the box: every option ("all"), or just the key form ("key", from the cover) */
+function toggleSetup(open, view){
+  const s = $("#askSetup"); open = open === undefined ? s.hidden || s.dataset.view === "key" : open;
+  s.hidden = !open; s.dataset.view = view || "all"; $("#askMode").setAttribute("aria-expanded", String(open));
   askRefresh();
   if(!open) return;
-  if(OR.key && !OR.models) orLoadModels().then(() => { orFillModels(); setAskMode(); });
+  if(!OR.models && orCanConnect().ok) orLoadModels().then(M => { if(M){ if(OR.key) orFillModels(); fillKeyModels(); setAskMode(); } });
 }
 async function askInit(){
   if(window.claude && typeof window.claude.use === "function"){ try{ ASK.sample = await window.claude.use("sample"); }catch(e){ ASK.sample = null; } }
@@ -1973,7 +2058,7 @@ async function askInit(){
     $("#chat").hidden = false; $("#askOpen").hidden = true;
     addMsg("bot", `<div class="txt"><p>Connected to your OpenRouter account. Ask away.</p></div>`);
   } else if(ASK.mode === "local" && back !== "popup"){
-    addMsg("bot", `<div class="txt"><p>Right now I'm the offline finder: I match names, types and styles. ${orCanConnect().ok ? "For full answers, connect your own AI with the button above." : ""}</p></div>`);
+    addMsg("bot", `<div class="txt"><p>Right now I'm the offline finder: I match names, types and styles. ${orCanConnect().ok ? "For full answers, click Connect OpenRouter (free) above." : ""}</p></div>`);
   }
   if(OR.key) orLoadModels().then(() => { if(!$("#askSetup").hidden) orFillModels(); setAskMode(); });
 }
@@ -1989,8 +2074,9 @@ window.addEventListener("storage", e => {
   }
 });
 $("#askMode").addEventListener("click", () => toggleSetup());
+/* the box itself: one click to connect while offline; otherwise it opens the options like the arrow */
+$("#aiMain").addEventListener("click", () => { if($("#aiBox").dataset.state === "off") orConnect(); else toggleSetup(); });
 $("#orConnect").addEventListener("click", orConnect);
-$("#connectBar").addEventListener("click", e => { if(e.target.closest("[data-orconnect]")) orConnect(); });
 $("#orDisconnect").addEventListener("click", () => {
   orForget();
   orNote(`Disconnected on this page. To cancel the key itself, delete "Iconic Arsenal" under <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">Keys in your OpenRouter account</a>.`);
@@ -2000,6 +2086,8 @@ $("#keyUse").addEventListener("click", keyUse);
 $("#keyInput").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); keyUse(); } });
 $("#keyForget").addEventListener("click", keyForget);
 $("#keyProvider").addEventListener("change", keySync);
+$("#keyModel").addEventListener("change", () => { const other = $("#keyModel").value === "__other"; $("#keyOtherRow").hidden = !other; if(other) $("#keyModelOther").focus(); });
+$("#keyCancel").addEventListener("click", () => toggleSetup(false));
 /* the cover, the uncovered "Use my own API key" button and the OpenRouter guide links (bar, menu) */
 document.addEventListener("click", e => {
   if(e.target.closest("[data-keylift]")) keyLift();
@@ -2009,7 +2097,7 @@ document.addEventListener("click", e => {
 $("#orHelp").addEventListener("click", e => { if(e.target.closest("[data-close]") || e.target === $("#orHelp")) $("#orHelp").close(); });
 
 function askErrorHtml(code, mode){
-  const menu = "the AI menu under the title";
+  const menu = "the AI menu (the arrow beside the box under the title)";
   if(mode === "key"){
     const n = KEY_PROVIDERS[KEY.provider] ? KEY_PROVIDERS[KEY.provider].short : "The provider";
     return esc(code === "auth" ? `${n} didn't accept that key, so it's been forgotten. Check it and paste it again in ${menu}.`
@@ -2023,7 +2111,7 @@ function askErrorHtml(code, mode){
   if(mode === "claude") return esc(code === "rate_limited" ? "Too many questions in a short time, or your Claude usage limit was reached. Try again in a bit."
     : code === "session_expired" ? "Your Claude session expired. Sign in again, then ask."
     : code === "refused" ? "Claude declined that one. Try asking it differently." : "Couldn't get an answer just now. Try again.");
-  return code === "auth" ? `Your OpenRouter connection was cancelled or has expired. Connect again from ${menu}.`
+  return code === "auth" ? `Your OpenRouter connection was cancelled or has expired. Click the cyan Connect OpenRouter box at the top to connect again.`
     : code === "credits" ? `Your OpenRouter account has no credits for this model. Pick a free model in ${menu}, or add credits on OpenRouter.`
     : code === "rate_limited" ? "You've reached OpenRouter's free-model limit (about 50 questions a day, 20 a minute). Try again later, or pick a paid model."
     : code === "privacy" ? `OpenRouter found no model that fits your account's privacy settings. Free models need you to allow them in your <a href="https://openrouter.ai/settings/privacy" target="_blank" rel="noopener">OpenRouter privacy settings</a>.`

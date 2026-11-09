@@ -50,13 +50,22 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 - **Ask the fixer** (button, bottom right): ask for a weapon by name or by style, e.g. "silenced pistols I can get now", "best for stealth" or "where do I get Satori?".
   - The answer includes weapon cards with how to get each one and its **route**: the quests you still need from your current progress.
   - **Which AI answers.** Every question runs on the visitor's own account; the site has no AI key of its own.
-    - While the chat is the offline finder, a bar at the top of the chat panel says so. It holds two equal buttons: **Connect OpenRouter**, and **Use my own API key** under a striped "I know what I'm doing" cover. Its **How to connect?** link opens a step-by-step guide with drawn pictures (made-up details): Connect, get past OpenRouter's sign-in page any way, set a small credit limit as a safe guard, check the address, Authorize.
-    - The line under the chat title opens the full menu: the model choice, Disconnect, and the switched-off key slot.
-    - **Your OpenRouter account:** Connect OpenRouter opens OpenRouter's own sign-in (OAuth with PKCE) and brings back a key for that visitor, kept in their browser. The default model is OpenRouter's free router (a free account gets about 50 questions a day); with credits you can pick Claude, GPT or Gemini. Works on a web address (the hosted site, or `localhost`), not on a file opened from disk. Disconnect forgets the key here; deleting it under Keys on OpenRouter cancels it.
+    - **The AI box** under the chat title shows what answers, and is the way to connect:
+      - Offline, it's a cyan box: **Connect OpenRouter (free) to use the chatbot**. One click opens OpenRouter's sign-in.
+      - Under it sit **How to connect?** and the striped **Use my own API key · I know what I'm doing** cover.
+      - Once an AI is connected, the box turns green and names the model and the account or key.
+      - The arrow on its right opens the full menu: OpenRouter (model, Disconnect) and the own-key form.
+    - **How to connect?** opens a step-by-step guide with drawn pictures (made-up details): click the cyan box, get past OpenRouter's sign-in page any way, set a small credit limit (and an expiration, if you like) as a safe guard, check the address in the orange box, Authorize.
+    - **Your OpenRouter account:** OpenRouter's own sign-in (OAuth with PKCE) brings back a key for that visitor, kept in their browser.
+      - The default model is OpenRouter's free router, the cheapest (a free account gets about 50 questions a day).
+      - With credits you can pick Claude, GPT or Gemini, listed cheapest first with a rough price per question.
+      - Works on a web address (the hosted site, or `localhost`), not on a file opened from disk.
+      - Disconnect forgets the key here; deleting it under Keys on OpenRouter cancels it.
     - **Your Claude account:** the Claude edition on claude.ai answers with the viewer's own Claude usage (it asks permission the first time). It can only be shared inside the owner's organization, so the website doesn't link it. `CLAUDE_EDITION` in `template.html` is `null`; a public claude.ai link there would bring the slot back.
-    - **Your own API key** (OpenAI, Anthropic, Gemini, Groq): works, but the site owner doesn't recommend pasting keys into a web page, so it's greyed out under a cover until the visitor clicks **I know what I'm doing** (for that page load only).
+    - **Your own API key** (OpenAI, Anthropic, Gemini, Groq): works, but the site owner doesn't recommend pasting keys into a web page, so it's under a cover. One click on **Use my own API key · I know what I'm doing** lifts it (for that page load only) and opens the key form on its own.
       - The key stays in memory only (never saved), goes straight to the provider, and is forgotten on reload, on **Forget key**, or when the provider rejects it.
       - Each provider has a **Get a key** link.
+      - **Model** is a dropdown: the provider's chat models cheapest first, priced from OpenRouter's public list, with the cheapest picked. "Other model…" takes any name. Groq, which OpenRouter doesn't price, has a short built-in list; so does every provider if the price list can't load.
       - `PASTE_KEYS_ENABLED` in `template.html` removes the option entirely.
     - **Offline finder:** with no AI connected, a keyword finder answers with the same cards and routes.
   - The prompt sent to OpenRouter is trimmed: full lines only for the weapons the question is about (plus the last answer's and what's available now), short lines for the rest. That's about 14 K characters instead of 86 K.
