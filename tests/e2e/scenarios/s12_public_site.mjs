@@ -33,7 +33,7 @@ export default async function ({ page, shot, check, note, state }) {
   const ORIGIN = `http://127.0.0.1:${srv.address().port}`;
 
   const CORS = [{ name: "Access-Control-Allow-Origin", value: "*" }, { name: "Access-Control-Allow-Methods", value: "GET,POST,OPTIONS" },
-    { name: "Access-Control-Allow-Headers", value: "Authorization,Content-Type,X-Title" }];
+    { name: "Access-Control-Allow-Headers", value: "Authorization,Content-Type,X-Title,HTTP-Referer,X-OpenRouter-Title,X-OpenRouter-App-Visibility" }];
   const chats = [];
   let skippy = "";
   page.on.set("Fetch.requestPaused", [async ev => {
@@ -105,6 +105,7 @@ export default async function ({ page, shot, check, note, state }) {
     // the CSP lets the page reach OpenRouter and the four own-key providers, and nothing else
     const csp = headers["Content-Security-Policy"] || "";
     const keyHosts = ["https://api.openai.com", "https://api.anthropic.com", "https://generativelanguage.googleapis.com", "https://api.groq.com"];
+    check("CSP allows Cloudflare Web Analytics (beacon script, reports to this site)", /script-src [^;]*https:\/\/static\.cloudflareinsights\.com/.test(csp) && /connect-src [^;]*'self'/.test(csp), csp.match(/(script|connect)-src[^;]*/g));
     check("CSP allows OpenRouter and the four own-key providers", /connect-src https:\/\/openrouter\.ai /.test(csp) && keyHosts.every(h => csp.includes(h)), csp.match(/connect-src[^;]*/)?.[0]);
     const other = await page.eval(`fetch("https://api.mistral.ai/v1/models").then(() => "reached", () => "blocked")`);
     await sleep(200);
