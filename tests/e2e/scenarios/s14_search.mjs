@@ -1,46 +1,57 @@
 // Scenario s14: the search. Words match whole words from the start (names: anywhere, one typo forgiven), results rank by
-// where they matched (name first) in labelled groups with the words highlighted, a search looks through every status,
-// and a list of matching names drops down under the box (mouse and keyboard).
-export const meta = { title: "Search: ranked by where it matched, name first; typos; every status; name suggestions", viewport: { width: 1440, height: 900 } };
+// where they matched (name first) in one grid with the words highlighted and a "Matched in" line on cards matched outside
+// the name; a search looks through every status; every match drops down under the box with where it matched.
+export const meta = { title: "Search: ranked by where it matched, name first; Matched in notes; every status; the match list", viewport: { width: 1440, height: 900 } };
 
 export default async function ({ page, shot, check, note }) {
   await page.goto();
   const search = async q => {
     await page.eval(`(() => { const s = $("#search"); s.focus(); s.value = ${JSON.stringify(q)}; s.dispatchEvent(new Event("input", {bubbles: true})); })()`);
     await page.frames(120);
-    return page.eval(`({ count: $("#count").textContent, groups: [...document.querySelectorAll("#cards .sgroup")].map(g => g.firstChild.textContent.trim()),
-      names: [...document.querySelectorAll("#cards .card h3")].map(h => h.textContent), empty: (document.querySelector("#cards .empty") || {}).textContent || "" })`);
+    return page.eval(`({ count: $("#count").textContent, headings: document.querySelectorAll("#cards .sgroup").length,
+      names: [...document.querySelectorAll("#cards .card h3")].map(h => h.textContent),
+      notes: [...document.querySelectorAll("#cards .card")].map(c => { const m = c.querySelector(".matched"); return m ? m.querySelector("i").textContent.replace(/^Matched in /, "") + ": " + m.textContent.replace(/^Matched in \\S+( style)?\\s*/, "") : null; }),
+      empty: (document.querySelector("#cards .empty") || {}).textContent || "" })`);
   };
   const before = await page.eval(`+$("#count").textContent.split(" ")[0]`);
 
   // "side": no iconic has it in its name; Northside / outside no longer count, Side Jobs and "south side" do
   const side = await search("side");
-  note("side: " + JSON.stringify({ groups: side.groups, first: side.names.slice(0, 4), n: side.names.length }));
-  check("side: no name group, and the old first hit (Ba Xing Chong via Northside) isn't first", !side.groups.includes("In the name") && side.names[0] !== "Ba Xing Chong", side.groups);
-  check("side: Agaou (south side of the spa) comes before the Side Job matches", side.groups[0] === "Where it is" && side.names[0] === "Agaou" && side.groups.includes("How to get it and quests"), side.groups);
+  note("side: " + JSON.stringify({ first: side.names.slice(0, 3), notes: side.notes.slice(0, 3), n: side.names.length }));
+  check("side: one grid, no group headings", side.headings === 0 && side.names.length > 10, side.headings);
+  check("side: Agaou first, its card says Matched in Where (south side of the spa)", side.names[0] === "Agaou" && /^Where: .*South side/i.test(side.notes[0] || ""), side.notes[0]);
+  check("side: the rest say Matched in Quests (Side Jobs), and no card matched by name", side.notes.slice(1).every(n => /^Quests: /.test(n || "")) && side.notes.every(Boolean), side.notes.slice(1, 4));
   const noisy = await page.eval(`WEAPONS.filter(w => !/(^| )side/.test(searchIndex(w).levels.slice(1).flat().join(" "))).map(w => w.name)`);
   check("side: nothing found only inside another word (Northside, outside)", side.names.every(n => !noisy.includes(n)), side.names.filter(n => noisy.includes(n)));
   check("a search says it looks through every status", /every status/.test(side.count) && await page.eval(`$("#statusChips").classList.contains("searching")`), side.count);
   await shot("search-side");
 
-  // "sat": name, then effect, then where; highlighted
+  // "sat": name, then effect, then where; highlighted; notes only off the name
   const sat = await search("sat");
-  check("sat: Satori first (name), then Nehan (effect), then Tsumetogi (where)", sat.names.join() === "Satori,Nehan,Tsumetogi" && sat.groups.join() === "In the name,In the effect,Where it is", sat);
-  const marks = await page.eval(`({ name: (document.querySelector("#cards .card h3 mark.hit") || {}).textContent, effect: [...document.querySelectorAll("#cards .card .effect mark.hit")].map(m => m.textContent) })`);
-  check("sat: the matched words are highlighted (name and effect)", marks.name === "Sat" && marks.effect.includes("Sat"), marks);
+  check("sat: Satori (name, no note), Nehan (Matched in Effect), Tsumetogi (Matched in Where)", sat.names.join() === "Satori,Nehan,Tsumetogi"
+    && sat.notes[0] === null && /^Effect: .*Satori/.test(sat.notes[1] || "") && /^Where: .*Sato's/.test(sat.notes[2] || ""), sat);
+  const marks = await page.eval(`({ name: (document.querySelector("#cards .card h3 mark.hit") || {}).textContent, effect: [...document.querySelectorAll("#cards .card .effect mark.hit")].map(m => m.textContent),
+    note: [...document.querySelectorAll("#cards .card .matched mark.hit")].map(m => m.textContent) })`);
+  check("sat: the matched words are highlighted (name, effect, and in the notes)", marks.name === "Sat" && marks.effect.includes("Sat") && marks.note.length >= 2, marks);
   await shot("search-sat");
+
+  // a match the card doesn't otherwise show is explained by its note
+  const jac = await search("jac");
+  const kong = jac.notes[jac.names.indexOf("Kongou")] || "";
+  check("jac: Kongou explained: Matched in Quests, The Ripperdoc starts with Jackie Welles", jac.names.includes("Kongou") && /^Quests: .*The Ripperdoc · starts with Jackie Welles/.test(kong), kong);
+  await shot("search-jac");
 
   // forgiving spelling and punctuation
   const typo = await search("satory");
-  check("satory (typo): Satori first, in the name group", typo.names[0] === "Satori" && typo.groups[0] === "In the name", typo);
+  check("satory (typo): Satori first, matched by name", typo.names[0] === "Satori" && typo.notes[0] === null, typo);
   const ofive = await search("o five");
   check("o five: O'Five first", ofive.names[0] === "O'Five", ofive.names.slice(0, 3));
   const mod = await search("xmod2");
-  check("xmod2: the x-MOD2 weapons by name", mod.names.length >= 2 && mod.names.every(n => /x-MOD2/i.test(n)) && mod.groups.join() === "In the name", mod.names);
+  check("xmod2: the x-MOD2 weapons by name", mod.names.length >= 2 && mod.names.every(n => /x-MOD2/i.test(n)) && mod.notes.every(n => n === null), mod.names);
 
   // labels people type: type and maker before effects; several words
   const ara = await search("arasaka");
-  check("arasaka: the Arasaka-made first (Type or maker), places after", ara.groups[0] === "Type or maker" && ara.names.length >= 20 && ara.groups.includes("Where it is"), { groups: ara.groups, n: ara.names.length });
+  check("arasaka: the Arasaka-made first (Matched in Type), places after", /^Type: .*Arasaka/.test(ara.notes[0] || "") && ara.names.length >= 20 && ara.notes.some(n => /^Where: /.test(n || "")), { first: ara.notes[0], n: ara.names.length });
   const sp = await search("silenced pistol");
   check("silenced pistol: Pariah first, more than the old single hit", sp.names[0] === "Pariah" && sp.names.length >= 3, sp.names);
   const syn = await search("silencer");
@@ -56,24 +67,30 @@ export default async function ({ page, shot, check, note }) {
   const clear = await search("");
   check("clearing the search brings the status filter back", !/every status/.test(clear.count) && +clear.count.split(" ")[0] === before && !(await page.eval(`$("#statusChips").classList.contains("searching")`)), clear.count);
 
-  // name suggestions: typing shows them; arrows and Enter pick; Esc closes; a click picks
+  // the list under the box: every match, in the cards' order, each with where it matched
   await page.click("#search");
-  await page.type("sa");
+  await page.type("jac");
   await page.frames(150);
-  const sug = await page.eval(`({ open: !$("#suggest").hidden, expanded: $("#search").getAttribute("aria-expanded"), items: [...document.querySelectorAll("#suggest [data-sug] b")].map(b => b.textContent),
-    marks: document.querySelectorAll("#suggest mark.hit").length })`);
-  note("suggestions for sa: " + sug.items.join(", "));
-  check("typing shows matching names under the box, highlighted", sug.open && sug.expanded === "true" && sug.items.length >= 2 && sug.items.includes("Satori") && sug.marks >= 2, sug);
-  check("two letters only match the start of a name word (no Chesapeake for sa)", sug.items.every(n => /(^|[^a-z])sa/i.test(n)), sug.items);
-  await shot("suggest-sa");
+  const list = await page.eval(`({ open: !$("#suggest").hidden, expanded: $("#search").getAttribute("aria-expanded"), head: $("#suggest .head").textContent,
+    rows: [...document.querySelectorAll("#suggest [data-sug]")].map(li => ({ name: li.querySelector("b").textContent, tag: li.querySelector("em").textContent, text: li.querySelector(".r2").textContent, marks: li.querySelectorAll(".r2 mark.hit").length })),
+    cards: [...document.querySelectorAll("#cards .card h3")].map(h => h.textContent) })`);
+  note("list for jac: " + list.rows.map(r => `${r.name} [${r.tag}]`).join(", "));
+  check("typing shows every match under the box, with a count", list.open && list.expanded === "true" && /^5 matches/.test(list.head) && list.rows.length === 5, list.head);
+  check("the list is in the same order as the cards", list.rows.map(r => r.name).join() === list.cards.join(), { list: list.rows.map(r => r.name), cards: list.cards });
+  check("each row says where it matched, with the words highlighted", list.rows[0].tag === "Where" && list.rows.slice(1).every(r => r.tag === "Quests") && list.rows.every(r => r.marks >= 1), list.rows);
+  await shot("list-jac");
+  await page.eval(`(() => { const s = $("#search"); s.value = ""; s.dispatchEvent(new Event("input", {bubbles: true})); })()`);
+  await page.click("#search"); await page.type("sa");
+  await page.frames(150);
+  const sa = await page.eval(`[...document.querySelectorAll("#suggest [data-sug]")].map(li => ({ name: li.querySelector("b").textContent, tag: li.querySelector("em").textContent }))`);
+  check("name matches come first in the list, tagged Name", sa[0] && sa[0].tag === "Name" && sa.slice(0, 2).map(r => r.name).join() === "Sasquatch's Hammer,Satori" && sa.length > 10, sa.slice(0, 4));
   await page.key("ArrowDown"); await page.key("ArrowDown");
   const sel = await page.eval(`({ at: [...document.querySelectorAll("#suggest [data-sug]")].findIndex(li => li.getAttribute("aria-selected") === "true"), act: $("#search").getAttribute("aria-activedescendant") })`);
-  check("arrow keys move through the names", sel.at === 1 && sel.act === "sug-1", sel);
-  const want = sug.items[1];
+  check("arrow keys move through the list", sel.at === 1 && sel.act === "sug-1", sel);
   await page.key("Enter");
   await page.frames(400);
   const picked = await page.eval(`({ value: $("#search").value, open: !$("#suggest").hidden, first: (document.querySelector("#cards .card h3") || {}).textContent, flash: !!document.querySelector("#cards .card.flash") })`);
-  check("Enter picks the name: the box holds it, its card comes first and flashes", picked.value === want && !picked.open && picked.first === want && picked.flash, picked);
+  check("Enter picks it: the box holds the name, its card comes first and flashes", picked.value === "Satori" && !picked.open && picked.first === "Satori" && picked.flash, picked);
   await page.eval(`(() => { const s = $("#search"); s.value = ""; s.dispatchEvent(new Event("input", {bubbles: true})); })()`);
   await page.click("#search"); await page.type("tsume");
   await page.frames(150);
@@ -82,14 +99,15 @@ export default async function ({ page, shot, check, note }) {
   await page.key("ArrowDown");
   await page.click("#suggest [data-sug]");
   await page.frames(300);
-  check("a click on a name picks it", (await page.eval(`$("#search").value`)) === "Tsumetogi");
+  check("a click on a row picks it", (await page.eval(`$("#search").value`)) === "Tsumetogi");
 
   // phone: the list fits
   await page.viewport({ width: 390, height: 844, dpr: 2, mobile: true });
   await page.goto();
-  await page.click("#search"); await page.type("la");
+  await page.click("#search"); await page.type("jac");
   await page.frames(200);
-  const ph = await page.eval(`(() => { const r = $("#suggest").getBoundingClientRect(); return { open: !$("#suggest").hidden, left: Math.round(r.left), right: Math.round(r.right), vw: innerWidth, sw: document.documentElement.scrollWidth }; })()`);
-  check("phone: the name list fits the screen", ph.open && ph.left >= 0 && ph.right <= ph.vw && ph.sw <= ph.vw, ph);
-  await shot("suggest-phone");
+  const ph = await page.eval(`(() => { const r = $("#suggest").getBoundingClientRect(); return { open: !$("#suggest").hidden, left: Math.round(r.left), right: Math.round(r.right), vw: innerWidth, sw: document.documentElement.scrollWidth,
+    keys: getComputedStyle($("#suggest .head .keys")).display }; })()`);
+  check("phone: the list fits the screen (no keyboard hint on touch)", ph.open && ph.left >= 0 && ph.right <= ph.vw && ph.sw <= ph.vw && ph.keys === "none", ph);
+  await shot("list-phone");
 }
