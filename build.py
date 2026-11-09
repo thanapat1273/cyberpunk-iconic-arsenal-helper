@@ -54,6 +54,117 @@ quests.setdefault("02_sickness", {"names": ["Nocturne Op55N1"], "type": "main", 
 MAIN_ORDER = [k for k in MAIN_ORDER if k in quests]
 PL_ORDER = [k for k in PL_ORDER if k in quests]
 
+# ---------- when each job opens: the game's own quest scripts, checked against real saves ----------
+# data/gamefiles/unlocks.json (tools/gamefiles/quest_graph.py): per job, groups of prerequisite jobs ("any" of them,
+# "done" or just "started"). Story gates come from the scripts; side gates only when saves confirm them; a gate that a
+# save contradicts is dropped. Where the scripts give no story gate: Watson content after the prologue, Dogtown with
+# Phantom Liberty's first job, the rest with Act 2, flagged as a rule.
+UNL_PATH = os.path.join(HERE, "data", "gamefiles", "unlocks.json")
+UNL = json.load(open(UNL_PATH, encoding="utf-8"))["jobs"] if os.path.exists(UNL_PATH) else {}
+JP_PATH = os.path.join(HERE, "data", "gamefiles", "journal_pins.json")
+JPINS = json.load(open(JP_PATH, encoding="utf-8")) if os.path.exists(JP_PATH) else {}
+FIXER = {"regina_jones": "Regina Jones", "sebastian_padre_perez": "Padre", "mr_hands": "Mr. Hands", "wakako_okada": "Wakako",
+         "dakota_smith": "Dakota", "dino_dinovic": "Dino", "muamar_reyes": "El Capitán", "ncpd_dispatcher": "the NCPD scanner",
+         "mr_hands_ep1": "Mr. Hands", "rogue": "Rogue"}
+REWARD_FIXER = {"watson": "Regina Jones", "westbrook": "Wakako", "heywood": "Padre", "santo_domingo": "El Capitán",
+                "pacifica": "Mr. Hands", "badlands": "Dakota", "city_center": "Dino"}
+STORY_CODES = MAIN_ORDER + PL_ORDER
+
+def job_title(k):
+    for jk, v in JPINS.items():
+        if jk == k or jk.startswith(k + "_"):
+            return v.get("title") or k
+    return k
+
+def story_prev(k):
+    for order in (MAIN_ORDER, PL_ORDER):
+        if k in order and order.index(k) > 0:
+            return order[order.index(k) - 1]
+    return None
+
+def rule_gate(k):
+    if re.match(r"^(we|wst|sa|cbj)_ep1|^q30\d|^mq30\d", k) or "_ep1_" in k:
+        return [{"any": ["q301"], "kind": "started"}], True
+    if re.match(r"^ma_wat_|^sq_q001_", k):           # NCPD jobs and Wilson's gun: while the prologue's main job runs
+        return [{"any": ["q001"], "kind": "started"}], True
+    if re.match(r"^sts_wat_|^watson_", k):
+        return [{"any": ["q001"], "kind": "done"}], True
+    return [{"any": ["q101"], "kind": "started"}], True
+
+# The endings come after the point of no return (Nocturne Op55N1, which has no job code of its own in a save: the page
+# counts it as done once any ending is). Their scripts' own checks are about which ending runs, not when it opens.
+ENDINGS = ["q113", "q114", "q115", "q116", "q201", "q202", "q203", "q204"]
+PONR = "02_sickness"
+def story_rank(k):
+    return (0, MAIN_ORDER.index(k)) if k in MAIN_ORDER else (1, PL_ORDER.index(k)) if k in PL_ORDER else None
+
+def story_fallback(k):
+    """when the scripts give a story job no gate: Act 2's jobs open after Playing for Time (its three lines run side
+    by side), the point of no return after Search and Destroy, the rest after the job before them"""
+    if k in ENDINGS: return [{"any": [PONR], "kind": "started"}]
+    if k == PONR: return [{"any": ["q112"], "kind": "done"}]
+    if re.match(r"^q1\d\d$", k) and k != "q101": return [{"any": ["q101"], "kind": "done"}]
+    prev = story_prev(k)
+    return [{"any": [prev], "kind": "done"}] if prev else []
+
+def story_ok(k, j):
+    """a story job can't wait on itself, on a later story job, or (for the base game) on Phantom Liberty"""
+    if j == k: return False
+    rk, rj = story_rank(k), story_rank(j)
+    if rk and rj and rk[0] == rj[0] and rj[1] > rk[1]: return False
+    if rk and rk[0] == 0 and (rj and rj[0] == 1 or "ep1" in j or re.match(r"^mq30\d", j)): return False
+    return True
+
+def drop_implied(pre):
+    """drop a gate another one already covers ("done X" covers "started X"; a smaller "any" covers a bigger one)"""
+    out = []
+    for i, g in enumerate(pre):
+        cover = any(set(h["any"]) <= set(g["any"]) and (h["kind"] == "done" or g["kind"] == "started")
+                    and (set(h["any"]) != set(g["any"]) or h["kind"] != g["kind"] or j < i)
+                    for j, h in enumerate(pre) if j != i)
+        if not cover: out.append(g)
+    return out
+
+def job_how(k, u):
+    """a short note on how the job comes to you, for gigs, NCPD activities and fixers' reward gigs"""
+    d, sub = (u or {}).get("district", ""), (u or {}).get("subdistrict", "")
+    place = ", ".join(x for x in (sub, d) if x)
+    fx = [FIXER.get(c, c.replace("_", " ").title()) for c in (u or {}).get("contacts", []) if c != "ncpd_dispatcher"]
+    m = re.match(r"^(watson|westbrook|heywood|santo_domingo|pacifica|badlands|city_center)_reward$", k)
+    if m:
+        f = REWARD_FIXER.get(m.group(1), "the fixer")
+        return f"A gig from {f}: offered later in {f}'s list, so keep doing {f}'s gigs until it comes."
+    if k.startswith("sts_"):
+        return f"A gig from {fx[0] if fx else 'the district fixer'}" + (f" in {place}" if place else "") + ": once it's open, the fixer calls or texts you, or it shows on your map."
+    if k.startswith("ma_"):
+        return "An NCPD Scanner job" + (f" in {place}" if place else "") + ": it shows on your map once you're in the area."
+    return ""
+
+def apply_unlocks(k, q):
+    u = UNL.get(k)
+    pre = [{"any": g["any"], "kind": g["kind"]} for g in (u or {}).get("pre", [])]
+    est = any(g.get("basis") == "rule" for g in (u or {}).get("pre", []))
+    if k in STORY_CODES or k == PONR:          # story jobs: the scripts' gate, else story_fallback
+        pre = [] if k in ENDINGS else [g for g in pre if g.get("basis") != "rule"]
+        pre = [{"any": [j for j in g["any"] if story_ok(k, j)], "kind": g["kind"]} for g in pre]
+        pre = [g for g in pre if g["any"]] or story_fallback(k)
+        est = False                            # endings and the point of no return: their note says when
+    elif not pre:
+        pre, est = rule_gate(k)
+    q["pre"] = drop_implied(pre)
+    if est: q["est"] = True
+    soft = sorted({a for g in (u or {}).get("soft", []) for a in g["any"]})
+    if soft: q["soft"] = soft
+    how = job_how(k, u)
+    if k in ENDINGS: how = "An ending: it opens once you reach the point of no return (Nocturne Op55N1), so save before you start it."
+    if k == PONR: how = "The point of no return: it opens once Search and Destroy is done. A save counts it as done once you've finished an ending."
+    if k == PONR: q["doneIf"] = [e for e in ENDINGS if e in quests]
+    if how: q["how"] = how
+    q.pop("prereqs", None); q.pop("otherGates", None)
+
+for k, q in quests.items():
+    apply_unlocks(k, q)
+
 # ---------- weapons ----------
 weapons = []
 for f in ["weapons_handguns.json", "weapons_auto.json", "weapons_long.json", "weapons_melee.json", "weapons_pl.json"]:
@@ -504,11 +615,57 @@ if os.path.exists(mp):
 for k, q in quests.items():
     if k.startswith("mq") and q.get("type", "").endswith("main"): q["type"] = q["type"][:-4] + "side"
 
-# keep only quests that exist; make sure every referenced key has a name
+# weapons: the job the game hands each one out in (quest_starts.json, or the NCPD boss's own activity), replacing a
+# generic "after Act 1/2"; weapons with no job of their own (world loot, vendors, airdrops) are opened by their area:
+# requirement state "open" = the job has started (or is open), which never turns into "Job done"
+QS_PATH = os.path.join(HERE, "data", "gamefiles", "quest_starts.json")
+QSTART = {r["id"]: r for r in json.load(open(QS_PATH, encoding="utf-8"))} if os.path.exists(QS_PATH) else {}
+GPIN = {r["id"]: r for r in json.load(open(GP, encoding="utf-8"))} if os.path.exists(GP) else {}
+GENERIC = {"q001", "q101", "q301", "q302"}
+n_game_req = n_area = 0
+for w in out:
+    if not w["requires"] or w.get("gate"): continue
+    cur = key_of(w["requires"][0]["id"])
+    if cur not in GENERIC: continue
+    gk = key_of((QSTART.get(w["id"]) or {}).get("job_key") or "")
+    gk = re.sub(r"^(ma_[a-z]+_[a-z0-9]+_\d+|mq\d{3}|sq\d{3}|q\d{3}).*$", r"\1", gk) if gk else ""
+    boss = re.search(r"Character\.(ma_[a-z]+_[a-z0-9]+_\d+)_", (GPIN.get(w["id"]) or {}).get("label") or "")
+    newk = gk if gk and gk not in GENERIC else (boss.group(1) if boss else "")
+    if newk:
+        nm = job_title(newk)
+        if nm == newk or nm.startswith(("!", "LocKey")):   # no usable journal title: the job text the game data gives
+            nm = re.sub(r"\s*\(.*?\)\s*$", "", (GPIN.get(w["id"]) or {}).get("job") or (QSTART.get(w["id"]) or {}).get("job_title") or newk)
+        w["requires"] = [{"id": newk, "name": nm, "state": "active"}]; n_game_req += 1
+        continue
+    d = (w.get("loc") or {}).get("district") or ""
+    k, s = ("q301", "open") if (w.get("dlc") == "PL" or d == "Dogtown") else ("q001", "done") if d == "Watson" else ("q101", "open")
+    w["requires"] = [{"id": k, "name": qname(k), "state": s}]
+    w["areaGate"] = d or "Night City"; n_area += 1
+print(f"weapon jobs from the game data: {n_game_req} | opened by their area: {n_area}")
+
+# keep only quests that exist; make sure every referenced key has a name and an unlock gate
 for w in out:
     for r in w["requires"]:
         k = key_of(r["id"])
-        quests.setdefault(k, {"names": [r["name"]], "type": "other", "act": ""})
+        if k not in quests:
+            t = "gig" if k.startswith("sts_") or k.endswith("_reward") else "ncpd" if k.startswith("ma_") else "other"
+            jt = job_title(k)
+            quests[k] = {"names": [jt if jt != k and not jt.startswith(("!", "LocKey")) else r["name"]], "type": t, "act": ""}
+            apply_unlocks(k, quests[k])
+
+# a job can't wait on a job that itself (through its own gates) waits on it: e.g. Dog Eat Dog's "Phantom Liberty is
+# on" fact is also set by a later Phantom Liberty side job, which only opens after Dog Eat Dog
+def waits_on(j, k, seen=None):
+    seen = seen if seen is not None else set()
+    if j in seen: return False
+    seen.add(j)
+    return any(a == k or waits_on(a, k, seen) for g in quests.get(j, {}).get("pre", []) for a in g["any"])
+n_cyc = 0
+for k, q in quests.items():
+    for g in q.get("pre", []):
+        keep = [a for a in g["any"] if not waits_on(a, k)]
+        if keep and len(keep) < len(g["any"]): n_cyc += len(g["any"]) - len(keep); g["any"] = keep
+print(f"job gates: {sum(1 for q in quests.values() if q.get('pre'))} jobs | best guesses {sum(1 for q in quests.values() if q.get('est'))} | circular options dropped {n_cyc}")
 
 tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 def js(o): return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
