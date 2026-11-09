@@ -91,6 +91,7 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 | `data/weapons_*.json` | First-pass research (5 groups, 99 weapons) |
 | `data/verified.json` | Wiki-checked corrections and the 17 added iconics (applied on top) |
 | `img/` | Weapon pictures: the game's inventory icons, cut by `tools/gamefiles/icons.py` (embedded into `index.html` at build) |
+| `img/favicon.svg`, `img/favicon-32.png`, `img/apple-touch-icon.png` | Tab icon: HUD lock-on brackets with a red/cyan split around a gold star, on a cut-corner tile. The PNGs come from `node tools/favicon.mjs`; the build embeds all three |
 | `data/quest_prereqs.json` | Quest names, types and the story order (its old unlock guesses are no longer used) |
 | `data/gamefiles/quest_graph.json` | What each job waits for, read from the game's quest scripts (`tools/gamefiles/quest_graph.py`) |
 | `data/gamefiles/unlocks.json` | The same gates checked against real saves' finished-job lists: kept, dropped when a save contradicts them, or a best-guess rule |
