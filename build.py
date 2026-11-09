@@ -643,6 +643,26 @@ for w in out:
     w["areaGate"] = d or "Night City"; n_area += 1
 print(f"weapon jobs from the game data: {n_game_req} | opened by their area: {n_area}")
 
+# each weapon's item IDs (TweakDBID = CRC32 of the record name + its length), as the 5 bytes a save stores them in
+# (CRC32 little-endian, then the length), so the page can find the weapon in a save's inventory (sav.dat).
+# Player items and their quality-tier copies count; NPC test loadouts and crafting specs don't.
+TDB_PATH = os.path.join(HERE, "data", "gamefiles", "tweakdb_iconics.json")
+if os.path.exists(TDB_PATH):
+    TDB = json.load(open(TDB_PATH, encoding="utf-8"))
+    REC = {r["record"]: r for r in TDB["records"]}
+    ITEM_IDS = {}
+    for m in TDB["our_weapons"]["mapping"]:
+        keys = []
+        for r in m["records"]:
+            rr = REC.get(r)
+            if rr and rr["kind"] in ("item", "quality_tier_variant"):
+                v = int(rr["id"], 16)
+                keys.append(((v & 0xFFFFFFFF).to_bytes(4, "little") + bytes([v >> 32])).hex())
+        ITEM_IDS[m["id"]] = sorted(set(keys))
+    for w in out:
+        if ITEM_IDS.get(w["id"]): w["items"] = ITEM_IDS[w["id"]]
+    print(f"weapons with item IDs for the save inventory: {sum(1 for w in out if w.get('items'))} ({sum(len(w.get('items', [])) for w in out)} IDs)")
+
 # keep only quests that exist; make sure every referenced key has a name and an unlock gate
 for w in out:
     for r in w["requires"]:

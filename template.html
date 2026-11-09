@@ -389,8 +389,8 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
       <div class="saveline">
         <label class="btn primary" for="folderInput">Load saves folder</label>
         <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
-        <label class="btn" for="fileInput">Pick metadata files</label>
-        <input type="file" id="fileInput" accept=".json,application/json" multiple hidden>
+        <label class="btn" for="fileInput">Pick save files</label>
+        <input type="file" id="fileInput" accept=".json,application/json,.dat" multiple hidden>
         <button class="linkbtn helpbtn" id="saveHelpBtn" type="button">How to load your saves?</button>
       </div>
       <div class="saveline" id="selectLine" hidden>
@@ -398,7 +398,7 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
       </div>
       <div class="savechip" id="saveChip"></div>
       <div class="hint">Folder: <span class="pathcopy"><span id="pathText">%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077</span><button class="btn small" id="copyPath" type="button">Copy</button></span>
-        <br>Only each save's small <span class="mono">metadata.9.json</span> is read, inside this page. Your browser may say “upload”; nothing leaves your computer. You can also drag the folder here.</div>
+        <br>Each save's small <span class="mono">metadata.9.json</span> is read, and the <span class="mono">sav.dat</span> of the save you pick, for what's in V's inventory. All inside this page: your browser may say “upload”, but nothing leaves your computer. You can also drag the folder here.</div>
       <div class="notice" id="notice" hidden></div>
     </div>
   </header>
@@ -468,7 +468,7 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
 <dialog class="helpdlg" id="saveHelp" aria-labelledby="saveHelpTitle">
   <div class="hd"><h2 id="saveHelpTitle">How to load your saves</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
   <div class="bd">
-    <p>Your saves never leave your computer. This page only reads each save's small <span class="mono">metadata.9.json</span>, right here in your browser.</p>
+    <p>Your saves never leave your computer. This page reads each save's small <span class="mono">metadata.9.json</span>, and the <span class="mono">sav.dat</span> of the save you pick (only to see which iconics are in V's backpack and stash), right here in your browser.</p>
     <h3>Load the whole saves folder <span class="pill available">Easiest</span></h3>
     <p class="sub">Loads your newest save. A list appears so you can switch to another save.</p>
     <ol>
@@ -482,9 +482,9 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
     <figure id="mockPrompt"></figure>
     <h3>Or pick one save</h3>
     <ol>
-      <li>Click <b>Pick metadata files</b>.</li>
+      <li>Click <b>Pick save files</b>.</li>
       <li>Paste the same path into the address bar, press <kbd>Enter</kbd> and open the save you want, e.g. <span class="mono">ManualSave-2</span>.</li>
-      <li>Choose <span class="mono">metadata.9.json</span> and click <b>Open</b>.</li>
+      <li>Choose <span class="mono">metadata.9.json</span> (hold <kbd>Ctrl</kbd> and click <span class="mono">sav.dat</span> too, to read V's inventory) and click <b>Open</b>.</li>
     </ol>
     <figure id="mockFile"></figure>
     <p class="sub">You can also drag the <b>Cyberpunk 2077</b> saves folder from File Explorer onto this page.</p>
@@ -626,6 +626,96 @@ function parseMetadata(text, fallbackName, fileTime){
   };
 }
 
+/* ===== Save inventory (sav.dat) =====
+   A save's sav.dat is a "VASC" file whose body is split into LZ4 blocks ("4ZLX" + size + LZ4 block), listed in an
+   "FZLC" table, with an "EDON" node table at the end (name, next, child, offset, size per node). The "inventory" node
+   holds V's sub-inventories (0x1 V's backpack, 0xF4240 the stash, a few small others), each a list of items: a 16-byte
+   header, then an "itemData" node whose bytes 4..8 are the item's TweakDBID (CRC32 of the record name, then its
+   length). Only those IDs are looked at, here in the browser. */
+function lz4Block(src, out, op){
+  let i = 0; const n = src.length;
+  while(i < n){
+    const tok = src[i++]; let lit = tok >> 4;
+    if(lit === 15){ let x; do{ x = src[i++]; lit += x; }while(x === 255); }
+    out.set(src.subarray(i, i + lit), op); op += lit; i += lit;
+    if(i >= n) break;
+    const off = src[i] | (src[i + 1] << 8); i += 2;
+    let ml = tok & 15;
+    if(ml === 15){ let x; do{ x = src[i++]; ml += x; }while(x === 255); }
+    ml += 4;
+    let from = op - off;
+    if(off >= ml){ out.copyWithin(op, from, from + ml); op += ml; }
+    else for(let k = 0; k < ml; k++) out[op++] = out[from++];
+  }
+  return op;
+}
+let ITEM_INDEX = null;
+function itemIndex(){
+  if(!ITEM_INDEX){ ITEM_INDEX = new Map(); WEAPONS.forEach(w => (w.items || []).forEach(k => ITEM_INDEX.set(k, w.id))); }
+  return ITEM_INDEX;
+}
+const INV_PLACE = {"1":"backpack", "1000000":"stash"};
+function readSaveInventory(buf){
+  const b = new Uint8Array(buf), dv = new DataView(buf);
+  const tag = o => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
+  if(tag(0) !== "VASC") throw new Error("not a Cyberpunk 2077 sav.dat");
+  let fz = -1; for(let o = 4; o < 128; o++) if(tag(o) === "FZLC"){ fz = o; break; }
+  if(fz < 0) throw new Error("no block table");
+  const nChunks = dv.getUint32(fz + 4, true), chunks = [];
+  for(let k = 0; k < nChunks; k++) chunks.push([dv.getUint32(fz + 8 + 12 * k, true), dv.getUint32(fz + 12 + 12 * k, true), dv.getUint32(fz + 16 + 12 * k, true)]);
+  const base = chunks[0][0], data = new Uint8Array(chunks.reduce((a, c) => a + c[2], 0));
+  let pos = 0;
+  for(const [off, csz, dsz] of chunks){
+    if(tag(off) !== "4ZLX") throw new Error("unknown block type " + tag(off));
+    const end = lz4Block(b.subarray(off + 8, off + csz), data, pos);
+    if(end !== pos + dsz) throw new Error("block size mismatch");
+    pos = end;
+  }
+  // node table
+  let i = dv.getUint32(b.length - 8, true);
+  if(tag(i) !== "EDON") throw new Error("no node table");
+  i += 4;
+  const vint = () => { let x = b[i++]; let v = x & 0x3F; const neg = x & 0x80; let cont = x & 0x40, sh = 6;
+    while(cont){ x = b[i++]; v += (x & 0x7F) * 2 ** sh; sh += 7; cont = x & 0x80; } return neg ? -v : v; };
+  const count = vint(), inv = [], items = [];
+  for(let k = 0; k < count; k++){
+    const len = Math.abs(vint()); const name = String.fromCharCode(...b.subarray(i, i + len)); i += len;
+    const off = dv.getUint32(i + 8, true) - base, size = dv.getUint32(i + 12, true); i += 16;
+    if(name === "inventory") inv.push([off, size]); else if(name === "itemData") items.push([off, size]);
+  }
+  if(inv.length !== 1) throw new Error("no inventory");
+  const [io, isz] = inv[0], dd = new DataView(data.buffer);
+  const mine = items.filter(([o]) => o >= io && o < io + isz).sort((x, y) => x[0] - y[0]);
+  const idx = itemIndex(), found = {};
+  let p = io + 4, k = 0;
+  const nSub = dd.getUint32(p, true); p += 4;
+  const hex = o => Array.from(data.subarray(o, o + 5), x => x.toString(16).padStart(2, "0")).join("");
+  for(let s = 0; s < nSub; s++){
+    const id = dd.getUint32(p, true) + dd.getUint32(p + 4, true) * 2 ** 32, n = dd.getUint32(p + 8, true); p += 12;
+    const place = INV_PLACE[String(id)] || "other";
+    for(let j = 0; j < n; j++){
+      const [o, sz] = mine[k++] || [];
+      if(o == null || o - p !== 16) throw new Error("unexpected inventory layout");
+      const wid = idx.get(hex(o + 4));
+      if(wid && (!found[wid] || found[wid] === "other")) found[wid] = place;
+      p = o + sz;
+    }
+  }
+  return found;
+}
+/* read the chosen save's sav.dat (only that one) and remember which iconics it holds */
+async function loadInventory(save){
+  if(!save || save.inv) return;
+  const f = S.savFiles && S.savFiles.get(save._dir);
+  if(!f){ save.inv = {missing:true}; return; }
+  save.inv = {reading:true}; render();
+  try{ save.inv = {ids: readSaveInventory(await f.arrayBuffer())}; }
+  catch(e){ save.inv = {error: String(e && e.message || e)}; }
+  if(S.save === save){ persist(); render(); }
+}
+const invKnown = () => !!(S.save && S.save.inv && S.save.inv.ids);
+const PLACE_LABEL = {backpack:"In V's backpack", stash:"In the stash", other:"In V's other storage"};
+
 /* ===== Persistent store (db when inside Claude, else this browser) ===== */
 const Store = {
   mode: "local", db: null,
@@ -721,7 +811,8 @@ function weaponStatus(w, F, A){
     if(w.gate) return {status:"locked", reqs, why:w.gate};
     return {status:"available", reqs, free:true};
   }
-  if(S.prog.owned && S.prog.owned[w.id]) return {status:"owned", reqs: w.requires.map(r => ({...r, st: questState(keyOf(r.id),F,A)}))};
+  const held = invKnown() ? S.save.inv.ids[w.id] : "";       // found in the save's inventory: backpack, stash or other
+  if(held || (S.prog.owned && S.prog.owned[w.id])) return {status:"owned", place: held || "", reqs: w.requires.map(r => ({...r, st: questState(keyOf(r.id),F,A)}))};
   const reqs = w.requires.map(r => ({...r, key: keyOf(r.id), st: questState(keyOf(r.id), F, A)}));
   if(w.gate) return {status:"locked", reqs, why:w.gate};
   if(w.dlc === "PL" && !hasPL()) return {status:"locked", reqs, why:"Needs Phantom Liberty"};
@@ -783,7 +874,17 @@ function renderSaveChip(){
   const a = s.attrs;
   el.innerHTML = `<span><b>${esc(s.name)}</b> · ${esc(when)}</span><span>${esc(s.lifePath)} V · level <b>${s.level}</b> · Street Cred <b>${s.streetCred}</b></span>`+
     `<span class="mono">BOD ${a.Body} · REF ${a.Reflexes} · TECH ${a.Technical} · INT ${a.Intelligence} · COOL ${a.Cool}</span>`+
-    `<span>${s.pl ? "Phantom Liberty active" : "No Phantom Liberty"}${s.tracked ? " · tracking <b>"+esc(qName(keyOf(s.tracked.split("/").find(x=>/^(q|sq|mq)\d{3}/.test(x))||"")))+"</b>" : ""}</span>`;
+    `<span>${s.pl ? "Phantom Liberty active" : "No Phantom Liberty"}${s.tracked ? " · tracking <b>"+esc(qName(keyOf(s.tracked.split("/").find(x=>/^(q|sq|mq)\d{3}/.test(x))||"")))+"</b>" : ""}</span>` + invLine(s);
+}
+/* what the page knows about this save's inventory (sav.dat) */
+function invLine(s){
+  const v = s.inv;
+  if(!v) return "";
+  if(v.reading) return `<span>Reading V's inventory…</span>`;
+  if(v.ids){ const ids = Object.values(v.ids), n = c => ids.filter(x => x === c).length;
+    return `<span>Inventory: <b>${ids.length}</b> iconics (${n("backpack")} in the backpack, ${n("stash")} in the stash${n("other") ? `, ${n("other")} elsewhere` : ""})</span>`; }
+  if(v.missing) return `<span>Inventory not read: this save's <span class="mono">sav.dat</span> wasn't picked, so Owned uses your ticks.</span>`;
+  return `<span>Couldn't read this save's inventory, so Owned uses your ticks.</span>`;
 }
 
 function referencedKeys(){
@@ -1029,10 +1130,12 @@ function card(w, st, note){
   if(w.choiceDependent) badges.push(`<span class="badge" title="${esc(w.choiceDependent)}">Choice-dependent</span>`);
   let why = "";
   if(st.status === "locked") why = st.why ? `<div class="why"><b>${esc(st.why)}</b></div>` : st.firstMiss ? `<div class="why">Next: <b>${esc(qLabel(st.firstMiss.key, st.firstMiss.name))}</b></div>` : "";
-  if(st.status === "passed") why = st.loweLater
+  if(st.status === "passed") why = invKnown()
+    ? `<div class="why">You finished the job it comes from, and it isn't in V's backpack or stash: missed during the job, sold or dismantled.${st.loweLater ? ` <b>Herold Lowe</b> sells it at the EBM Petrochem Stadium once Dogtown opens (after Main Job: Dog Eat Dog).` : w.missableNote ? " " + esc(w.missableNote) : ""}</div>`
+    : st.loweLater
     ? `<div class="why">You finished the job it comes from. Missed it? <b>Herold Lowe</b> sells it at the EBM Petrochem Stadium once Dogtown opens (after Main Job: Dog Eat Dog).</div>`
     : `<div class="why">You finished the job it comes from. If it isn't in V's stash, it may be missed${w.missableNote ? ": " + esc(w.missableNote) : "."}</div>`;
-  if(st.viaLowe) why = `<div class="why">Missed it during the job? Buy it from <b>Herold Lowe</b> at the EBM Petrochem Stadium.</div>`;
+  if(st.viaLowe) why = `<div class="why">${invKnown() ? "Not in V's backpack or stash." : "Missed it during the job?"} Buy it from <b>Herold Lowe</b> at the EBM Petrochem Stadium.</div>`;
   const src = (w.sources||[]).slice(0,1).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener" title="This weapon's page on the Cyberpunk Wiki (Fandom), text under CC BY-SA 3.0">Wiki page</a> <span class="lic">CC BY-SA</span>`).join("");
   return `<article class="card ${st.status}" data-id="${esc(w.id)}">
     ${w.img ? `<div class="shot"><img src="${esc(w.img)}" alt="${esc(w.name)}" loading="lazy" decoding="async"></div>` : `<div class="shot none"><span>${esc(w.type || w.category)}</span></div>`}
@@ -1046,17 +1149,23 @@ function card(w, st, note){
       <dl class="kv">
         <dt>Get it</dt><dd>${hesc(w.howToGet)}</dd>
         ${whereHTML(w)}
-        ${w.requires.length ? `<dt>Needs</dt><dd><ul class="reqs">${st.reqs.map(r => reqLine(r, w)).join("")}</ul></dd>` : `<dt>Needs</dt><dd>${hesc(w.unlockSummary || "Nothing special")}</dd>`}
+        ${w.requires.length ? `<dt>Needs</dt><dd><ul class="reqs">${st.reqs.map(r => reqLine(r, st.status === "owned" ? null : w)).join("")}</ul></dd>` : `<dt>Needs</dt><dd>${hesc(w.unlockSummary || "Nothing special")}</dd>`}
         ${w.playstyle ? `<dt>Play</dt><dd>${hesc(w.playstyle)}</dd>` : ""}
         ${w.build ? `<dt>Build</dt><dd>${hesc(w.build)}</dd>` : ""}
       </dl>
       ${why}
     </div>
-    <div class="foot"><label class="own"><input type="checkbox" data-own="${esc(w.id)}" ${S.prog.owned && S.prog.owned[w.id] ? "checked" : ""}> I have it</label><span class="src">${src}</span></div>
+    <div class="foot">${st.place
+      ? `<label class="own" title="Found in this save's inventory"><input type="checkbox" checked disabled> ${esc(PLACE_LABEL[st.place] || "In V's inventory")} <span class="tag save">save</span></label>`
+      : `<label class="own"><input type="checkbox" data-own="${esc(w.id)}" ${S.prog.owned && S.prog.owned[w.id] ? "checked" : ""}> I have it</label>`}<span class="src">${src}</span></div>
   </article>`;
 }
 
 function render(){
+  // with the save's inventory read, a finished job's weapon that isn't in it was missed (or sold, or dismantled)
+  STATUS_LABEL.passed = invKnown() ? "Missed" : "Job done";
+  const tl = document.querySelector(".tile.passed .l"); if(tl) tl.textContent = STATUS_LABEL.passed;
+  const tc = document.querySelector('#statusChips .chip[data-v="passed"]'); if(tc) tc.textContent = STATUS_LABEL.passed;
   renderSaveChip();
   renderQuests();
   const F = finishedSet(), A = activeSet();
@@ -1107,17 +1216,22 @@ function makeChips(){
 /* ===== Persistence glue ===== */
 function progPath(pid){ return "progress/" + String(pid || "manual").replace(/[^A-Za-z0-9_\-.~:@+]/g, "_"); }
 function saveSummary(s){ return {name:s.name, ts:s.ts, tsString:s.tsString, playthroughID:s.playthroughID, lifePath:s.lifePath, gender:s.gender, difficulty:s.difficulty,
-  level:s.level, streetCred:s.streetCred, attrs:s.attrs, finished:s.finished, active:s.active, tracked:s.tracked, pl:s.pl, endGame:s.endGame, pointOfNoReturn:s.pointOfNoReturn}; }
+  level:s.level, streetCred:s.streetCred, attrs:s.attrs, finished:s.finished, active:s.active, tracked:s.tracked, pl:s.pl, endGame:s.endGame, pointOfNoReturn:s.pointOfNoReturn,
+  inv: s.inv && s.inv.ids ? {ids:s.inv.ids} : null}; }
 function persist(){
   Store.set(progPath(S.pid), {manual:S.prog.manual||{}, owned:S.prog.owned||{}, custom:!!S.prog.custom, save:S.save ? saveSummary(S.save) : null, updated:Date.now()});
   Store.set("app/last", {pid:S.pid || "manual"});
 }
 async function openPlaythrough(pid, save){
+  // "I have it" ticks made before any save was loaded move into the first playthrough that is opened
+  const carry = (!S.pid || S.pid === "manual") && S.prog && S.prog.owned && Object.keys(S.prog.owned).length ? {...S.prog.owned} : null;
   S.pid = pid;
   const stored = await Store.get(progPath(pid));
   const manual = (stored && stored.manual) || {};
+  let owned = (stored && stored.owned) || {};
+  if(carry && pid && pid !== "manual" && !Object.keys(owned).length) owned = carry;
   // older records have no "custom" flag: someone who ticked jobs before was using custom progression
-  S.prog = {manual, owned:(stored && stored.owned) || {}, custom: stored && stored.custom != null ? !!stored.custom : Object.values(manual).some(Boolean)};
+  S.prog = {manual, owned, custom: stored && stored.custom != null ? !!stored.custom : Object.values(manual).some(Boolean)};
   S.save = save || (stored && stored.save) || null;
   render();
 }
@@ -1127,11 +1241,17 @@ function showNotice(msg){ const n = $("#notice"); n.textContent = msg; n.hidden 
 async function ingestFiles(files){
   const metas = files.filter(f => /^metadata\.\d+\.json$/i.test(f.name) || (files.length <= 3 && /\.json$/i.test(f.name)));
   if(!metas.length){ showNotice("No save metadata found. Pick the folder that contains AutoSave-0, QuickSave-0 and so on, or a metadata.9.json file."); return; }
+  // each save folder's sav.dat (read later, and only for the save you pick); loose files pair only one to one
+  const dirOf = f => (f.webkitRelativePath || f._rel || f.name).split("/").slice(0, -1).join("/");
+  const savs = files.filter(f => /^sav\.dat$/i.test(f.name));
+  S.savFiles = new Map();
+  savs.forEach(f => { const d = dirOf(f); if(d || (savs.length === 1 && metas.length === 1)) S.savFiles.set(d, f); });
   const parsed = [];
   for(const f of metas){
     try{
       const rel = f.webkitRelativePath || f._rel || f.name; const parts = rel.split("/"); const folder = parts.length > 1 ? parts[parts.length-2] : f.name;
-      parsed.push(parseMetadata(await f.text(), folder, f.lastModified));
+      const s = parseMetadata(await f.text(), folder, f.lastModified); s._dir = dirOf(f);
+      parsed.push(s);
     }catch(e){}
   }
   if(!parsed.length){ showNotice("Those files aren't Cyberpunk 2077 save metadata."); return; }
@@ -1143,6 +1263,7 @@ async function ingestFiles(files){
   $("#saveSelect").value = "0";
   await openPlaythrough(newest.playthroughID, newest);
   persist();
+  await loadInventory(newest);
 }
 function fillSelect(){
   const byP = new Map();
@@ -1219,7 +1340,7 @@ function fillSaveHelp(){
   $("#mockFile").innerHTML = mockExplorer({title: "Open", path: "Saved Games  ›  CD Projekt Red  ›  Cyberpunk 2077  ›  ManualSave-2", label: "Inside a save folder: pick metadata.9.json, then click Open.",
     rows: [["metadata.9.json", day("04", "11:15 PM"), "JSON File"], ["sav.dat", day("04", "11:15 PM"), "DAT File"], ["screenshot.png", day("04", "11:15 PM"), "PNG File"]],
     sel: 0, field: "File name:", value: "metadata.9.json", primary: "Open", marks: [[132, 96, 422, 25, 3], [402, 290, 72, 29, 3]]}) +
-    `<figcaption>Pick metadata.9.json inside the save you want, then Open.</figcaption>`;
+    `<figcaption>Pick metadata.9.json inside the save you want (and sav.dat, for V's inventory), then Open.</figcaption>`;
 }
 $("#saveHelpBtn").addEventListener("click", () => { fillSaveHelp(); $("#saveHelp").showModal(); });
 $("#saveHelp").addEventListener("click", e => { if(e.target.closest("[data-close]") || e.target === $("#saveHelp")) $("#saveHelp").close(); });
@@ -1307,7 +1428,7 @@ function fillOrHelp(){
 /* ===== Events ===== */
 $("#folderInput").addEventListener("change", e => ingestFiles([...e.target.files]));
 $("#fileInput").addEventListener("change", e => ingestFiles([...e.target.files]));
-$("#saveSelect").addEventListener("change", async e => { const s = S.saves[+e.target.value]; if(s){ await openPlaythrough(s.playthroughID, s); persist(); } });
+$("#saveSelect").addEventListener("change", async e => { const s = S.saves[+e.target.value]; if(s){ await openPlaythrough(s.playthroughID, s); persist(); await loadInventory(s); } });
 const dz = $("#dropzone");
 ["dragenter","dragover"].forEach(t => document.addEventListener(t, e => { e.preventDefault(); dz.classList.add("drag"); }));
 ["dragleave","drop"].forEach(t => document.addEventListener(t, e => { if(t === "dragleave" && e.relatedTarget) return; dz.classList.remove("drag"); }));
@@ -1872,7 +1993,10 @@ function weaponIndex(focus){
     const st = weaponStatus(w, F, A); let s = st.status;
     if(st.why) s += ` (${st.why})`; else if(st.viaLowe) s += " (buy from Herold Lowe)";
     else if(st.status === "locked"){ const r = full ? routeText(w, 4) : ""; if(r) s += ` (route: ${r})`; }
-    else if(st.status === "passed") s += st.loweLater ? " (job done; missed it? Herold Lowe sells it after Main Job: Dog Eat Dog)" : " (job done; check V's stash)";
+    else if(st.status === "passed") s = invKnown()
+      ? "missed" + (st.loweLater ? " (job done, not in V's inventory; Herold Lowe sells it after Main Job: Dog Eat Dog)" : " (job done, not in V's inventory)")
+      : s + (st.loweLater ? " (job done; missed it? Herold Lowe sells it after Main Job: Dog Eat Dog)" : " (job done; check V's stash)");
+    else if(st.status === "owned" && st.place) s += ` (${PLACE_LABEL[st.place].toLowerCase()})`;
     const head = [w.id, w.name, [w.type, w.tech && w.tech !== "n/a" ? w.tech : ""].filter(Boolean).join("/"), s, wTags(w).join(",")];
     return (full ? head.concat([cut(w.effect, 150), cut(w.howToGet, 150), whereText(w)]) : head).join(" | ");
   }).join("\n");
@@ -1952,7 +2076,9 @@ function miniCards(ids){
   if(!ws.length) return "";
   return `<div class="minis">` + ws.map(w => {
     const st = weaponStatus(w, F, A); const route = routeText(w, 6);
-    const extra = st.viaLowe ? "Missed it? Herold Lowe sells it." : st.why ? st.why : st.status === "passed" ? (st.loweLater ? "Job done. Missed it? Herold Lowe sells it once Dogtown opens." : "Job done: check V's stash.") : "";
+    const extra = st.viaLowe ? "Missed it? Herold Lowe sells it." : st.why ? st.why : st.status === "owned" && st.place ? PLACE_LABEL[st.place] + "." : st.status === "passed"
+      ? (invKnown() ? (st.loweLater ? "Not in V's inventory. Herold Lowe sells it once Dogtown opens." : "Job done, not in V's inventory.")
+        : (st.loweLater ? "Job done. Missed it? Herold Lowe sells it once Dogtown opens." : "Job done: check V's stash.")) : "";
     return `<div class="mini">${w.img ? `<div class="pic"><img src="${esc(w.img)}" alt=""></div>` : `<div class="pic"></div>`}
       <div><div class="t"><b>${esc(w.name)}</b><span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span></div>
       <div class="sm">${esc([w.type, w.tech && w.tech !== "n/a" ? w.tech : ""].filter(Boolean).join(" · "))}</div>

@@ -73,7 +73,12 @@
    "kind": "missable",
    "note": "During The Heist, Kongou lies on the table at the foot of the bed in Yorinobu's penthouse at Konpeki Plaza. Take it while you are in the penthouse; once you leave, it is gone.",
    "missHow": "leave the penthouse without taking it"
-  }
+  },
+  "items": [
+   "3d9f86fe27",
+   "84dc76721d",
+   "b1904f8122"
+  ]
  },
  {
   "id": "chaos",
@@ -153,7 +158,12 @@
     "phone": true,
     "caller": "Militech"
    }
-  }
+  },
+  "items": [
+   "895107ea1a",
+   "9338478a1f",
+   "c05abf2024"
+  ]
  },
  {
   "id": "plan-b",
@@ -212,7 +222,12 @@
    "kind": "no_job",
    "note": "After Playing for Time, go to Dex's body at the Municipal Landfill, a bit past the end of the road south of the fast travel point, and loot Plan B from him."
   },
-  "areaGate": "Badlands"
+  "areaGate": "Badlands",
+  "items": [
+   "16de542a18",
+   "942d47be22",
+   "98692bc91d"
+  ]
  },
  {
   "id": "apparition",
@@ -275,7 +290,11 @@
    "kind": "missable",
    "note": "Corpo lifepath only. During War Pigs, after you confront Frank in the alley on Allen in Kabuki, loot Apparition from his body.",
    "missHow": "play another lifepath, or leave without looting Frank"
-  }
+  },
+  "items": [
+   "0b4e379d1a",
+   "84b3341d24"
+  ]
  },
  {
   "id": "skippy",
@@ -340,7 +359,13 @@
    },
    "kind": "no_job",
    "note": "Skippy lies next to a body in an alley in Vista del Rey; climb the boxes and the fence to reach it. Picking it up starts the Side Job Machine Gun, and if you hand it back to Regina, she later lets you pick it up again."
-  }
+  },
+  "items": [
+   "58c0fcf212",
+   "a56f150f26",
+   "cf702d2b1c",
+   "f99509c01d"
+  ]
  },
  {
   "id": "dying-night",
@@ -401,7 +426,15 @@
    ],
    "kind": "guaranteed",
    "note": "During the Side Job The Gun, Wilson gives you Dying Night for free when you collect your gun at his 2nd Amendment shop in Megabuilding H10."
-  }
+  },
+  "items": [
+   "342d810c1d",
+   "4a326c021b",
+   "4ad865ae22",
+   "84101a3e22",
+   "914ba23f16",
+   "f87504b827"
+  ]
  },
  {
   "id": "lexington-x-mod2",
@@ -472,7 +505,10 @@
    "kind": "missable",
    "note": "During Shoot to Thrill, take first place in Wilson's pistol competition at his shooting range in Megabuilding H10 (about 40+ points is reported to win). Then collect your reward from Wilson.",
    "missHow": "finish the competition below first place"
-  }
+  },
+  "items": [
+   "85a4ee922b"
+  ]
  },
  {
   "id": "death-and-taxes",
@@ -539,7 +575,12 @@
    "kind": "missable",
    "note": "During Ex-Factor, Death and Taxes lies in Maiko's office at Clouds; take it when you go into the office. If you miss it, Maiko later leaves it at Judy's apartment.",
    "missHow": "leave Maiko's office without it (a copy turns up at Judy's apartment later)"
-  }
+  },
+  "items": [
+   "0ec92f0a1b",
+   "70cab44a20",
+   "b01ee3d416"
+  ]
  },
  {
   "id": "la-chingona-dorada",
@@ -611,7 +652,14 @@
     "phone": true,
     "caller": "Mama Welles"
    }
-  }
+  },
+  "items": [
+   "3ed9c7e121",
+   "75f98d7e1e",
+   "80b3ee7c21",
+   "88a4929f1c",
+   "925d8d0017"
+  ]
  },
  {
   "id": "lizzie",
@@ -673,7 +721,12 @@
    "kind": "missable",
    "note": "During Automatic Love, Lizzie lies in a private room next to Judy's den at Lizzie's Bar. Pick it up while the job takes you to the bar.",
    "missHow": "leave Lizzie's Bar without picking it up"
-  }
+  },
+  "items": [
+   "4c5b08bf22",
+   "696be6281d",
+   "6fd1308618"
+  ]
  },
  {
   "id": "malorian-arms-3516",
@@ -754,7 +807,10 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "83e341fc1c"
+  ]
  },
  {
   "id": "pride",
@@ -824,7 +880,11 @@
    "kind": "missable",
    "note": "Rogue path only. During Knockin' on Heaven's Door, after the Adam Smasher fight in Arasaka Tower, pick up Rogue's gun when the job tells you to; it is only there during the mission. It can also come as an ending reward on later playthroughs.",
    "missHow": "leave the area without picking it up, or take another ending path"
-  }
+  },
+  "items": [
+   "74571a4f20",
+   "c00cddc41a"
+  ]
  },
  {
   "id": "seraph",
@@ -884,7 +944,11 @@
    "sameSpotAs": [],
    "kind": "no_pin",
    "note": "Finish all of Padre's gigs in Heywood; the reward job God Bless This Mess then puts Seraph in your stash."
-  }
+  },
+  "items": [
+   "0d00c5131a",
+   "ce991d6324"
+  ]
  },
  {
   "id": "genjiroh",
@@ -942,7 +1006,11 @@
    "kind": "no_job",
    "note": "Genjiroh lies on a desk inside the Arasaka Estate in North Oak, any time in Act 2. Another copy sits behind a keypad-locked door (code 2906) during the Main Job Play It Safe."
   },
-  "areaGate": "Westbrook"
+  "areaGate": "Westbrook",
+  "items": [
+   "014b809f1a",
+   "95a82d0b24"
+  ]
  },
  {
   "id": "amnesty",
@@ -1011,7 +1079,12 @@
    "kind": "missable",
    "note": "Aldecaldos (Panam) ending path only. During We Gotta Live Together, at the nomads' party in the Aldecaldo camp, take on Cassidy's bottle-shooting game and hit at least 12 of 16 bottles in 15 seconds to win his revolver. It can also come as an ending reward on later playthroughs.",
    "missHow": "lose or skip Cassidy's bottle game"
-  }
+  },
+  "items": [
+   "2534fe9b1b",
+   "5948d3121d",
+   "fb2d0baa27"
+  ]
  },
  {
   "id": "archangel",
@@ -1081,7 +1154,12 @@
    },
    "kind": "guaranteed",
    "note": "During A Like Supreme, Kerry gives you Archangel as your reward after the Samurai concert at Red Dirt and Johnny's talk with him."
-  }
+  },
+  "items": [
+   "96153e151b",
+   "c7d41fc420",
+   "c8d0d07d25"
+  ]
  },
  {
   "id": "crash",
@@ -1149,7 +1227,12 @@
    },
    "kind": "guaranteed",
    "note": "During Following the River, River hands you his revolver, Crash, at the end of the job on the water tower near Joss's house."
-  }
+  },
+  "items": [
+   "1faa40a71b",
+   "64202dfe25",
+   "b194a56a16"
+  ]
  },
  {
   "id": "doom-doom",
@@ -1219,7 +1302,12 @@
    "kind": "missable",
    "note": "Only if Dum Dum survived The Pickup. During Second Conflict, Dum Dum carries Doom Doom at the Totentanz; defeat him there and loot it from his body.",
    "missHow": "Dum Dum died in The Pickup, or you leave the Totentanz without looting him"
-  }
+  },
+  "items": [
+   "3d39c87425",
+   "4e97b48520",
+   "eb451c0f1b"
+  ]
  },
  {
   "id": "comrade-s-hammer",
@@ -1284,7 +1372,16 @@
    },
    "kind": "no_job",
    "note": "Defeat Darius Miles, the boss of this NCPD Scanner job on Hargreaves Street in Arroyo, and loot the crafting spec from him. Then craft Comrade's Hammer from the spec."
-  }
+  },
+  "items": [
+   "1207234b1a",
+   "389d6d211d",
+   "468cac501c",
+   "54a55c8424",
+   "5adddfb61a",
+   "7034e2ae18",
+   "e3f19e6f18"
+  ]
  },
  {
   "id": "buzzsaw",
@@ -1349,7 +1446,17 @@
    },
    "kind": "no_job",
    "note": "In the underground area of the Ross Street parking garage in west Northside, defeat Yelena Sidorova, the boss of this NCPD Scanner job, and loot the Buzzsaw crafting spec from her; the spec is a one-off drop, so search her body carefully. Then craft the Buzzsaw from the spec."
-  }
+  },
+  "items": [
+   "08affed01d",
+   "12ca7d7619",
+   "168019c41b",
+   "223232671e",
+   "2974ba1f19",
+   "396bc4d525",
+   "6eb5e3bc1b",
+   "9d77a40b20"
+  ]
  },
  {
   "id": "fenrir",
@@ -1415,7 +1522,12 @@
    "kind": "missable",
    "note": "During Sacrum Profanum, after you defeat the Maelstrom gangoons and talk to the captive monk, Fenrir lies on a table next to him. Take it before you leave; it is only there during the rescue.",
    "missHow": "leave or finish the job without taking it"
-  }
+  },
+  "items": [
+   "006af32a1f",
+   "3fa3f72129",
+   "9299ac6824"
+  ]
  },
  {
   "id": "problem-solver",
@@ -1498,7 +1610,12 @@
     "phone": true,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "2d43065e26",
+   "70ef80701c",
+   "835c1a5d21"
+  ]
  },
  {
   "id": "prototype-shingen-mark-v",
@@ -1577,7 +1694,10 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "97b772771e"
+  ]
  },
  {
   "id": "yinglong",
@@ -1642,7 +1762,15 @@
    },
    "kind": "no_job",
    "note": "Defeat Denzel Cryer, the boss of this NCPD Scanner job (Suspected Organized Crime Activity: Living the Big Life) near the Skyline South building, and loot the crafting spec from him."
-  }
+  },
+  "items": [
+   "098d0b5018",
+   "9a48779118",
+   "acf0396f1c",
+   "b0a14a891a",
+   "d2e1f81e1d",
+   "f87bb6741a"
+  ]
  },
  {
   "id": "divided-we-stand",
@@ -1708,7 +1836,13 @@
    "kind": "missable",
    "note": "During the Side Job Stadium Love, take part in the 6th Street shooting contest at the stadium and beat Walker's score (44 points) to win the rifle as your reward. If you fight the 6th Street members instead, loot it from them.",
    "missHow": "lose the contest without fighting the 6th Street members"
-  }
+  },
+  "items": [
+   "433b8e8921",
+   "818ea54f24",
+   "a1a86d1e29",
+   "aa0b41151f"
+  ]
  },
  {
   "id": "moron-labe",
@@ -1773,7 +1907,16 @@
    },
    "kind": "no_job",
    "note": "Defeat Anton Kolev, the gang leader in the Suspected Organized Crime Activity NCPD Scanner job in West Wind Estate, and loot the crafting spec from him."
-  }
+  },
+  "items": [
+   "338a2cc317",
+   "3c869dbc19",
+   "6d65d22315",
+   "9b9c00d121",
+   "a4f54d6b1a",
+   "bb94ffbb15",
+   "ddf25ad617"
+  ]
  },
  {
   "id": "prejudice",
@@ -1855,7 +1998,11 @@
     "phone": true,
     "caller": "Rogue"
    }
-  }
+  },
+  "items": [
+   "0e1374be21",
+   "adab5a5a1b"
+  ]
  },
  {
   "id": "psalm-11-6",
@@ -1920,7 +2067,17 @@
    },
    "kind": "no_job",
    "note": "Defeat Tom Ayer, the Maelstrom leader in this NCPD Scanner job (Suspected Organized Crime Activity: Just Say No), and loot the crafting spec from him."
-  }
+  },
+  "items": [
+   "2ec9e1751d",
+   "4bba422b21",
+   "522fbfdd29",
+   "5d75d69f1f",
+   "6c2a70a31f",
+   "d70b610724",
+   "df604c2322",
+   "e1fdde2d1d"
+  ]
  },
  {
   "id": "guts",
@@ -1986,7 +2143,11 @@
    "kind": "no_job",
    "note": "Search the bushes in the southern part of Memorial Park, behind the three kneeling monks under the elevated road, and pick it up."
   },
-  "areaGate": "City Center"
+  "areaGate": "City Center",
+  "items": [
+   "88b7471f2a",
+   "ef2a95c220"
+  ]
  },
  {
   "id": "mox",
@@ -2049,7 +2210,12 @@
    "sameSpotAs": [],
    "kind": "guaranteed",
    "note": "After the Side Job Pyramid Song, Judy leaves Mox for you on the kitchen table in her apartment in Kabuki and texts you about the gift. Go there and take it; the message can take some in-game days to arrive."
-  }
+  },
+  "items": [
+   "2ff90cc31d",
+   "dba00d6622",
+   "e36b8bd818"
+  ]
  },
  {
   "id": "sovereign",
@@ -2114,7 +2280,16 @@
    },
    "kind": "no_job",
    "note": "Defeat Shinobu Imai, the Tyger Claws boss in this NCPD Scanner job (Suspected Organized Crime Activity: Modern Labor Market) on Willow Street, and loot the crafting spec."
-  }
+  },
+  "items": [
+   "1dc0ae3c25",
+   "81b655be19",
+   "85fc310c1b",
+   "9bd3d6181d",
+   "b14e1aaf1e",
+   "ba0892d719",
+   "fdc9cb741b"
+  ]
  },
  {
   "id": "the-headsman",
@@ -2179,7 +2354,16 @@
    },
    "kind": "no_job",
    "note": "Destroy the Militech Minotaur mech, the boss of this NCPD Scanner job (Suspected Organized Crime Activity: Privacy Policy Violation) at the Impala Automatics facility, and loot the crafting spec from it."
-  }
+  },
+  "items": [
+   "0e76c4bc1d",
+   "4c95556a1f",
+   "6b0567e221",
+   "7dcaf3561f",
+   "a4952ced29",
+   "c142fbe41d",
+   "ffdf69ea22"
+  ]
  },
  {
   "id": "bloody-maria",
@@ -2239,7 +2423,11 @@
    "sameSpotAs": [],
    "kind": "no_pin",
    "note": "Finish all of the Santo Domingo gigs (fixers El Capitán and Dino). When Ride Captain Ride tells you to collect your reward, Bloody Maria is waiting in your stash."
-  }
+  },
+  "items": [
+   "776c446a1b",
+   "93ee40de25"
+  ]
  },
  {
   "id": "ba-xing-chong",
@@ -2308,7 +2496,15 @@
    "kind": "missable",
    "note": "In an ending where you defeat Adam Smasher, loot his access token. Back in Night City after the ending, use it to open the locked room on the DV Ebunike and take the crafting spec from the case behind the desk.",
    "missHow": "skip Smasher's access token, or take an ending without the Smasher fight"
-  }
+  },
+  "items": [
+   "27df2e611e",
+   "38a5ea9c1a",
+   "500693c51c",
+   "6b05359b1c",
+   "6cda22ba1f",
+   "a28b882d1a"
+  ]
  },
  {
   "id": "hypercritical",
@@ -2373,7 +2569,11 @@
    },
    "kind": "guaranteed",
    "note": "During the Gig Concrete Cage Trap, Tiny Mike's rifle is on the bathroom sink in his hideout (apartment 63, at the corner of Cortes and Kennedy). Take it when the job tells you to take the gun."
-  }
+  },
+  "items": [
+   "7031265d1c",
+   "d16f8b4026"
+  ]
  },
  {
   "id": "widow-maker",
@@ -2455,7 +2655,12 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "1670677324",
+   "3c1761461a",
+   "61fcf7a21f"
+  ]
  },
  {
   "id": "o-five",
@@ -2524,7 +2729,13 @@
    "kind": "missable",
    "note": "During the Side Job Beat on the Brat, go to the ring in Arroyo. Pass the high Body check so Buck bets his rifle, win the fight, then beat Buck's crew and collect it.",
    "missHow": "fail the Body check for the bet or lose the fight"
-  }
+  },
+  "items": [
+   "2ef49f6e20",
+   "3e3fb6d314",
+   "b8a2589a16",
+   "d87d9b6820"
+  ]
  },
  {
   "id": "overwatch",
@@ -2606,7 +2817,12 @@
     "phone": true,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "10c410e021",
+   "87ee4d1317",
+   "dc8a15c81c"
+  ]
  },
  {
   "id": "breakthrough",
@@ -2671,7 +2887,16 @@
    },
    "kind": "no_job",
    "note": "Defeat Olga Elisabeth Longmead, the 6th Street leader in this NCPD Scanner job (Suspected Organized Crime Activity: New Boss, New Rules) on Carnitas Street, and loot the crafting spec from her. Freeing the abductees in the basement is optional."
-  }
+  },
+  "items": [
+   "074de6bf20",
+   "1a93882d24",
+   "64e3b2c72c",
+   "6d181ca922",
+   "ac83fd4b25",
+   "b0d0238e22",
+   "e842592820"
+  ]
  },
  {
   "id": "yasha",
@@ -2723,7 +2948,10 @@
    ],
    "kind": "no_pin",
    "note": "A Twitch Drops reward (gift 2 subs, Sept-Oct 2023) that is delivered to your stash. The campaign has ended; reports that it may return are unconfirmed."
-  }
+  },
+  "items": [
+   "8e582d021a"
+  ]
  },
  {
   "id": "satori",
@@ -2797,7 +3025,12 @@
    "kind": "missable",
    "note": "During the Main Job The Heist, after you escape the penthouse to the AV landing pad on the Konpeki Plaza roof, Satori is leaning against a seat inside Saburo Arasaka's AV. Pick it up while you are at the AV.",
    "missHow": "leave the AV without picking it up"
-  }
+  },
+  "items": [
+   "2f82d7f11a",
+   "78ba7e651f",
+   "82e3b7ca24"
+  ]
  },
  {
   "id": "nehan",
@@ -2873,7 +3106,11 @@
    "kind": "missable",
    "note": "During the Main Job The Heist, after Saburo Arasaka is killed in Yorinobu's penthouse, loot his body for Nehan before you escape the penthouse.",
    "missHow": "leave the penthouse without looting Saburo's body"
-  }
+  },
+  "items": [
+   "036c131b19",
+   "9575ded222"
+  ]
  },
  {
   "id": "cocktail-stick",
@@ -2953,7 +3190,12 @@
     "phone": true,
     "caller": "Judy"
    }
-  }
+  },
+  "items": [
+   "1c5f4b9626",
+   "3206b5b71c",
+   "ea3f457221"
+  ]
  },
  {
   "id": "cottonmouth",
@@ -3014,7 +3256,13 @@
    "kind": "missable",
    "note": "During the Main Job The Space in Between, Cottonmouth lies on a coffee table inside Fingers' clinic on Jig-Jig Street. Pick it up while you are in the clinic.",
    "missHow": "finish the job without picking it up"
-  }
+  },
+  "items": [
+   "037ef9fc23",
+   "2ac87e8312",
+   "3508ebb719",
+   "739798461e"
+  ]
  },
  {
   "id": "jinchu-maru",
@@ -3098,7 +3346,11 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "597dc68c26",
+   "cfdd2e231c"
+  ]
  },
  {
   "id": "sir-john-phallustiff",
@@ -3160,7 +3412,13 @@
    "kind": "missable",
    "note": "The Side Job Venus in Furs only happens if you sided with Meredith Stout in The Pickup. Spend the night with her at the No-Tell Motel and accept her offer; afterwards she leaves Sir John Phallustiff on the bed in room 6 for you to take.",
    "missHow": "side against Meredith in The Pickup or turn down her offer"
-  }
+  },
+  "items": [
+   "4504b37418",
+   "8133e4771d",
+   "8a353cb913",
+   "ea65b29722"
+  ]
  },
  {
   "id": "scalpel",
@@ -3219,7 +3477,12 @@
    "sameSpotAs": [],
    "kind": "guaranteed",
    "note": "At the end of Big in Japan, after you deliver the body to the drop-off in Northside, get in Dennis' car and talk to him; he hands you the Scalpel after paying you."
-  }
+  },
+  "items": [
+   "721f505e20",
+   "c696d3f425",
+   "e7b4f6c81b"
+  ]
  },
  {
   "id": "stinger",
@@ -3284,7 +3547,13 @@
    },
    "kind": "guaranteed",
    "note": "During I'll Fly Away, Mitch gives you the Stinger while you talk to him; it goes straight into your inventory."
-  }
+  },
+  "items": [
+   "64c1d6191f",
+   "81d23d4b1b",
+   "ab6467c81a",
+   "be84788724"
+  ]
  },
  {
   "id": "tsumetogi",
@@ -3348,7 +3617,12 @@
    "kind": "missable",
    "note": "During Pisces, when you get into Hiromi's penthouse office in Megabuilding H8 for the meeting with the Tyger Claw bosses, take the Tsumetogi from its display stand before the talk starts. Hiromi Sato also drops it when defeated.",
    "missHow": "leave the penthouse without taking it from the stand or from Hiromi"
-  }
+  },
+  "items": [
+   "24e127cd1a",
+   "787e11c724",
+   "abd90afd1f"
+  ]
  },
  {
   "id": "gold-plated-baseball-bat",
@@ -3423,7 +3697,12 @@
     "phone": true,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "4871f85c24",
+   "842021601f",
+   "8bd8e62129"
+  ]
  },
  {
   "id": "tinker-bell",
@@ -3495,7 +3774,13 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "2dffe6c01e",
+   "38eadd8828",
+   "4c191f6523",
+   "e2927f821b"
+  ]
  },
  {
   "id": "caretaker-s-spade",
@@ -3565,7 +3850,12 @@
    "kind": "missable",
    "note": "During Knockin' on Heaven's Door, the Caretaker's Spade leans against rocks on the jungle floor inside Arasaka Tower, near where you connect Alt to the system. Pick it up before you move on; it is also an ending reward on later playthroughs.",
    "missHow": "move on from the jungle floor without picking it up"
-  }
+  },
+  "items": [
+   "1cbf994f14",
+   "429e5b8b23",
+   "b068b8211d"
+  ]
  },
  {
   "id": "butcher-s-cleaver",
@@ -3632,7 +3922,12 @@
    "kind": "missable",
    "note": "During M'ap Tann Pèlen, the Butcher's Cleaver lies on the table next to Placide in the back of the Coastview butcher shop. Take it after he finishes with the chicken, before you leave the shop.",
    "missHow": "leave the butcher shop without taking it"
-  }
+  },
+  "items": [
+   "1660098722",
+   "2262bed62c",
+   "762f4b4b27"
+  ]
  },
  {
   "id": "byakko",
@@ -3695,7 +3990,11 @@
    ],
    "kind": "no_pin",
    "note": "Finish all of Wakako's gigs in Westbrook; the reward job Professional Widow then puts Byakko in your stash."
-  }
+  },
+  "items": [
+   "072d61971a",
+   "644bdf5524"
+  ]
  },
  {
   "id": "blue-fang",
@@ -3761,7 +4060,12 @@
    "kind": "no_job",
    "note": "Buy it from the Melee Weapon Vendor, whose stall is by a gorge in south-east Jackson Plains, in the Badlands."
   },
-  "areaGate": "Badlands"
+  "areaGate": "Badlands",
+  "items": [
+   "2f593b7924",
+   "67bf89c729",
+   "dda863332e"
+  ]
  },
  {
   "id": "headhunter",
@@ -3827,7 +4131,12 @@
    "kind": "no_job",
    "note": "Buy it from the Melee Weapon Vendor in West Wind Estate, Pacifica."
   },
-  "areaGate": "Pacifica"
+  "areaGate": "Pacifica",
+  "items": [
+   "4a1fc4db23",
+   "7481800f1e",
+   "a3196cd928"
+  ]
  },
  {
   "id": "sasquatch-s-hammer",
@@ -3907,7 +4216,10 @@
     "phone": true,
     "caller": "Placide"
    }
-  }
+  },
+  "items": [
+   "3ca2a23019"
+  ]
  },
  {
   "id": "errata",
@@ -3966,7 +4278,10 @@
    "kind": "missable",
    "note": "During Disasterpiece, while you and Judy make your way through the sub-levels of the old power plant to find Evelyn, the Errata sits in a forge. Take it before you leave the plant.",
    "missHow": "leave the power plant without taking it from the forge"
-  }
+  },
+  "items": [
+   "8c4d015616"
+  ]
  },
  {
   "id": "black-unicorn",
@@ -4020,7 +4335,13 @@
    ],
    "kind": "no_pin",
    "note": "If you own the game on GOG or link your GOG account, the Black Unicorn is added to your stash automatically."
-  }
+  },
+  "items": [
+   "046f4d4e21",
+   "174f5aed1f",
+   "bc1aaf3e1c",
+   "ce3368cb17"
+  ]
  },
  {
   "id": "hawk",
@@ -4094,7 +4415,10 @@
     "caller": null
    }
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "70ce319418"
+  ]
  },
  {
   "id": "gris-gris",
@@ -4160,7 +4484,10 @@
    "kind": "missable",
    "note": "The Gig Treating Symptoms gets you the key to the locked storage room (the graffiti room) in Slider's hideout. Open the room and take the Gris-Gris from inside.",
    "missHow": "never opening the storage room with the gig's key"
-  }
+  },
+  "items": [
+   "3ea027dd19"
+  ]
  },
  {
   "id": "her-majesty",
@@ -4238,7 +4565,10 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "78ab183718"
+  ]
  },
  {
   "id": "rasetsu",
@@ -4295,7 +4625,11 @@
    "sameSpotAs": [],
    "kind": "guaranteed",
    "note": "During You Know My Name, after the fight on top of the Black Sapphire, you take the Rasetsu from the sniper nest; it is added to your inventory automatically."
-  }
+  },
+  "items": [
+   "396ac5261e",
+   "876343982b"
+  ]
  },
  {
   "id": "ndi-osprey",
@@ -4367,7 +4701,10 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "6d47dca71d"
+  ]
  },
  {
   "id": "wild-dog",
@@ -4457,7 +4794,10 @@
     "phone": true,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "41bc9deb1a"
+  ]
  },
  {
   "id": "bald-eagle",
@@ -4547,7 +4887,10 @@
     "phone": true,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "466d248417"
+  ]
  },
  {
   "id": "fang",
@@ -4636,7 +4979,10 @@
     "phone": true,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "bf8a1ca11a"
+  ]
  },
  {
   "id": "murphy-s-law",
@@ -4702,7 +5048,10 @@
    "kind": "missable",
    "note": "During Firestarter, side with Songbird. As you escape the stadium with her, Albert Murphy arrives in the stadium market area; defeat him and loot Murphy's Law from his body. You can sneak past him, but then you miss it.",
    "missHow": "side with Reed, or sneak past Murphy without looting him"
-  }
+  },
+  "items": [
+   "5b61129419"
+  ]
  },
  {
   "id": "pariah",
@@ -4789,7 +5138,10 @@
     "phone": true,
     "caller": "Songbird"
    }
-  }
+  },
+  "items": [
+   "90dd6e0f17"
+  ]
  },
  {
   "id": "erebus",
@@ -4858,7 +5210,15 @@
    "kind": "missable",
    "note": "During Somewhat Damaged (Reed path only), the Erebus crafting spec is in the Cynosure maintenance room in Sector 2, close to where you destroy the firewall device to disable a subsystem. Unlocking it needs the Cerberus component and the job This Corrosion, and the component gives either the Erebus spec or the Canto deck, not both.",
    "missHow": "choose the Canto deck instead, or skip the Reed path"
-  }
+  },
+  "items": [
+   "09e81c6120",
+   "4451fb0221",
+   "4c5dee4b1c",
+   "7183961c1c",
+   "d129d65b1e",
+   "f5c96dfe1e"
+  ]
  },
  {
   "id": "crowbar",
@@ -4937,7 +5297,10 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "82e763441b"
+  ]
  },
  {
   "id": "cheetah",
@@ -5005,7 +5368,10 @@
    "kind": "missable",
    "note": "Late in No Easy Way Out, when you go to the meeting point by the boxing ring at Montezuma's Throne and talk to Angie, reject her deal and fight her and the two Animals with her. Kill Angie and loot the Cheetah from her body.",
    "missHow": "accept Angie's deal or let her live"
-  }
+  },
+  "items": [
+   "052e72f21b"
+  ]
  },
  {
   "id": "volkodav",
@@ -5074,7 +5440,10 @@
    "kind": "missable",
    "note": "During Gig: Waiting for Dodger, in Dodger's base in the old NCPD precinct, the Volkodav is in one of the crates in the archive room where you have to eliminate the threat (the room where Charles makes noise), before you reach the garage. Open the crates before you move on.",
    "missHow": "move on without opening the crate"
-  }
+  },
+  "items": [
+   "4f7e188c21"
+  ]
  },
  {
   "id": "rosco",
@@ -5142,7 +5511,10 @@
    "kind": "missable",
    "note": "At the end of Gig: Waiting for Dodger, confront Dodger (Carl Robinson) in his base in the old NCPD precinct. Kill him and loot the Rosco from his body.",
    "missHow": "don't kill Dodger, or leave without looting him"
-  }
+  },
+  "items": [
+   "08697e471c"
+  ]
  },
  {
   "id": "ambition",
@@ -5210,7 +5582,10 @@
    },
    "kind": "guaranteed",
    "note": "In Go Your Own Way, meet Hasan Demir at his shop in the Longshore Stacks and talk to him. He gives you the Ambition; take the gun when the job asks."
-  }
+  },
+  "items": [
+   "831a4eb218"
+  ]
  },
  {
   "id": "ogou",
@@ -5276,7 +5651,10 @@
    "kind": "missable",
    "note": "During Gig: Treating Symptoms, while you look for Milko Alexis in the Voodoo Boys' base at Luxor High Wellness Spa, the elite Robot R Mk.2 in the server room drops the Ogou. Destroy it and loot the pistol before you leave.",
    "missHow": "leave without destroying and looting the robot"
-  }
+  },
+  "items": [
+   "4c6a9a7c18"
+  ]
  },
  {
   "id": "riskit",
@@ -5359,7 +5737,10 @@
     "phone": true,
     "caller": "Mr. Hands"
    }
-  }
+  },
+  "items": [
+   "5e4d4a5a15"
+  ]
  },
  {
   "id": "ol-reliable",
@@ -5442,7 +5823,10 @@
     "phone": true,
     "caller": "Mr. Hands"
    }
-  }
+  },
+  "items": [
+   "cdb46b4f1b"
+  ]
  },
  {
   "id": "crimestopper",
@@ -5522,7 +5906,10 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "f4cb1c5919"
+  ]
  },
  {
   "id": "mancinella",
@@ -5590,7 +5977,10 @@
    },
    "kind": "guaranteed",
    "note": "Early in Run This Town, Mr. Hands gives you the Mancinella replica during his briefing in his suite at Heavy Hearts."
-  }
+  },
+  "items": [
+   "1a27656718"
+  ]
  },
  {
   "id": "sparky",
@@ -5656,7 +6046,10 @@
    "kind": "no_job",
    "note": "At the Scavengers' Increased Criminal Activity by the ESC Explorer shuttle model in Terra Cognita, get the key from the Arasaka drone. Then go up to the upper level and open the gated cache to take the Sparky."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "db43663b16"
+  ]
  },
  {
   "id": "agaou",
@@ -5722,7 +6115,10 @@
    "kind": "no_job",
    "note": "At the Voodoo Boys' Increased Criminal Activity on the south side of Luxor High Wellness Spa, defeat Ayo Zarin, the boss there, and loot the Agaou from the body."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "c88284fb13"
+  ]
  },
  {
   "id": "raiju",
@@ -5788,7 +6184,10 @@
    "kind": "no_job",
    "note": "At the Barghest's Increased Criminal Activity in the smuggling tunnel toward West Wind Estate, west of Kress Street, neutralize Ross Ulmer and take the key. Then open the gated cache to get the Raiju."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "32d7b59b1d"
+  ]
  },
  {
   "id": "kyubi-x-mod2",
@@ -5854,7 +6253,10 @@
    "kind": "no_job",
    "note": "Cross the street south of the Golden Pacific fast travel point to the large round flooded pit below street level. Swim to the bottom; the rifle lies under a body tied to a cement block."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "94c7a7041c"
+  ]
  },
  {
   "id": "umbra-x-mod2",
@@ -5922,7 +6324,10 @@
    "kind": "no_job",
    "note": "In the Wild Blue hotel just north-west of Terra Cognita, enter through the parking garage and follow the power cables into a small cubby; the rifle is on the bed. It appears 24 hours after you claim the first airdrop in Lucretia My Reflection, and one guide says the way in opens early in the morning (04:00-05:00)."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "c9d27c1b1e"
+  ]
  },
  {
   "id": "guillotine-x-mod2",
@@ -5988,7 +6393,10 @@
    "kind": "no_job",
    "note": "Climb the big stairs and ladders to the container homes at the top of the Longshore Stacks, south-west of Kress Street. Open the top home's Body 10 or Tech 10 door, or shoot out the barred window to the right of it, stand on the barrels and take the SMG from the table."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "53314dca23"
+  ]
  },
  {
   "id": "pozhar-x-mod2",
@@ -6054,7 +6462,10 @@
    "kind": "no_job",
    "note": "Near Kress Street in the Longshore Stacks, cross the giant crane sky bridge, jump onto the cement slab on top and go left past the trash by the wall that reads 'Where's Johnny?'. The party-room door there only opens at night (01:00-05:00); the shotgun is in the back corner."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "1a2a5a2c1d"
+  ]
  },
  {
   "id": "baseball-bat-x-mod2",
@@ -6120,7 +6531,10 @@
    "kind": "no_job",
    "note": "Go to the walkway beside the Heavy Hearts club pyramid, near the Black Sapphire. The bat lies behind the bedrolls, past the people there."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "1e83d9e523"
+  ]
  },
  {
   "id": "cut-o-matic-x-mod2",
@@ -6186,7 +6600,10 @@
    "kind": "no_job",
    "note": "South of Terra Cognita, between the ESC Explorer and Digimmortal, go past the rocket statue and the yellow scaffolding and turn left into the small ravine with concrete beams and a stream. At the dead end the chainsword is stuck in John Blum's head."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "6683f15721"
+  ]
  },
  {
   "id": "alabai",
@@ -6253,7 +6670,10 @@
    "kind": "no_job",
    "note": "After the first airdrop, a scripted airdrop lands across the street from the Brave Atlas bar. Loot the Alabai from the crate; one guide says it sits on a building you reach by climbing (Reinforced Tendons or a parkour route)."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "35b014381b"
+  ]
  },
  {
   "id": "taigan",
@@ -6320,7 +6740,10 @@
    "kind": "no_job",
    "note": "A scripted airdrop lands on the north-east (northernmost) tower of Montezuma's Throne. Get up to the crate and loot the Taigan."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "ba065ca21a"
+  ]
  },
  {
   "id": "laika",
@@ -6387,7 +6810,10 @@
    "kind": "no_job",
    "note": "The first scripted airdrop in Dogtown lands in the swimming pool of the Los Osos Motel. Loot the crate to get the Laika."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "01725cad1a"
+  ]
  },
  {
   "id": "borzaya",
@@ -6454,7 +6880,10 @@
    "kind": "no_job",
    "note": "Once you have finished Main Job: Lucretia My Reflection and dealt with the cyberjunkie Garry Bates, a one-time airdrop lands in front of the Brave Atlas bar in Golden Pacific. Open the airdrop container and take the rifle."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "c012b5c819"
+  ]
  },
  {
   "id": "order",
@@ -6520,7 +6949,10 @@
    "kind": "no_job",
    "note": "Buy it from Herold Lowe, the black market vendor at the EBM Petrochem Stadium in Dogtown."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "4b16804619"
+  ]
  },
  {
   "id": "pizdets",
@@ -6599,7 +7031,11 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "1f38d42b22",
+   "e8e3bad919"
+  ]
  },
  {
   "id": "dezerter",
@@ -6669,7 +7105,10 @@
    "kind": "missable",
    "note": "During Side Job: Addicted to Chaos, spare or intimidate Leon Rinder instead of just killing him; he then texts you the code to his garage. Open the garage with code 1975 and take the shotgun from the weapon case inside.",
    "missHow": "kill Rinder instead of sparing or intimidating him"
-  }
+  },
+  "items": [
+   "7b5554471c"
+  ]
  },
  {
   "id": "baby-boomer",
@@ -6750,7 +7189,10 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "ca75487a20"
+  ]
  },
  {
   "id": "hercules-3ax",
@@ -6817,7 +7259,10 @@
    "kind": "missable",
    "note": "During Gig: Roads to Redemption, get into the stadium's weapons factory with the code 1701. The rifle lies in the shooting-range warehouse of the Nighthawks Rehabilitation Center, close to where you upload the software to the Net-nuke; pick it up before you leave the factory.",
    "missHow": "leave the factory without picking it up"
-  }
+  },
+  "items": [
+   "9de2e7961f"
+  ]
  },
  {
   "id": "carmen",
@@ -6886,7 +7331,10 @@
    "kind": "missable",
    "note": "During Side Job: Balls to the Wall, choose to help Paco. After you message your contacts to find help for Paco and Babs, the pair leave the rifle in their tent in front of the Black Sapphire; loot it there. If you kill Paco before you start the job, loot it from his body instead.",
    "missHow": "don't help Paco"
-  }
+  },
+  "items": [
+   "2959eaee17"
+  ]
  },
  {
   "id": "achilles-x-mod2",
@@ -6952,7 +7400,10 @@
    "kind": "no_job",
    "note": "Cross the rotten boardwalk (or the beams) across from the Black Sapphire to reach a hidden room in a bunk-bed house. The rifle lies inside."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "8bcb6e7621"
+  ]
  },
  {
   "id": "coronation",
@@ -7034,7 +7485,11 @@
     "phone": false,
     "caller": null
    }
-  }
+  },
+  "items": [
+   "3d60d78614",
+   "cede957417"
+  ]
  },
  {
   "id": "sihil",
@@ -7102,7 +7557,10 @@
    "kind": "no_job",
    "note": "Answer Ariadne's messages; afterwards a small crate appears in V's apartment in Megabuilding H10. Open it and take the sword."
   },
-  "areaGate": "Watson"
+  "areaGate": "Watson",
+  "items": [
+   "0968601918"
+  ]
  },
  {
   "id": "bfc-9000",
@@ -7169,7 +7627,11 @@
    "kind": "no_job",
    "note": "Cross the dam below the Dam Viewpoint in Rancho Coronado and look over the edge to spot a crashed AV. Loot the club from Hugo Selvig's body beside it."
   },
-  "areaGate": "Santo Domingo"
+  "areaGate": "Santo Domingo",
+  "items": [
+   "1b2ff5f31a",
+   "414a36641e"
+  ]
  },
  {
   "id": "claw-x-mod2",
@@ -7235,7 +7697,10 @@
    "kind": "no_job",
    "note": "The axe sticks out of the peak of the Heavy Hearts club pyramid. Get onto the elevated walkway around the building (stairs across the street or the scaffolding), then climb the neon bulbs on a corner to the top."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "8fa79a1623"
+  ]
  },
  {
   "id": "kappa-x-mod2",
@@ -7292,7 +7757,10 @@
    "sameSpotAs": [],
    "kind": "no_job",
    "note": "Finish Gig: Spy in the Jungle, then go to the abandoned diner just south of the Tranquil Terrace in Luxor Heights. The pistol is in a stash behind a blocked opening that needs a Body check (one guide says Body 10); one guide also says you must spare the spy so she tells you about it."
-  }
+  },
+  "items": [
+   "fbc483161c"
+  ]
  },
  {
   "id": "ma70-hb-x-mod2",
@@ -7358,7 +7826,10 @@
    "kind": "no_job",
    "note": "From the Luxor High Wellness Spa fast travel point, go a short way around the bend past the Voodoo gig area to a crashed Militech Valgus. Go behind it and open the door (needs Body 10); the LMG is inside."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "f50100b91d"
+  ]
  },
  {
   "id": "rook",
@@ -7424,7 +7895,10 @@
    "kind": "no_job",
    "note": "Open Slider's stash on the lower ring of the Needle, in front of Aesculapius Inc. (blue sign above a toppled vending machine), with the code 941229 and take the pistol. Voodoo Treasure sends you here, and the game puts the pistol in the stash at that step."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "fe70c6801b"
+  ]
  },
  {
   "id": "chesapeake",
@@ -7483,7 +7957,10 @@
    "kind": "no_pin",
    "note": "Loot Dogtown airdrops (orange crate, red smoke) once you are level 40 or higher. They hand out six iconics in a fixed order and Chesapeake is the first; it was also a 2023 Prime Gaming reward."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "b0eaef901a"
+  ]
  },
  {
   "id": "pit-bull",
@@ -7542,7 +8019,10 @@
    "kind": "no_pin",
    "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Pit Bull is the second of the six iconics they hand out in order, so it comes once you have looted Chesapeake."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "fed5438b18"
+  ]
  },
  {
   "id": "amstaff",
@@ -7601,7 +8081,10 @@
    "kind": "no_pin",
    "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Amstaff is the third of the six iconics they hand out in order, so it comes once you have looted Pit Bull."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "619336251b"
+  ]
  },
  {
   "id": "chinook",
@@ -7660,7 +8143,10 @@
    "kind": "no_pin",
    "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Chinook is the fourth of the six iconics they hand out in order, so it comes once you have looted Amstaff."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "ab893dad19"
+  ]
  },
  {
   "id": "catahoula",
@@ -7719,7 +8205,10 @@
    "kind": "no_pin",
    "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Catahoula is the fifth of the six iconics they hand out in order, so it comes once you have looted Chinook."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "f669f8bb18"
+  ]
  },
  {
   "id": "foxhound",
@@ -7778,7 +8267,10 @@
    "kind": "no_pin",
    "note": "Loot Dogtown airdrops (orange crate, red smoke) at level 40 or higher. Foxhound is the sixth and last of the iconics they hand out in order, so it comes once you have looted Catahoula."
   },
-  "areaGate": "Dogtown"
+  "areaGate": "Dogtown",
+  "items": [
+   "5e516a671c"
+  ]
  },
  {
   "id": "gwynbleidd",
@@ -7829,7 +8321,10 @@
    "sameSpotAs": [],
    "kind": "no_pin",
    "note": "The sword is added to your stash if you own The Witcher 3 and Phantom Liberty on GOG (or link your GOG account)."
-  }
+  },
+  "items": [
+   "66c0184c1a"
+  ]
  },
  {
   "id": "scorch",
@@ -7880,6 +8375,9 @@
    "sameSpotAs": [],
    "kind": "no_pin",
    "note": "The pistol is added to your stash if you own GWENT and Phantom Liberty on GOG (or link your GOG account)."
-  }
+  },
+  "items": [
+   "5dc895dd18"
+  ]
  }
 ]
