@@ -23,9 +23,10 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
     - one typo in a name ("satory" finds Satori);
     - capitals, accents and punctuation don't matter ("o five" finds O'Five);
     - word endings and a few synonyms count ("silencer" finds silenced pistols, "fire" finds Burn).
-  - **Ranked by where it matched,** in labelled groups: **In the name** first, then **Type or maker**, **In the effect**, **Play style or build**, **Where it is**, and **How to get it and quests**. Within a group, available weapons come first. The matched words are highlighted on the cards.
+  - **Ranked by where it matched,** in one grid: name first, then type or maker, effect, play style or build, where it is, and how to get it / quests. At the same level, available weapons come first.
+  - **The matched words are highlighted** on the cards. A card matched outside its name gets a **Matched in** line saying where, e.g. "Matched in Quests · Main Job: The Ripperdoc · starts with **Jac**kie Welles".
   - **Every status:** a search shows every matching iconic, whatever **Show** is set to (the Show chips dim). The class, kind and **Fits my build** filters still apply.
-  - **Name suggestions:** while you type, matching names drop down under the box, with their type and status. Pick one with the mouse, or with the arrow keys and Enter, to jump to its card (or its pin, on the map). Esc closes the list.
+  - **The list under the box:** while you type, every match drops down in the cards' order. Each row shows the weapon's type and status, plus a tag for where it matched (Name, Type, Effect, Play style, Where, Quests) with the matched words. Pick one with the mouse, or with the arrow keys and Enter, to jump to its card (or its pin, on the map). Esc closes the list.
 - **Where:** every card has a **Where** row:
   - the subdistrict and district (e.g. *Kabuki, Watson*), the exact spot and the nearest fast travel point;
   - the job line, for weapons that come at the end of several jobs;

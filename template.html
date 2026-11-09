@@ -99,25 +99,28 @@ aside.log h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase}
 .chip[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#041214;font-weight:600}
 .chip:hover{border-color:var(--cyan)}
 input#search{background:var(--panel);border:1px solid var(--line-2);padding:7px 10px;flex:1 1 auto;min-width:0;width:100%}
-/* search: name suggestions while typing, group labels, highlighted words */
+/* search: the list of matches under the box (each says where it matched), highlighted words, the card's "Matched in" */
 .searchbox{position:relative;flex:1 1 220px;min-width:0;display:flex}
-.suggest{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;margin:0;padding:4px 0;list-style:none;background:var(--panel);
-  border:1px solid var(--cyan);box-shadow:0 14px 34px rgba(0,0,0,.6);max-height:min(340px,60vh);overflow-y:auto}
-.suggest li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 12px;cursor:pointer}
-.suggest li b{font-family:var(--display);font-weight:600;font-size:15px;color:var(--gold);min-width:0;overflow-wrap:anywhere}
-.suggest li span{font-size:12px;color:var(--muted);white-space:nowrap}
-.suggest li span i{font-style:normal}
-.suggest li span i.available{color:var(--ok)} .suggest li span i.passed{color:var(--warn)} .suggest li span i.owned{color:var(--gold)}
-.suggest li[aria-selected="true"],.suggest li:hover{background:var(--panel-2)}
+.suggest{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;margin:0;padding:0 0 2px;list-style:none;background:var(--panel);
+  border:1px solid var(--cyan);box-shadow:0 14px 34px rgba(0,0,0,.6);max-height:min(430px,62vh);overflow-y:auto;overscroll-behavior:contain}
+.suggest li{display:grid;gap:2px;padding:7px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.suggest li:last-child{border-bottom:0}
+.suggest .r1{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-width:0}
+.suggest .r1 b{font-family:var(--display);font-weight:600;font-size:15px;color:var(--gold);min-width:0;overflow-wrap:anywhere}
+.suggest .r1 span{font-size:12px;color:var(--muted);white-space:nowrap}
+.suggest .r1 i{font-style:normal}
+.suggest .r1 i.available{color:var(--ok)} .suggest .r1 i.passed{color:var(--warn)} .suggest .r1 i.owned{color:var(--gold)}
+.suggest .r2{font-size:12.5px;line-height:1.45;color:var(--muted);min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+.suggest .r2 em{font-style:normal;font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--cyan);border:1px solid rgba(83,225,230,.4);padding:0 5px;margin-right:7px}
+.suggest li[aria-selected="true"],.suggest li[data-sug]:hover{background:var(--panel-2)}
 .suggest li[aria-selected="true"]{box-shadow:inset 3px 0 0 var(--cyan)}
-.suggest .more{font-size:12px;color:var(--faint);padding:6px 12px 4px;cursor:default}
-.suggest .more:hover{background:none}
+.suggest .head{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--faint);padding:6px 12px;cursor:default;
+  position:sticky;top:0;z-index:1;background:var(--panel)}
+@media (pointer:coarse){.suggest .head .keys{display:none}}
 mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 var(--cyan);padding:0 1px}
-.sgroup{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--cyan);margin-top:6px}
-.sgroup:first-child{margin-top:0}
-.sgroup span{color:var(--muted);letter-spacing:.04em}
-.sgroup::after{content:"";flex:1;border-top:1px solid var(--line)}
+.card .matched{font-size:12.5px;line-height:1.45;color:var(--ink);background:rgba(83,225,230,.07);border-left:2px solid var(--cyan);padding:5px 9px;margin-bottom:9px;overflow-wrap:anywhere}
+.card .matched i{font-style:normal;font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-right:5px}
 #statusChips.searching .chip{opacity:.45}
 .card.flash{animation:flash 1.4s ease-out}
 @keyframes flash{0%,30%{box-shadow:0 0 0 2px var(--cyan)}100%{box-shadow:0 0 0 2px transparent}}
@@ -819,9 +822,10 @@ function renderNext(statuses){
    Every word of the search must match somewhere. A word matches the start of a word in the text ("side" finds
    "Side Job", not "Northside"); in a weapon's name it may match anywhere ("xing" finds Ba Xing Chong), and one typo is
    forgiven ("satory" finds Satori). Capitals, accents and punctuation don't matter ("o five" finds O'Five).
-   Results rank by where they matched, name first, and show in groups with the matched words highlighted. A search
-   looks through every status; the class, kind and build filters still apply. */
-const SEARCH_LEVELS = ["In the name", "Type or maker", "In the effect", "Play style or build", "Where it is", "How to get it and quests"];
+   Results rank by where they matched, name first, in one grid with the matched words highlighted; a card matched outside
+   its name says where ("Matched in Where · Badlands › Jackson Plains"), and so does every match listed under the
+   search box. A search looks through every status; the class, kind and build filters still apply. */
+const MATCH_LABEL = ["Name", "Type", "Effect", "Play style", "Where", "Quests"];
 const SEARCH_SCORE = [0, 40, 30, 20, 15, 10];          // name scores 60-100 by how well it matches (see termHit)
 const SEARCH_ALIAS = {silencer:["silenced"], silencers:["silenced"], suppressor:["silenced"], suppressed:["silenced"], silent:["silenced"],
   sword:["blade"], swords:["blade"], handgun:["handguns", "pistol"], fire:["burn", "thermal"], burning:["burn"], electric:["shock", "electrical"],
@@ -873,20 +877,57 @@ function searchPrep(){
   SEARCH.reAny = pats.length ? new RegExp(pats.join("|"), "gi") : null;
   return SEARCH;
 }
-/* a weapon's rank for the current search: {score, lv} (lv = the weakest level any word needed), or null */
+/* a weapon's rank for the current search: {score, lv, hits} (lv = the weakest level any word needed; hits = each word's
+   stand-ins and the level it hit), or null */
 function searchRank(w){
   const P = searchPrep();
   if(P.ranks.has(w.id)) return P.ranks.get(w.id);
-  const ix = searchIndex(w); let score = 0, lv = 0, r = null;
+  const ix = searchIndex(w), hits = []; let score = 0, lv = 0, r = null;
   for(const vs of P.terms){
     let best = null;
     vs.forEach((t, i) => { const h = termHit(ix, t, i > 0); if(h && (!best || h.lv < best.lv || (h.lv === best.lv && h.s > best.s))) best = h; });
     if(!best){ score = -1; break; }
-    score += best.s; lv = Math.max(lv, best.lv);
+    score += best.s; lv = Math.max(lv, best.lv); hits.push({vs, lv: best.lv});
   }
-  if(score >= 0 && P.terms.length){ if(P.terms.length > 1 && ix.full.includes(P.phrase)) score += 30; r = {score, lv}; }
+  if(score >= 0 && P.terms.length){ if(P.terms.length > 1 && ix.full.includes(P.phrase)) score += 30; r = {score, lv, hits}; }
   P.ranks.set(w.id, r);
   return r;
+}
+/* the readable text behind each level of searchIndex, for the "matched in" notes */
+function searchSources(w){
+  if(w._ss) return w._ss;
+  const l = w.loc || {}, group = (CLASS_GROUPS.find(([, cats]) => cats.includes(w.category)) || [""])[0];
+  return w._ss = [
+    [w.name],
+    [[w.type, w.manufacturer].filter(Boolean).join(" · "), w.category, group, w.tech, w.damageType, w.dlc === "PL" ? "Phantom Liberty" : ""],
+    [w.effect, w.stats],
+    [w.playstyle, w.build],
+    [crumbs(w).join(" › "), w.location, l.place, l.spot, l.ft ? "Nearest fast travel: " + l.ft : "", l.pointName],
+    [l.start && (l.start.label || l.start.text), w.howToGet, w.unlockSummary, l.note, l.missHow, l.drop && l.drop.label,
+     ...w.requires.map(r => qLabel(keyOf(r.id), r.name)), ...(l.line || []).map(s => s.replace(" — starts: ", " · starts with "))]
+  ].map(a => a.filter(Boolean));
+}
+/* where a match came from: {lv, label, text}, the text cut around the matched word. For a name match, the type. */
+function matchNote(w, r){
+  const h = r.hits.reduce((a, b) => b.lv > a.lv ? b : a);
+  if(h.lv === 0) return {lv: 0, label: MATCH_LABEL[0], text: [w.type || w.category, w.manufacturer].filter(Boolean).join(" · ")};
+  const pats = h.vs.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), re = new RegExp(`(?<![A-Za-z0-9])(?:${pats.join("|")})`, "i");
+  const fold = s => { const f = s.normalize("NFKD").replace(/[̀-ͯ]/g, ""); return f.length === s.length ? f : s; };
+  const srcs = searchSources(w)[h.lv];
+  for(const s of srcs){
+    const i = fold(s).search(re); if(i < 0) continue;
+    if(s.length <= 90) return {lv: h.lv, label: MATCH_LABEL[h.lv], text: s};      // short: whole, so a job keeps its name
+    let a = i > 32 ? s.lastIndexOf(" ", i - 24) + 1 : 0, b = s.length > i + 56 ? s.indexOf(" ", i + 48) : -1;
+    if(b < 0) b = s.length;
+    return {lv: h.lv, label: MATCH_LABEL[h.lv], text: (a > 0 ? "…" : "") + s.slice(a, b) + (b < s.length ? "…" : "")};
+  }
+  return {lv: h.lv, label: MATCH_LABEL[h.lv], text: cut(srcs[0] || "", 90)};
+}
+/* search results in rank order: by level, then score, then available first, build fit, A-Z */
+const STATUS_ORDER = {available:0, passed:1, locked:2, owned:3};
+function searchOrder(a, b){
+  return a.r.lv - b.r.lv || b.r.score - a.r.score || (STATUS_ORDER[a.st.status] - STATUS_ORDER[b.st.status])
+    || (b.w._fitScore || 0) - (a.w._fitScore || 0) || a.w.name.localeCompare(b.w.name);
 }
 /* text for a card, with the searched words highlighted (anywhere in a name, at word starts elsewhere) */
 function hesc(s, anywhere){
@@ -935,7 +976,7 @@ function whereText(w){
   return [locLine(w), l.spot ? cut(l.spot, 120) : "", l.ft ? "fast travel: " + l.ft : "", jobLine(w) ? "job line: " + jobLine(w) : "",
     "map pin: " + pinText(l)].filter(Boolean).join("; ");
 }
-function card(w, st){
+function card(w, st, note){
   const fit = buildFit(w);
   const badges = [];
   if(fit) badges.push(`<span class="badge fit ${fit.strong ? "strong" : ""}">Fits build · ${esc(fit.attr)} ${fit.val}</span>`);
@@ -958,6 +999,7 @@ function card(w, st){
     <div class="head"><div><h3>${hesc(w.name, true)}</h3><div class="kind">${hesc([w.type, w.tech && w.tech !== "n/a" ? w.tech : "", w.damageType, w.manufacturer].filter(Boolean).join(" · "))}</div></div>
       <span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span></div>
     <div class="body">
+      ${note ? `<div class="matched"><i>Matched in ${esc(note.label)}</i> ${hesc(note.text)}</div>` : ""}
       ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
       <div class="effect">${hesc(w.effect)}</div>
       ${w.stats ? `<div class="stats">${hesc(w.stats)}</div>` : ""}
@@ -987,15 +1029,12 @@ function render(){
   const order = {available:0, passed:1, locked:2, owned:3}, q = S.filter.q;
   const byStatus = (a, b) => (order[a.st.status]-order[b.st.status]) || (b.w._fitScore||0)-(a.w._fitScore||0) || a.w.name.localeCompare(b.w.name);
   const list = statuses.filter(x => matches(x.w, x.st));
-  if(q){ list.forEach(x => { x.r = searchRank(x.w); }); list.sort((a, b) => a.r.lv - b.r.lv || b.r.score - a.r.score || byStatus(a, b)); }
+  if(q){ list.forEach(x => { x.r = searchRank(x.w); }); list.sort(searchOrder); }
   else list.sort(byStatus);
   $("#count").textContent = q ? `${list.length} of ${WEAPONS.length} · every status` : `${list.length} of ${WEAPONS.length}`;
   $("#statusChips").classList.toggle("searching", !!q);
   $("#statusChips").title = q ? "While you search, every status shows. Clear the search to filter by status again." : "";
-  let html = "", lv = -1;
-  if(q){ const per = {}; list.forEach(x => { per[x.r.lv] = (per[x.r.lv] || 0) + 1; });
-    list.forEach(x => { if(x.r.lv !== lv){ lv = x.r.lv; html += `<div class="sgroup" role="heading" aria-level="3">${SEARCH_LEVELS[lv]} <span>· ${per[lv]}</span></div>`; } html += card(x.w, x.st); }); }
-  else html = list.map(x => card(x.w, x.st)).join("");
+  const html = list.map(x => card(x.w, x.st, q && x.r.lv > 0 ? matchNote(x.w, x.r) : null)).join("");
   $("#cards").innerHTML = list.length ? html : q
     ? `<div class="empty">No iconic matches “${esc(S.filter.q)}”. Try fewer words, or another spelling.</div>`
     : `<div class="empty">No iconics match these filters. ${S.filter.status !== "all" ? "Try <b>All</b> under Show." : ""}</div>`;
@@ -1247,21 +1286,22 @@ document.addEventListener("change", e => {
 });
 $("#search").addEventListener("input", e => { S.filter.q = e.target.value.trim().toLowerCase(); render(); suggestShow(); });
 
-/* ===== Name suggestions under the search box: weapons whose name matches (typos too), best first ===== */
+/* ===== The list under the search box: every match, in the cards' order, each saying where it matched ===== */
 const SUG = {ids: [], at: -1};
 function suggestClose(){ $("#suggest").hidden = true; $("#search").setAttribute("aria-expanded", "false"); $("#search").removeAttribute("aria-activedescendant"); SUG.at = -1; }
 function suggestShow(){
   const q = S.filter.q;
   if(!q || document.activeElement !== $("#search")){ suggestClose(); return; }
   const F = finishedSet(), A = activeSet();
-  const hits = WEAPONS.map(w => ({w, r: searchRank(w)})).filter(x => x.r && x.r.lv === 0)
-    .sort((a, b) => b.r.score - a.r.score || a.w.name.localeCompare(b.w.name));
-  const top = hits.slice(0, 7);
-  if(!top.length || (top.length === 1 && searchNorm(top[0].w.name) === searchNorm(q))){ suggestClose(); return; }
-  SUG.ids = top.map(x => x.w.id); SUG.at = -1;
-  $("#suggest").innerHTML = top.map((x, i) => { const st = weaponStatus(x.w, F, A).status;
-    return `<li role="option" id="sug-${i}" data-sug="${esc(x.w.id)}" aria-selected="false"><b>${hesc(x.w.name, true)}</b><span>${esc(x.w.type || x.w.category)} · <i class="${st}">${STATUS_LABEL[st]}</i></span></li>`; }).join("")
-    + (hits.length > top.length ? `<li class="more" aria-hidden="true">${hits.length - top.length} more in the list below</li>` : "");
+  const hits = WEAPONS.map(w => ({w, st: weaponStatus(w, F, A)})).filter(x => matches(x.w, x.st)).map(x => ({...x, r: searchRank(x.w)})).sort(searchOrder);
+  if(!hits.length || (hits.length === 1 && searchNorm(hits[0].w.name) === searchNorm(q))){ suggestClose(); return; }
+  SUG.ids = hits.map(x => x.w.id); SUG.at = -1;
+  $("#suggest").innerHTML = `<li class="head" aria-hidden="true"><span>${hits.length} match${hits.length > 1 ? "es" : ""}</span><span class="keys">↑ ↓ choose · Enter jump</span></li>`
+    + hits.map((x, i) => { const st = x.st.status, n = matchNote(x.w, x.r);
+      return `<li role="option" id="sug-${i}" data-sug="${esc(x.w.id)}" aria-selected="false">`
+        + `<div class="r1"><b>${hesc(x.w.name, true)}</b><span>${esc(x.w.type || x.w.category)} · <i class="${st}">${STATUS_LABEL[st]}</i></span></div>`
+        + `<div class="r2"><em>${esc(n.label)}</em>${n.lv ? hesc(n.text) : esc(n.text)}</div></li>`; }).join("");
+  $("#suggest").scrollTop = 0;
   $("#suggest").hidden = false; $("#search").setAttribute("aria-expanded", "true");
   $("#search").removeAttribute("aria-activedescendant");
 }
