@@ -17,3 +17,6 @@ data/wiki/*/checks/
 data/wiki/*/img/
 data/wiki/*/fetch.log
 data/gamefiles/moves/
+
+# Offline layout previews (built copies of index.html)
+previews/
