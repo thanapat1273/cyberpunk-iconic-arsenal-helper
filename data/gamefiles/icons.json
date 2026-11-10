@@ -920,6 +920,14 @@
    "how": "rule",
    "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
    "part": "weapon_Preset_Ticon_Default_None__Gwent_Ticon"
+  },
+  "ozob-s-nose": {
+   "name": "Ozob's Nose",
+   "record": "Items.GrenadeOzobsNose",
+   "icon": "UIIcon.ozobs_nose_grenade",
+   "how": "iconPath",
+   "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons2.inkatlas",
+   "part": "ozobs_nose_grenade"
   }
  },
  "missing": []

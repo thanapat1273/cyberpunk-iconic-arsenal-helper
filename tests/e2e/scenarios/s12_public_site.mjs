@@ -78,9 +78,9 @@ export default async function ({ page, shot, check, note, state }) {
     await page.click("#statusChips .chip", "All");
     await page.frames(400);
     const cards = await page.eval(`({ shots: document.querySelectorAll(".wshot").length, cards: document.querySelectorAll("#cards .card").length,
-      mapBtns: document.querySelectorAll("[data-map]").length, pics: document.querySelectorAll("#cards .card img").length })`);
+      mapBtns: document.querySelectorAll("[data-map]").length, pics: document.querySelectorAll("#cards .card img").length, total: WEAPONS.length })`);
     note("cards " + JSON.stringify(cards));
-    check("all cards render, with weapon pictures", cards.cards === 115 && cards.pics > 100, cards);
+    check("all cards render, each with its weapon picture", cards.cards === cards.total && cards.total >= 116 && cards.pics === cards.total, cards);
     check("cards show no screenshots", cards.shots === 0, cards.shots);
     check("cards have Show on map buttons", cards.mapBtns > 80, cards.mapBtns);
     await page.eval(`document.querySelector("#cards .card").scrollIntoView({block: "start"})`);

@@ -59,9 +59,9 @@ export default async function ({ page, shot, check, note }) {
 
   // every status: a locked iconic shows while "Available now" is picked
   const status = await page.eval(`S.filter.status`);
-  const ya = await search("yasha");
+  const ya = await search("black unicorn");          // a GOG promo item: locked on a first visit
   const yaPill = await page.eval(`(document.querySelector("#cards .card .pill") || {}).textContent`);
-  check("a search shows locked iconics too, though Show is on Available now", status === "available" && ya.names[0] === "Yasha" && yaPill === "Locked", { status, names: ya.names, yaPill });
+  check("a search shows locked iconics too, though Show is on Available now", status === "available" && ya.names[0] === "Black Unicorn" && yaPill === "Locked", { status, names: ya.names, yaPill });
   const none = await search("zzqx");
   check("no match: says so and suggests another spelling", none.names.length === 0 && /No iconic matches/.test(none.empty), none.empty);
   const clear = await search("");

@@ -1,0 +1,553 @@
+{
+ "source": {
+  "tweakdb": "F:\\SteamLibrary\\steamapps\\common\\Cyberpunk 2077\\r6\\cache\\tweakdb_ep1.bin",
+  "vendor": "Vendors.BlackMarketer_HUB",
+  "seller": "Character.cz_stadium_black_market_01 (Herold Lowe)",
+  "script": "vendor.script, Vendor.PlayerCanBuy: generationPrereqs must all hold when the shop opens; an IconicWeapon V holds (backpack or stash) is not offered",
+  "facts": "rule = the facts besides <item>_owned; owned_fact = the game's own 'V has had it' flag"
+ },
+ "items": [
+  {
+   "id": "alabai",
+   "record": "Items.Preset_Pozhar_AirDrop",
+   "entry": "Vendors.BlackMarketer_HUB_inline125",
+   "rule": [
+    [
+     "sa_ep1_306_bm_conditions_met",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "pozhar_airdrop_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "apparition",
+   "record": "Items.Preset_Kenshin_Frank",
+   "entry": "Vendors.BlackMarketer_HUB_inline66",
+   "rule": [],
+   "owned_fact": "kenshin_frank_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "bald-eagle",
+   "record": "Items.Preset_Metel_Kurt",
+   "entry": "Vendors.BlackMarketer_HUB_inline109",
+   "rule": [
+    [
+     "q304_done",
+     ">=",
+     1
+    ],
+    [
+     "q304_songbirds_path",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "metel_kurt_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "bfc-9000",
+   "record": "Items.Preset_Dildo_SexShop",
+   "entry": "Vendors.BlackMarketer_HUB_inline102",
+   "rule": [
+    [
+     "mws_arr_07_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "dildo_shop_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "borzaya",
+   "record": "Items.Preset_Grad_AirDrop",
+   "entry": "Vendors.BlackMarketer_HUB_inline128",
+   "rule": [
+    [
+     "sa_ep1_38_bespoke_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "grad_airdrop_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "butcher-s-cleaver",
+   "record": "Items.Preset_Butchers_Knife_Iconic",
+   "entry": "Vendors.BlackMarketer_HUB_inline54",
+   "rule": [
+    [
+     "q110_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "butchers_knife_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "carmen",
+   "record": "Items.Preset_Umbra_Bebe",
+   "entry": "Vendors.BlackMarketer_HUB_inline92",
+   "rule": [
+    [
+     "mq301_bebe_black_market",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "umbra_bebe_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "chaos",
+   "record": "Items.Preset_Kenshin_Royce",
+   "entry": "Vendors.BlackMarketer_HUB_inline63",
+   "rule": [
+    [
+     "q003_royce_bossfight_avoided",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "kenshin_royce_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "cocktail-stick",
+   "record": "Items.Preset_Katana_Cocktail",
+   "entry": "Vendors.BlackMarketer_HUB_inline30",
+   "rule": [
+    [
+     "q105_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "katana_cocktail_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "crimestopper",
+   "record": "Items.Preset_Kappa_George",
+   "entry": "Vendors.BlackMarketer_HUB_inline117",
+   "rule": [
+    [
+     "sts_ep1_06_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "kappa_george_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "death-and-taxes",
+   "record": "Items.Preset_Nue_Maiko",
+   "entry": "Vendors.BlackMarketer_HUB_inline80",
+   "rule": [
+    [
+     "sq026_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "nue_maiko_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "dezerter",
+   "record": "Items.Preset_Testera_Nicolas",
+   "entry": "Vendors.BlackMarketer_HUB_inline89",
+   "rule": [
+    [
+     "sts_ep1_03_wagner_dead",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "testera_nicolas_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "doom-doom",
+   "record": "Items.Preset_Nova_Doom_Doom",
+   "entry": "Vendors.BlackMarketer_HUB_inline60",
+   "rule": [
+    [
+     "q003_dumdum_dead",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "nova_doom_doom_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "errata",
+   "record": "Items.Preset_Katana_E3",
+   "entry": "Vendors.BlackMarketer_HUB_inline83",
+   "rule": [
+    [
+     "q105_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "katana_e3_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "hercules-3ax",
+   "record": "Items.Preset_Hercules_Prototype",
+   "entry": "Vendors.BlackMarketer_HUB_inline95",
+   "rule": [
+    [
+     "sts_ep1_07_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "hercules_prototype_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "jinchu-maru",
+   "record": "Items.Preset_Katana_Takemura",
+   "entry": "Vendors.BlackMarketer_HUB_inline48",
+   "rule": [
+    [
+     "q112_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "katana_takemura_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "kongou",
+   "record": "Items.Preset_Liberty_Yorinobu",
+   "entry": "Vendors.BlackMarketer_HUB_inline57",
+   "rule": [
+    [
+     "q005_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "liberty_yorinobu_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "la-chingona-dorada",
+   "record": "Items.Preset_Nue_Jackie",
+   "entry": "Vendors.BlackMarketer_HUB_inline42",
+   "rule": [
+    [
+     "ep1_standalone",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "nue_jackie_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "laika",
+   "record": "Items.Preset_Burya_AirDrop",
+   "entry": "Vendors.BlackMarketer_HUB_inline134",
+   "rule": [
+    [
+     "sa_ep1_33_bespoke_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "burya_airdrop_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "lizzie",
+   "record": "Items.Preset_Omaha_Suzie",
+   "entry": "Vendors.BlackMarketer_HUB_inline33",
+   "rule": [
+    [
+     "q105_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "omaha_suzie_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "murphy-s-law",
+   "record": "Items.Preset_Baton_Murphy",
+   "entry": "Vendors.BlackMarketer_HUB_inline98",
+   "rule": [
+    [
+     "q304_done",
+     ">=",
+     1
+    ],
+    [
+     "q304_songbirds_path",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "baton_murphy_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "ndi-osprey",
+   "record": "Items.Preset_Osprey_Prototype",
+   "entry": "Vendors.BlackMarketer_HUB_inline105",
+   "rule": [
+    [
+     "q304_done",
+     ">=",
+     1
+    ],
+    [
+     "q304_songbirds_path",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "osprey_prototype_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "nehan",
+   "record": "Items.Preset_Tanto_Saburo",
+   "entry": "Vendors.BlackMarketer_HUB_inline39",
+   "rule": [
+    [
+     "q005_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "tanto_saburo_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "order",
+   "record": "Items.Preset_Satara_Brick",
+   "entry": "Vendors.BlackMarketer_HUB_inline120",
+   "rule": [],
+   "owned_fact": "satara_brick_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "plan-b",
+   "record": "Items.Preset_Liberty_Dex",
+   "entry": "Vendors.BlackMarketer_HUB_inline45",
+   "rule": [
+    [
+     "ep1_standalone",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "liberty_dex_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "problem-solver",
+   "record": "Items.Preset_Saratoga_Raffen",
+   "entry": "Vendors.BlackMarketer_HUB_inline77",
+   "rule": [
+    [
+     "sq027_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "saratoga_raffen_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "sasquatch-s-hammer",
+   "record": "Items.w_melee_boss_hammer",
+   "entry": "Vendors.BlackMarketer_HUB_inline86",
+   "rule": [
+    [
+     "q110_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "w_melee_boss_hammer_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "satori",
+   "record": "Items.Preset_Katana_Saburo",
+   "entry": "Vendors.BlackMarketer_HUB_inline36",
+   "rule": [
+    [
+     "q005_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "katana_saburo_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "sir-john-phallustiff",
+   "record": "Items.Preset_Dildo_Stout",
+   "entry": "Vendors.BlackMarketer_HUB_inline51",
+   "rule": [
+    [
+     "q003_stout_sex_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "dildo_stout_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "taigan",
+   "record": "Items.Preset_Metel_AirDrop",
+   "entry": "Vendors.BlackMarketer_HUB_inline131",
+   "rule": [
+    [
+     "sa_ep1_304_bm_conditions_met",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "metel_airdrop_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "tinker-bell",
+   "record": "Items.Preset_Baton_Tinker_Bell",
+   "entry": "Vendors.BlackMarketer_HUB_inline71",
+   "rule": [
+    [
+     "sq021_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "tinker_bell_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "tsumetogi",
+   "record": "Items.Preset_Katana_Hiromi",
+   "entry": "Vendors.BlackMarketer_HUB_inline74",
+   "rule": [
+    [
+     "sq026_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "katana_hiromi_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "volkodav",
+   "record": "Items.Preset_Machete_Borg_AirDrop",
+   "entry": "Vendors.BlackMarketer_HUB_inline122",
+   "rule": [
+    [
+     "sts_ep1_10_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "machete_borg_airdrop_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "widow-maker",
+   "record": "Items.Preset_Achilles_Nash",
+   "entry": "Vendors.BlackMarketer_HUB_inline68",
+   "rule": [
+    [
+     "q103_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "achilles_nash_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "wild-dog",
+   "record": "Items.Preset_Defender_Kurt",
+   "entry": "Vendors.BlackMarketer_HUB_inline113",
+   "rule": [
+    [
+     "q304_done",
+     ">=",
+     1
+    ],
+    [
+     "q304_songbirds_path",
+     ">=",
+     1
+    ]
+   ],
+   "owned_fact": "defender_kurt_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  },
+  {
+   "id": "yasha",
+   "record": "Items.Preset_Ashura_Twitch",
+   "entry": "Vendors.BlackMarketer_HUB_inline137",
+   "rule": [],
+   "owned_fact": "ashura_twitch_owned",
+   "other_prereqs": [],
+   "availability_prereq": null
+  }
+ ]
+}
