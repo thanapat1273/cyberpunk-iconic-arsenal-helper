@@ -58,7 +58,10 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
     - **Can't be missed** (handed to you): the pin at the quest start is all there is.
     - **Can be missed** (found, looted, a boss or NPC drop, a choice or an optional challenge): selecting it also shows a gold ◆ where you get it, linked by a dashed line. The note says when in the job it happens and what to do. If Herold Lowe sells it as a backup, the note links to his stall.
     - **No quest** (world loot, NCPD activities, airdrops): one pin at the item.
-  - **Popup:** what the weapon does first (its **iconic effect** and weapon type), then where it is, the pin precision and your route. The off-map list shows the effect too.
+  - **Details:** what the weapon does first (its **iconic effect** and weapon type), then where it is, the pin precision and your route. The off-map list shows the effect too.
+    - **Where they open:** next to the map, which narrows while they're open and widens back when you close them, so nothing covers it. The map then pans, and zooms out only if it must, so the selected pin, the other pins of its group, the gold ◆ and their labels all stay in view.
+    - **Map area 720 to 900 px wide:** the details dock on the map's left edge instead, and ◂ folds them to a strip.
+    - **Phones:** a sheet along the bottom that opens low (picture, name, status, job, where). Tap or drag its handle up for the rest, down to shrink or close it.
   - **Off the map:** weapons with no single spot are listed under the map. These are random airdrops, V's stash rewards, promo items, and job lines.
 - **Ask the fixer** (button, bottom right): ask for a weapon by name or by style, e.g. "silenced pistols I can get now", "best for stealth" or "where do I get Satori?".
   - The answer includes weapon cards with how to get each one and its **route**: the quests you still need from your current progress.
