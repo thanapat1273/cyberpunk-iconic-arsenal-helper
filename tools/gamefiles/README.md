@@ -17,7 +17,7 @@ These scripts place each iconic's pin from the game's own data: where the item i
 | 10. Fast travel | `fast_travel.py` | World index (data terminals with `linkedFastTravelPoint.pointRecord`) and TweakDB (`FastTravelPoints.*`: displayName, district, SubwayStation, showOnWorldMap; `Districts.*` names) | `data/gamefiles/fast_travel.json`: 229 points (163 shown on the in-game map, 82 metro), each with its in-game name, subdistrict and district. The map's labels |
 | 11. Weapon pictures | `icons.py find`, `extract`, `cut` | TweakDB (each weapon's `appearanceResourceName`, `appearanceName`, `visualTags` -> `UIIcon.weapon_<resource>_<appearance>__<tag>`: atlas path hash + part name), the `item_icons*.inkatlas` atlases and their textures (WolvenKit 10) | `data/gamefiles/icons.json` and `img/<id>.webp`: each icon cut from the 4K atlas, trimmed, at most 400 px wide, WebP with transparency |
 | 12. Hand-picked pins | `data/gamefiles/anchor_pins.json` (by hand) | Journal pins (`journal_pins.json`) and the world index (`where.py`) | Pins for the few weapons the automatic pass can't place (Divided We Stand, O'Five: their job objective's journal pin; Guts: the praying monks it lies next to). `build.py` applies them after `game_pins.json` |
-| 13. Job unlocks | `quest_graph.py index`, `graph`, `unlocks` | The 3,837 `.questphase` files (fact checks, fact sets, phase loads, journal conditions) and the saves' `finishedQuests` lists only | `data/gamefiles/quest_graph.json` (what each of 718 jobs waits for) and `data/gamefiles/unlocks.json` (those gates checked against the saves, with district and fixer per gig). `build.py` turns them into each job's gates |
+| 13. Job unlocks | `quest_graph.py index`, then `quest_flow.py` (the full reader), then `quest_graph.py unlocks` | The 3,298 non-noise `.questphase` files: steps, links with their sockets, what each step checks and sets, which phase loads which file | `data/gamefiles/quest_graph.json` (each job's gates: what is true on every way to where it opens) and `data/gamefiles/unlocks.json` (those gates, stage rules for the rest, district and fixer per gig). No save data; `quest_flow.py check` tests them against your saves |
 
 - **Shared helper:** `worldpos.py` resolves NodeRefs, characters and TweakDB ids to positions.
 - **Lookup:** `where.py <query>` searches the world index.
@@ -54,7 +54,7 @@ python -I tools/gamefiles/journal_pins.py D:/Tools/cp77_extract D:/Tools/cp77_ex
 python -I tools/gamefiles/quest_items.py
 python -I tools/gamefiles/scene_items.py
 python -I tools/gamefiles/resolve_pins.py
-python -I tools/gamefiles/quest_graph.py index           # then: graph, unlocks
+python -I tools/gamefiles/quest_graph.py index           # then: quest_flow.py, quest_graph.py unlocks, quest_flow.py check
 python -I build.py data
 python -I tools/gamefiles/crosscheck.py                 # our pins vs their own job's pins
 ```
@@ -67,10 +67,14 @@ python -I tools/gamefiles/crosscheck.py                 # our pins vs their own 
   - the weapon comes before the job's first place, e.g. finding Skippy starts Machine Gun.
 - **Story NPCs in job pins** (communities): only their spots in the job's own phases count. If those spread more than 100 m, the pin has no position. This avoids averaging an NPC's spots across the whole story, as happened with Dum Dum in Second Conflict.
 
-## Job unlocks (2026-11-09)
-- **How a gate is found:** `quest_graph.py` walks back from where a job starts (the manager phase that loads it, or the journal node that opens it) and collects the fact checks and the jobs that must run first. A fact counts as "job X done" when its name says so (`q005_done`), or when X's script sets it in the same step that sets `X_done`.
-- **Example:** `ep1_active` is set in `q110b.questphase` together with `q110_done`, so Phantom Liberty opens once *Transmission* is done. All 52 saves with *Dog Eat Dog* done also have *Transmission* done.
-- **Checked against saves:** a "done" gate is dropped when any save finished the job without it (115 dropped). "Started" gates can't be contradicted by a list of finished jobs, so they are only kept for the story.
-- **The build adds:** story jobs can't wait on later story jobs or (base game) on Phantom Liberty; the endings open with the point of no return (`02_sickness`, which a save never records: the page counts it done once an ending is); circular options are dropped.
-- **Best-guess rules** where the scripts give nothing (marked on the card): Watson NCPD jobs while `q001` runs (a save has them done before `q001`); other Watson content after `q001`; Dogtown once `q301` can start; the rest after `q101` starts.
-- **Not decoded:** side-job lines loaded at game start that wait inside their own scripts (`sq011`, `sq031`, `sq029`, `sq030`). The saves' `activeQuests` list is 64-bit hashes that don't match FNV-1a 64 or Murmur64A of journal paths, job codes or quest file paths, so jobs in progress aren't read from saves.
+## Job unlocks: the full reader (2026-11-11)
+`quest_flow.py` reads when each job opens from the quest scripts alone. Saves are only a test.
+- **One graph of the game:** every non-noise questphase file is read (`quest_graph.QFile`: steps, links with the socket they leave and arrive at, each step's checks with their AND / OR / NOT logic, the facts it sets, the file or inline graph a phase runs). A link into a phase's socket goes into the sub-graph's input of that name; a link out of a phase's socket leaves from the sub-graph's output of that name. A phase that names a file runs that file (its embedded graph is only a copy of the sockets).
+- **Where the game begins:** the four root files nothing loads (`cyberpunk2077`, `ep1`, the two tutorial files). About 500 other files nothing normal loads stay unreached; their jobs get the stage rules.
+- **Not a way in:** side inputs named after a special start or a bug ticket ("Testing", "EP1_Standalone", "Handson_2020", "to_mq025", "CYB-656199_In"), and inputs named after a job that are only shortcuts into the graph's own flow ("Q003" in the prologue, "Q110" in Act 2). Inputs named after the file's own job or the first input's job (the lifepaths) stay.
+- **What is true at each step** (a must-analysis, solved to its fixpoint): entering a job's file means it started; leaving a job's main phase, or a step that sets `<job>_done` / `_finished` / `_completed`, means it is done; past a pause, or out of a check's "True" output, its condition holds. An AND join waits for each of its sockets (any link into a socket will do); other merges need only what all their ways in share. An empty phase passes through.
+- **Facts follow their setters,** in rounds until nothing changes: a fact check needs what is true at every reached step that sets the fact, leaving out steps reached only after a check on that same fact (`ep1_active` is also set inside a Phantom Liberty job). Facts no reached step sets (`cp77_new_game`, set by the engine) block nothing.
+- **A job's gates:** what is true at every step where its journal entry switches on (`quests/.../<job>`), or where its main file starts; reduced to the jobs not implied by others.
+- **Found on the way:** the root's "start at chapter" selector, wired into the prologue's and Act 2's shortcut inputs; the Dogtown gig manager's bug-fix checks (both answers load every gig); an AND join in Dog Eat Dog whose third socket is also fed by a test start; the empty last phase of the lifepath file.
+- **Check:** `python -I tools/gamefiles/quest_flow.py check` (302 saves: 241 "finished" gates, none contradicted) and `s15_unlocks` (every finished job in the saves is open given the rest of its save).
+- **Jobs in progress** still aren't read from saves: `activeQuests` is a list of 64-bit hashes that match neither FNV-1a 64 nor Murmur64A of journal paths, job codes or quest file paths.
