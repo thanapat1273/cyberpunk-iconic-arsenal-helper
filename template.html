@@ -696,12 +696,14 @@ function readSaveInventory(buf){
   i += 4;
   const vint = () => { let x = b[i++]; let v = x & 0x3F; const neg = x & 0x80; let cont = x & 0x40, sh = 6;
     while(cont){ x = b[i++]; v += (x & 0x7F) * 2 ** sh; sh += 7; cont = x & 0x80; } return neg ? -v : v; };
-  const count = vint(), inv = [], items = [];
+  const count = vint(), inv = [], items = [], factTables = [];
   for(let k = 0; k < count; k++){
     const len = Math.abs(vint()); const name = String.fromCharCode(...b.subarray(i, i + len)); i += len;
     const off = dv.getUint32(i + 8, true) - base, size = dv.getUint32(i + 12, true); i += 16;
     if(name === "inventory") inv.push([off, size]); else if(name === "itemData") items.push([off, size]);
+    else if(name === "FactsTable") factTables.push([off, size]);
   }
+  const facts = readSaveFacts(data, factTables);
   if(inv.length !== 1) throw new Error("no inventory");
   const [io, isz] = inv[0], dd = new DataView(data.buffer);
   const mine = items.filter(([o]) => o >= io && o < io + isz).sort((x, y) => x[0] - y[0]);
@@ -720,7 +722,36 @@ function readSaveInventory(buf){
       p = o + sz;
     }
   }
-  return found;
+  return {ids: found, facts};
+}
+/* The quest facts a save keeps (FactsDB): each FactsTable node is a node id, a packed count, then that many fact-name
+   hashes (FNV-1a 32 of the name, sorted) and as many values. Only the facts the weapons need are kept, by name. */
+function fnv1a32(s){ let h = 0x811C9DC5; for(let k = 0; k < s.length; k++){ h ^= s.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+let FACT_NAMES = null;
+function factNames(){
+  if(!FACT_NAMES){
+    const names = new Set();
+    WEAPONS.forEach(w => {
+      if(w.herold){ w.herold.rule.forEach(c => names.add(c[0])); if(w.herold.owned) names.add(w.herold.owned); }
+      if(w.lostIf) w.lostIf.any.forEach(f => names.add(f));
+    });
+    FACT_NAMES = new Map([...names].map(n => [fnv1a32(n), n]));
+  }
+  return FACT_NAMES;
+}
+function readSaveFacts(data, tables){
+  if(!tables.length) return null;
+  const want = factNames(), out = {}, dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  for(const [off, size] of tables){
+    let p = off + 4, x = data[p++], n = x & 0x3F, cont = x & 0x40, sh = 6;
+    while(cont){ x = data[p++]; n += (x & 0x7F) * 2 ** sh; sh += 7; cont = x & 0x80; }
+    if(p - off + 8 * n !== size) throw new Error("unexpected facts table layout");
+    for(let k = 0; k < n; k++){
+      const name = want.get(dv.getUint32(p + 4 * k, true));
+      if(name) out[name] = dv.getInt32(p + 4 * n + 4 * k, true);
+    }
+  }
+  return out;
 }
 /* read the chosen save's sav.dat (only that one) and remember which iconics it holds */
 async function loadInventory(save){
@@ -728,11 +759,38 @@ async function loadInventory(save){
   const f = S.savFiles && S.savFiles.get(save._dir);
   if(!f){ save.inv = {missing:true}; return; }
   save.inv = {reading:true}; render();
-  try{ save.inv = {ids: readSaveInventory(await f.arrayBuffer())}; }
+  try{ save.inv = readSaveInventory(await f.arrayBuffer()); }
   catch(e){ save.inv = {error: String(e && e.message || e)}; }
   if(S.save === save){ persist(); render(); }
 }
 const invKnown = () => !!(S.save && S.save.inv && S.save.inv.ids);
+/* the save's quest facts (sav.dat): a fact the save never set counts as 0, as in the game */
+const factsKnown = () => !!(S.save && S.save.inv && S.save.inv.facts);
+const fact = name => (factsKnown() && S.save.inv.facts[name]) || 0;
+function factHolds([f, op, v]){
+  const x = fact(f);
+  return op === ">=" ? x >= v : op === "<=" ? x <= v : op === "==" ? x === v : op === ">" ? x > v : op === "<" ? x < v : x !== v;
+}
+/* Herold Lowe's own rule (Vendors.BlackMarketer_HUB, checked by the game each time his shop opens): true / false on a
+   save with facts, null when there are none to check. "owned" = the game's flag that V has had it before. */
+function heroldSells(w){
+  if(!w.herold) return false;
+  if(!factsKnown()) return null;
+  if(w.herold.owned && fact(w.herold.owned) > 0) return false;
+  return w.herold.rule.every(factHolds);
+}
+function heroldWhen(w){
+  return w.herold ? w.herold.words.map(x => typeof x === "string" ? x : jobDoneText(x.job)).join(" and ") : "";
+}
+/* "<job> is done"; a job code that covers several journal entries (Evelyn's line is one code) needs all of them done */
+function jobDoneText(key){
+  const names = (QUESTS[key] || {}).names || [key];
+  if(names.length < 2) return qLabel(key) + " is done";
+  const t = qType(key);
+  return `${t ? t + "s " : ""}${names.slice(0, -1).join(", ")} and ${names[names.length - 1]} are all done`;
+}
+/* a choice the save's facts record has already taken it out of its job (e.g. Doom Doom after a fight in The Pickup) */
+const lostNow = w => !!(w.lostIf && factsKnown() && w.lostIf.any.some(f => fact(f) > 0));
 const PLACE_LABEL = {backpack:"In V's backpack", stash:"In the stash", other:"In V's other storage"};
 
 /* ===== Persistent store (db when inside Claude, else this browser) ===== */
@@ -827,13 +885,17 @@ function weaponStatus(w, F, A){
   if(!tracking()){
     const reqs = w.requires.map(r => ({...r, key: keyOf(r.id)}));
     if(S.prog.owned && S.prog.owned[w.id]) return {status:"owned", reqs};
+    if(w.gate && w.lowe && w.herold && !w.herold.rule.length) return {status:"available", reqs, free:true, viaLowe:true};
     if(w.gate) return {status:"locked", reqs, why:w.gate};
     return {status:"available", reqs, free:true};
   }
   const held = invKnown() ? S.save.inv.ids[w.id] : "";       // found in the save's inventory: backpack, stash or other
   if(held || (S.prog.owned && S.prog.owned[w.id])) return {status:"owned", place: held || "", reqs: w.requires.map(r => ({...r, st: questState(keyOf(r.id),F,A)}))};
   const reqs = w.requires.map(r => ({...r, key: keyOf(r.id), st: questState(keyOf(r.id), F, A)}));
-  if(w.gate) return {status:"locked", reqs, why:w.gate};
+  // Herold sells it right now: his rule holds on this save, or it has no condition to check (Yasha, Apparition)
+  const hs = w.lowe ? heroldSells(w) : false;
+  const sellsNow = !!(w.lowe && w.herold && hasPL() && F.has("q301") && (hs === true || (hs === null && !w.herold.rule.length)));
+  if(w.gate) return sellsNow ? {status:"available", reqs, viaLowe:true, heroldSure: hs === true} : {status:"locked", reqs, why:w.gate};
   if(w.dlc === "PL" && !hasPL()) return {status:"locked", reqs, why:"Needs Phantom Liberty"};
   if(w.minLevel && S.save && S.save.level < w.minLevel) return {status:"locked", reqs, why:`Needs level ${w.minLevel} (you're ${S.save.level})`};
   let ok = true, passed = false, firstMiss = null;
@@ -850,12 +912,16 @@ function weaponStatus(w, F, A){
       ok = false; firstMiss = firstMiss || r;
     }
   }
-  if(!ok) return {status:"locked", reqs, firstMiss};
-  if(passed && w.lowe){
-    if(hasPL() && F.has("q301")) return {status:"available", reqs, viaLowe:true};
-    return {status:"passed", reqs, loweLater:hasPL()};
+  const lost = lostNow(w);                     // a choice in the save already took it out of its job
+  if(!ok && !lost) return sellsNow ? {status:"available", reqs, viaLowe:true, heroldSure: hs === true} : {status:"locked", reqs, firstMiss};
+  if(passed || lost){
+    if(w.lowe){
+      if(hs === false) return {status:"passed", reqs, lost, heroldNo: w.herold.owned && fact(w.herold.owned) > 0 ? "had" : "rule"};
+      if(hasPL() && F.has("q301")) return {status:"available", reqs, viaLowe:true, lost, heroldSure: hs === true};
+      return {status:"passed", reqs, lost, loweLater:hasPL()};
+    }
+    return {status:"passed", reqs, lost};
   }
-  if(passed) return {status:"passed", reqs};
   return {status:"available", reqs};
 }
 
@@ -1141,20 +1207,29 @@ function card(w, st, note){
   const badges = [];
   if(fit) badges.push(`<span class="badge fit ${fit.strong ? "strong" : ""}">Fits build · ${esc(fit.attr)} ${fit.val}</span>`);
   if(w.verified) badges.push(`<span class="badge ok" title="Checked against the Cyberpunk Wiki">Wiki-checked</span>`);
-  if(w.missable && !w.lowe) badges.push(`<span class="badge miss" title="${esc(w.missableNote||"")}">Missable</span>`);
-  if(w.lowe) badges.push(`<span class="badge lowe" title="Herold Lowe at EBM Petrochem Stadium (Dogtown) sells it if you missed it">Herold Lowe backup</span>`);
+  // a backup only when Herold's rule is just "its job is done"; a rule with a choice in it (Doom Doom) leaves it missable
+  const heroldAlways = w.lowe && w.herold && w.herold.words.every(x => typeof x !== "string");
+  if(w.missable && !heroldAlways) badges.push(`<span class="badge miss" title="${esc(w.missableNote||"")}">Missable</span>`);
+  if(w.lowe) badges.push(`<span class="badge lowe" title="Herold Lowe at the EBM Petrochem Stadium (Dogtown, Phantom Liberty) sells it while V doesn't have it${heroldWhen(w) ? " and " + esc(heroldWhen(w)) : ""}">Herold Lowe backup</span>`);
   if(w.minLevel) badges.push(`<span class="badge">Level ${w.minLevel}+</span>`);
   if(w.dlc === "PL") badges.push(`<span class="badge pl">Phantom Liberty</span>`);
   if(w.confidence === "low") badges.push(`<span class="badge low" title="Details not fully verified">Unverified</span>`);
   if(w.choiceDependent) badges.push(`<span class="badge" title="${esc(w.choiceDependent)}">Choice-dependent</span>`);
   let why = "";
   if(st.status === "locked") why = st.why ? `<div class="why"><b>${esc(st.why)}</b></div>` : st.firstMiss ? `<div class="why">Next: <b>${esc(qLabel(st.firstMiss.key, st.firstMiss.name))}</b></div>` : "";
-  if(st.status === "passed") why = invKnown()
-    ? `<div class="why">You finished the job it comes from, and it isn't in V's backpack or stash: missed during the job, sold or dismantled.${st.loweLater ? ` <b>Herold Lowe</b> sells it at the EBM Petrochem Stadium once Dogtown opens (after Main Job: Dog Eat Dog).` : w.missableNote ? " " + esc(w.missableNote) : ""}</div>`
-    : st.loweLater
-    ? `<div class="why">You finished the job it comes from. Missed it? <b>Herold Lowe</b> sells it at the EBM Petrochem Stadium once Dogtown opens (after Main Job: Dog Eat Dog).</div>`
-    : `<div class="why">You finished the job it comes from. If it isn't in V's stash, it may be missed${w.missableNote ? ": " + esc(w.missableNote) : "."}</div>`;
-  if(st.viaLowe) why = `<div class="why">${invKnown() ? "Not in V's backpack or stash." : "Missed it during the job?"} Buy it from <b>Herold Lowe</b> at the EBM Petrochem Stadium.</div>`;
+  const heroldIf = heroldWhen(w) ? `, if ${esc(heroldWhen(w))}` : "";
+  const lostLine = st.lost ? `<b>Lost on this save:</b> ${esc(w.lostIf.why)}` : "";
+  if(st.status === "passed"){
+    const head = lostLine || (invKnown() ? "You finished the job it comes from, and it isn't in V's backpack or stash: missed during the job, sold or dismantled."
+      : "You finished the job it comes from.");
+    const tail = st.heroldNo === "had" ? " The game remembers V has had it, so Herold Lowe won't sell it again."
+      : st.heroldNo ? ` Herold Lowe won't sell it on this save: he only does once ${esc(heroldWhen(w))}.`
+      : st.loweLater ? ` ${lostLine || invKnown() ? "" : "Missed it? "}<b>Herold Lowe</b> sells it at the EBM Petrochem Stadium once Dogtown opens (after Main Job: Dog Eat Dog)${factsKnown() ? "" : heroldIf}.`
+      : st.lost ? "" : invKnown() ? (w.missableNote ? " " + esc(w.missableNote) : "")
+      : ` If it isn't in V's stash, it may be missed${w.missableNote ? ": " + esc(w.missableNote) : "."}`;
+    why = `<div class="why">${head}${tail}</div>`;
+  }
+  if(st.viaLowe) why = `<div class="why">${lostLine ? lostLine + " " : w.gate ? esc(w.gate) + ". " : invKnown() ? "Not in V's backpack or stash. " : "Missed it during the job? "}Buy it from <b>Herold Lowe</b> at the EBM Petrochem Stadium${st.heroldSure ? " (this save meets the game's rule for it)" : factsKnown() ? "" : heroldIf}.</div>`;
   const src = (w.sources||[]).slice(0,1).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener" title="This weapon's page on the Cyberpunk Wiki (Fandom), text under CC BY-SA 3.0">Wiki page</a> <span class="lic">CC BY-SA</span>`).join("");
   return `<article class="card ${st.status}" data-id="${esc(w.id)}">
     ${w.img ? `<div class="shot"><img src="${esc(w.img)}" alt="${esc(w.name)}" loading="lazy" decoding="async"></div>` : `<div class="shot none"><span>${esc(w.type || w.category)}</span></div>`}
@@ -1236,7 +1311,7 @@ function makeChips(){
 function progPath(pid){ return "progress/" + String(pid || "manual").replace(/[^A-Za-z0-9_\-.~:@+]/g, "_"); }
 function saveSummary(s){ return {name:s.name, ts:s.ts, tsString:s.tsString, playthroughID:s.playthroughID, lifePath:s.lifePath, gender:s.gender, difficulty:s.difficulty,
   level:s.level, streetCred:s.streetCred, attrs:s.attrs, finished:s.finished, active:s.active, tracked:s.tracked, pl:s.pl, endGame:s.endGame, pointOfNoReturn:s.pointOfNoReturn,
-  inv: s.inv && s.inv.ids ? {ids:s.inv.ids} : null}; }
+  inv: s.inv && s.inv.ids ? {ids:s.inv.ids, facts:s.inv.facts || null} : null}; }
 function persist(){
   Store.set(progPath(S.pid), {manual:S.prog.manual||{}, owned:S.prog.owned||{}, custom:!!S.prog.custom, save:S.save ? saveSummary(S.save) : null, updated:Date.now()});
   Store.set("app/last", {pid:S.pid || "manual"});
@@ -1982,7 +2057,7 @@ function obtainHTML(w){             // quest start, where you get it, how to get
   if(dropOf(w)) h += `<div class="sm"><b class="gold">◆ Where you get it:</b> ${hesc(l.drop.label || "")}</div>`;
   if(l.note) h += `<div class="sm obtain">${hesc(l.note)}</div>`;
   if(l.missHow) h += `<div class="sm miss">Can be missed: ${hesc(l.missHow)}</div>`;
-  if(w.lowe && l.kind === "missable" && MAP && MAP.lowe) h += `<div class="sm">Missed it? <button type="button" class="linkbtn" data-lowe>Herold Lowe</button> sells it at the EBM Petrochem Stadium.</div>`;
+  if(w.lowe && l.kind === "missable" && MAP && MAP.lowe) h += `<div class="sm">Missed it? <button type="button" class="linkbtn" data-lowe>Herold Lowe</button> sells it at the EBM Petrochem Stadium${heroldWhen(w) ? ", if " + esc(heroldWhen(w)) : ""}.</div>`;
   return h;
 }
 function quirkHTML(w){              // what the iconic does, so the map says more than where it is
@@ -2087,11 +2162,15 @@ function weaponIndex(focus){
   return WEAPONS.map(w => {
     const full = !focus || focus.has(w.id);
     const st = weaponStatus(w, F, A); let s = st.status;
-    if(st.why) s += ` (${st.why})`; else if(st.viaLowe) s += " (buy from Herold Lowe)";
+    if(st.why) s += ` (${st.why})`; else if(st.viaLowe) s += st.lost ? " (lost in its job on this save; buy from Herold Lowe)" : " (buy from Herold Lowe)";
     else if(st.status === "locked"){ const r = full ? routeText(w, 4) : ""; if(r) s += ` (route: ${r})`; }
-    else if(st.status === "passed") s = invKnown()
-      ? "missed" + (st.loweLater ? " (job done, not in V's inventory; Herold Lowe sells it after Main Job: Dog Eat Dog)" : " (job done, not in V's inventory)")
-      : s + (st.loweLater ? " (job done; missed it? Herold Lowe sells it after Main Job: Dog Eat Dog)" : " (job done; check V's stash)");
+    else if(st.status === "passed"){
+      const what = st.lost ? "lost on this save: " + w.lostIf.why.replace(/\.$/, "") : invKnown() ? "job done, not in V's inventory" : "job done";
+      const her = st.heroldNo === "had" ? "; Herold Lowe won't sell it again, V has had it" : st.heroldNo ? "; Herold Lowe won't sell it on this save"
+        : st.loweLater ? "; Herold Lowe sells it after Main Job: Dog Eat Dog" + (!factsKnown() && heroldWhen(w) ? ", if " + heroldWhen(w) : "")
+        : invKnown() || st.lost ? "" : "; check V's stash";
+      s = (invKnown() || st.lost ? "missed" : s) + ` (${what}${her})`;
+    }
     else if(st.status === "owned" && st.place) s += ` (${PLACE_LABEL[st.place].toLowerCase()})`;
     const head = [w.id, w.name, [w.type, w.tech && w.tech !== "n/a" ? w.tech : ""].filter(Boolean).join("/"), s, wTags(w).join(",")];
     return (full ? head.concat([cut(w.effect, 150), cut(w.howToGet, 150), whereText(w)]) : head).join(" | ");
@@ -2172,8 +2251,10 @@ function miniCards(ids){
   if(!ws.length) return "";
   return `<div class="minis">` + ws.map(w => {
     const st = weaponStatus(w, F, A); const route = routeText(w, 6);
-    const extra = st.viaLowe ? "Missed it? Herold Lowe sells it." : st.why ? st.why : st.status === "owned" && st.place ? PLACE_LABEL[st.place] + "." : st.status === "passed"
-      ? (invKnown() ? (st.loweLater ? "Not in V's inventory. Herold Lowe sells it once Dogtown opens." : "Job done, not in V's inventory.")
+    const extra = st.viaLowe ? (st.lost ? "Lost in its job on this save. Herold Lowe sells it." : "Missed it? Herold Lowe sells it.") : st.why ? st.why : st.status === "owned" && st.place ? PLACE_LABEL[st.place] + "." : st.status === "passed"
+      ? st.lost ? "Lost on this save." + (st.heroldNo ? " Herold Lowe won't sell it." : st.loweLater ? " Herold Lowe sells it once Dogtown opens." : "")
+      : st.heroldNo ? (invKnown() ? "Not in V's inventory." : "Job done.") + (st.heroldNo === "had" ? " Herold Lowe won't sell it again." : " Herold Lowe won't sell it on this save.")
+      : (invKnown() ? (st.loweLater ? "Not in V's inventory. Herold Lowe sells it once Dogtown opens." : "Job done, not in V's inventory.")
         : (st.loweLater ? "Job done. Missed it? Herold Lowe sells it once Dogtown opens." : "Job done: check V's stash.")) : "";
     return `<div class="mini">${w.img ? `<div class="pic"><img src="${esc(w.img)}" alt=""></div>` : `<div class="pic"></div>`}
       <div><div class="t"><b>${esc(w.name)}</b><span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span></div>
