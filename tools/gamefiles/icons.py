@@ -79,6 +79,19 @@ def cmd_find():
         if not path:
             missing.append((m["id"], "atlas %s not listed" % fl.get("atlasResourcePath"))); continue
         out[m["id"]] = {"name": m["name"], "record": rec, "icon": name, "how": how, "atlas": path, "part": fl.get("atlasPartName")}
+    # items added by the guide cross-check (data/gamefiles/guide_check.json), e.g. a grenade: their record's iconPath
+    # names the icon directly (UIIcon.<iconPath>)
+    gc = json.load(open(os.path.join(REPO, "data", "gamefiles", "guide_check.json"), encoding="utf-8")).get("_new") or {}
+    for wname, v in gc.items():
+        wid = re.sub(r"[^a-z0-9]+", "-", wname.lower()).strip("-")
+        rec = (v.get("records") or [None])[0]
+        ip = ctx.show(ctx.flats_of(rec).get("iconPath", ("String", ""))) if rec else ""
+        name = "UIIcon." + ip if ip else ""
+        fl = {k: ctx.show(x) for k, x in ctx.flats_of(name).items()} if name else {}
+        path = by_hash.get(int(fl.get("atlasResourcePath") or 0))
+        if not path:
+            missing.append((wid, name or "no iconPath")); continue
+        out[wid] = {"name": wname, "record": rec, "icon": name, "how": "iconPath", "atlas": path, "part": fl.get("atlasPartName")}
     json.dump({"source": "TweakDB (game 2.31) UIIcon records; atlases listed from the game archives with WolvenKit 10",
                "icons": out, "missing": missing}, open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("icons: %d found, %d missing -> %s" % (len(out), len(missing), OUT))
@@ -86,8 +99,8 @@ def cmd_find():
         print("  missing:", x)
 
 
-def cmd_extract():
-    icons = json.load(open(OUT, encoding="utf-8"))["icons"]
+def cmd_extract(ids=None):
+    icons = {k: v for k, v in json.load(open(OUT, encoding="utf-8"))["icons"].items() if not ids or k in ids}
     atlases = sorted({v["atlas"] for v in icons.values()})
     raw = os.path.join(WORK, "raw")
     os.makedirs(raw, exist_ok=True)
@@ -126,9 +139,9 @@ def atlas_parts(raw, atlas):
     return out
 
 
-def cmd_cut():
+def cmd_cut(ids=None):
     from PIL import Image
-    icons = json.load(open(OUT, encoding="utf-8"))["icons"]
+    icons = {k: v for k, v in json.load(open(OUT, encoding="utf-8"))["icons"].items() if not ids or k in ids}
     raw = os.path.join(WORK, "raw")
     cache, sizes, bad = {}, [], []
     for wid, v in sorted(icons.items()):
@@ -159,4 +172,8 @@ def cmd_cut():
 
 
 if __name__ == "__main__":
-    {"find": cmd_find, "extract": cmd_extract, "cut": cmd_cut}[sys.argv[1] if len(sys.argv) > 1 else "find"]()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "find"
+    if cmd == "find":
+        cmd_find()
+    else:                                                        # extract / cut [weapon ids...]: only those weapons
+        {"extract": cmd_extract, "cut": cmd_cut}[cmd](set(sys.argv[2:]) or None)

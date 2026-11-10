@@ -3,8 +3,8 @@
 A standalone page that reads your Cyberpunk 2077 saves and shows which iconic weapons your current story progress has unlocked. No mod, CET or game needed.
 
 - **Open it:** https://iconic-arsenal.pages.dev (the public site, see Public site below). You can also double-click `index.html` (Chrome or Edge), or use the Claude edition (https://claude.ai/artifact/GoqR1BGH4ewZfJKt66NgZK, the owner's organization only). The Claude edition remembers your ticks across devices; the site and the local file remember them in that browser only.
-- **First visit:** every iconic shows as **available** until you give the page some progress. The four no one can get any more (ended Twitch drops and the like) stay locked.
-- **Load saves:** click **Load saves folder** and pick `%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077`, or drag that folder onto the page. Each save's `metadata.9.json` is read, plus the `sav.dat` of the save you pick (only for which iconics are in V's inventory). All of it stays inside the page. The newest save is picked automatically, and the dropdown switches saves or playthroughs.
+- **First visit:** every iconic shows as **available** until you give the page some progress. The three GOG promo items stay locked; Yasha, an ended Twitch drop, shows as one Herold Lowe sells.
+- **Load saves:** click **Load saves folder** and pick `%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077`, or drag that folder onto the page. Each save's `metadata.9.json` is read, plus the `sav.dat` of the save you pick (only for which iconics are in V's inventory, and a few dozen quest facts: the choices that decide some weapons, and Herold Lowe's rules). All of it stays inside the page. The newest save is picked automatically, and the dropdown switches saves or playthroughs.
   - **How to load your saves?** (next to the buttons) opens a step-by-step guide with drawn pictures of the folder window and the browser's "upload" question. The pictures use made-up names and dates.
 - **Statuses:**
 
@@ -12,10 +12,12 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   |---|---|
   | Available now | Requirements met; get it during an open quest or from the world/vendor. |
   | Locked | Shows the next quest you need. Under **Needs**, a short note says how the job comes to you (fixer call, NCPD scanner, which district to go to). |
-  | Missed / Job done | Missable, and its job is finished. With the save's inventory read: **Missed**, it isn't in V's backpack or stash (missed, sold or dismantled), with Herold Lowe where he sells it. Without it: **Job done**, check your stash. |
+  | Missed / Job done | Missable, and its job is finished, or a choice in the save already lost it (**Lost on this save**, e.g. Doom Doom after a fight in *The Pickup*). With the save's inventory read: **Missed**, it isn't in V's backpack or stash (missed, sold or dismantled); the card says whether Herold Lowe sells it on this save, and if not, why. Without it: **Job done**, check your stash. |
   | Owned | In the save's inventory (V's backpack, the stash or V's other storage), or you ticked "I have it". |
 
 - **Owned from the save:** the page unpacks the chosen save's `sav.dat` in the browser (LZ4 blocks, then its node table), walks the `inventory` node's lists (V's backpack, the stash, a few small others) and looks up each item's ID against the iconics' item records from the game's item database (`data/gamefiles/tweakdb_iconics.json`; NPC test loadouts and crafting specs don't count). About 0.1 s for a 3.4 MB save. The result is remembered with the save, so a reload keeps it. "I have it" ticks made before any save was loaded carry over into the first playthrough you open.
+
+- **Choices and Herold Lowe from the save (since 2026-11-11):** the same `sav.dat` holds the game's quest facts (`FactsDB`: each fact's name hashed with FNV-1a 32, and its value). The page keeps only the facts the weapons need: those in Herold Lowe's own rules, his "V has had it" flags, and choices that lose a weapon (*The Pickup*'s `q003_royce_dead`, `q003_combat_scenario`, `q003_no_deal`, `q003_dumdum_dead` for Doom Doom). The game's shop script shows a Herold item only while all its facts hold and V doesn't hold one, so a weapon reads **Herold Lowe sells it** only when the save meets that rule. Without a `sav.dat`, the card gives the rule in words.
 
 - **Journal (quest log):** ticks come from the save automatically. Tick anything the save doesn't record. The "Finish next" list shows which quests unlock the most iconics.
   - **Ticks open the next jobs** the way the game's quest scripts gate them: tick *The Heist* and Act 2's jobs and the open world open; tick *Transmission* and Phantom Liberty and Dogtown open. Unticking closes them again. Gigs and NCPD Scanner jobs that unlock an iconic have their own groups.
@@ -112,10 +114,11 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 Rebuild after editing data: `python -I build.py data`
 
 ## Accuracy
-- **115 iconics.** On 2026-11-08, 114 were checked page by page against the Cyberpunk Wiki (Fandom) and are marked **Wiki-checked**. The only exception is Yasha, an ended Twitch drop.
+- **116 iconics.** On 2026-11-08, 114 were checked page by page against the Cyberpunk Wiki (Fandom) and are marked **Wiki-checked**. Not checked there: Yasha (an ended Twitch drop) and Ozob's Nose (added 2026-11-11 from the game files).
 - **Card data:** stats (damage per hit, attacks/s, magazine, pellets), manufacturer, type and how to get it come from the wiki. Effects are in my own words. When each job opens comes from the game files (below).
-- **Pictures** are the game's own inventory icons (`img/`): cut from its icon atlases, trimmed, at most 400 px wide, WebP with transparency, about 6 KB each (651 KB for all 115, against 1,038 KB for the wiki pictures they replaced). They're embedded in `index.html`, so the page is one self-contained file.
-- **Herold Lowe backup:** 34 weapons can be bought from Herold Lowe (EBM Petrochem Stadium, Dogtown) if you missed them. The page counts them as available again once *Dog Eat Dog* is done.
+- **Pictures** are the game's own inventory icons (`img/`): cut from its icon atlases, trimmed, at most 400 px wide, WebP with transparency, about 6 KB each (651 KB for the first 115; Ozob's Nose, a grenade, by its record's `iconPath`, against 1,038 KB for the wiki pictures they replaced). They're embedded in `index.html`, so the page is one self-contained file.
+- **Herold Lowe backup:** his rules come from the game (`tools/gamefiles/herold.py` -> `data/gamefiles/herold.json`, the TweakDB vendor `Vendors.BlackMarketer_HUB`). He stocks 36 of the page's iconics; 33 are marked as backups (Order is his own stock; Plan B and La Chingona Dorada he sells only on Phantom Liberty's quick start). Each has a rule, e.g. Kongou once *The Heist* is done, Doom Doom only if Dum Dum died in *The Pickup*, the Firestarter guns only on Songbird's path, Yasha any time. With a save's facts the page checks the rule; Herold's shop needs *Dog Eat Dog* done.
+- **Steam guide cross-check (2026-11-11):** the page was compared with a community list of iconics; every difference was settled in the game files (`data/gamefiles/guide_check.json` says where), not taken from the guide. Fixed: Chaos (only from Royce's boss fight), Doom Doom (only after a peaceful deal with Dum Dum alive), Her Majesty (handed over, can't be missed), Riskit and Ol' Reliable (not exclusive), Hypercritical (on the sink), Ambition (Hasan must live), Cheetah (kill or knock out Angie), Fenrir (*Sacrum Profanum* is also titled *Losing My Religion*), Yasha (Herold sells it); added Ozob's Nose. 20 requirement labels now use the game's journal title for their job (e.g. Doom Doom: *Second Conflict*, not *A Like Supreme*).
 - **Fixes from the check:**
   - Removed a non-existent entry.
   - Added 17 iconics the first pass missed: Coronation, Sihil, BFC 9000, the Dogtown x-MOD2s, Rook, Order, the level-40 Barghest airdrop chain, and the GOG promo items.
@@ -128,7 +131,7 @@ Rebuild after editing data: `python -I build.py data`
   - **Best guess** (marked on the card): jobs the reader gives no gate (unreached, or open from the start in the scripts) follow their stage: Watson NCPD jobs and Wilson's gun while the prologue's main job runs, other Watson gigs after it, Dogtown with *Dog Eat Dog*, the rest of the city with Act 2. The endings open with the point of no return.
   - **World loot** (no job of its own) opens with its area, and the card says where to go.
   - **Test only:** saves never filter the gates. `python -I tools/gamefiles/quest_flow.py check` and `s15_unlocks` check them against the saves on this machine: on 302 saves, none of the 241 "finished" gates is contradicted, and every one of 15,897 finished jobs is open given the rest of its save.
-- **Map pins:** 102 of 115 weapons have a pin. Every coordinate comes from a dataset (AMM teleport points, quest-NPC positions, fast travel points); none were typed in by hand.
+- **Map pins:** 103 of 116 weapons have a pin (Ozob's Nose: its job's own map pin). Every coordinate comes from a dataset (AMM teleport points, quest-NPC positions, fast travel points); none were typed in by hand.
 
   | Pin precision | Weapons |
   |---|---|

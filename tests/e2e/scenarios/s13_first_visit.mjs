@@ -7,9 +7,12 @@ export default async function ({ page, shot, check, note }) {
   await page.goto();
   const first = await page.eval(`({ avail: +$("#nAvail").textContent, locked: +$("#nLocked").textContent, cards: document.querySelectorAll("#cards .card").length,
     free: document.querySelector(".log").classList.contains("free"), boxes: document.querySelectorAll("#questGroups input:not([disabled])").length,
-    btn: !!$("#customOn"), chip: $("#saveChip").textContent, gated: WEAPONS.filter(w => w.gate).map(w => w.name) })`);
+    btn: !!$("#customOn"), chip: $("#saveChip").textContent, total: WEAPONS.length,
+    // gated promo items stay locked, except one Herold Lowe sells with no condition (Yasha)
+    gated: WEAPONS.filter(w => w.gate && !(w.lowe && w.herold && !w.herold.rule.length)).map(w => w.name) })`);
   note("first visit " + JSON.stringify(first));
-  check("everything available on a first visit", first.avail >= 110 && first.avail + first.locked === 115 && first.locked === first.gated.length, first);
+  check("everything available on a first visit (GOG promo items locked, Yasha sold by Herold)",
+    first.avail >= 110 && first.avail + first.locked === first.total && first.locked === first.gated.length && !first.gated.includes("Yasha"), first);
   check("the cards show without picking All", first.cards === first.avail, first.cards);
   check("Journal greyed out with no tickable jobs", first.free && first.boxes === 0, first);
   check("Custom progression button shown", first.btn);
