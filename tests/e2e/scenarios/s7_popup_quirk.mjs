@@ -16,6 +16,7 @@ export async function quirkFlow({ page, shot, check, note, state }, name) {
     const pop = document.querySelector("#mapPop"), r = pop.getBoundingClientRect(), v = document.querySelector("#mapView").getBoundingClientRect();
     return {effect: w.effect, type: w.type, text: el ? el.textContent : null, label: el ? el.querySelector("span").textContent : null,
       popupInsideMap: r.top >= v.top - 1 && r.bottom <= v.bottom + 1 && r.left >= v.left - 1 && r.right <= v.right + 1,
+      popupBeside: r.left >= v.right - 1 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1,
       popupScrolls: pop.scrollHeight > pop.clientHeight + 1};
   })()`);
   note(`label "${q.label}", effect "${q.effect}"`);
@@ -23,7 +24,7 @@ export async function quirkFlow({ page, shot, check, note, state }, name) {
   check("popup has an Iconic effect block", !!q.text);
   check("block shows the weapon's effect text in full", q.text && q.text.includes(q.effect));
   check("block label names the weapon type", q.label === `Iconic effect · ${q.type}`, q.label);
-  check("popup stays inside the map", q.popupInsideMap);
+  check("details sit beside the map or inside it, never past its edges", q.popupBeside || q.popupInsideMap, {beside: q.popupBeside, inside: q.popupInsideMap});
   check("selected pin is in view and not under the popup", s.selectedPinInView && !s.selectedPinCoveredByPopup);
   note(q.popupScrolls ? "popup content scrolls inside the popup" : "popup content fits without scrolling");
   await shot("popup-with-iconic-effect");

@@ -179,6 +179,10 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
 .mapview{position:relative;height:min(72vh,760px);min-height:360px;overflow:hidden;background:#020a16;border:1px solid var(--line);
   touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mapview.drag{cursor:grabbing}
+.mapstage{display:flex;gap:10px;align-items:flex-start}
+.mapstage > .mapview{flex:1 1 auto;min-width:0}
+/* wide pages, layout C: the details sit next to the map, which gets narrower while they're open */
+.popup.beside{position:relative;flex:0 0 340px;left:auto;top:auto;width:340px;max-height:none;box-shadow:none}
 .mapview canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .maplabels,.pins{position:absolute;inset:0;pointer-events:none}
 .legs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
@@ -228,7 +232,19 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
 .scale i{display:block;height:6px;border:1.5px solid var(--muted);border-top:0}
 .popup{position:absolute;z-index:9;width:min(330px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--panel);
   border:1px solid var(--cyan);box-shadow:0 10px 30px rgba(0,0,0,.65);padding:10px 12px;cursor:auto;font-size:13.5px}
-.popup.dock{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:55%}
+/* wide maps: a panel docked to the map's left edge; the map pans so the selected pins and their labels sit clear of it */
+.popup.side{left:0;top:0;bottom:0;width:min(340px,42%);max-height:none;border-width:0 1px 0 0;box-shadow:12px 0 28px rgba(0,0,0,.5)}
+.popup.side.folded{width:46px;padding:8px 9px;overflow:hidden}
+.popup.side.folded > :not(.fold):not(.foldname){display:none}
+.popup .foldname{display:none}
+.popup.side.folded .foldname{display:block;clear:both;padding-top:10px;writing-mode:vertical-rl;font-family:var(--display);font-size:13px;color:var(--gold);white-space:nowrap}
+/* phones: a sheet along the bottom that opens low; drag or tap its handle for the rest */
+.popup.dock{left:0;right:0;top:auto;bottom:0;width:auto;max-height:42%;border-width:1px 0 0;padding-top:0;transition:max-height .2s ease}
+.popup.dock.full{max-height:88%}
+.popup .grab{display:none}
+.popup.dock .grab{display:block;position:sticky;top:0;z-index:1;width:calc(100% + 24px);height:22px;margin:0 -12px 2px;border:0;background:var(--panel);cursor:grab;touch-action:none}
+.popup.dock .grab::before{content:"";display:block;width:42px;height:4px;border-radius:2px;background:var(--line-2);margin:9px auto 0}
+@media (prefers-reduced-motion: reduce){ .popup.dock{transition:none} }
 .popup .pw{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;margin-bottom:6px}
 .popup .pw img{max-width:72px;max-height:56px;object-fit:contain}
 .popup b{font-family:var(--display);color:var(--gold)}
@@ -242,7 +258,10 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
 .popup .popnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .popup .popnav .chip{font-size:12px;padding:4px 8px}
 .popup .btn{margin-top:8px}
-.popup .x{float:right;background:none;border:1px solid var(--line-2);color:var(--muted);cursor:pointer;width:26px;height:26px;margin:0 0 4px 8px}
+.popup .x,.popup .fold{float:right;background:none;border:1px solid var(--line-2);color:var(--muted);cursor:pointer;width:26px;height:26px;margin:0 0 4px 8px}
+.popup .fold{display:none}
+.popup.side .fold{display:block}
+.popup.side.folded .fold{float:none;margin:0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);padding:8px 2px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend .g{display:inline-grid;place-items:center;width:20px;height:20px;border:2px solid var(--muted);border-radius:5px;font-family:var(--display);font-weight:700;font-size:11px}
@@ -444,7 +463,7 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
       </div>
       <div class="cards" id="cards"></div>
       <section id="mapWrap" hidden aria-label="Map of iconic weapon locations">
-        <div class="mapview" id="mapView">
+        <div class="mapstage" id="mapStage"><div class="mapview" id="mapView">
           <canvas id="mapCanvas" aria-hidden="true"></canvas>
           <div class="maplabels" id="mapLabels" aria-hidden="true"></div>
           <svg class="legs" id="mapLegs" aria-hidden="true"></svg>
@@ -452,7 +471,7 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
           <div class="mapctl"><button class="btn small" id="zIn" type="button" aria-label="Zoom in">+</button><button class="btn small" id="zOut" type="button" aria-label="Zoom out">−</button><button class="btn small" id="zFit" type="button">Fit</button></div>
           <div class="scale" id="mapScale" aria-hidden="true"></div>
           <div class="popup" id="mapPop" hidden role="dialog" aria-label="Weapon location"></div>
-        </div>
+        </div></div>
         <div class="legend" id="legend"></div>
         <div class="offmap" id="offmap"></div>
       </section>
@@ -1691,8 +1710,32 @@ function buildMap(){
   $("#zOut").onclick = () => zoomAt(1 / 1.6, MV.W / 2, MV.H / 2);
   $("#zFit").onclick = () => fitNC();
   $("#pins").addEventListener("click", e => { const p = e.target.closest(".pin"); if(p && p._on) p._on(); });
-  $("#mapPop").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if(b) select(b.dataset.pick); });
-  new ResizeObserver(() => { sizeCanvas(); draw(); }).observe(v);
+  $("#mapPop").addEventListener("click", e => {
+    const b = e.target.closest("[data-pick]"); if(b) select(b.dataset.pick);
+    if(e.target.closest("[data-fold]")){         // fold the docked panel to a strip, or open it again
+      MV.folded = !MV.folded; const p = $("#mapPop"); p.innerHTML = popHTML(MV.sel); popMode(); clearView(false);
+    }
+    if(e.target.closest("[data-grab]")){         // phones: tap the sheet's handle to show more or less
+      if(MV.grabbed){ MV.grabbed = false; return; }
+      $("#mapPop").classList.toggle("full"); setTimeout(() => clearView(false), 230);
+    }
+  });
+  $("#mapPop").addEventListener("keydown", e => { if(e.key === "Escape") closePop(); });
+  $("#mapPop").addEventListener("pointerdown", e => {           // phones: drag the handle up for more, down for less
+    const g = e.target.closest("[data-grab]"); if(!g) return;
+    const p = $("#mapPop"), y0 = e.clientY; g.setPointerCapture(e.pointerId);
+    const end = ev => {
+      g.removeEventListener("pointerup", end); g.removeEventListener("pointercancel", end);
+      const dy = ev.clientY - y0; if(Math.abs(dy) < 8) return;
+      MV.grabbed = true;                         // a drag, not a tap: the click that follows changes nothing
+      if(dy < 0) p.classList.add("full");
+      else if(p.classList.contains("full")) p.classList.remove("full");
+      else { closePop(); return; }
+      setTimeout(() => clearView(false), 230);
+    };
+    g.addEventListener("pointerup", end); g.addEventListener("pointercancel", end);
+  });
+  new ResizeObserver(() => { sizeCanvas(); draw(); if(MV.sel) clearView(false); }).observe(v);
   fitNC();
 }
 function mapList(){
@@ -1811,14 +1854,82 @@ function zoomToSites(sites){
 }
 
 /* --- selection and popup --- */
-function select(id){
+/* Where a weapon's details go. "beside" (map area 900 px or wider): a panel next to the map, which gets narrower while
+   it's open, so nothing covers the map. "side" (720 to 900 px): a panel docked to the map's left edge, foldable to a
+   strip. "sheet" (phones): a sheet along the bottom that opens low. In every case the map then pans (and zooms out
+   only if it must) so the selected pin, the other pins of its group, its gold ◆ and their labels stay in view. */
+function popLayout(){
+  const ww = $("#mapStage").clientWidth;
+  return ww < 720 ? "sheet" : ww < 900 ? "side" : "beside";
+}
+function popMode(){
+  const p = $("#mapPop"), mode = popLayout(), stage = $("#mapStage"), view = $("#mapView");
+  const host = mode === "beside" ? stage : view;
+  if(p.parentNode !== host) host.appendChild(p);
+  stage.classList.toggle("withpop", mode === "beside" && !p.hidden);
+  p.classList.toggle("dock", mode === "sheet"); p.classList.toggle("side", mode === "side"); p.classList.toggle("beside", mode === "beside");
+  p.classList.toggle("folded", mode === "side" && !!MV.folded);
+  if(mode !== "sheet") p.classList.remove("full");
+  p.style.left = p.style.top = "";
+  p.style.height = mode === "beside" ? view.offsetHeight + "px" : "";
+  $("#mapScale").style.left = mode === "side" && !p.hidden ? (p.offsetWidth + 10) + "px" : "";   // keep the scale bar visible
+  return mode;
+}
+/* the part of the map the details don't cover (screen px inside #mapView), clear of the zoom buttons */
+function freeRect(){
+  const p = $("#mapPop"), open = !p.hidden;
+  if(open && p.classList.contains("dock")){        // the sheet's settled height (it animates open, so offsetHeight may lag)
+    const h = Math.min(p.scrollHeight, (p.classList.contains("full") ? 0.88 : 0.42) * MV.H);
+    return {l: 12, t: 12, r: MV.W - 52, b: MV.H - h - 12};
+  }
+  const left = open && p.classList.contains("side") ? p.offsetWidth : 0;
+  return {l: left + 16, t: 16, r: MV.W - 60, b: MV.H - 34};
+}
+/* the selected weapon's group: its point and its gold ◆ in map units, plus room for the fan and the labels in px */
+function groupBox(id){
+  const s = siteOf(id), w = WEAPONS.find(x => x.id === id), dl = w && dropOf(w); if(!s) return null;
+  const pts = [[s.px, s.py]]; if(dl) pts.push(w2p(dl.x, dl.y));
+  const fanR = MV.open === s.key ? Math.max(42, s.items.length * 12) : 0, xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+  return {x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), mL: fanR + 20, mR: fanR + 120, mT: fanR + 20, mB: fanR + 20};
+}
+function clearView(center, instant){
+  if(!MV.sel || !MV.W) return;
+  const g = groupBox(MV.sel); if(!g) return;
+  const f = freeRect(), fw = f.r - f.l, fh = f.b - f.t, fx = (f.l + f.r) / 2, fy = (f.t + f.b) / 2;
+  let k = MV.k, tx = MV.tx, ty = MV.ty;
+  const fit = Math.min((fw - g.mL - g.mR) / Math.max(1e-6, g.x1 - g.x0), (fh - g.mT - g.mB) / Math.max(1e-6, g.y1 - g.y0));
+  if(fit > 0 && fit < k){ k = Math.max(KMIN, fit); tx = fx - (fx - tx) * k / MV.k; ty = fy - (fy - ty) * k / MV.k; }   // zoom out only if it must
+  const L = g.x0 * k + tx - g.mL, R = g.x1 * k + tx + g.mR, T = g.y0 * k + ty - g.mT, B = g.y1 * k + ty + g.mB;
+  let dx = 0, dy = 0;                          // move as little as possible, unless asked to centre
+  if(center || R - L > fw) dx = fx - (L + R) / 2; else if(L < f.l) dx = f.l - L; else if(R > f.r) dx = f.r - R;
+  if(center || B - T > fh) dy = fy - (T + B) / 2; else if(T < f.t) dy = f.t - T; else if(B > f.b) dy = f.b - B;
+  animateTo(k, tx + dx, ty + dy, instant);
+}
+function animateTo(k, tx, ty, instant){
+  const k0 = MV.k, x0 = MV.tx, y0 = MV.ty;
+  if(Math.abs(k - k0) < 1e-9 && Math.abs(tx - x0) < 0.5 && Math.abs(ty - y0) < 0.5) return;
+  if(instant || matchMedia("(prefers-reduced-motion: reduce)").matches){ MV.k = k; MV.tx = tx; MV.ty = ty; draw(); return; }
+  const t0 = performance.now(), D = 280; let last = [k0, x0, y0]; MV.anim = t0;
+  const step = now => {
+    // stop if a newer move started or the visitor dragged or zoomed meanwhile
+    if(MV.anim !== t0 || MV.k !== last[0] || MV.tx !== last[1] || MV.ty !== last[2]) return;
+    const u = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - u, 3);
+    MV.k = k0 + (k - k0) * e; MV.tx = x0 + (tx - x0) * e; MV.ty = y0 + (ty - y0) * e; last = [MV.k, MV.tx, MV.ty]; draw();
+    if(u < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function select(id, center){
   const s = siteOf(id); if(!s) return;
   MV.sel = id; MV.open = s.items.length > 1 ? s.key : null; MV.ck = null;
   const p = $("#mapPop"); p.innerHTML = popHTML(id); p.hidden = false; p.scrollTop = 0;
+  if(popMode() === "beside") sizeCanvas();      // the map just got narrower
+  clearView(center, center);
   draw();
 }
 function closePop(quiet){
-  $("#mapPop").hidden = true;
+  $("#mapPop").hidden = true; $("#mapPop").classList.remove("full");
+  $("#mapStage").classList.remove("withpop"); $("#mapScale").style.left = "";
   if(MV.sel || MV.open){ MV.sel = null; MV.open = null; MV.ck = null; if(!quiet) draw(); }
 }
 function anchorOf(id){
@@ -1829,17 +1940,7 @@ function anchorOf(id){
 }
 function placePop(){
   const p = $("#mapPop"); if(p.hidden || !MV.sel) return;
-  if(MV.W < 720){ p.classList.add("dock"); p.style.left = p.style.top = ""; return; }
-  p.classList.remove("dock");
-  const a = anchorOf(MV.sel); if(!a) return;
-  const w = p.offsetWidth, h = p.offsetHeight, [sx, sy] = a;
-  // stay clear of the selected pin and, for a missable quest weapon, of its gold drop pin too
-  const xs = [sx], ys = [sy];
-  if(MV.link){ xs.push(MV.link.px * MV.k + MV.tx); ys.push(MV.link.py * MV.k + MV.ty); }
-  const hi = Math.max(...xs), lo = Math.min(...xs);
-  const right = hi + 30 + w <= MV.W - 58;      // keep clear of the zoom buttons
-  p.style.left = Math.round(right ? hi + 30 : Math.max(10, lo - 30 - w)) + "px";
-  p.style.top = Math.round(Math.max(10, Math.min(MV.H - h - 10, (Math.min(...ys) + Math.max(...ys)) / 2 - h / 2))) + "px";
+  popMode();                                   // the page may have been resized between layouts
 }
 function sharedNote(w, s){
   if(!s || s.items.length < 2) return "";
@@ -1859,7 +1960,8 @@ function popHTML(id){
   const F = finishedSet(), A = activeSet(), st = weaponStatus(w, F, A), l = w.loc || {}, route = routeText(w, 5), s = siteOf(id);
   const note = sharedNote(w, s);
   const nav = s && s.items.length > 1 ? `<div class="popnav">${s.items.map(i => `<button type="button" class="chip" data-pick="${esc(i.w.id)}" aria-pressed="${i.w.id === id}">${esc(i.w.name)}</button>`).join("")}</div>` : "";
-  return `<button class="x" type="button" data-close aria-label="Close">×</button>
+  return `<button class="grab" type="button" data-grab aria-label="Show more or less of the details"></button><button class="x" type="button" data-close aria-label="Close">×</button>
+    <button class="fold" type="button" data-fold aria-label="${MV.folded ? "Open the details panel" : "Fold the details panel"}">${MV.folded ? "▸" : "◂"}</button><div class="foldname">${esc(w.name)}</div>
     <div class="pw">${w.img ? `<img src="${esc(w.img)}" alt="">` : "<span></span>"}<div>
       <b>${esc(w.name)}</b> <span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span>
       ${l.job ? `<div class="sm">${esc(l.job)}</div>` : ""}
@@ -1897,21 +1999,15 @@ function offRow({w, st}){
 function focusWeapon(id){
   const s = siteOf(id); if(!s) return false;
   const w = WEAPONS.find(x => x.id === id), dl = w && dropOf(w);
-  if(dl){                                     // quest start + drop spot: frame both, clear of the popup
-    const [dpx, dpy] = w2p(dl.x, dl.y), narrow = MV.W < 720;
-    const aw = narrow ? MV.W - 60 : MV.W - 370 - 90, ah = narrow ? MV.H * 0.5 - 60 : MV.H - 120;
-    const bw = Math.max(0.05, Math.abs(dpx - s.px)), bh = Math.max(0.05, Math.abs(dpy - s.py));
-    const k = Math.min(kMax(), 12, Math.max(0.3, Math.min(aw / bw, ah / bh)));
-    const cx = narrow ? MV.W / 2 : 45 + aw / 2, cy = narrow ? MV.H * 0.27 : MV.H / 2;
-    MV.k = k; MV.tx = cx - (s.px + dpx) / 2 * k; MV.ty = cy - (s.py + dpy) / 2 * k;
-    select(id); return true;
+  let k;
+  if(dl) k = Math.min(kMax(), 12);            // quest start + drop spot: select() zooms out until both fit beside the details
+  else {
+    let dmin = Infinity;                      // zoom in until this point stands clear of its neighbours
+    for(const o of MV.sites) if(o !== s) dmin = Math.min(dmin, Math.max(Math.abs(o.px - s.px), Math.abs(o.py - s.py)));
+    k = Math.max(MV.k, 3.2); if(isFinite(dmin) && dmin > 0) k = Math.max(k, Math.min(12, 40 / dmin)); k = Math.min(kMax(), k);
   }
-  let dmin = Infinity;                        // zoom in until this point stands clear of its neighbours
-  for(const o of MV.sites) if(o !== s) dmin = Math.min(dmin, Math.max(Math.abs(o.px - s.px), Math.abs(o.py - s.py)));
-  let k = Math.max(MV.k, 3.2); if(isFinite(dmin) && dmin > 0) k = Math.max(k, Math.min(12, 40 / dmin)); k = Math.min(kMax(), k);
-  const narrow = MV.W < 720, cx = narrow ? MV.W / 2 : Math.max(70, (MV.W - 370) / 2), cy = narrow ? MV.H * 0.28 : MV.H / 2;
-  MV.k = k; MV.tx = cx - s.px * k; MV.ty = cy - s.py * k;
-  select(id); return true;
+  MV.k = k; MV.tx = MV.W / 2 - s.px * k; MV.ty = MV.H / 2 - s.py * k;
+  select(id, true); return true;
 }
 function showOnMap(id){
   S.filter.status = "all"; S.filter.q = ""; $("#search").value = ""; S.filter.classes.clear(); S.filter.techs.clear(); S.filter.fit = false;
