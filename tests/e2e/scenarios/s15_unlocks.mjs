@@ -51,7 +51,7 @@ export default async function ({ page, shot, check, note }) {
   note(JSON.stringify(notes));
   check("NCPD job note names the area", /NCPD Scanner job in Northside, Watson/.test(notes.buzzsaw || ""), notes.buzzsaw);
   check("world loot note says where to go", /No job of its own: .*go to Badlands/.test(notes["plan-b"] || ""), notes["plan-b"]);
-  check("side job note marks a best guess", /\(best guess\)/.test(notes.skippy || ""), notes.skippy);
+  check("a side job gated by the game files has no best-guess note", !/best guess/.test(notes.skippy || ""), notes.skippy);
   check("ending note says it comes after the point of no return", /point of no return/.test(notes.pride || ""), notes.pride);
   await page.eval(`document.querySelector('#cards .card[data-id="buzzsaw"]').scrollIntoView({block: "center"})`);
   await page.frames(300);
