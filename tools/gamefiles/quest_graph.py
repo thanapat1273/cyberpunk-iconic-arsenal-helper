@@ -1,19 +1,14 @@
-"""When does each job become available? An unlock graph read from the game's own quest scripts.
+"""When does each job become available? Shared reading of the game's quest scripts, and the unlock step.
 
 usage: python -I tools/gamefiles/quest_graph.py index      index every questphase (facts set/checked, phases loaded)
-       python -I tools/gamefiles/quest_graph.py graph      per job: start conditions -> prerequisite jobs
-       python -I tools/gamefiles/quest_graph.py check      test the graph against your saves (finishedQuests)
+       python -I tools/gamefiles/quest_flow.py             the full reader -> data/gamefiles/quest_graph.json
+       python -I tools/gamefiles/quest_graph.py unlocks    quest_graph.json + stage rules -> data/gamefiles/unlocks.json
+       python -I tools/gamefiles/quest_flow.py check       test the gates against your saves (finishedQuests)
 
 Reads the WolvenKit JSON of every *.questphase (D:/Tools/cp77_extract/questphase, see quest_items.py). Game files and
-saves are only read.
-
-How the game gates a job
-  A manager graph (e.g. base/quest/minor_quests/minorquests.questphase, a fixer's phase, the open-world phases) waits on
-  conditions and then loads the job's own questphase, or the job's own root phase waits before setting its journal
-  entry Active. The conditions are fact checks (questVarComparison: fact > 0 ...) and journal checks (another job's
-  entry Succeeded / Active). Facts are set by other jobs' scripts (questSetVar).
-  So: job J's prerequisites = the jobs that set the facts J's start waits on, plus the jobs whose journal state it
-  checks. Conditions that no job sets (e.g. set by game code, a district trigger or a call) are kept as notes.
+saves are only read. QFile below turns one file into a graph (steps, links with their sockets, what each step checks
+and sets, which phase loads which file); quest_flow.py joins all of them into one graph of the game and works out
+what is true on every way to where each job opens. No save data goes into the result.
 
 Job codes are the ones the save's finishedQuests uses: q101, sq011, mq025, sts_wat_kab_02, ma_wat_nid_01, ...
 """
@@ -171,23 +166,52 @@ class QFile:
             elif t == "questPhaseNodeDefinition":
                 pg = deref(n.get("phaseGraph"), H) if n.get("phaseGraph") else None
                 res = val(n.get("phaseResource"))
-                if pg:
-                    info["child"] = ("inline", gp + (n.get("id"),))
-                    self._graph(pg, gp + (n.get("id"),), owner, conns)
-                elif res and res != "0":
+                if res and res != "0":
+                    # a phase that names a file loads that file; its embedded graph is only a copy of the sockets
+                    # (the root's phase for minorquests carries both)
                     rel = res.replace("\\", "/") + ".json"
                     info["child"] = ("ext", rel)
                     self.ext[rel].append(key)
+                elif pg:
+                    info["child"] = ("inline", gp + (n.get("id"),))
+                    self._graph(pg, gp + (n.get("id"),), owner, conns)
             elif t == "questJournalNodeDefinition":
                 for p in find_all(n.get("type"), lambda o: o.get("$type") == "gameJournalPath", H, []):
                     info["journal"].append(p.get("realPath") or val(p.get("editorPath")))
             if t in ("questConditionNodeDefinition", "questPauseConditionNodeDefinition"):
-                for c in find_all(n.get("condition"), lambda o: o.get("$type") == "questVarComparison_ConditionType", H, []):
-                    info["conds"].append(("fact", str(val(c.get("factName"))), c.get("comparisonType"), c.get("value")))
-                for c in find_all(n.get("condition"), lambda o: o.get("$type") == "questJournalEntryState_ConditionType", H, []):
-                    p = deref(c.get("path"), H) or {}
-                    info["conds"].append(("journal", p.get("realPath"), c.get("state"), c.get("inverted")))
+                info["conds"] = self._reqs(n.get("condition"))
+            # facts this step sets above 0 (the full reader traces a fact check back to the steps that set it)
+            sets = [str(val(x.get("factName"))) for x in find_all(n.get("type"), lambda o: o.get("$type") == "questSetVar_NodeType", H, [])
+                    if int(val(x.get("value")) or 0) > 0]
+            if sets:
+                info["sets"] = sets
             self.nodes[key] = info
+
+    def _reqs(self, c, depth=0):
+        """What a condition requires, read with its logic: a list of groups that must all hold, each group a list of
+        alternatives (any one is enough). AND joins its parts; OR becomes one group only when every branch needs
+        something; NOT-style operators (NAND, NOR, XOR) and negative comparisons need nothing we can call a job."""
+        H = self.H
+        c = deref(c, H) if isinstance(c, dict) else c
+        if not isinstance(c, dict) or depth > 30:
+            return []
+        t = c.get("$type", "")
+        if t == "questLogicalCondition":
+            op = c.get("operation")
+            kids = [self._reqs(x, depth + 1) for x in c.get("conditions") or []]
+            if op == "AND":
+                return [g for k in kids for g in k]
+            if op == "OR" and kids and all(len(k) == 1 for k in kids):
+                return [[a for k in kids for a in k[0]]]
+            return []
+        if t == "questVarComparison_ConditionType":
+            ok = positive(c.get("comparisonType"), c.get("value"))
+            return [[("fact", str(val(c.get("factName"))), c.get("comparisonType"), c.get("value"))]] if ok else []
+        if t == "questJournalEntryState_ConditionType":
+            p = deref(c.get("path"), H) or {}
+            return [[("journal", p.get("realPath"), c.get("state"), c.get("inverted"))]] if p.get("realPath") and not c.get("inverted") else []
+        sub = c.get("type")                            # wrappers such as questFactsDBCondition hold the real check in "type"
+        return self._reqs(sub, depth + 1) if isinstance(sub, dict) else []
 
 
 FILES = {}
@@ -205,7 +229,6 @@ def qfile(rel):
 # ----------------------------------------------------------------------------- start conditions per job
 NOISE = re.compile(r"bugfix|/test/|_test\b|performance|_perf\b|gamedef|debug|cheat|showcase|/demo|^ep1/quest/ep1\.questphase|"
                    r"persistent_content|loading_screen", re.I)
-MAX_BACK = 24                 # graph steps walked back from a job's start
 STARTED_WORDS = re.compile(r"start|active|enable|available|unlock|ready|met\b|_met_|call|meet|intro|began|begin|known|hook", re.I)
 
 
@@ -214,134 +237,13 @@ def positive(cmp, v):
     return (cmp == "Greater" and v >= 0) or (cmp == "GreaterOrEqual" and v >= 1) or (cmp == "Equal" and v >= 1)
 
 
-def back_walk(start, own):
-    """conditions in front of `start` in its file: [(cond, steps)], and the phases of other jobs passed on the way"""
-    g = qfile(start[0])
-    seen, q, conds, after = {start: 0}, collections.deque([start]), [], []
-    while q:
-        k = q.popleft()
-        d = seen[k]
-        info = g.nodes.get(k)
-        if info is None:
-            continue
-        if k != start:
-            conds += [(c, d) for c in info["conds"]]
-            if info["child"]:
-                kind, ref = info["child"]
-                j = job_of_path(ref) if kind == "ext" else None
-                if j and j != own:
-                    after.append(j)
-                    continue                                    # the job before this one: stop here
-        if d >= MAX_BACK:
-            continue
-        nxt = [src for (src, _, _) in g.preds.get(k, [])]
-        if info["t"] == "questInputNodeDefinition" and k[1]:   # top of an inline phase: carry on in front of it
-            nxt.append((k[0], k[1][:-1], k[1][-1]))
-        for n in nxt:
-            if n not in seen:
-                seen[n] = d + 1
-                q.append(n)
-    return conds, after
+KNOWN_JOBS = set()                                   # filled by quest_flow.py: codes that have quest files of their own
 
 
-def job_starts(job, idx, fam):
-    """nodes where the game starts `job`: phase nodes in other (non-noise) files that load one of its files, and
-    journal nodes in its own files that name its top entry (quest / point of interest)"""
-    out = []
-    for rel, v in idx.items():
-        if NOISE.search(rel) or rel in fam:
-            continue
-        hits = [l for l in v["loads"] if l in fam]
-        if hits:
-            g = qfile(rel)
-            if g:
-                for l in hits:
-                    out += g.ext.get(l, [])
-    for rel in fam:
-        if NOISE.search(rel):
-            continue
-        v = idx[rel]
-        tops = [p for p in v["paths"] if len(p.split("/")) <= 3 and any(job_of(s) == job for s in p.split("/"))]
-        if not tops:
-            continue
-        g = qfile(rel)
-        if g:
-            out += [k for k, n in g.nodes.items() if n["journal"] and any(p in tops for p in n["journal"])]
-    return out
+ALT_ENTRY = re.compile(r"standalone|handson|demo|debug|test|skip|jump|cheat|^to_|CYB-\d+|CP77-\d+", re.I)   # incl. bug-ticket entrances
 
 
-def cmd_graph(only=None):
-    idx = json.load(open(INDEX, encoding="utf-8"))
-    by_job = collections.defaultdict(set)
-    for rel in idx:
-        j = job_of_path(rel)
-        if j:
-            by_job[j].add(rel)
-    setters = collections.defaultdict(set)                  # fact -> jobs whose (non-noise) scripts set it > 0
-    at_end = collections.defaultdict(set)                   # fact -> jobs that set it in the step that sets <job>_done
-    for rel, v in idx.items():
-        j = job_of_path(rel)
-        if j and not NOISE.search(rel):
-            ends = any(f == j + "_done" and val_ > 0 for f, _, val_ in v["sets"])
-            for f, _, val_ in v["sets"]:
-                if val_ > 0:
-                    setters[f].add(j)
-                    if ends:
-                        at_end[f].add(j)
-    jobs = sorted(only or by_job)
-    out = {}
-    for n, job in enumerate(jobs, 1):
-        fam = by_job.get(job, set())
-        groups, notes, seen_g = [], [], set()
-
-        def add(any_jobs, kind, why):
-            any_jobs = sorted({x for x in any_jobs if x and x != job})
-            if not any_jobs:
-                return
-            key = (tuple(any_jobs), kind)
-            if key in seen_g:
-                return
-            seen_g.add(key)
-            groups.append({"any": any_jobs, "kind": kind, "why": why})
-
-        starts = job_starts(job, idx, fam)
-        for s in starts:
-            conds, after = back_walk(s, job)
-            for a in after:
-                add([a], "done", "runs after " + a)
-            for c, d in conds:
-                if c[0] == "fact":
-                    _, f, cmp, v = c
-                    if not positive(cmp, v):
-                        continue
-                    by_name = job_of(f)
-                    if by_name and by_name != job:
-                        add([by_name], "started" if STARTED_WORDS.search(f[len(by_name):]) else "done", "fact " + f)
-                    elif not by_name:
-                        js = setters.get(f, set()) - {job}
-                        if js and len(js) <= 6:
-                            # a fact set together with <job>_done means that job is finished, whatever its name says
-                            # (ep1_active is set by q110 as it ends: Phantom Liberty opens once Transmission is done)
-                            kind = "done" if js & at_end.get(f, set()) else "started" if STARTED_WORDS.search(f) else "done"
-                            add(js, kind, "fact " + f + " (set by " + ", ".join(sorted(js)) + ")")
-                        elif f not in notes:
-                            notes.append(f)
-                elif c[0] == "journal" and not c[3] and c[1]:
-                    segs = c[1].split("/")
-                    js = [job_of(s) for s in segs if job_of(s)]
-                    if js and js[0] != job:
-                        add([js[0]], "done" if c[2] == "Succeeded" else "started", "journal " + c[1] + " " + str(c[2]))
-        out[job] = {"files": len(fam), "starts": len(starts), "groups": groups, "unresolved_facts": notes[:12]}
-        if n % 50 == 0:
-            print("  %d / %d jobs" % (n, len(jobs)), flush=True)
-            FILES.clear()
-    json.dump({"source": "quest scripts (questphase, WolvenKit 10 JSON), game 2.31", "jobs": out},
-              open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    have = sum(1 for v in out.values() if v["groups"])
-    print("jobs %d | with prerequisites %d | no start found %d -> %s" % (len(out), have, sum(1 for v in out.values() if not v["starts"]), OUT))
-
-
-# ----------------------------------------------------------------------------- resolve with saves -> unlocks.json
+# ----------------------------------------------------------------------------- unlocks.json
 UNLOCKS = os.path.join(REPO, "data", "gamefiles", "unlocks.json")
 SAVES = os.path.join(os.path.expanduser("~"), "Saved Games", "CD Projekt Red", "Cyberpunk 2077")
 MAIN = ["q000", "q001", "q003", "q004", "q005", "q101", "q103", "q104", "q105", "q110", "q108", "q112", "q113", "q114",
@@ -403,52 +305,34 @@ def contacts_of(job, idx):
 
 
 def cmd_unlocks():
+    """per job: its gates from the full reader (game scripts only); a job it gives no gate gets its stage rule
+    (default_gate, marked basis "rule"); plus district and fixer for gigs and NCPD jobs. Saves play no part here:
+    they only test the result (quest_flow.py check, tests/e2e/scenarios/s15_unlocks.mjs)"""
     G = json.load(open(OUT, encoding="utf-8"))["jobs"]
     idx = json.load(open(INDEX, encoding="utf-8"))
-    saves = load_saves()
-    seen_codes = set().union(*saves) if saves else set()
-    real = set(G) | seen_codes | set(STORY)
     out, stats = {}, collections.Counter()
-    for job in sorted(set(G) | seen_codes):
-        fin = [s for s in saves if job in s]
-        keep, soft, dropped = [], [], []
-        for g in G.get(job, {}).get("groups", []):
-            anyj = [a for a in g["any"] if a in real]
-            if not anyj:
-                continue
-            story = all(a in STORY for a in anyj)
-            contra = sum(1 for s in fin if not any(a in s for a in anyj))
-            if contra and (g["kind"] == "done" or not story):
-                dropped.append({"any": anyj, "kind": g["kind"], "why": g["why"], "contradicted_in": contra}); continue
-            rec = {"any": anyj, "kind": g["kind"], "why": g["why"],
-                   "basis": "scripts, consistent with the %d saves that finished it" % len(fin) if fin else "scripts (story gate)" if story else "scripts"}
-            (keep if (fin or story) else soft).append(rec)
-        # several story gates: the latest one implies the earlier ones
-        story_gates = [g for g in keep if all(a in STORY for a in g["any"]) and len(g["any"]) == 1]
-        if len(story_gates) > 1:
-            last = max(story_gates, key=lambda g: (STORY.index(g["any"][0]), g["kind"] == "done"))
-            keep = [g for g in keep if g not in story_gates or g is last]
-        if not any(all(a in STORY for a in g["any"]) for g in keep) and job not in STORY:
-            dg = default_gate(job)
-            if not any(dg["any"][0] in g["any"] for g in keep):
-                keep.append(dg); stats["rule gate"] += 1
+    for job in sorted(G):
+        v = G[job]
+        keep = [{"any": g["any"], "kind": g["kind"], "why": g["why"], "basis": "game scripts"} for g in v.get("groups", [])]
+        stats["script gates"] += len(keep)
+        if not keep and job not in STORY:
+            keep.append(default_gate(job))
+            stats["rule gates"] += 1
         d, sub = area_of(job)
-        out[job] = {"pre": keep, "soft": soft, "dropped": dropped, "district": d, "subdistrict": sub,
-                    "contacts": contacts_of(job, idx) if job.startswith(("sts_", "ma_", "sa_", "wst_")) else [],
-                    "finished_in_saves": len(fin)}
-        stats["jobs"] += 1; stats["dropped"] += len(dropped); stats["soft"] += len(soft)
-        stats["confirmed"] += sum(1 for g in keep if "consistent" in g["basis"])
-    json.dump({"source": "quest_graph.json (game scripts) checked against %d saves' finishedQuests (only the lists of finished job codes were read)" % len(saves),
+        out[job] = {"pre": keep, "reached": bool(v.get("reached")), "district": d, "subdistrict": sub,
+                    "contacts": contacts_of(job, idx) if job.startswith(("sts_", "ma_", "sa_", "wst_")) else []}
+        stats["jobs"] += 1
+    json.dump({"source": "quest_graph.json: the full reader of the game's quest scripts (tools/gamefiles/quest_flow.py); "
+                         "a job it gives no gate gets its stage rule. No save data is used.",
                "story_order": {"main": MAIN, "pl": PL}, "jobs": out}, open(UNLOCKS, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    print("saves %d | jobs %d | gates consistent with saves %d | dropped (contradicted) %d | soft (unconfirmed side gates) %d | rule gates %d -> %s" % (
-        len(saves), stats["jobs"], stats["confirmed"], stats["dropped"], stats["soft"], stats["rule gate"], UNLOCKS))
+    print("jobs %d | gates from the game scripts %d | stage rules %d -> %s" % (stats["jobs"], stats["script gates"], stats["rule gates"], UNLOCKS))
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "index"
     if cmd == "index":
         cmd_index()
-    elif cmd == "graph":
-        cmd_graph(sys.argv[2:] or None)
     elif cmd == "unlocks":
         cmd_unlocks()
+    else:
+        print("graph and check moved to tools/gamefiles/quest_flow.py (the full reader)")

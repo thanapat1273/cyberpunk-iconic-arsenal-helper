@@ -98,8 +98,8 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
 | `img/` | Weapon pictures: the game's inventory icons, cut by `tools/gamefiles/icons.py` (embedded into `index.html` at build) |
 | `img/favicon.svg`, `img/favicon-32.png`, `img/apple-touch-icon.png` | Tab icon: HUD lock-on brackets with a red/cyan split around a gold star, on a cut-corner tile. The PNGs come from `node tools/favicon.mjs`; the build embeds all three |
 | `data/quest_prereqs.json` | Quest names, types and the story order (its old unlock guesses are no longer used) |
-| `data/gamefiles/quest_graph.json` | What each job waits for, read from the game's quest scripts (`tools/gamefiles/quest_graph.py`) |
-| `data/gamefiles/unlocks.json` | The same gates checked against real saves' finished-job lists: kept, dropped when a save contradicts them, or a best-guess rule |
+| `data/gamefiles/quest_graph.json` | What each job waits for, read from the game's quest scripts by the full reader (`tools/gamefiles/quest_flow.py`) |
+| `data/gamefiles/unlocks.json` | Those gates per job, plus the stage rule for jobs the reader gives none, and each gig's district and fixer (`quest_graph.py unlocks`). No save data |
 | `data/quest-ids.md` | Journal ID → quest name list (modding wiki) |
 | `data/locations/result_1..5.json` | Per-weapon location research: activity type, job, district, subdistrict, spot, nearest fast travel, job line |
 | `data/locations/locations.json`, `dogtown.json` | World coordinates of fast travel points and landmarks (Night City/Badlands; Dogtown). Sources and licenses in `sources.md` |
@@ -120,12 +120,14 @@ Rebuild after editing data: `python -I build.py data`
   - Removed a non-existent entry.
   - Added 17 iconics the first pass missed: Coronation, Sihil, BFC 9000, the Dogtown x-MOD2s, Rook, Order, the level-40 Barghest airdrop chain, and the GOG promo items.
   - Nehan, Stinger, Blue Fang, Headhunter, Fang, Agaou and Claw are throwing weapons.
-- **When jobs open (since 2026-11-09):** read from the game's quest scripts (`quest_graph.py`), then checked against the finished-job lists of 223 saves. A gate a save contradicts is dropped.
-  - **From the scripts:** the main story and Phantom Liberty, e.g. Phantom Liberty opens once *Transmission* is done (the script sets `ep1_active` in the same step as `q110_done`).
-  - **Best guess** (marked on the card): jobs the scripts set no gate for. Watson NCPD jobs and Wilson's gun open while the prologue's main job runs; other Watson gigs after it; Dogtown content once *Dog Eat Dog* can start; the rest of the city with Act 2. The endings open with the point of no return.
+- **When jobs open (since 2026-11-11):** read from the game's quest scripts alone by a full reader (`tools/gamefiles/quest_flow.py`). No save data goes into it.
+  - **How:** all 3,298 quest script files are joined into one graph of the game, as the scripts wire it: a manager calls the files it loads through named inputs and outputs, AND joins wait for each of their inputs, a check's "yes" and "no" branches are kept apart. For every step it works out what is true on every way of getting there, and a job's gates are what is true where its journal entry switches on.
+  - **Facts follow their setters:** a check such as "Phantom Liberty is on" (`ep1_active`) is traced to the steps that set it: the end of *Transmission*. So Phantom Liberty waits for *Transmission* without anything naming it.
+  - **What is not a way in:** debug and "start at chapter" selectors, quick starts and bug-fix entrances (side inputs such as "Q003", "EP1_Standalone", "CYB-656199_In"). Phantom Liberty's manager gives each chapter its own input, and those are followed only where its own flow leads.
+  - **Result:** 660 of 716 jobs reached, 533 with gates, e.g. the prologue chain, Act 2's three lines, Transmission after Evelyn's line, Phantom Liberty's chapters, Kerry's line after *Chippin' In*, River's line after *The Hunt*.
+  - **Best guess** (marked on the card): jobs the reader gives no gate (unreached, or open from the start in the scripts) follow their stage: Watson NCPD jobs and Wilson's gun while the prologue's main job runs, other Watson gigs after it, Dogtown with *Dog Eat Dog*, the rest of the city with Act 2. The endings open with the point of no return.
   - **World loot** (no job of its own) opens with its area, and the card says where to go.
-  - **Not decoded yet:** side-job lines the game starts from inside their own scripts (Kerry, *Chippin' In*, River, Judy). They follow the best-guess rule.
-  - **Test:** every job finished in those 223 saves is open given the rest of its save (`s15_unlocks`).
+  - **Test only:** saves never filter the gates. `python -I tools/gamefiles/quest_flow.py check` and `s15_unlocks` check them against the saves on this machine: on 302 saves, none of the 241 "finished" gates is contradicted, and every one of 15,897 finished jobs is open given the rest of its save.
 - **Map pins:** 102 of 115 weapons have a pin. Every coordinate comes from a dataset (AMM teleport points, quest-NPC positions, fast travel points); none were typed in by hand.
 
   | Pin precision | Weapons |
