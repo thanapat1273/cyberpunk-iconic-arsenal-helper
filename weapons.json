@@ -78,7 +78,22 @@
    "3d9f86fe27",
    "84dc76721d",
    "b1904f8122"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q005_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "liberty_yorinobu_owned",
+   "words": [
+    {
+     "job": "q005"
+    }
+   ]
+  }
  },
  {
   "id": "chaos",
@@ -90,7 +105,7 @@
   "manufacturer": "Arasaka",
   "effect": "Each reload re-rolls its crit chance, damage type and status effect.",
   "stats": "Pistol · 49 dmg/hit · 5 shots/s · 20 rds",
-  "howToGet": "The Pickup: dropped by Royce, only if he dies (you turn on Maelstrom, or side with them and let Militech kill him).",
+  "howToGet": "The Pickup: dropped by Royce when you kill him in his boss fight. That fight only happens if the deal turns hostile or you go in without one.",
   "location": "All Foods Plant, Northside, Watson",
   "requires": [
    {
@@ -102,8 +117,8 @@
   "unlockSummary": "",
   "phase": "Prologue",
   "missable": true,
-  "missableNote": "Depends on the outcome of the deal with Royce.",
-  "choiceDependent": "Royce has to die during The Pickup",
+  "missableNote": "A peaceful deal with Royce means no boss fight and no Chaos from him (and Doom Doom needs that peaceful deal).",
+  "choiceDependent": "Fight Royce in The Pickup",
   "dlc": "Base",
   "playstyle": "Gamble pistol; adapt to each reload roll.",
   "build": "Cool tree (pistols and revolvers) + Technical Ability tree (charged Tech shots)",
@@ -143,8 +158,8 @@
     "ref": "Simon \"Royce\" Randall (Character.q003_royce_boss), boss drop"
    },
    "kind": "missable",
-   "note": "During The Pickup, Royce carries Chaos and only drops it if he dies. Turn on Maelstrom and defeat him (in the deal or in the boss fight as you escape All Foods), or side with Maelstrom and let Militech kill him, then loot his body.",
-   "missHow": "leave All Foods with Royce still alive",
+   "note": "During The Pickup, Royce carries Chaos and drops it when you kill him in his boss fight as you escape All Foods. That fight comes after a hostile deal or if you go in without a deal; a peaceful deal skips it. Loot his body.",
+   "missHow": "make a peaceful deal with Royce (no boss fight), or leave without looting him",
    "drop": {
     "x": -810.87,
     "y": 2199.58,
@@ -163,7 +178,20 @@
    "895107ea1a",
    "9338478a1f",
    "c05abf2024"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q003_royce_bossfight_avoided",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "kenshin_royce_owned",
+   "words": [
+    "you didn't fight Royce in The Pickup"
+   ]
+  }
  },
  {
   "id": "plan-b",
@@ -197,7 +225,7 @@
   ],
   "confidence": "high",
   "gate": "",
-  "lowe": true,
+  "lowe": false,
   "verified": true,
   "img": "data:image/webp;base64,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",
   "loc": {
@@ -294,7 +322,12 @@
   "items": [
    "0b4e379d1a",
    "84b3341d24"
-  ]
+  ],
+  "herold": {
+   "rule": [],
+   "owned": "kenshin_frank_owned",
+   "words": []
+  }
  },
  {
   "id": "skippy",
@@ -525,7 +558,7 @@
   "requires": [
    {
     "id": "sq026_02_maiko",
-    "name": "Both Sides, Now",
+    "name": "Ex-Factor",
     "state": "active"
    }
   ],
@@ -580,7 +613,22 @@
    "0ec92f0a1b",
    "70cab44a20",
    "b01ee3d416"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sq026_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "nue_maiko_owned",
+   "words": [
+    {
+     "job": "sq026"
+    }
+   ]
+  }
  },
  {
   "id": "la-chingona-dorada",
@@ -614,7 +662,7 @@
   ],
   "confidence": "high",
   "gate": "",
-  "lowe": true,
+  "lowe": false,
   "verified": true,
   "img": "data:image/webp;base64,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",
   "loc": {
@@ -676,7 +724,7 @@
   "requires": [
    {
     "id": "q105_dollhouse",
-    "name": "The Space in Between",
+    "name": "Automatic Love",
     "state": "active"
    }
   ],
@@ -726,7 +774,22 @@
    "4c5b08bf22",
    "696be6281d",
    "6fd1308618"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q105_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "omaha_suzie_owned",
+   "words": [
+    {
+     "job": "q105"
+    }
+   ]
+  }
  },
  {
   "id": "malorian-arms-3516",
@@ -743,7 +806,7 @@
   "requires": [
    {
     "id": "sq031_rogue",
-    "name": "Blistering Love",
+    "name": "Chippin' In",
     "state": "active"
    }
   ],
@@ -827,7 +890,7 @@
   "requires": [
    {
     "id": "q115_rogues_last_flight",
-    "name": "For Whom the Bell Tolls",
+    "name": "Knockin' on Heaven's Door",
     "state": "active"
    }
   ],
@@ -1244,20 +1307,20 @@
   "manufacturer": "Darra Polytechnic",
   "effect": "Fires 3 explosive rounds per shot with high dismemberment, at the cost of spread and recoil.",
   "stats": "Revolver · 213 dmg/hit · 3.3 shots/s · 6 rds",
-  "howToGet": "Second Conflict: dropped by Dum Dum.",
+  "howToGet": "Second Conflict: dropped by Dum Dum. He only turns up if The Pickup ended with a peaceful deal and Dum Dum alive: no boss fight with Royce, no fight in his office.",
   "location": "Totentanz, Northside, Watson",
   "requires": [
    {
     "id": "sq011_johnny",
-    "name": "A Like Supreme",
+    "name": "Second Conflict",
     "state": "active"
    }
   ],
   "unlockSummary": "",
   "phase": "Act 2",
   "missable": true,
-  "missableNote": "Dum Dum must survive The Pickup.",
-  "choiceDependent": "The Pickup: spare Dum Dum",
+  "missableNote": "Lost if The Pickup turned into a fight with Royce, you went in without a deal, or Dum Dum died there. So you can't also get Chaos from Royce.",
+  "choiceDependent": "The Pickup: a peaceful deal with Royce, and Dum Dum lives",
   "dlc": "Base",
   "playstyle": "Close-range dismember revolver.",
   "build": "Cool tree (pistols and revolvers)",
@@ -1268,6 +1331,15 @@
   "gate": "",
   "lowe": true,
   "verified": true,
+  "lostIf": {
+   "any": [
+    "q003_royce_dead",
+    "q003_combat_scenario",
+    "q003_no_deal",
+    "q003_dumdum_dead"
+   ],
+   "why": "The Pickup ended in a fight (or Dum Dum died), so Dum Dum won't bring it to Second Conflict."
+  },
   "img": "data:image/webp;base64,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",
   "loc": {
    "act": "Side Job",
@@ -1300,14 +1372,27 @@
     "ref": "scene sq011_07a_royce.scene (Second Conflict: Enter the Totentanz.)"
    },
    "kind": "missable",
-   "note": "Only if Dum Dum survived The Pickup. During Second Conflict, Dum Dum carries Doom Doom at the Totentanz; defeat him there and loot it from his body.",
-   "missHow": "Dum Dum died in The Pickup, or you leave the Totentanz without looting him"
+   "note": "Only if The Pickup ended with a peaceful deal and Dum Dum alive. During Second Conflict, Dum Dum carries Doom Doom at the Totentanz; defeat him there and loot it from his body.",
+   "missHow": "a fight with Royce in The Pickup (or no deal), Dum Dum dying there, or leaving the Totentanz without looting him"
   },
   "items": [
    "3d39c87425",
    "4e97b48520",
    "eb451c0f1b"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q003_dumdum_dead",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "nova_doom_doom_owned",
+   "words": [
+    "Dum Dum died in The Pickup (in the fight with Militech)"
+   ]
+  }
  },
  {
   "id": "comrade-s-hammer",
@@ -1468,7 +1553,7 @@
   "manufacturer": "Militech",
   "effect": "Electrical rounds that can disable enemy cyberware.",
   "stats": "SMG · 34 dmg/hit · 15 shots/s · 40 rds",
-  "howToGet": "Sacrum Profanum: on a table next to the captive monk.",
+  "howToGet": "Sacrum Profanum (its journal can also call it Losing My Religion): on a table next to the captive monk.",
   "location": "Northside, Northside, Watson",
   "requires": [
    {
@@ -1520,7 +1605,7 @@
     "ref": "general single item token holding Items.Preset_Saratoga_Maelstrom"
    },
    "kind": "missable",
-   "note": "During Sacrum Profanum, after you defeat the Maelstrom gangoons and talk to the captive monk, Fenrir lies on a table next to him. Take it before you leave; it is only there during the rescue.",
+   "note": "During Sacrum Profanum (also called Losing My Religion), after you defeat the Maelstrom gangoons and talk to the captive monk, Fenrir lies on a table next to him. Take it before you leave; it is only there during the rescue.",
    "missHow": "leave or finish the job without taking it"
   },
   "items": [
@@ -1615,7 +1700,22 @@
    "2d43065e26",
    "70ef80701c",
    "835c1a5d21"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sq027_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "saratoga_raffen_owned",
+   "words": [
+    {
+     "job": "sq027"
+    }
+   ]
+  }
  },
  {
   "id": "prototype-shingen-mark-v",
@@ -1632,7 +1732,7 @@
   "requires": [
    {
     "id": "q112_02_industrial_park",
-    "name": "Down on the Street",
+    "name": "Gimme Danger",
     "state": "active"
    }
   ],
@@ -2516,7 +2616,7 @@
   "manufacturer": "Rostović",
   "effect": "Explosive rounds knock enemies down, and the last round in the magazine always crits.",
   "stats": "Precision Rifle · 250 dmg/hit · 2 shots/s · 6 rds",
-  "howToGet": "Gig: Concrete Cage Trap: Tiny Mike gives it to you.",
+  "howToGet": "Gig: Concrete Cage Trap: on the sink in the bathroom where you find Tiny Mike.",
   "location": "Kabuki, Kabuki, Watson",
   "requires": [
    {
@@ -2660,7 +2760,22 @@
    "1670677324",
    "3c1761461a",
    "61fcf7a21f"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q103_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "achilles_nash_owned",
+   "words": [
+    {
+     "job": "q103"
+    }
+   ]
+  }
  },
  {
   "id": "o-five",
@@ -2677,7 +2792,7 @@
   "requires": [
    {
     "id": "mq025_03_arroyo",
-    "name": "Beat on the Brat: Kabuki",
+    "name": "Beat on the Brat: Arroyo",
     "state": "active"
    }
   ],
@@ -2908,7 +3023,7 @@
   "manufacturer": "Tsunami",
   "effect": "Smart-links but locks onto only one target at a time.",
   "stats": "Smart sniper, needs Smartlink.",
-  "howToGet": "Twitch Drops reward (gift 2 subs, Sept-Oct 2023), delivered to V's stash. Campaign ended; some reports say it may return, unconfirmed.",
+  "howToGet": "A 2023 Twitch Drops reward (gift 2 subs) that has ended. With Phantom Liberty, Herold Lowe sells it in Dogtown any time you don't have it.",
   "location": "V's stash, Little China, Watson",
   "requires": [],
   "unlockSummary": "Not tied to a quest (Twitch Drop, limited)",
@@ -2947,11 +3062,17 @@
     "Byakko"
    ],
    "kind": "no_pin",
-   "note": "A Twitch Drops reward (gift 2 subs, Sept-Oct 2023) that is delivered to your stash. The campaign has ended; reports that it may return are unconfirmed."
+   "note": "A Twitch Drops reward (gift 2 subs, Sept-Oct 2023) that was delivered to your stash; the campaign has ended. With Phantom Liberty, Herold Lowe sells it at the EBM Petrochem Stadium any time you don't have it."
   },
   "items": [
    "8e582d021a"
-  ]
+  ],
+  "herold": {
+   "rule": [],
+   "owned": "ashura_twitch_owned",
+   "words": []
+  },
+  "lowe": true
  },
  {
   "id": "satori",
@@ -3030,7 +3151,22 @@
    "2f82d7f11a",
    "78ba7e651f",
    "82e3b7ca24"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q005_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "katana_saburo_owned",
+   "words": [
+    {
+     "job": "q005"
+    }
+   ]
+  }
  },
  {
   "id": "nehan",
@@ -3110,7 +3246,22 @@
   "items": [
    "036c131b19",
    "9575ded222"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q005_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "tanto_saburo_owned",
+   "words": [
+    {
+     "job": "q005"
+    }
+   ]
+  }
  },
  {
   "id": "cocktail-stick",
@@ -3127,7 +3278,7 @@
   "requires": [
    {
     "id": "q105_dollhouse",
-    "name": "The Space in Between",
+    "name": "Automatic Love",
     "state": "active"
    }
   ],
@@ -3195,7 +3346,22 @@
    "1c5f4b9626",
    "3206b5b71c",
    "ea3f457221"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q105_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "katana_cocktail_owned",
+   "words": [
+    {
+     "job": "q105"
+    }
+   ]
+  }
  },
  {
   "id": "cottonmouth",
@@ -3279,7 +3445,7 @@
   "requires": [
    {
     "id": "q112_03_dashi_parade",
-    "name": "Down on the Street",
+    "name": "Play It Safe",
     "state": "active"
    }
   ],
@@ -3350,7 +3516,22 @@
   "items": [
    "597dc68c26",
    "cfdd2e231c"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q112_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "katana_takemura_owned",
+   "words": [
+    {
+     "job": "q112"
+    }
+   ]
+  }
  },
  {
   "id": "sir-john-phallustiff",
@@ -3367,7 +3548,7 @@
   "requires": [
    {
     "id": "q003_stout",
-    "name": "The Pickup",
+    "name": "Venus in Furs",
     "state": "done"
    }
   ],
@@ -3418,7 +3599,20 @@
    "8133e4771d",
    "8a353cb913",
    "ea65b29722"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q003_stout_sex_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "dildo_stout_owned",
+   "words": [
+    "you spent the night with Meredith Stout (Venus in Furs)"
+   ]
+  }
  },
  {
   "id": "scalpel",
@@ -3570,7 +3764,7 @@
   "requires": [
    {
     "id": "sq026_04_hiromi",
-    "name": "Both Sides, Now",
+    "name": "Pisces",
     "state": "active"
    }
   ],
@@ -3622,7 +3816,22 @@
    "24e127cd1a",
    "787e11c724",
    "abd90afd1f"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sq026_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "katana_hiromi_owned",
+   "words": [
+    {
+     "job": "sq026"
+    }
+   ]
+  }
  },
  {
   "id": "gold-plated-baseball-bat",
@@ -3639,7 +3848,7 @@
   "requires": [
    {
     "id": "sq011_johnny",
-    "name": "A Like Supreme",
+    "name": "Second Conflict",
     "state": "active"
    }
   ],
@@ -3780,7 +3989,22 @@
    "38eadd8828",
    "4c191f6523",
    "e2927f821b"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sq021_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "tinker_bell_owned",
+   "words": [
+    {
+     "job": "sq021"
+    }
+   ]
+  }
  },
  {
   "id": "caretaker-s-spade",
@@ -3797,7 +4021,7 @@
   "requires": [
    {
     "id": "q115_rogues_last_flight",
-    "name": "For Whom the Bell Tolls",
+    "name": "Knockin' on Heaven's Door",
     "state": "active"
    }
   ],
@@ -3927,7 +4151,22 @@
    "1660098722",
    "2262bed62c",
    "762f4b4b27"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q110_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "butchers_knife_owned",
+   "words": [
+    {
+     "job": "q110"
+    }
+   ]
+  }
  },
  {
   "id": "byakko",
@@ -4153,7 +4392,7 @@
   "requires": [
    {
     "id": "q110_voodoo",
-    "name": "M'ap Tann Pèlen",
+    "name": "I Walk the Line",
     "state": "active"
    }
   ],
@@ -4219,7 +4458,22 @@
   },
   "items": [
    "3ca2a23019"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q110_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "w_melee_boss_hammer_owned",
+   "words": [
+    {
+     "job": "q110"
+    }
+   ]
+  }
  },
  {
   "id": "errata",
@@ -4236,7 +4490,7 @@
   "requires": [
    {
     "id": "q105_03_braindance_studio",
-    "name": "The Space in Between",
+    "name": "Disasterpiece",
     "state": "active"
    }
   ],
@@ -4281,7 +4535,22 @@
   },
   "items": [
    "8c4d015616"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q105_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "katana_e3_owned",
+   "words": [
+    {
+     "job": "q105"
+    }
+   ]
+  }
  },
  {
   "id": "black-unicorn",
@@ -4499,18 +4768,18 @@
   "manufacturer": "Constitutional Arms",
   "effect": "With Optical Camo on: perfect accuracy, guaranteed headshot crits and more damage. Built-in silencer.",
   "stats": "Pistol · 100 dmg/hit · 2.9 shots/s · 10 rds",
-  "howToGet": "Get It Together: in a weapon case on the table by the diving gear at the end.",
+  "howToGet": "Get It Together: the game hands it to V during the safehouse scene, so it can't be missed.",
   "location": "Alex's safehouse (The Moth), Longshore Stacks, Dogtown",
   "requires": [
    {
     "id": "q303_hands",
-    "name": "The Damned",
+    "name": "Get It Together",
     "state": "active"
    }
   ],
   "unlockSummary": "",
   "phase": "Phantom Liberty",
-  "missable": true,
+  "missable": false,
   "missableNote": "",
   "choiceDependent": "",
   "dlc": "PL",
@@ -4585,7 +4854,7 @@
   "requires": [
    {
     "id": "q303_songbird",
-    "name": "The Damned",
+    "name": "You Know My Name",
     "state": "active"
    }
   ],
@@ -4646,7 +4915,7 @@
   "requires": [
    {
     "id": "q304_stadium",
-    "name": "Firestarter",
+    "name": "Birds with Broken Wings",
     "state": "active"
    }
   ],
@@ -4704,7 +4973,28 @@
   },
   "items": [
    "6d47dca71d"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q304_done",
+     ">=",
+     1
+    ],
+    [
+     "q304_songbirds_path",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "osprey_prototype_owned",
+   "words": [
+    {
+     "job": "q304"
+    },
+    "you sided with Songbird in Firestarter"
+   ]
+  }
  },
  {
   "id": "wild-dog",
@@ -4797,7 +5087,28 @@
   },
   "items": [
    "41bc9deb1a"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q304_done",
+     ">=",
+     1
+    ],
+    [
+     "q304_songbirds_path",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "defender_kurt_owned",
+   "words": [
+    {
+     "job": "q304"
+    },
+    "you sided with Songbird in Firestarter"
+   ]
+  }
  },
  {
   "id": "bald-eagle",
@@ -4890,7 +5201,28 @@
   },
   "items": [
    "466d248417"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q304_done",
+     ">=",
+     1
+    ],
+    [
+     "q304_songbirds_path",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "metel_kurt_owned",
+   "words": [
+    {
+     "job": "q304"
+    },
+    "you sided with Songbird in Firestarter"
+   ]
+  }
  },
  {
   "id": "fang",
@@ -5051,7 +5383,28 @@
   },
   "items": [
    "5b61129419"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "q304_done",
+     ">=",
+     1
+    ],
+    [
+     "q304_songbirds_path",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "baton_murphy_owned",
+   "words": [
+    {
+     "job": "q304"
+    },
+    "you sided with Songbird in Firestarter"
+   ]
+  }
  },
  {
   "id": "pariah",
@@ -5158,7 +5511,7 @@
   "requires": [
    {
     "id": "q305_bunker",
-    "name": "Leave in Silence",
+    "name": "Somewhat Damaged",
     "state": "active"
    }
   ],
@@ -5235,7 +5588,7 @@
   "requires": [
    {
     "id": "q305_bunker",
-    "name": "Leave in Silence",
+    "name": "Somewhat Damaged",
     "state": "active"
    }
   ],
@@ -5312,7 +5665,7 @@
   "manufacturer": "Constitutional Arms",
   "effect": "The closer the target, the higher the crit and Bleed chance; torso hits deal more damage.",
   "stats": "Pistol · 88 dmg/hit · 3.6 shots/s · 12 rds",
-  "howToGet": "No Easy Way Out: dropped by Angelica Whelan.",
+  "howToGet": "No Easy Way Out: dropped by Angelica Whelan if you turn down her deal and take her down.",
   "location": "Montezuma's Throne boxing ring, Montezuma's Throne area, Dogtown",
   "requires": [
    {
@@ -5324,7 +5677,7 @@
   "unlockSummary": "",
   "phase": "Phantom Liberty",
   "missable": true,
-  "missableNote": "Requires killing Angie.",
+  "missableNote": "Turn down Angie's deal, then kill or knock her out and loot her.",
   "choiceDependent": "Depends on how No Easy Way Out plays out",
   "dlc": "PL",
   "playstyle": "Close-range pistol.",
@@ -5366,8 +5719,8 @@
     "ref": "Angelica Whelan carries it (#mq306_com_animals_end, phase 04b_meeting)"
    },
    "kind": "missable",
-   "note": "Late in No Easy Way Out, when you go to the meeting point by the boxing ring at Montezuma's Throne and talk to Angie, reject her deal and fight her and the two Animals with her. Kill Angie and loot the Cheetah from her body.",
-   "missHow": "accept Angie's deal or let her live"
+   "note": "Late in No Easy Way Out, at the meeting point by the boxing ring at Montezuma's Throne, talk to Angie, turn down her deal and fight her and the two Animals with her. Kill or knock out Angie and loot the Cheetah from her.",
+   "missHow": "accept Angie's deal, or let her go without taking her down"
   },
   "items": [
    "052e72f21b"
@@ -5443,7 +5796,22 @@
   },
   "items": [
    "4f7e188c21"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sts_ep1_10_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "machete_borg_airdrop_owned",
+   "words": [
+    {
+     "job": "sts_ep1_10"
+    }
+   ]
+  }
  },
  {
   "id": "rosco",
@@ -5537,16 +5905,16 @@
   ],
   "unlockSummary": "",
   "phase": "Phantom Liberty",
-  "missable": false,
-  "missableNote": "",
-  "choiceDependent": "",
+  "missable": true,
+  "missableNote": "It comes from Go Your Own Way, Hasan's own job, which needs him alive after Prototype in the Scraper.",
+  "choiceDependent": "Hasan has to live through Gig: Prototype in the Scraper",
   "dlc": "PL",
   "playstyle": "Agile pistol with blind synergy.",
   "build": "Cool tree (pistols and revolvers) + Technical Ability tree (charged Tech shots)",
   "sources": [
    "https://cyberpunk.fandom.com/wiki/Ambition"
   ],
-  "confidence": "high",
+  "confidence": "medium",
   "gate": "",
   "verified": true,
   "img": "data:image/webp;base64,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",
@@ -5678,8 +6046,8 @@
   "unlockSummary": "",
   "phase": "Phantom Liberty",
   "missable": false,
-  "missableNote": "Mutually exclusive with Ol' Reliable.",
-  "choiceDependent": "Let Dante kill Brie",
+  "missableNote": "",
+  "choiceDependent": "",
   "dlc": "PL",
   "playstyle": "Risky low-health play.",
   "build": "Cool tree (pistols and revolvers)",
@@ -5764,7 +6132,7 @@
   "unlockSummary": "",
   "phase": "Phantom Liberty",
   "missable": true,
-  "missableNote": "Mutually exclusive with Riskit.",
+  "missableNote": "Only if Dante dies.",
   "choiceDependent": "Kill Dante",
   "dlc": "PL",
   "playstyle": "Long-range revolver.",
@@ -5909,7 +6277,22 @@
   },
   "items": [
    "f4cb1c5919"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sts_ep1_06_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "kappa_george_owned",
+   "words": [
+    {
+     "job": "sts_ep1_06"
+    }
+   ]
+  }
  },
  {
   "id": "mancinella",
@@ -6673,7 +7056,20 @@
   "areaGate": "Dogtown",
   "items": [
    "35b014381b"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sa_ep1_306_bm_conditions_met",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "pozhar_airdrop_owned",
+   "words": [
+    "its airdrop is over (claimed or not)"
+   ]
+  }
  },
  {
   "id": "taigan",
@@ -6743,7 +7139,20 @@
   "areaGate": "Dogtown",
   "items": [
    "ba065ca21a"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sa_ep1_304_bm_conditions_met",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "metel_airdrop_owned",
+   "words": [
+    "its airdrop is over (claimed or not)"
+   ]
+  }
  },
  {
   "id": "laika",
@@ -6813,7 +7222,20 @@
   "areaGate": "Dogtown",
   "items": [
    "01725cad1a"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sa_ep1_33_bespoke_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "burya_airdrop_owned",
+   "words": [
+    "its airdrop is done"
+   ]
+  }
  },
  {
   "id": "borzaya",
@@ -6883,7 +7305,20 @@
   "areaGate": "Dogtown",
   "items": [
    "c012b5c819"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sa_ep1_38_bespoke_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "grad_airdrop_owned",
+   "words": [
+    "its airdrop is done"
+   ]
+  }
  },
  {
   "id": "order",
@@ -6952,7 +7387,13 @@
   "areaGate": "Dogtown",
   "items": [
    "4b16804619"
-  ]
+  ],
+  "herold": {
+   "rule": [],
+   "owned": "satara_brick_owned",
+   "words": []
+  },
+  "lowe": false
  },
  {
   "id": "pizdets",
@@ -7108,7 +7549,20 @@
   },
   "items": [
    "7b5554471c"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sts_ep1_03_wagner_dead",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "testera_nicolas_owned",
+   "words": [
+    "Rinder died in Gig: The Man Who Killed Jason Foreman"
+   ]
+  }
  },
  {
   "id": "baby-boomer",
@@ -7262,7 +7716,22 @@
   },
   "items": [
    "9de2e7961f"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "sts_ep1_07_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "hercules_prototype_owned",
+   "words": [
+    {
+     "job": "sts_ep1_07"
+    }
+   ]
+  }
  },
  {
   "id": "carmen",
@@ -7334,7 +7803,20 @@
   },
   "items": [
    "2959eaee17"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "mq301_bebe_black_market",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "umbra_bebe_owned",
+   "words": [
+    "Balls to the Wall ended with Paco's rifle going to the black market"
+   ]
+  }
  },
  {
   "id": "achilles-x-mod2",
@@ -7631,7 +8113,20 @@
   "items": [
    "1b2ff5f31a",
    "414a36641e"
-  ]
+  ],
+  "herold": {
+   "rule": [
+    [
+     "mws_arr_07_done",
+     ">=",
+     1
+    ]
+   ],
+   "owned": "dildo_shop_owned",
+   "words": [
+    "Hugo Selvig's crashed-AV event is done"
+   ]
+  }
  },
  {
   "id": "claw-x-mod2",
@@ -8378,6 +8873,68 @@
   },
   "items": [
    "5dc895dd18"
+  ]
+ },
+ {
+  "id": "ozob-s-nose",
+  "name": "Ozob's Nose",
+  "category": "Throwable",
+  "type": "Grenade",
+  "tech": "n/a",
+  "damageType": "",
+  "manufacturer": "",
+  "effect": "Brings new meaning to blowing one's nose. An iconic frag grenade: you get its crafting spec and craft the grenades yourself.",
+  "stats": "",
+  "howToGet": "Send in the Clowns: the job gives V the crafting spec, whichever way it goes (the robbery or the ambush). Craft the grenade from it.",
+  "location": "Japantown, Westbrook",
+  "requires": [
+   {
+    "id": "mq035_ozob",
+    "name": "Send in the Clowns",
+    "state": "active"
+   }
+  ],
+  "unlockSummary": "",
+  "phase": "Act 2",
+  "missable": false,
+  "missableNote": "",
+  "choiceDependent": "",
+  "dlc": "Base",
+  "playstyle": "",
+  "build": "",
+  "sources": [],
+  "confidence": "high",
+  "gate": "",
+  "verified": false,
+  "img": "data:image/webp;base64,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",
+  "loc": {
+   "act": "Side Job",
+   "job": "",
+   "oneAndDone": false,
+   "district": "Westbrook",
+   "subdistrict": "Japantown",
+   "spot": "",
+   "ft": "Cherry Blossom Market",
+   "x": -706.22,
+   "y": 920.66,
+   "prec": "the building",
+   "approx": false,
+   "line": [],
+   "conf": "high",
+   "notes": "",
+   "precision": "building",
+   "pointName": "",
+   "place": "",
+   "sameSpotAs": [],
+   "game": {
+    "source": "the job objective's map pin",
+    "ref": "Send in the Clowns: Park your car at the indicated location (#mq035_tr_pickup_spot)"
+   },
+   "kind": "guaranteed",
+   "note": "The job starts here; you get the spec later in the job, in Little China or Northside depending on how it goes."
+  },
+  "items": [
+   "120afbbc16"
   ]
  }
 ]

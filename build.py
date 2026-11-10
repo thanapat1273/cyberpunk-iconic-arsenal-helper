@@ -275,6 +275,31 @@ if os.path.exists(ver_path):
              "choiceDependent": "", "dlc": "Base", "playstyle": "", "build": "", "sources": [], "confidence": "high", "gate": ""}
         out.append(apply_ver(w, v, is_new=True))
 
+# ---------- corrections from the Steam-guide cross-check (data/gamefiles/guide_check.json), each settled in the game files ----------
+GC_PATH = os.path.join(HERE, "data", "gamefiles", "guide_check.json")
+GC = json.load(open(GC_PATH, encoding="utf-8")) if os.path.exists(GC_PATH) else {}
+for name, v in (GC.get("_new") or {}).items():
+    w = {"id": slug(name), "name": name, "category": "", "type": "", "tech": "", "damageType": "", "manufacturer": "", "effect": "", "stats": "",
+         "howToGet": "", "location": "", "requires": [], "unlockSummary": "", "phase": "", "missable": False, "missableNote": "",
+         "choiceDependent": "", "dlc": "Base", "playstyle": "", "build": "", "sources": [], "confidence": "high", "gate": ""}
+    apply_ver(w, {"type": v.get("type"), "cat": v.get("category"), "eff": v.get("effect"), "get": v.get("get"), "req": v.get("req"),
+                  "phase": v.get("phase"), "dlc": v.get("dlc"), "miss": v.get("miss", False), "confidence": "high"}, is_new=True)
+    w["tech"], w["damageType"] = v.get("tech", "n/a"), v.get("damageType", "")
+    out.append(w)
+by_id = {w["id"]: w for w in out}
+n_gc = 0
+for wid, v in GC.items():
+    if wid.startswith("_"): continue
+    w = by_id.get(wid)
+    if not w: print("guide_check entry with no match:", wid); continue
+    if "get" in v: w["howToGet"] = v["get"]
+    if "miss" in v: w["missable"] = bool(v["miss"])
+    if "choice" in v: w["choiceDependent"] = v["choice"]
+    for k in ("missableNote", "confidence", "lostIf"):
+        if k in v: w[k] = v[k]
+    n_gc += 1
+print(f"guide cross-check corrections: {n_gc} | new: {len(GC.get('_new') or {})}")
+
 # Build advice: only the 2.x attribute trees and the weapon class each covers (no perk names that aren't verified)
 TREE = {"Handgun": ("Cool", "pistols and revolvers"), "SMG": ("Reflexes", "SMGs"), "Assault Rifle": ("Reflexes", "assault rifles"),
         "Shotgun": ("Body", "shotguns"), "LMG": ("Body", "heavy weapons"), "HMG": ("Body", "heavy weapons"),
@@ -291,7 +316,7 @@ def build_text(w):
 # damage type and manufacturer from the first pass were often guessed: drop the guessed damage type on verified entries
 for w in out:
     if w.get("verified"): w["damageType"] = ""
-    w["build"] = build_text(w)
+    w["build"] = build_text(w) if w.get("type") != "Grenade" else ""   # grenades aren't thrown weapons: no tree advice
     w["playstyle"] = " ".join(s for s in re.split(r"(?<=[.!?])\s+", w.get("playstyle", "")) if not re.search(r"smart ?link|gunslinger|dead ?eye|artisan", s, re.I)).strip()
     img = os.path.join(HERE, "img", w["id"] + ".webp")
     if os.path.exists(img):  # embed so index.html is one self-contained file
@@ -448,6 +473,16 @@ for w in out:
         w["location"] = ", ".join(x for x in (loc["place"], loc["subdistrict"], loc["district"]) if x)
 print(f"precise picks applied: {n_pick}")
 
+# weapons added by the guide cross-check have no location research: their pin is the job's own map pin (guide_check.json)
+for name, v in (GC.get("_new") or {}).items():
+    p, w = v.get("pin"), by_id.get(slug(name))
+    if not p or not w or w.get("loc"): continue
+    w["loc"] = {"act": "Side Job", "job": "", "oneAndDone": False, "district": p["district"], "subdistrict": p["subdistrict"], "spot": "",
+                "ft": p.get("ft", ""), "x": float(p["x"]), "y": float(p["y"]), "prec": PREC_LABEL["building"], "approx": False, "line": [],
+                "conf": "high", "notes": "", "precision": "building", "pointName": "", "place": "", "sameSpotAs": [],
+                "game": {"source": "the job objective's map pin", "ref": clean(p["label"])[:160]}}
+    w["location"] = ", ".join(x for x in (p["subdistrict"], p["district"]) if x)
+
 # game-data pass (data/gamefiles/game_pins.json, from tools/gamefiles/resolve_pins.py): positions read from the game's
 # own files (where the item is placed, the container or boss that has it, the scene that hands it over). It wins over
 # every earlier source; rows with "apply": false are left for review.
@@ -518,7 +553,9 @@ for f in sorted(os.listdir(ND)) if os.path.isdir(ND) else []:
     if f.endswith(".json"):
         for r in json.load(open(os.path.join(ND, f), encoding="utf-8")):
             notes[r["id"]] = r
-starts = {r["id"]: r for r in json.load(open(QS, encoding="utf-8"))} if os.path.exists(QS) else {}
+for name, v in (GC.get("_new") or {}).items():       # the guide cross-check's new weapons: what their job does, from the game files
+    if v.get("pin"): notes.setdefault(slug(name), {"id": slug(name), "kind": "missable" if v.get("miss") else "guaranteed", "note": v["pin"].get("note", "")})
+starts ={r["id"]: r for r in json.load(open(QS, encoding="utf-8"))} if os.path.exists(QS) else {}
 OV = os.path.join(HERE, "data", "gamefiles", "obtain_overrides.json")
 over = {k: v for k, v in (json.load(open(OV, encoding="utf-8")).items() if os.path.exists(OV) else []) if not k.startswith("_")}
 named = []                                    # fast travel points and landmarks, to name where a quest starts
@@ -550,6 +587,9 @@ for w in out:
     loc["kind"] = kind; kinds[kind] = kinds.get(kind, 0) + 1
     if n.get("note"): loc["note"] = clean(n["note"])
     if kind == "missable" and n.get("miss_how"): loc["missHow"] = clean(n["miss_how"])
+    gc = GC.get(w["id"]) or {}                        # the guide cross-check's corrections win over the research notes
+    if gc.get("where"): loc["note"] = gc["where"]
+    if kind == "missable" and gc.get("missHow"): loc["missHow"] = gc["missHow"]
     if n.get("drop_label") and loc["x"] is not None:
         loc["pointName"] = clean(n["drop_label"])
         loc["prec"] = PREC_LABEL.get(loc.get("precision") or "building", "") + f" ({loc['pointName']})"
@@ -659,9 +699,58 @@ if os.path.exists(TDB_PATH):
                 v = int(rr["id"], 16)
                 keys.append(((v & 0xFFFFFFFF).to_bytes(4, "little") + bytes([v >> 32])).hex())
         ITEM_IDS[m["id"]] = sorted(set(keys))
+    import zlib
+    for name, v in (GC.get("_new") or {}).items():    # not in tweakdb_iconics.json (not an IconicWeapon): IDs from the record names
+        ITEM_IDS[slug(name)] = sorted({((zlib.crc32(r.encode()) & 0xFFFFFFFF).to_bytes(4, "little") + bytes([len(r)])).hex() for r in v.get("records", [])})
     for w in out:
         if ITEM_IDS.get(w["id"]): w["items"] = ITEM_IDS[w["id"]]
     print(f"weapons with item IDs for the save inventory: {sum(1 for w in out if w.get('items'))} ({sum(len(w.get('items', [])) for w in out)} IDs)")
+
+# Herold Lowe's black market (data/gamefiles/herold.json, tools/gamefiles/herold.py): the game's own rule for when he sells
+# each iconic (all facts must hold when the shop opens, and V mustn't hold one). With a save's sav.dat the page checks the
+# rule against the save's facts; without one it shows the rule in words. Jobs read as "<job> is done" (the page names the
+# job); the other facts are worded here, each checked in the quest scripts.
+FACT_WORDS = {
+    "q003_dumdum_dead": "Dum Dum died in The Pickup (in the fight with Militech)",          # set only in q003_militech_combat
+    "q003_royce_bossfight_avoided": "you didn't fight Royce in The Pickup",                  # q003_end / q003_royce_bossfight
+    "q003_stout_sex_done": "you spent the night with Meredith Stout (Venus in Furs)",
+    "q304_songbirds_path": "you sided with Songbird in Firestarter",
+    "mq301_bebe_black_market": "Balls to the Wall ended with Paco's rifle going to the black market",  # mq301_04_frame / 07_ending
+    "sts_ep1_03_wagner_dead": "Rinder died in Gig: The Man Who Killed Jason Foreman",         # killed #sts_ep1_03_wagner_com = Rinder
+    "sa_ep1_33_bespoke_done": "its airdrop is done", "sa_ep1_38_bespoke_done": "its airdrop is done",
+    "sa_ep1_304_bm_conditions_met": "its airdrop is over (claimed or not)",                   # sa_ep1_304_finished or _ignored
+    "sa_ep1_306_bm_conditions_met": "its airdrop is over (claimed or not)",
+    "mws_arr_07_done": "Hugo Selvig's crashed-AV event is done",                              # Character.mws_arr_07_lost
+}
+HER = os.path.join(HERE, "data", "gamefiles", "herold.json")
+n_her = 0
+for r in (json.load(open(HER, encoding="utf-8"))["items"] if os.path.exists(HER) else []):
+    w = by_id.get(r["id"])
+    if not w: continue
+    if any(f == "ep1_standalone" for f, _, _ in r["rule"]):   # only on Phantom Liberty's quick start, never in a normal run
+        w["lowe"] = False; continue
+    words = []
+    for f, op, val in r["rule"]:
+        m = re.match(r"^(.+)_done$", f)
+        if f in FACT_WORDS: words.append(FACT_WORDS[f])
+        elif m and op == ">=" and val == 1 and key_of(m.group(1)) in quests: words.append({"job": key_of(m.group(1))})
+        else: raise SystemExit(f"herold.json: no wording for {f} {op} {val} ({r['id']})")
+    w["herold"] = {"rule": r["rule"], "owned": r["owned_fact"], "words": words}
+    w["lowe"] = w["id"] != "order"                             # Order is his own stock, not a backup
+    n_her += 1
+for w in out:
+    if w.get("lowe") and not w.get("herold"):
+        print(f"  {w['id']}: marked as a Herold backup, but he doesn't stock it: flag dropped"); w["lowe"] = False
+print(f"Herold Lowe's rules: {n_her} weapons | backups: {sum(1 for w in out if w.get('lowe'))}")
+
+# requirement labels: the game's own journal title for the exact journal entry a requirement names
+n_lab = 0
+for w in out:
+    for r in w["requires"]:
+        t = (JPINS.get(r["id"]) or {}).get("title") or ""
+        if t and not t.startswith(("!", "LocKey")) and t != r["name"]:
+            print(f"  label {w['id']}: {r['name']} -> {t}".encode("ascii", "replace").decode()); r["name"] = t; n_lab += 1
+print(f"requirement labels set to the journal title: {n_lab}")
 
 # keep only quests that exist; make sure every referenced key has a name and an unlock gate
 for w in out:

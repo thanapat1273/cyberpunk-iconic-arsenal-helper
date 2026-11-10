@@ -1,0 +1,103 @@
+{
+ "_about": "Corrections from cross-checking the page against a Steam community guide (2026-11-11). Each entry was settled in the game files, not taken from the guide; 'evidence' says where. Applied by build.py after data/verified.json. Fields: get (how to get it), miss (missable), missableNote, choice, confidence, where / missHow (the map card's note and how you can miss it), lostIf (facts in a save that mean the job can no longer give it).",
+ "chaos": {
+  "get": "The Pickup: dropped by Royce when you kill him in his boss fight. That fight only happens if the deal turns hostile or you go in without one.",
+  "choice": "Fight Royce in The Pickup",
+  "missableNote": "A peaceful deal with Royce means no boss fight and no Chaos from him (and Doom Doom needs that peaceful deal).",
+  "evidence": "q003.questphase: royce_deal leads to 'Hostile Deal' (office combat, then the Royce boss fight) or 'Peaceful Deal' (leave, or fight Militech); q003_royce_dead is set only in q003_royce_bossfight. Herold's rule for it is q003_royce_bossfight_avoided.",
+  "where": "During The Pickup, Royce carries Chaos and drops it when you kill him in his boss fight as you escape All Foods. That fight comes after a hostile deal or if you go in without a deal; a peaceful deal skips it. Loot his body.",
+  "missHow": "make a peaceful deal with Royce (no boss fight), or leave without looting him"
+ },
+ "doom-doom": {
+  "get": "Second Conflict: dropped by Dum Dum. He only turns up if The Pickup ended with a peaceful deal and Dum Dum alive: no boss fight with Royce, no fight in his office.",
+  "choice": "The Pickup: a peaceful deal with Royce, and Dum Dum lives",
+  "missableNote": "Lost if The Pickup turned into a fight with Royce, you went in without a deal, or Dum Dum died there. So you can't also get Chaos from Royce.",
+  "lostIf": {
+   "any": [
+    "q003_royce_dead",
+    "q003_combat_scenario",
+    "q003_no_deal",
+    "q003_dumdum_dead"
+   ],
+   "why": "The Pickup ended in a fight (or Dum Dum died), so Dum Dum won't bring it to Second Conflict."
+  },
+  "evidence": "sq011_nancy.questphase node 276: OR(q003_dumdum_dead, q003_combat_scenario, q003_no_deal, q003_royce_dead) -> True: scene sq011_07b_thugs; False: sq011_07a_royce, the only scene that gives Dum Dum Items.Preset_Nova_Doom_Doom. Not a random drop.",
+  "where": "Only if The Pickup ended with a peaceful deal and Dum Dum alive. During Second Conflict, Dum Dum carries Doom Doom at the Totentanz; defeat him there and loot it from his body.",
+  "missHow": "a fight with Royce in The Pickup (or no deal), Dum Dum dying there, or leaving the Totentanz without looting him"
+ },
+ "her-majesty": {
+  "get": "Get It Together: the game hands it to V during the safehouse scene, so it can't be missed.",
+  "miss": false,
+  "missableNote": "",
+  "evidence": "Scene q303_05_safehouse gives Items.Preset_Unity_Agent to the player (AddItem with a notification) at two points: 'Meet with Reed at The Moth.' and 'Wait for Reed.'"
+ },
+ "riskit": {
+  "choice": "",
+  "missableNote": "",
+  "evidence": "Scene mq305_04_bunker adds Items.Preset_Nue_Bree to #mq305_bree_gun_loot on several branches, including while 'Kill Dante.' is active: not exclusive with Ol' Reliable."
+ },
+ "ol-reliable": {
+  "missableNote": "Only if Dante dies.",
+  "evidence": "Dante Caruso's own weapon (Character.dante); scene mq305_04_bunker drops his weapon slot at 'Kill Dante.'"
+ },
+ "hypercritical": {
+  "get": "Gig: Concrete Cage Trap: on the sink in the bathroom where you find Tiny Mike.",
+  "evidence": "The gig's own step 'Take gun.' is pinned on #kab_01_tiny_mike_weapon_token (holds Items.Preset_Kolac_Tiny_Mike) on the sink."
+ },
+ "ambition": {
+  "miss": true,
+  "choice": "Hasan has to live through Gig: Prototype in the Scraper",
+  "missableNote": "It comes from Go Your Own Way, Hasan's own job, which needs him alive after Prototype in the Scraper.",
+  "confidence": "medium",
+  "evidence": "ep1_world_stories loads wst_ep1_05 only with hasan_default_on > 0 and sts_ep1_04_finished > 0 (hasan_default_on: Hasan's after-gig presence, set by sts_ep1_04_cleanup). The spare-or-kill test itself is a character check, not a fact."
+ },
+ "cheetah": {
+  "get": "No Easy Way Out: dropped by Angelica Whelan if you turn down her deal and take her down.",
+  "missableNote": "Turn down Angie's deal, then kill or knock her out and loot her.",
+  "evidence": "Character.mq306_angie drops it through LootTables.mq306_body_loot_angie (body loot) in phase 04b_meeting.",
+  "where": "Late in No Easy Way Out, at the meeting point by the boxing ring at Montezuma's Throne, talk to Angie, turn down her deal and fight her and the two Animals with her. Kill or knock out Angie and loot the Cheetah from her.",
+  "missHow": "accept Angie's deal, or let her go without taking her down"
+ },
+ "fenrir": {
+  "get": "Sacrum Profanum (its journal can also call it Losing My Religion): on a table next to the captive monk.",
+  "evidence": "Placed token with Items.Preset_Saratoga_Maelstrom 2 m from mq032_sacrum's step 'Take Maelstrom's gear.'; 'Losing My Religion' is mq032_sacrum's alternative title (onscreens key Story-base-journal-quests-minor_quest-mq032_sacrum-Mq032_alternative_title_title).",
+  "where": "During Sacrum Profanum (also called Losing My Religion), after you defeat the Maelstrom gangoons and talk to the captive monk, Fenrir lies on a table next to him. Take it before you leave; it is only there during the rescue."
+ },
+ "yasha": {
+  "get": "A 2023 Twitch Drops reward (gift 2 subs) that has ended. With Phantom Liberty, Herold Lowe sells it in Dogtown any time you don't have it.",
+  "evidence": "Vendors.BlackMarketer_HUB stocks Items.Preset_Ashura_Twitch with only ashura_twitch_owned <= 0 as its condition.",
+  "where": "A Twitch Drops reward (gift 2 subs, Sept-Oct 2023) that was delivered to your stash; the campaign has ended. With Phantom Liberty, Herold Lowe sells it at the EBM Petrochem Stadium any time you don't have it."
+ },
+ "_new": {
+  "Ozob's Nose": {
+   "category": "Throwable",
+   "type": "Grenade",
+   "tech": "n/a",
+   "damageType": "",
+   "effect": "Brings new meaning to blowing one's nose. An iconic frag grenade: you get its crafting spec and craft the grenades yourself.",
+   "get": "Send in the Clowns: the job gives V the crafting spec, whichever way it goes (the robbery or the ambush). Craft the grenade from it.",
+   "req": [
+    [
+     "mq035_ozob",
+     "active"
+    ]
+   ],
+   "phase": "Act 2",
+   "miss": false,
+   "dlc": "Base",
+   "records": [
+    "Items.GrenadeOzobsNose"
+   ],
+   "pin": {
+    "x": -706.22,
+    "y": 920.66,
+    "district": "Westbrook",
+    "subdistrict": "Japantown",
+    "ft": "Cherry Blossom Market",
+    "label": "Send in the Clowns: Park your car at the indicated location (#mq035_tr_pickup_spot)",
+    "note": "The job starts here; you get the spec later in the job, in Little China or Northside depending on how it goes."
+   },
+   "evidence": "Items.GrenadeOzobsNose: Gad_Grenade with Quality.IconicItem (no IconicWeapon tag, which is why the first pass missed it). mq035_03_robbery and mq035_04_ambush both AddItem Items.RecipeGrenadeOzobsNose to the player with a notification."
+  }
+ }
+}
