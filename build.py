@@ -1,6 +1,6 @@
 """Build Iconic Arsenal: merge researched weapon data + quest data into template.html -> index.html.
 Usage: python -I build.py <research_dir>"""
-import base64, json, math, os, re, sys
+import base64, collections, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = sys.argv[1]
@@ -64,7 +64,8 @@ UNL = json.load(open(UNL_PATH, encoding="utf-8"))["jobs"] if os.path.exists(UNL_
 JP_PATH = os.path.join(HERE, "data", "gamefiles", "journal_pins.json")
 JPINS = json.load(open(JP_PATH, encoding="utf-8")) if os.path.exists(JP_PATH) else {}
 FIXER = {"regina_jones": "Regina Jones", "sebastian_padre_perez": "Padre", "mr_hands": "Mr. Hands", "wakako_okada": "Wakako",
-         "dakota_smith": "Dakota", "dino_dinovic": "Dino", "muamar_reyes": "El Capitán", "ncpd_dispatcher": "the NCPD scanner",
+         "dakota_smith": "Dakota", "dino_dinovic": "Dino", "muamar_reyes": "El Capitán", "muamar_el_capitan_reyes": "El Capitán",
+         "ncpd_dispatcher": "the NCPD scanner",
          "mr_hands_ep1": "Mr. Hands", "rogue": "Rogue"}
 REWARD_FIXER = {"watson": "Regina Jones", "westbrook": "Wakako", "heywood": "Padre", "santo_domingo": "El Capitán",
                 "pacifica": "Mr. Hands", "badlands": "Dakota", "city_center": "Dino"}
@@ -116,14 +117,31 @@ def story_ok(k, j):
     return True
 
 def drop_implied(pre):
-    """drop a gate another one already covers ("done X" covers "started X"; a smaller "any" covers a bigger one)"""
+    """drop a gate another one already covers ("done X" covers "started X"; a smaller "any" covers a bigger one).
+    A count gate ("N of these done") neither covers nor is covered: its jobs are a tally, not alternatives"""
     out = []
     for i, g in enumerate(pre):
-        cover = any(set(h["any"]) <= set(g["any"]) and (h["kind"] == "done" or g["kind"] == "started")
-                    and (set(h["any"]) != set(g["any"]) or h["kind"] != g["kind"] or j < i)
-                    for j, h in enumerate(pre) if j != i)
+        cover = not g.get("count") and any(
+            not h.get("count") and set(h["any"]) <= set(g["any"]) and (h["kind"] == "done" or g["kind"] == "started")
+            and (set(h["any"]) != set(g["any"]) or h["kind"] != g["kind"] or j < i)
+            for j, h in enumerate(pre) if j != i)
         if not cover: out.append(g)
     return out
+
+DISTRICT_OF = {"wat": "Watson", "wbr": "Westbrook", "hey": "Heywood", "std": "Santo Domingo", "cct": "City Center",
+               "pac": "Pacifica", "bls": "Badlands", "ep1": "Dogtown"}
+def count_label(g):
+    """a count gate's jobs in words: "Regina Jones's Watson gigs". The district comes from the counter's name
+    (wat_sts_counter), else the one most of its jobs share; the fixer is the one on most of them (a fixer's tally can
+    hold a gig over a district line, like Wakako's rey_09 in Heywood, and a gig can list a second contact)"""
+    m = re.match(r"^([a-z0-9]+)_sts_counter$", g.get("counter", ""))
+    dc = collections.Counter((re.match(r"^sts_([a-z0-9]+)_", j) or [None, ""])[1] for j in g["any"])
+    d = DISTRICT_OF.get(m.group(1) if m else dc.most_common(1)[0][0], "")
+    fc = collections.Counter(c for j in g["any"] for c in (UNL.get(j) or {}).get("contacts", []) if c in FIXER and c != "ncpd_dispatcher")
+    top = fc.most_common(1)
+    f = FIXER[top[0][0]] if top and top[0][1] * 2 > len(g["any"]) else ""
+    kind = "gigs" if all(j.startswith("sts_") for j in g["any"]) else "jobs"
+    return " ".join(x for x in ((f + "'s") if f else "", d, kind) if x)
 
 def job_how(k, u):
     """a short note on how the job comes to you, for gigs, NCPD activities and fixers' reward gigs"""
@@ -142,17 +160,19 @@ def job_how(k, u):
 
 def apply_unlocks(k, q):
     u = UNL.get(k)
-    pre = [{"any": g["any"], "kind": g["kind"]} for g in (u or {}).get("pre", [])]
+    pre = [dict({"any": g["any"], "kind": g["kind"]}, **({"count": g["count"], "label": count_label(g)} if g.get("count") else {}))
+           for g in (u or {}).get("pre", [])]
     est = any(g.get("basis") == "rule" for g in (u or {}).get("pre", []))
     if k in STORY_CODES or k == PONR:          # story jobs: the scripts' gate, else story_fallback
         pre = [] if k in ENDINGS else [g for g in pre if g.get("basis") != "rule"]
-        pre = [{"any": [j for j in g["any"] if story_ok(k, j)], "kind": g["kind"]} for g in pre]
+        pre = [dict(g, any=[j for j in g["any"] if story_ok(k, j)]) for g in pre]
         pre = [g for g in pre if g["any"]] or story_fallback(k)
         est = False                            # endings and the point of no return: their note says when
     elif not pre:
         pre, est = rule_gate(k)
     q["pre"] = drop_implied(pre)
     if est: q["est"] = True
+    if (u or {}).get("facts"): q["facts"] = u["facts"]   # what the game checks: the page reads them from a save's sav.dat
     soft = sorted({a for g in (u or {}).get("soft", []) for a in g["any"]})
     if soft: q["soft"] = soft
     how = job_how(k, u)
@@ -795,10 +815,12 @@ def waits_on(j, k, seen=None):
     seen = seen if seen is not None else set()
     if j in seen: return False
     seen.add(j)
-    return any(a == k or waits_on(a, k, seen) for g in quests.get(j, {}).get("pre", []) for a in g["any"])
+    return any(a == k or waits_on(a, k, seen) for g in quests.get(j, {}).get("pre", []) if not g.get("count") for a in g["any"])
 n_cyc = 0
 for k, q in quests.items():
     for g in q.get("pre", []):
+        if g.get("count"):                    # a tally: its jobs aren't alternatives, so none is dropped
+            continue
         keep = [a for a in g["any"] if not waits_on(a, k)]
         if keep and len(keep) < len(g["any"]): n_cyc += len(g["any"]) - len(keep); g["any"] = keep
 print(f"job gates: {sum(1 for q in quests.values() if q.get('pre'))} jobs | best guesses {sum(1 for q in quests.values() if q.get('est'))} | circular options dropped {n_cyc}")

@@ -35,6 +35,33 @@
   ]
  },
  "jobs": {
+  "badlands_reward": {
+   "pre": [
+    {
+     "any": [
+      "sts_bls_ina_02",
+      "sts_bls_ina_03",
+      "sts_bls_ina_04",
+      "sts_bls_ina_05",
+      "sts_bls_ina_06",
+      "sts_bls_ina_07",
+      "sts_bls_ina_08",
+      "sts_bls_ina_09",
+      "sts_bls_ina_11"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (bls_sts_counter) and checks it is at least 9",
+     "basis": "game scripts",
+     "count": 9,
+     "counter": "bls_sts_counter"
+    }
+   ],
+   "facts": [],
+   "reached": true,
+   "district": "",
+   "subdistrict": "",
+   "contacts": []
+  },
   "cbj_ep1_01": {
    "pre": [
     {
@@ -53,6 +80,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "ep1_active"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -78,6 +108,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -101,6 +134,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "ep1_active"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -126,6 +162,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -149,6 +188,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "ep1_active"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -174,6 +216,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -183,20 +228,15 @@
    "pre": [
     {
      "any": [
-      "q110"
+      "cbj_ep1_06"
      ],
      "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
-    },
-    {
-     "any": [
-      "sq032"
-     ],
-     "kind": "started",
-     "why": "on every way to where it opens (game scripts)",
-     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "cbj_ep1_06_finished"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -222,6 +262,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -246,6 +289,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -255,20 +301,16 @@
    "pre": [
     {
      "any": [
-      "q110"
+      "sts_ep1_07"
      ],
      "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
-    },
-    {
-     "any": [
-      "sq032"
-     ],
-     "kind": "started",
-     "why": "on every way to where it opens (game scripts)",
-     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sts_ep1_07_finished",
+    "sts_ep1_07_player_knows_about_client"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -286,6 +328,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -302,6 +345,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -318,6 +362,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -334,6 +379,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -350,6 +396,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -366,6 +413,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -382,6 +430,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -398,6 +447,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -407,23 +457,68 @@
    "pre": [
     {
      "any": [
-      "q110"
+      "q301"
      ],
      "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
-    },
-    {
-     "any": [
-      "sq032"
-     ],
-     "kind": "started",
-     "why": "on every way to where it opens (game scripts)",
-     "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
+   "subdistrict": "",
+   "contacts": []
+  },
+  "city_center_reward": {
+   "pre": [
+    {
+     "any": [
+      "sts_cct_cpz_01",
+      "sts_cct_dtn_02",
+      "sts_cct_dtn_03",
+      "sts_cct_dtn_04",
+      "sts_cct_dtn_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (cct_sts_counter) and checks it is at least 5",
+     "basis": "game scripts",
+     "count": 5,
+     "counter": "cct_sts_counter"
+    }
+   ],
+   "facts": [],
+   "reached": true,
+   "district": "",
+   "subdistrict": "",
+   "contacts": []
+  },
+  "heywood_reward": {
+   "pre": [
+    {
+     "any": [
+      "sts_hey_gle_01",
+      "sts_hey_gle_03",
+      "sts_hey_gle_04",
+      "sts_hey_gle_05",
+      "sts_hey_gle_06",
+      "sts_hey_rey_01",
+      "sts_hey_rey_02",
+      "sts_hey_rey_06",
+      "sts_hey_rey_08",
+      "sts_hey_spr_01",
+      "sts_hey_spr_03"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (hey_sts_counter) and checks it is at least 11",
+     "basis": "game scripts",
+     "count": 11,
+     "counter": "hey_sts_counter"
+    }
+   ],
+   "facts": [],
+   "reached": true,
+   "district": "",
    "subdistrict": "",
    "contacts": []
   },
@@ -437,6 +532,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -454,6 +552,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -469,6 +570,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -486,6 +590,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -501,6 +608,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -518,6 +628,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -533,6 +646,14 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q104_av_crashed",
+    "q104_calibration_connected_powerplant",
+    "q104_crash_site_mitch_done",
+    "q104_done",
+    "q104_turret_broken",
+    "q104_turret_fixed"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -550,6 +671,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -565,6 +689,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -582,6 +709,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -597,6 +727,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -614,6 +747,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -629,6 +765,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -646,6 +785,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -662,6 +804,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -677,6 +822,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -696,6 +844,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -711,6 +862,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -728,6 +882,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -744,6 +901,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -759,6 +919,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -778,6 +941,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -793,6 +959,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -810,6 +979,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -825,6 +997,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -842,6 +1017,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -857,6 +1035,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -874,6 +1055,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -889,6 +1073,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -906,6 +1093,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -921,6 +1111,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -938,6 +1131,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -953,6 +1149,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -970,6 +1169,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -985,6 +1187,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1002,6 +1207,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1017,6 +1225,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1034,6 +1245,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1049,6 +1263,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1066,6 +1283,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1081,6 +1301,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1098,6 +1321,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1113,6 +1339,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1130,6 +1359,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1145,6 +1377,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1162,6 +1397,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1177,6 +1415,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1194,6 +1435,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1210,6 +1454,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1225,6 +1472,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1244,6 +1494,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1259,6 +1512,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1276,6 +1532,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1291,6 +1550,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1308,6 +1570,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1323,6 +1588,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1340,6 +1608,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1355,6 +1626,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1372,6 +1646,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1387,6 +1664,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1404,6 +1684,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1419,6 +1702,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1436,6 +1722,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1451,6 +1740,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1468,6 +1760,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1483,6 +1778,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1500,6 +1798,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1515,6 +1816,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1532,6 +1836,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1547,6 +1854,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1564,6 +1874,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1579,6 +1892,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1596,6 +1912,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1611,6 +1930,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1628,6 +1950,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1643,6 +1968,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1660,6 +1988,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1675,6 +2006,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1692,6 +2026,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -1707,6 +2044,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -1724,6 +2064,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Corpo Plaza",
@@ -1739,6 +2082,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -1756,6 +2102,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Corpo Plaza",
@@ -1771,6 +2120,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -1788,6 +2140,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Corpo Plaza",
@@ -1803,6 +2158,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -1820,6 +2178,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Corpo Plaza",
@@ -1835,6 +2196,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -1852,6 +2216,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Corpo Plaza",
@@ -1867,6 +2234,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -1884,6 +2254,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Corpo Plaza",
@@ -1899,6 +2272,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -1916,6 +2292,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Corpo Plaza",
@@ -1931,6 +2310,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -1948,6 +2330,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -1964,6 +2349,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -1979,6 +2367,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -1998,6 +2389,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2014,6 +2406,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2030,6 +2423,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2045,6 +2439,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -2064,6 +2461,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2079,6 +2477,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -2096,6 +2497,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2111,6 +2513,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -2128,6 +2533,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2143,6 +2551,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -2160,6 +2571,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2175,6 +2589,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -2192,6 +2609,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2207,6 +2627,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -2224,6 +2647,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2239,6 +2665,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -2256,6 +2685,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2271,6 +2703,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -2288,6 +2723,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2303,6 +2741,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -2320,6 +2761,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2336,6 +2778,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "City Center",
    "subdistrict": "Downtown",
@@ -2351,6 +2796,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2370,6 +2818,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "the Glen",
@@ -2385,6 +2836,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2402,6 +2856,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "the Glen",
@@ -2417,6 +2874,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2434,6 +2894,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "the Glen",
@@ -2449,6 +2912,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2466,6 +2932,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "the Glen",
@@ -2481,6 +2950,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2498,6 +2970,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Heywood",
    "subdistrict": "the Glen",
@@ -2513,6 +2986,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2530,6 +3006,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Vista del Rey",
@@ -2545,6 +3024,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2562,6 +3044,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Vista del Rey",
@@ -2578,6 +3063,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Vista del Rey",
@@ -2593,6 +3081,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2612,6 +3103,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Wellsprings",
@@ -2627,6 +3121,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2644,6 +3141,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Wellsprings",
@@ -2659,6 +3159,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2678,6 +3181,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Wellsprings",
@@ -2696,6 +3202,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Wellsprings",
@@ -2711,6 +3220,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -2730,6 +3242,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Wellsprings",
@@ -2745,6 +3260,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -2762,6 +3280,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -2777,6 +3298,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -2794,6 +3318,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -2810,6 +3335,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -2825,6 +3353,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -2844,6 +3375,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -2859,6 +3393,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -2876,6 +3413,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -2891,6 +3431,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -2908,6 +3451,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -2923,6 +3469,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -2940,6 +3489,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -2955,6 +3507,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -2972,6 +3527,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -2981,7 +3539,7 @@
    "pre": [
     {
      "any": [
-      "q110"
+      "ma_pac_cvi_05"
      ],
      "kind": "done",
      "why": "on every way to where it opens (game scripts)",
@@ -2989,9 +3547,9 @@
     },
     {
      "any": [
-      "ma_pac_cvi_05"
+      "q110"
      ],
-     "kind": "started",
+     "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     },
@@ -3003,6 +3561,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "ma_pac_cvi_05_finished",
+    "q110_done"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -3019,6 +3581,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -3038,6 +3603,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -3054,6 +3622,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -3069,6 +3640,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -3088,6 +3662,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "West Wind Estate",
@@ -3103,6 +3680,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -3122,6 +3702,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "West Wind Estate",
@@ -3137,6 +3720,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -3154,6 +3740,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "West Wind Estate",
@@ -3169,6 +3758,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -3186,6 +3778,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "West Wind Estate",
@@ -3201,6 +3796,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -3218,6 +3816,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "West Wind Estate",
@@ -3233,6 +3834,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -3250,6 +3854,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "West Wind Estate",
@@ -3265,6 +3872,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -3282,6 +3892,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3298,6 +3911,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3313,6 +3929,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3332,6 +3951,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3348,6 +3970,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3363,6 +3988,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3382,6 +4010,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3397,6 +4028,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3414,6 +4048,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3429,6 +4066,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3446,6 +4086,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3461,6 +4104,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3478,6 +4124,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3493,6 +4142,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3510,6 +4162,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3525,6 +4180,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3542,6 +4200,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3557,6 +4218,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3574,6 +4238,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3589,6 +4256,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3606,6 +4276,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3621,6 +4294,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3638,6 +4314,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -3653,6 +4332,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3670,6 +4352,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3685,6 +4370,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3702,6 +4390,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3717,6 +4408,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3734,6 +4428,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3750,6 +4447,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3765,6 +4465,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3784,6 +4487,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3799,6 +4505,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3816,6 +4525,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3831,6 +4543,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3848,6 +4563,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3863,6 +4581,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3880,6 +4601,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3895,6 +4619,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3912,6 +4639,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3927,6 +4657,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3944,6 +4677,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3959,6 +4695,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -3978,6 +4717,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -3993,6 +4735,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -4010,6 +4755,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -4026,6 +4774,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -4041,6 +4790,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -4058,6 +4810,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -4074,6 +4829,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -4088,9 +4846,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4108,6 +4869,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Watson",
    "subdistrict": "Kabuki",
@@ -4122,9 +4884,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4142,6 +4907,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Watson",
    "subdistrict": "Kabuki",
@@ -4154,9 +4920,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4170,9 +4939,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4186,9 +4958,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4202,9 +4977,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4220,9 +4998,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4236,9 +5017,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4252,9 +5036,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4268,9 +5055,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4284,9 +5074,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4300,9 +5093,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4316,9 +5112,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4332,9 +5131,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4348,9 +5150,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4364,9 +5169,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4380,9 +5188,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4396,9 +5207,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4416,6 +5230,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Watson",
    "subdistrict": "Kabuki",
@@ -4430,9 +5245,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4446,9 +5264,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4466,6 +5287,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Watson",
    "subdistrict": "Little China",
@@ -4480,9 +5302,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4493,12 +5318,24 @@
    "pre": [
     {
      "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Watson",
@@ -4512,9 +5349,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4528,9 +5368,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4544,9 +5387,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4562,9 +5408,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4578,9 +5427,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4596,9 +5448,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4612,9 +5467,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4628,9 +5486,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4644,9 +5505,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4660,9 +5524,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4676,9 +5543,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4692,9 +5562,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4708,9 +5581,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4724,9 +5600,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4740,9 +5619,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4756,9 +5638,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4772,9 +5657,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4788,9 +5676,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4804,9 +5695,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4820,9 +5714,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4836,9 +5733,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4858,6 +5758,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "nid_02_reveal"
+   ],
    "reached": true,
    "district": "Watson",
    "subdistrict": "Northside",
@@ -4872,9 +5775,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4890,9 +5796,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4905,10 +5814,13 @@
      "any": [
       "sts_wat_kab_02"
      ],
-     "kind": "started",
+     "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "wat_kab_02_ma_06_start"
    ],
    "reached": true,
    "district": "Watson",
@@ -4924,9 +5836,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4940,9 +5855,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4956,9 +5874,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4972,9 +5893,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -4988,9 +5912,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5004,9 +5931,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5020,9 +5950,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5036,9 +5969,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5054,7 +5990,19 @@
      "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom",
+    "q101_done"
    ],
    "reached": true,
    "district": "Watson",
@@ -5070,9 +6018,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5086,9 +6037,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5102,9 +6056,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5118,9 +6075,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5134,9 +6094,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5150,9 +6113,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5168,9 +6134,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5184,9 +6153,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5200,9 +6172,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5216,9 +6191,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5232,9 +6210,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5248,9 +6229,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5264,9 +6248,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5280,9 +6267,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5296,9 +6286,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5312,9 +6305,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5328,9 +6324,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5344,9 +6343,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5360,9 +6362,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5376,9 +6381,12 @@
       "q001"
      ],
      "kind": "started",
-     "why": "Watson NCPD jobs: open during the prologue",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -5396,6 +6404,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5411,6 +6422,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5428,6 +6442,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5443,6 +6460,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5460,6 +6480,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5475,6 +6498,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5492,6 +6518,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5508,6 +6535,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5524,6 +6552,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5540,6 +6569,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5556,6 +6586,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5572,6 +6603,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5588,6 +6620,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5604,6 +6637,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -5619,6 +6653,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5636,6 +6673,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5652,6 +6690,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5667,6 +6706,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5684,6 +6726,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5699,6 +6742,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5716,6 +6762,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5731,6 +6780,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5748,6 +6800,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5764,6 +6819,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5779,6 +6835,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5796,6 +6855,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5811,6 +6873,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5828,6 +6893,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5843,6 +6911,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5860,6 +6931,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5875,6 +6949,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5892,6 +6969,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5907,6 +6987,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5924,6 +7007,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5939,6 +7023,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5956,6 +7043,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -5971,6 +7061,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -5988,6 +7081,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -6003,6 +7097,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -6020,6 +7117,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -6035,6 +7135,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -6052,6 +7155,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -6068,6 +7172,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -6083,6 +7190,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -6102,6 +7212,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "North Oak",
@@ -6117,6 +7230,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -6134,6 +7250,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "North Oak",
@@ -6150,6 +7269,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "North Oak",
@@ -6165,6 +7287,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -6184,6 +7309,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -6207,6 +7333,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done"
    ],
    "reached": true,
    "district": "",
@@ -6232,6 +7361,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "sq004_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6255,6 +7388,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -6280,6 +7417,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6303,6 +7444,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -6328,6 +7473,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6352,6 +7501,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6368,6 +7521,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -6391,6 +7545,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -6416,6 +7574,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6431,6 +7593,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom",
+    "q001_left_v_apartment"
    ],
    "reached": true,
    "district": "",
@@ -6456,6 +7622,11 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q101_done",
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6479,6 +7650,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -6504,6 +7679,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q103_rogue_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6528,6 +7707,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q103_rogue_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6551,6 +7734,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -6584,6 +7771,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q110_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6607,6 +7798,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q112_done"
    ],
    "reached": true,
    "district": "",
@@ -6640,6 +7835,11 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "sq004_done",
+    "sq027_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6663,6 +7863,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -6688,6 +7892,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6695,6 +7903,38 @@
   },
   "mq024": {
    "pre": [
+    {
+     "any": [
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 13",
+     "basis": "game scripts",
+     "count": 13,
+     "counter": "wat_sts_counter"
+    },
     {
      "any": [
       "q005"
@@ -6712,6 +7952,12 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q105_06d_fixer_package",
+    "q105_blackmarket_braindance_found",
+    "q105_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6727,6 +7973,11 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_fistfight_tut_won",
+    "q001_go_bathroom",
+    "q001_left_v_apartment"
    ],
    "reached": true,
    "district": "",
@@ -6744,6 +7995,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6760,6 +8012,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -6775,6 +8028,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sq017_mq028_start"
    ],
    "reached": true,
    "district": "",
@@ -6792,6 +8048,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6816,6 +8073,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6832,6 +8093,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6848,6 +8110,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6871,6 +8134,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -6904,6 +8171,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q110_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6927,6 +8198,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "sq012_market_done"
    ],
    "reached": true,
    "district": "",
@@ -6952,6 +8227,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -6975,6 +8254,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -7000,6 +8283,11 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q000_done",
+    "q005_done",
+    "sq018_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7023,6 +8311,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q005_done",
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -7048,6 +8340,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q005_done",
+    "q103_rogue_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7067,10 +8363,14 @@
      "any": [
       "sts_hey_gle_06"
      ],
-     "kind": "started",
+     "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "gle_06_finished",
+    "q005_done"
    ],
    "reached": true,
    "district": "",
@@ -7088,6 +8388,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7104,6 +8405,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7120,6 +8422,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7136,6 +8439,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7152,6 +8456,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7168,6 +8473,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7184,6 +8490,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7200,6 +8507,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7216,6 +8524,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7232,6 +8541,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "",
    "subdistrict": "",
@@ -7248,6 +8558,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7264,6 +8575,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7279,6 +8591,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q304_done",
+    "q304_lab_done"
    ],
    "reached": true,
    "district": "",
@@ -7296,6 +8612,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7312,6 +8629,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7328,6 +8646,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "watson_prolog_unlock"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7335,6 +8656,7 @@
   },
   "q000": {
    "pre": [],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7351,6 +8673,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7367,6 +8690,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q001_can_call_dex",
+    "q001_go_bathroom"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7382,6 +8709,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_can_call_dex",
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "",
@@ -7407,6 +8738,10 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q003_done",
+    "q004_done"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7414,6 +8749,7 @@
   },
   "q101": {
    "pre": [],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7430,6 +8766,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7446,6 +8783,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7462,6 +8800,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7478,6 +8817,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7493,6 +8833,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q105_06d_fixer_package",
+    "q105_blackmarket_braindance_found"
    ],
    "reached": true,
    "district": "",
@@ -7510,6 +8854,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7526,6 +8871,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7542,6 +8888,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7582,6 +8929,13 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q104_av_crashed",
+    "q104_calibration_connected_powerplant",
+    "q104_crash_site_mitch_done",
+    "q104_turret_broken",
+    "q104_turret_fixed"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7598,6 +8952,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7605,6 +8960,7 @@
   },
   "q201": {
    "pre": [],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7612,6 +8968,7 @@
   },
   "q202": {
    "pre": [],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7619,6 +8976,7 @@
   },
   "q203": {
    "pre": [],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7626,6 +8984,7 @@
   },
   "q204": {
    "pre": [],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7650,6 +9009,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7665,6 +9027,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q301_00_done",
+    "q301_enemies_despawned"
    ],
    "reached": true,
    "district": "",
@@ -7682,6 +9048,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7698,6 +9065,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7714,6 +9082,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7730,6 +9099,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7746,6 +9116,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -7762,6 +9133,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7778,6 +9150,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7794,6 +9167,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7810,6 +9184,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7826,6 +9201,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7842,6 +9218,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7858,6 +9235,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7874,6 +9252,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7890,6 +9269,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7906,6 +9286,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7922,6 +9303,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7938,6 +9320,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7954,6 +9337,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7970,6 +9354,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -7986,6 +9371,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8002,6 +9388,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8018,6 +9405,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8034,6 +9422,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8050,6 +9439,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8066,6 +9456,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8082,6 +9473,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8098,6 +9490,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8114,6 +9507,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8130,6 +9524,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8146,6 +9541,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8162,6 +9558,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8178,6 +9575,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8194,6 +9592,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8210,6 +9609,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8226,6 +9626,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8242,6 +9643,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8258,6 +9660,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8274,6 +9677,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8290,6 +9694,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8306,6 +9711,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8322,6 +9728,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8338,6 +9745,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8354,6 +9762,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8370,6 +9779,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8386,6 +9796,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8402,6 +9813,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8418,6 +9830,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8434,6 +9847,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8450,6 +9864,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8466,6 +9881,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8482,6 +9898,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8498,6 +9915,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8514,6 +9932,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8530,6 +9949,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8546,6 +9966,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8562,6 +9983,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8578,6 +10000,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8594,6 +10017,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8610,6 +10034,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8626,6 +10051,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8642,6 +10068,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8658,6 +10085,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8674,6 +10102,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8690,6 +10119,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8706,6 +10136,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8722,6 +10153,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8738,6 +10170,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8754,6 +10187,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8770,6 +10204,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8786,6 +10221,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8802,6 +10238,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8818,6 +10255,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8834,6 +10272,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8850,6 +10289,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8866,6 +10306,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8882,6 +10323,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8898,6 +10340,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8914,6 +10357,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8930,6 +10374,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8946,6 +10391,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8962,6 +10408,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8978,6 +10425,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -8994,6 +10442,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9010,6 +10459,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9026,6 +10476,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9042,6 +10493,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9058,6 +10510,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9074,6 +10527,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9090,6 +10544,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9106,6 +10561,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9122,6 +10578,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9138,6 +10595,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9154,6 +10612,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9170,6 +10629,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9186,6 +10646,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9202,6 +10663,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9218,6 +10680,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9234,6 +10697,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9250,6 +10714,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9266,6 +10731,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9282,6 +10748,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9298,6 +10765,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9314,6 +10782,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9330,6 +10799,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9346,6 +10816,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9362,6 +10833,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9378,6 +10850,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9394,6 +10867,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9410,6 +10884,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9426,6 +10901,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9442,6 +10918,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9458,6 +10935,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9474,6 +10952,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9490,6 +10969,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9506,6 +10986,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9522,6 +11003,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9531,13 +11013,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9547,13 +11030,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9563,13 +11047,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9579,13 +11064,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9595,13 +11081,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9611,13 +11098,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9627,13 +11115,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9643,13 +11132,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9659,13 +11149,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9675,13 +11166,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9691,13 +11183,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9707,13 +11200,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9723,13 +11217,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9739,13 +11234,14 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -9755,15 +11251,45 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "sa_ep1_3"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
+   "subdistrict": "",
+   "contacts": []
+  },
+  "santo_domingo_reward": {
+   "pre": [
+    {
+     "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 11",
+     "basis": "game scripts",
+     "count": 11,
+     "counter": "std_sts_counter"
+    }
+   ],
+   "facts": [],
+   "reached": true,
+   "district": "",
    "subdistrict": "",
    "contacts": []
   },
@@ -9777,6 +11303,14 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q104_av_crashed",
+    "q104_calibration_connected_powerplant",
+    "q104_crash_site_mitch_done",
+    "q104_done",
+    "q104_turret_broken",
+    "q104_turret_fixed"
    ],
    "reached": true,
    "district": "",
@@ -9794,6 +11328,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -9810,6 +11345,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -9825,6 +11361,14 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q104_av_crashed",
+    "q104_calibration_connected_powerplant",
+    "q104_crash_site_mitch_done",
+    "q104_done",
+    "q104_turret_broken",
+    "q104_turret_fixed"
    ],
    "reached": true,
    "district": "",
@@ -9842,6 +11386,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -9857,6 +11402,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sq018_enable"
    ],
    "reached": true,
    "district": "",
@@ -9874,6 +11422,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -9889,6 +11438,14 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q104_av_crashed",
+    "q104_calibration_connected_powerplant",
+    "q104_crash_site_mitch_done",
+    "q104_done",
+    "q104_turret_broken",
+    "q104_turret_fixed"
    ],
    "reached": true,
    "district": "",
@@ -9906,6 +11463,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -9921,6 +11481,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "",
@@ -9938,6 +11501,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -9954,6 +11518,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -9970,6 +11535,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -9986,6 +11552,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -10002,6 +11569,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -10018,6 +11586,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -10034,6 +11603,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "",
    "subdistrict": "",
@@ -10043,12 +11615,33 @@
    "pre": [
     {
      "any": [
+      "sts_bls_ina_02",
+      "sts_bls_ina_03",
+      "sts_bls_ina_04",
+      "sts_bls_ina_05",
+      "sts_bls_ina_06",
+      "sts_bls_ina_07",
+      "sts_bls_ina_08",
+      "sts_bls_ina_09",
+      "sts_bls_ina_11"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (bls_sts_counter) and checks it is at least 2",
+     "basis": "game scripts",
+     "count": 2,
+     "counter": "bls_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -10068,6 +11661,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -10079,12 +11675,33 @@
    "pre": [
     {
      "any": [
+      "sts_bls_ina_02",
+      "sts_bls_ina_03",
+      "sts_bls_ina_04",
+      "sts_bls_ina_05",
+      "sts_bls_ina_06",
+      "sts_bls_ina_07",
+      "sts_bls_ina_08",
+      "sts_bls_ina_09",
+      "sts_bls_ina_11"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (bls_sts_counter) and checks it is at least 7",
+     "basis": "game scripts",
+     "count": 7,
+     "counter": "bls_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -10097,12 +11714,33 @@
    "pre": [
     {
      "any": [
+      "sts_bls_ina_02",
+      "sts_bls_ina_03",
+      "sts_bls_ina_04",
+      "sts_bls_ina_05",
+      "sts_bls_ina_06",
+      "sts_bls_ina_07",
+      "sts_bls_ina_08",
+      "sts_bls_ina_09",
+      "sts_bls_ina_11"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (bls_sts_counter) and checks it is at least 7",
+     "basis": "game scripts",
+     "count": 7,
+     "counter": "bls_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -10115,12 +11753,33 @@
    "pre": [
     {
      "any": [
+      "sts_bls_ina_02",
+      "sts_bls_ina_03",
+      "sts_bls_ina_04",
+      "sts_bls_ina_05",
+      "sts_bls_ina_06",
+      "sts_bls_ina_07",
+      "sts_bls_ina_08",
+      "sts_bls_ina_09",
+      "sts_bls_ina_11"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (bls_sts_counter) and checks it is at least 2",
+     "basis": "game scripts",
+     "count": 2,
+     "counter": "bls_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -10140,6 +11799,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "the Badlands",
    "subdistrict": "",
@@ -10151,12 +11813,33 @@
    "pre": [
     {
      "any": [
+      "sts_bls_ina_02",
+      "sts_bls_ina_03",
+      "sts_bls_ina_04",
+      "sts_bls_ina_05",
+      "sts_bls_ina_06",
+      "sts_bls_ina_07",
+      "sts_bls_ina_08",
+      "sts_bls_ina_09",
+      "sts_bls_ina_11"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (bls_sts_counter) and checks it is at least 2",
+     "basis": "game scripts",
+     "count": 2,
+     "counter": "bls_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -10169,12 +11852,33 @@
    "pre": [
     {
      "any": [
+      "sts_bls_ina_02",
+      "sts_bls_ina_03",
+      "sts_bls_ina_04",
+      "sts_bls_ina_05",
+      "sts_bls_ina_06",
+      "sts_bls_ina_07",
+      "sts_bls_ina_08",
+      "sts_bls_ina_09",
+      "sts_bls_ina_11"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (bls_sts_counter) and checks it is at least 5",
+     "basis": "game scripts",
+     "count": 5,
+     "counter": "bls_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -10194,6 +11898,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "the Badlands",
    "subdistrict": "",
@@ -10203,12 +11908,33 @@
    "pre": [
     {
      "any": [
+      "sts_bls_ina_02",
+      "sts_bls_ina_03",
+      "sts_bls_ina_04",
+      "sts_bls_ina_05",
+      "sts_bls_ina_06",
+      "sts_bls_ina_07",
+      "sts_bls_ina_08",
+      "sts_bls_ina_09",
+      "sts_bls_ina_11"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (bls_sts_counter) and checks it is at least 5",
+     "basis": "game scripts",
+     "count": 5,
+     "counter": "bls_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "the Badlands",
@@ -10221,12 +11947,29 @@
    "pre": [
     {
      "any": [
+      "sts_cct_cpz_01",
+      "sts_cct_dtn_02",
+      "sts_cct_dtn_03",
+      "sts_cct_dtn_04",
+      "sts_cct_dtn_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (cct_sts_counter) and checks it is at least 1",
+     "basis": "game scripts",
+     "count": 1,
+     "counter": "cct_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -10239,12 +11982,29 @@
    "pre": [
     {
      "any": [
+      "sts_cct_cpz_01",
+      "sts_cct_dtn_02",
+      "sts_cct_dtn_03",
+      "sts_cct_dtn_04",
+      "sts_cct_dtn_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (cct_sts_counter) and checks it is at least 1",
+     "basis": "game scripts",
+     "count": 1,
+     "counter": "cct_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -10260,9 +12020,12 @@
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -10273,12 +12036,29 @@
    "pre": [
     {
      "any": [
+      "sts_cct_cpz_01",
+      "sts_cct_dtn_02",
+      "sts_cct_dtn_03",
+      "sts_cct_dtn_04",
+      "sts_cct_dtn_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (cct_sts_counter) and checks it is at least 3",
+     "basis": "game scripts",
+     "count": 3,
+     "counter": "cct_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -10291,12 +12071,29 @@
    "pre": [
     {
      "any": [
+      "sts_cct_cpz_01",
+      "sts_cct_dtn_02",
+      "sts_cct_dtn_03",
+      "sts_cct_dtn_04",
+      "sts_cct_dtn_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (cct_sts_counter) and checks it is at least 3",
+     "basis": "game scripts",
+     "count": 3,
+     "counter": "cct_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "City Center",
@@ -10316,6 +12113,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -10334,6 +12132,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -10343,12 +12142,15 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "q303"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q303_hands_scene_done"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -10369,6 +12171,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -10380,12 +12183,15 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "q304"
      ],
      "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q304_done"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -10398,12 +12204,15 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "q304"
      ],
      "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q304_done"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -10416,12 +12225,15 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "q303"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q303_hands_scene_done"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -10441,6 +12253,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -10459,6 +12272,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -10470,12 +12284,15 @@
    "pre": [
     {
      "any": [
-      "q301"
+      "q303"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q303_hands_scene_done"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -10488,12 +12305,35 @@
    "pre": [
     {
      "any": [
+      "sts_hey_gle_01",
+      "sts_hey_gle_03",
+      "sts_hey_gle_04",
+      "sts_hey_gle_05",
+      "sts_hey_gle_06",
+      "sts_hey_rey_01",
+      "sts_hey_rey_02",
+      "sts_hey_rey_06",
+      "sts_hey_rey_08",
+      "sts_hey_spr_01",
+      "sts_hey_spr_03"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (hey_sts_counter) and checks it is at least 7",
+     "basis": "game scripts",
+     "count": 7,
+     "counter": "hey_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -10513,6 +12353,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "the Glen",
@@ -10531,6 +12374,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "the Glen",
@@ -10542,12 +12388,35 @@
    "pre": [
     {
      "any": [
+      "sts_hey_gle_01",
+      "sts_hey_gle_03",
+      "sts_hey_gle_04",
+      "sts_hey_gle_05",
+      "sts_hey_gle_06",
+      "sts_hey_rey_01",
+      "sts_hey_rey_02",
+      "sts_hey_rey_06",
+      "sts_hey_rey_08",
+      "sts_hey_spr_01",
+      "sts_hey_spr_03"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (hey_sts_counter) and checks it is at least 10",
+     "basis": "game scripts",
+     "count": 10,
+     "counter": "hey_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -10566,6 +12435,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -10586,6 +12458,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Vista del Rey",
@@ -10597,12 +12472,35 @@
    "pre": [
     {
      "any": [
+      "sts_hey_gle_01",
+      "sts_hey_gle_03",
+      "sts_hey_gle_04",
+      "sts_hey_gle_05",
+      "sts_hey_gle_06",
+      "sts_hey_rey_01",
+      "sts_hey_rey_02",
+      "sts_hey_rey_06",
+      "sts_hey_rey_08",
+      "sts_hey_spr_01",
+      "sts_hey_spr_03"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (hey_sts_counter) and checks it is at least 7",
+     "basis": "game scripts",
+     "count": 7,
+     "counter": "hey_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -10622,6 +12520,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Vista del Rey",
@@ -10640,6 +12541,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Vista del Rey",
@@ -10651,12 +12555,32 @@
    "pre": [
     {
      "any": [
+      "sts_hey_rey_09",
+      "sts_wbr_hil_01",
+      "sts_wbr_hil_07",
+      "sts_wbr_jpn_01",
+      "sts_wbr_jpn_02",
+      "sts_wbr_jpn_03",
+      "sts_wbr_jpn_05",
+      "sts_wbr_jpn_12"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (wbr_sts_counter) and checks it is at least 5",
+     "basis": "game scripts",
+     "count": 5,
+     "counter": "wbr_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -10677,6 +12601,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Heywood",
    "subdistrict": "Vista del Rey",
@@ -10693,6 +12618,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Heywood",
    "subdistrict": "Wellsprings",
@@ -10704,12 +12632,35 @@
    "pre": [
     {
      "any": [
+      "sts_hey_gle_01",
+      "sts_hey_gle_03",
+      "sts_hey_gle_04",
+      "sts_hey_gle_05",
+      "sts_hey_gle_06",
+      "sts_hey_rey_01",
+      "sts_hey_rey_02",
+      "sts_hey_rey_06",
+      "sts_hey_rey_08",
+      "sts_hey_spr_01",
+      "sts_hey_spr_03"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (hey_sts_counter) and checks it is at least 7",
+     "basis": "game scripts",
+     "count": 7,
+     "counter": "hey_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Heywood",
@@ -10722,12 +12673,35 @@
    "pre": [
     {
      "any": [
+      "sts_hey_gle_01",
+      "sts_hey_gle_03",
+      "sts_hey_gle_04",
+      "sts_hey_gle_05",
+      "sts_hey_gle_06",
+      "sts_hey_rey_01",
+      "sts_hey_rey_02",
+      "sts_hey_rey_06",
+      "sts_hey_rey_08",
+      "sts_hey_spr_01",
+      "sts_hey_spr_03"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (hey_sts_counter) and checks it is at least 11",
+     "basis": "game scripts",
+     "count": 11,
+     "counter": "hey_sts_counter"
+    },
+    {
+     "any": [
       "q103"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q103_rogue_done"
    ],
    "reached": true,
    "district": "Heywood",
@@ -10747,6 +12721,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Pacifica",
    "subdistrict": "Coastview",
@@ -10758,12 +12735,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 8",
+     "basis": "game scripts",
+     "count": 8,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Pacifica",
@@ -10783,6 +12783,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -10801,6 +12804,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Arroyo",
@@ -10812,12 +12818,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 3",
+     "basis": "game scripts",
+     "count": 3,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -10830,12 +12859,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 10",
+     "basis": "game scripts",
+     "count": 10,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q103"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q103_rogue_done"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -10848,12 +12900,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 6",
+     "basis": "game scripts",
+     "count": 6,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -10866,12 +12941,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 3",
+     "basis": "game scripts",
+     "count": 3,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -10884,12 +12982,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 10",
+     "basis": "game scripts",
+     "count": 10,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q103"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q103_rogue_done"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -10902,12 +13023,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 10",
+     "basis": "game scripts",
+     "count": 10,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q103"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q103_rogue_done"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -10920,12 +13064,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 6",
+     "basis": "game scripts",
+     "count": 6,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -10938,12 +13105,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 8",
+     "basis": "game scripts",
+     "count": 8,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -10963,6 +13153,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Santo Domingo",
    "subdistrict": "Rancho Coronado",
@@ -10972,12 +13165,35 @@
    "pre": [
     {
      "any": [
+      "sts_pac_wwd_05",
+      "sts_std_arr_01",
+      "sts_std_arr_03",
+      "sts_std_arr_05",
+      "sts_std_arr_10",
+      "sts_std_arr_11",
+      "sts_std_arr_12",
+      "sts_std_rcr_02",
+      "sts_std_rcr_03",
+      "sts_std_rcr_04",
+      "sts_std_rcr_05"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (std_sts_counter) and checks it is at least 3",
+     "basis": "game scripts",
+     "count": 3,
+     "counter": "std_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
-     "why": "open-world content: opens with Act 2",
-     "basis": "rule"
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Santo Domingo",
@@ -10990,12 +13206,47 @@
    "pre": [
     {
      "any": [
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 19",
+     "basis": "game scripts",
+     "count": 19,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
       "sts_wat_kab_107"
      ],
-     "kind": "started",
+     "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "kab_107_finished"
    ],
    "reached": true,
    "district": "Watson",
@@ -11010,10 +13261,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11028,10 +13282,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11044,12 +13301,47 @@
    "pre": [
     {
      "any": [
-      "q001"
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
      ],
      "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 19",
+     "basis": "game scripts",
+     "count": 19,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11062,12 +13354,47 @@
    "pre": [
     {
      "any": [
-      "q001"
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
      ],
      "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 13",
+     "basis": "game scripts",
+     "count": 13,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11082,10 +13409,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11100,10 +13430,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11118,10 +13451,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11135,12 +13471,47 @@
    "pre": [
     {
      "any": [
-      "q001"
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
      ],
      "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 13",
+     "basis": "game scripts",
+     "count": 13,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11155,10 +13526,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11178,6 +13552,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Watson",
    "subdistrict": "Kabuki",
@@ -11189,10 +13564,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11207,10 +13585,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11223,12 +13604,47 @@
    "pre": [
     {
      "any": [
-      "q001"
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
      ],
      "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 15",
+     "basis": "game scripts",
+     "count": 15,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11243,10 +13659,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11259,12 +13678,47 @@
    "pre": [
     {
      "any": [
-      "q001"
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
      ],
      "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 19",
+     "basis": "game scripts",
+     "count": 19,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11277,12 +13731,47 @@
    "pre": [
     {
      "any": [
-      "q001"
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
      ],
      "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 19",
+     "basis": "game scripts",
+     "count": 19,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11297,10 +13786,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11315,10 +13807,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11333,10 +13828,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11351,10 +13849,13 @@
      "any": [
       "q001"
      ],
-     "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11367,12 +13868,47 @@
    "pre": [
     {
      "any": [
-      "q001"
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
      ],
      "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 17",
+     "basis": "game scripts",
+     "count": 17,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11385,12 +13921,47 @@
    "pre": [
     {
      "any": [
-      "q001"
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
      ],
      "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 15",
+     "basis": "game scripts",
+     "count": 15,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11410,6 +13981,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Watson",
    "subdistrict": "Northside",
@@ -11419,12 +13991,47 @@
    "pre": [
     {
      "any": [
-      "q001"
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
      ],
      "kind": "done",
-     "why": "Watson content: open after the prologue",
-     "basis": "rule"
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 17",
+     "basis": "game scripts",
+     "count": 17,
+     "counter": "wat_sts_counter"
+    },
+    {
+     "any": [
+      "q001"
+     ],
+     "kind": "started",
+     "why": "on every way to where it opens (game scripts)",
+     "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q001_go_bathroom"
    ],
    "reached": true,
    "district": "Watson",
@@ -11444,6 +14051,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -11455,12 +14065,32 @@
    "pre": [
     {
      "any": [
+      "sts_hey_rey_09",
+      "sts_wbr_hil_01",
+      "sts_wbr_hil_07",
+      "sts_wbr_jpn_01",
+      "sts_wbr_jpn_02",
+      "sts_wbr_jpn_03",
+      "sts_wbr_jpn_05",
+      "sts_wbr_jpn_12"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (wbr_sts_counter) and checks it is at least 8",
+     "basis": "game scripts",
+     "count": 8,
+     "counter": "wbr_sts_counter"
+    },
+    {
+     "any": [
       "q103"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q103_rogue_done"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -11480,6 +14110,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Charter Hill",
@@ -11497,6 +14130,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -11516,6 +14152,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -11527,12 +14166,32 @@
    "pre": [
     {
      "any": [
+      "sts_hey_rey_09",
+      "sts_wbr_hil_01",
+      "sts_wbr_hil_07",
+      "sts_wbr_jpn_01",
+      "sts_wbr_jpn_02",
+      "sts_wbr_jpn_03",
+      "sts_wbr_jpn_05",
+      "sts_wbr_jpn_12"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (wbr_sts_counter) and checks it is at least 7",
+     "basis": "game scripts",
+     "count": 7,
+     "counter": "wbr_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -11545,12 +14204,32 @@
    "pre": [
     {
      "any": [
+      "sts_hey_rey_09",
+      "sts_wbr_hil_01",
+      "sts_wbr_hil_07",
+      "sts_wbr_jpn_01",
+      "sts_wbr_jpn_02",
+      "sts_wbr_jpn_03",
+      "sts_wbr_jpn_05",
+      "sts_wbr_jpn_12"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (wbr_sts_counter) and checks it is at least 5",
+     "basis": "game scripts",
+     "count": 5,
+     "counter": "wbr_sts_counter"
+    },
+    {
+     "any": [
       "q101"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "q101_enable_side_content"
    ],
    "reached": true,
    "district": "Westbrook",
@@ -11570,6 +14249,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Westbrook",
    "subdistrict": "Japantown",
@@ -11588,12 +14268,56 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "q101_enable_side_content"
+   ],
    "reached": true,
    "district": "Westbrook",
    "subdistrict": "Japantown",
    "contacts": [
     "wakako_okada"
    ]
+  },
+  "watson_reward": {
+   "pre": [
+    {
+     "any": [
+      "sts_wat_kab_01",
+      "sts_wat_kab_02",
+      "sts_wat_kab_03",
+      "sts_wat_kab_04",
+      "sts_wat_kab_05",
+      "sts_wat_kab_06",
+      "sts_wat_kab_07",
+      "sts_wat_kab_08",
+      "sts_wat_kab_101",
+      "sts_wat_kab_102",
+      "sts_wat_kab_107",
+      "sts_wat_lch_01",
+      "sts_wat_lch_03",
+      "sts_wat_lch_05",
+      "sts_wat_lch_06",
+      "sts_wat_nid_01",
+      "sts_wat_nid_02",
+      "sts_wat_nid_03",
+      "sts_wat_nid_04",
+      "sts_wat_nid_05",
+      "sts_wat_nid_06",
+      "sts_wat_nid_07",
+      "sts_wat_nid_12"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (wat_sts_counter) and checks it is at least 23",
+     "basis": "game scripts",
+     "count": 23,
+     "counter": "wat_sts_counter"
+    }
+   ],
+   "facts": [],
+   "reached": true,
+   "district": "",
+   "subdistrict": "",
+   "contacts": []
   },
   "we_ep1_01": {
    "pre": [
@@ -11613,6 +14337,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "ep1_active"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -11638,6 +14365,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11654,6 +14384,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11678,8 +14409,37 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "Dogtown",
+   "subdistrict": "",
+   "contacts": []
+  },
+  "westbrook_reward": {
+   "pre": [
+    {
+     "any": [
+      "sts_hey_rey_09",
+      "sts_wbr_hil_01",
+      "sts_wbr_hil_07",
+      "sts_wbr_jpn_01",
+      "sts_wbr_jpn_02",
+      "sts_wbr_jpn_03",
+      "sts_wbr_jpn_05",
+      "sts_wbr_jpn_12"
+     ],
+     "kind": "done",
+     "why": "the game counts these jobs (wbr_sts_counter) and checks it is at least 8",
+     "basis": "game scripts",
+     "count": 8,
+     "counter": "wbr_sts_counter"
+    }
+   ],
+   "facts": [],
+   "reached": true,
+   "district": "",
    "subdistrict": "",
    "contacts": []
   },
@@ -11693,6 +14453,9 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sts_ep1_01_nika_alive"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -11710,6 +14473,12 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "sts_ep1_12_briefings_done",
+    "sts_ep1_12_droids_brunout",
+    "sts_ep1_12_finished",
+    "wst_ep1_02_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11721,10 +14490,18 @@
      "any": [
       "sts_ep1_03"
      ],
-     "kind": "started",
+     "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "ep1_03_dogtag_delivered",
+    "ep1_03_shard_obtained",
+    "sts_ep1_03_finished",
+    "sts_ep1_03_gunfight_braina_talk_to_obj",
+    "sts_ep1_03_gunfight_mourner_objective_follow",
+    "sts_ep1_03_gunfight_mourner_objective_talk"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -11742,6 +14519,14 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_03_shard_obtained",
+    "sts_ep1_03_dogtag_obtained",
+    "sts_ep1_03_gunfight_braina_talk_to_obj",
+    "sts_ep1_03_gunfight_mourner_objective_follow",
+    "sts_ep1_03_gunfight_mourner_objective_talk",
+    "sts_ep1_03_rinder_scene_finished"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11758,6 +14543,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_04_hasan_free"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11769,10 +14557,13 @@
      "any": [
       "sts_ep1_04"
      ],
-     "kind": "started",
+     "kind": "done",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sts_ep1_04_finished"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -11790,6 +14581,12 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "sts_ep1_06_client_ending_scene_end",
+    "sts_ep1_06_client_talked_with_hands",
+    "sts_ep1_06_george_scene_end",
+    "wst_ep1_07_unlock"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11805,6 +14602,11 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sts_ep1_07_nele_captured",
+    "sts_ep1_07_player_knows_about_client",
+    "wst_ep1_08_active"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -11822,6 +14624,11 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "sts_ep1_07_all_agents_defeated",
+    "sts_ep1_07_player_knows_about_client",
+    "wst_ep1_09_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11837,6 +14644,10 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sts_ep1_08_boss_appears",
+    "wst_ep1_10_preperation"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -11862,6 +14673,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11878,6 +14692,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11894,6 +14709,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11910,6 +14726,13 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "sts_ep1_10_dodger_dead",
+    "sts_ep1_10_finished",
+    "sts_ep1_10_inforemr_met",
+    "sts_ep1_10_informant_car_entered",
+    "sts_ep1_10_informant_talk"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11921,10 +14744,14 @@
      "any": [
       "sts_ep1_12"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sts_ep1_12_droids_brunout",
+    "sts_ep1_12_milko_dead"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -11937,10 +14764,14 @@
      "any": [
       "sts_ep1_12"
      ],
-     "kind": "done",
+     "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sts_ep1_12_droids_brunout",
+    "sts_ep1_12_milko_dead"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -11958,6 +14789,12 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "sts_ep1_12_briefings_done",
+    "sts_ep1_12_droids_brunout",
+    "sts_ep1_12_finished",
+    "wst_ep1_14_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -11973,6 +14810,11 @@
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "sts_ep1_13_met_hands_contact",
+    "sts_ep1_13_talked_to_hands_contact",
+    "wst_ep1_15_unlock"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -11990,6 +14832,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -12014,6 +14857,9 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [
+    "ep1_active"
+   ],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
@@ -12030,6 +14876,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -12046,6 +14893,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -12062,6 +14910,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -12071,20 +14920,15 @@
    "pre": [
     {
      "any": [
-      "q110"
-     ],
-     "kind": "done",
-     "why": "on every way to where it opens (game scripts)",
-     "basis": "game scripts"
-    },
-    {
-     "any": [
-      "sq032"
+      "sts_ep1_08"
      ],
      "kind": "started",
      "why": "on every way to where it opens (game scripts)",
      "basis": "game scripts"
     }
+   ],
+   "facts": [
+    "wst_ep1_21_active"
    ],
    "reached": true,
    "district": "Dogtown",
@@ -12102,6 +14946,7 @@
      "basis": "rule"
     }
    ],
+   "facts": [],
    "reached": false,
    "district": "Dogtown",
    "subdistrict": "",
@@ -12118,6 +14963,7 @@
      "basis": "game scripts"
     }
    ],
+   "facts": [],
    "reached": true,
    "district": "Dogtown",
    "subdistrict": "",
