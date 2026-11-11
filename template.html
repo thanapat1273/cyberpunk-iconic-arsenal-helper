@@ -735,6 +735,7 @@ function factNames(){
       if(w.herold){ w.herold.rule.forEach(c => names.add(c[0])); if(w.herold.owned) names.add(w.herold.owned); }
       if(w.lostIf) w.lostIf.any.forEach(f => names.add(f));
     });
+    Object.values(QUESTS).forEach(q => (q.facts || []).forEach(f => names.add(f)));   // what the game checks before a job opens
     FACT_NAMES = new Map([...names].map(n => [fnv1a32(n), n]));
   }
   return FACT_NAMES;
@@ -849,13 +850,26 @@ function hasPL(){ return S.save ? S.save.pl : true; }
    same check, so its follow-ups open exactly as they would in the game. */
 const DEFAULT_PRE = [{any:["q101"], kind:"started"}];
 function gateMet(g, F, A, seen){
+  if(g.count) return g.any.filter(j => F.has(j)).length >= g.count;   // a tally: the game counts these jobs (a fixer's gigs)
   return g.any.some(j => F.has(j) || (g.kind === "started" && (A.has(j) || unlocked(j, F, A, new Set(seen)))));
+}
+/* the facts the game itself checks before the job opens (quest_flow.py "facts"), read from the loaded save's sav.dat:
+   the ones it hasn't set yet. None when no save's facts are known, or when jobs past the save are ticked by hand (the
+   save's facts describe the save, not the ticks) */
+function ticksPastSave(){
+  if(!S.save) return false;
+  const saved = new Set(S.save.finished.map(keyOf));
+  return Object.entries(S.prog.manual||{}).some(([k, v]) => v && !saved.has(k));
+}
+function missingFacts(q){
+  return q && q.facts && q.facts.length && factsKnown() && !ticksPastSave() ? q.facts.filter(f => !(fact(f) > 0)) : [];
 }
 function unlocked(key, F, A, seen){
   if(F.has(key) || A.has(key)) return true;
   seen = seen || new Set(); if(seen.has(key)) return false; seen.add(key);
   const q = QUESTS[key];
   if(q && (q.act === "PL" || String(q.type).startsWith("ep1")) && !hasPL()) return false;
+  if(missingFacts(q).length) return false;
   return (q && q.pre ? q.pre : DEFAULT_PRE).every(g => gateMet(g, F, A, seen));
 }
 function questState(key, F, A){
@@ -1155,8 +1169,9 @@ function matches(w, st){
 }
 
 /* "after X and once Y starts": a job's gates in words */
-function gateText(q){
+function gateText(q, F){
   return (q.pre || []).map(g => {
+    if(g.count) return `after ${g.count} of ${g.label || "these jobs"}` + (F ? ` (${g.any.filter(j => F.has(j)).length} done)` : "");
     const names = g.any.map(j => qLabel(j)).join(" or ");
     return g.kind === "done" ? `after ${names}` : `once ${names} starts`;
   }).join(" and ");
@@ -1169,7 +1184,10 @@ function reqNote(r, w){
   const place = crumbs(w).slice(0, 2).join(" › ") || w.areaGate || "";
   if(r.state === "open" && w.areaGate)
     return `No job of its own: from that point on, go to ${esc(place)} to pick it up.`;
-  const when = q.est && q.pre && q.pre.length ? `Opens ${esc(gateText(q))} <i title="The game's scripts set no story gate for this job, so it follows the story's stage (checked against real saves)">(best guess)</i>. ` : "";
+  let when = q.est && q.pre && q.pre.length ? `Opens ${esc(gateText(q))} <i title="The game's scripts set no story gate for this job, so it follows the story's stage (checked against real saves)">(best guess)</i>. ` : "";
+  if(!when && r.st === "locked" && q.pre && q.pre.some(g => g.count)) when = `Opens ${esc(gateText(q, finishedSet()))}. `;
+  const miss = r.st === "locked" ? missingFacts(q) : [];
+  if(miss.length) when += `Your save hasn't reached the point the game checks for it yet <i title="${esc(miss.join(", "))}">(${miss.length === 1 ? esc(miss[0]) : miss.length + " facts"} not set)</i>. `;
   if(q.how) return when + hesc(q.how);
   if(when) return when + (l.district ? `Then look for it around ${hesc(l.district)}, or wait for a call or text.` : "It may come as a call or text.");
   return "";
@@ -2128,6 +2146,11 @@ function gateRoute(key, F, A, out, seen){
   const q = QUESTS[key];
   for(const g of (q && q.pre ? q.pre : (key === "q101" ? [] : DEFAULT_PRE))){
     if(gateMet(g, F, A, new Set())) continue;
+    if(g.count){                            // a tally: the next jobs it counts, as many as are still needed
+      let need = g.count - g.any.filter(j => F.has(j)).length;
+      for(const j of g.any){ if(need <= 0) break; if(F.has(j)) continue; questRoute(j, F, A, out, seen); need--; }
+      continue;
+    }
     const j = g.any[0];
     if(g.kind === "done") questRoute(j, F, A, out, seen);
     else if(!seen.has(j)){ seen.add(j); gateRoute(j, F, A, out, seen); out.push({key:j, kind:"start"}); }

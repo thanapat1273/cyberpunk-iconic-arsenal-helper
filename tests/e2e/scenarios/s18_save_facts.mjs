@@ -22,7 +22,7 @@ function unlz4(src, dst, at) {
   return at;
 }
 const fnv = s => { let h = 0x811c9dc5; for (const c of Buffer.from(s, "latin1")) h = Math.imul(h ^ c, 0x01000193) >>> 0; return h; };
-function factsOf(file, names) {
+export function factsOf(file, names) {
   const b = fs.readFileSync(file);
   const fz = b.indexOf("FZLC"), n = b.readUInt32LE(fz + 4);
   const blocks = [...Array(n)].map((_, k) => [b.readUInt32LE(fz + 8 + 12 * k), b.readUInt32LE(fz + 12 + 12 * k), b.readUInt32LE(fz + 16 + 12 * k)]);
