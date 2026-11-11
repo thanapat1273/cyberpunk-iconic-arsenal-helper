@@ -1192,7 +1192,7 @@ function whereHTML(w){
   h += obtainHTML(w);
   if(l.spot && !l.note) h += `<div class="sm">${hesc(cut(l.spot, 220))}</div>`;
   if(l.ft) h += `<div class="sm">Nearest fast travel: ${hesc(l.ft)}</div>`;
-  if(l.game && !(l.start && l.kind !== "missable")) h += `<div class="sm src">${l.start ? "◆ spot from the game files" : "Pin from the game files"}: ${esc(l.game.source)}</div>`;
+  if(l.game && !(l.start && !dropOf(w))) h += `<div class="sm src">${l.start ? "◆ spot from the game files" : "Pin from the game files"}: ${esc(l.game.source)}</div>`;
   if(jobLine(w)) h += `<div class="sm">Job line: ${hesc(jobLine(w))}</div>`;
   if(MAP && l.x != null) h += `<button class="btn small maplink" type="button" data-map="${esc(w.id)}">Show on map${l.approx ? " (rough area)" : ""}</button>`;
   return h ? `<dt>Where</dt><dd>${h}</dd>` : "";
@@ -1751,7 +1751,7 @@ function placeLabels(){
 function buildMap(){
   if(MV.built || !MAP) return; MV.built = true;
   $("#legend").innerHTML = LEGEND.map(([g, n]) => `<span><span class="g" style="color:${(Object.values(ACT).find(a => a[0] === g) || ["", "#aab8c0"])[1]}">${esc(g)}</span>${esc(n)}</span>`).join("") +
-    `<span>Border colour = your status · dashed border = rough area only · round pin with a number = several weapons close together (tap to zoom in) · red number = several weapons on one point (tap to fan them out) · quest weapons are pinned where their quest starts · gold ◆ = where you get one you could miss (shown when you select it)</span>`;
+    `<span>Border colour = your status · dashed border = rough area only · round pin with a number = several weapons close together (tap to zoom in) · red number = several weapons on one point (tap to fan them out) · a weapon with a job is pinned where the game's own map shows it (its map marker, e.g. an activity's entrance), else where its quest starts · gold ◆ = where you then get it, when that's elsewhere (shown when you select it)</span>`;
   initBase(); buildLabels(); sizeCanvas();
   const v = $("#mapView"); let drag = null; const pts = new Map();
   v.addEventListener("pointerdown", e => {
@@ -1897,9 +1897,9 @@ function clusterPins(){
     MV.link = {id: sw.id, px: dpx, py: dpy};
   }
 }
-function dropOf(w){                  // the drop spot shown when a missable quest weapon is selected
-  const l = w.loc || {};
-  return l.kind === "missable" && l.start && l.drop ? l.drop : null;
+function dropOf(w){                  // the weapon's own spot, shown when it is selected: missable quest weapons, and any
+  const l = w.loc || {};             // weapon pinned on the game's map marker for its activity (an entrance, a gig, an NCPD job)
+  return (l.kind === "missable" || (l.start && l.start.marker)) && l.start && l.drop ? l.drop : null;
 }
 function focusPoint(px, py){
   MV.k = Math.max(MV.k, 6); MV.tx = MV.W / 2 - px * MV.k; MV.ty = MV.H / 2 - py * MV.k; draw();
@@ -2022,6 +2022,8 @@ function sharedNote(w, s){
   const others = s.items.filter(i => i.w.id !== w.id).map(i => i.w.name);
   if(w.loc.start && s.items.every(i => i.w.loc.start)){            // several weapons from quests that start here
     const same = s.items.every(i => i.w.loc.job === w.loc.job);
+    const spot = others.every(n => (w.loc.sameSpotAs || []).includes(n));   // and picked up in one place (the same ◆)
+    if(same && spot) return `${others.join(", ")} ${others.length === 1 ? "comes" : "come"} from the same quest, and you get ${others.length === 1 ? "both" : "them all"} in the same spot (the gold ◆).`;
     return same ? `${others.join(", ")} ${others.length === 1 ? "comes" : "come"} from the same quest. Select each one to see where you get it.`
                 : `${others.join(", ")} ${others.length === 1 ? "starts" : "start"} at the same place. Select each one to see where you get it.`;
   }
@@ -2045,15 +2047,15 @@ function popHTML(id){
     ${obtainHTML(w)}
     ${l.spot && !l.note ? `<div class="sm">${esc(cut(l.spot, 260))}</div>` : ""}
     ${l.ft ? `<div class="sm">Nearest fast travel: <b class="c">${esc(l.ft)}</b></div>` : ""}
-    <div class="sm">Pin: ${l.start ? "where the quest starts" + (dropOf(w) ? "; the gold ◆ is where you get it" : "") : esc(pinText(l))}</div>
-    ${l.game && !(l.start && l.kind !== "missable") ? `<div class="sm src">${l.start ? "◆ spot from the game files" : "From the game files"}: ${esc(l.game.source)}</div>` : ""}
+    <div class="sm">Pin: ${l.start ? (l.start.marker ? `the game's own map marker for this ${esc(l.start.kind || "job")}` : "where the quest starts") + (dropOf(w) ? "; the gold ◆ is where you get it" : "") : esc(pinText(l))}</div>
+    ${l.game && !(l.start && !dropOf(w)) ? `<div class="sm src">${l.start ? "◆ spot from the game files" : "From the game files"}: ${esc(l.game.source)}</div>` : ""}
     ${note ? `<div class="sm note">${esc(note)}</div>` : ""}${nav}
     ${route ? `<div class="sm"><b class="c">Route:</b> ${esc(route)}</div>` : ""}
     <button class="btn small" type="button" data-goto="${esc(w.id)}">View card</button>`;
 }
 function obtainHTML(w){             // quest start, where you get it, how to get it (from the game files + our notes)
   const l = w.loc || {}; let h = "";
-  if(l.start) h += `<div class="sm"><b class="c">Quest start:</b> ${hesc(l.start.label || l.start.text)}${l.start.phone ? ` <span class="hint">(after a ${l.start.caller ? "message or call from " + esc(l.start.caller) : "message or call"})</span>` : ""}</div>`;
+  if(l.start) h += `<div class="sm"><b class="c">${l.start.marker ? "Map marker" : "Quest start"}:</b> ${hesc(l.start.label || l.start.text)}${l.start.phone ? ` <span class="hint">(after a ${l.start.caller ? "message or call from " + esc(l.start.caller) : "message or call"})</span>` : ""}</div>`;
   if(dropOf(w)) h += `<div class="sm"><b class="gold">◆ Where you get it:</b> ${hesc(l.drop.label || "")}</div>`;
   if(l.note) h += `<div class="sm obtain">${hesc(l.note)}</div>`;
   if(l.missHow) h += `<div class="sm miss">Can be missed: ${hesc(l.missHow)}</div>`;

@@ -1585,15 +1585,15 @@
    "subdistrict": "Northside",
    "spot": "Warehouse near the Northside docks where the monk Bhikkhu is held; the SMG lies on a table next to him.",
    "ft": "",
-   "x": -2148.42,
-   "y": 2880.31,
-   "prec": "exact spot (Table by the captive monk, Northside docks warehouse)",
+   "x": -1921.0,
+   "y": 2765.42,
+   "prec": "the game's map marker (Sacrum Profanum (near NID: Docks))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Job starts by talking to the monk in Northside; leaving the area fails it. Exact FT name not verified.",
-   "precision": "spot",
-   "pointName": "Table by the captive monk, Northside docks warehouse",
+   "precision": "building",
+   "pointName": "Sacrum Profanum (near NID: Docks)",
    "place": "Northside",
    "sameSpotAs": [],
    "before_game": [
@@ -1606,7 +1606,22 @@
    },
    "kind": "missable",
    "note": "During Sacrum Profanum (also called Losing My Religion), after you defeat the Maelstrom gangoons and talk to the captive monk, Fenrir lies on a table next to him. Take it before you leave; it is only there during the rescue.",
-   "missHow": "leave or finish the job without taking it"
+   "missHow": "leave or finish the job without taking it",
+   "drop": {
+    "x": -2148.42,
+    "y": 2880.31,
+    "label": "Table by the captive monk, Northside docks warehouse"
+   },
+   "start": {
+    "x": -1921.0,
+    "y": 2765.42,
+    "label": "Sacrum Profanum (near NID: Docks)",
+    "text": "Sacrum Profanum",
+    "phone": false,
+    "caller": null,
+    "marker": true,
+    "kind": "Side Job"
+   }
   },
   "items": [
    "006af32a1f",
@@ -2433,15 +2448,15 @@
    "subdistrict": "North Oak",
    "spot": "Impala Automatics facility on Sycamore Street; the Minotaur boss drops the crafting spec",
    "ft": "",
-   "x": 345.16,
-   "y": 1490.05,
-   "prec": "exact spot (Militech mech, Impala Automatics on Sycamore Street, North Oak)",
+   "x": 304.36,
+   "y": 1480.54,
+   "prec": "the game's map marker (Suspected Organized Crime Activity: Privacy Policy Violation (in North Oak))",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Reward is a crafting spec. The wiki page confirms location and enemies (drones, mechs, robots) but I did not see the Minotaur named there.",
-   "precision": "spot",
-   "pointName": "Militech mech, Impala Automatics on Sycamore Street, North Oak",
+   "precision": "building",
+   "pointName": "Suspected Organized Crime Activity: Privacy Policy Violation (in North Oak)",
    "place": "North Oak",
    "sameSpotAs": [],
    "before_game": [
@@ -2453,7 +2468,22 @@
     "ref": "Militech Mech (Character.ma_wbr_nok_05_outpost_miniboss), boss drop"
    },
    "kind": "no_job",
-   "note": "Destroy the Militech Minotaur mech, the boss of this NCPD Scanner job (Suspected Organized Crime Activity: Privacy Policy Violation) at the Impala Automatics facility, and loot the crafting spec from it."
+   "note": "Destroy the Militech Minotaur mech, the boss of this NCPD Scanner job (Suspected Organized Crime Activity: Privacy Policy Violation) at the Impala Automatics facility, and loot the crafting spec from it.",
+   "drop": {
+    "x": 345.16,
+    "y": 1490.05,
+    "label": "Militech mech, Impala Automatics on Sycamore Street, North Oak"
+   },
+   "start": {
+    "x": 304.36,
+    "y": 1480.54,
+    "label": "Suspected Organized Crime Activity: Privacy Policy Violation (in North Oak)",
+    "text": "Suspected Organized Crime Activity: Privacy Policy Violation",
+    "phone": false,
+    "caller": null,
+    "marker": true,
+    "kind": "Suspected Organized Crime Activity"
+   }
   },
   "items": [
    "0e76c4bc1d",
@@ -2648,15 +2678,15 @@
    "subdistrict": "Kabuki",
    "spot": "On the bathroom sink in Tiny Mike's hideout, apartment 63, residence block at the corner of Cortes and Kennedy; take it when offered",
    "ft": "",
-   "x": -1198.82,
-   "y": 1772.84,
-   "prec": "exact spot (Where the weapon itself lies)",
+   "x": -1185.76,
+   "y": 1735.89,
+   "prec": "the game's map marker (Gig: Concrete Cage Trap (near Sutter St))",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Gig from Regina Jones (SOS: Merc Needed). Gig start requires reaching her gig list. Fast travel name unverified.",
-   "precision": "spot",
-   "pointName": "Where the weapon itself lies",
+   "precision": "building",
+   "pointName": "Gig: Concrete Cage Trap (near Sutter St)",
    "place": "Kabuki",
    "sameSpotAs": [],
    "before_game": [
@@ -2668,7 +2698,22 @@
     "ref": "general single item token holding Items.Preset_Kolac_Tiny_Mike"
    },
    "kind": "guaranteed",
-   "note": "During the Gig Concrete Cage Trap, Tiny Mike's rifle is on the bathroom sink in his hideout (apartment 63, at the corner of Cortes and Kennedy). Take it when the job tells you to take the gun."
+   "note": "During the Gig Concrete Cage Trap, Tiny Mike's rifle is on the bathroom sink in his hideout (apartment 63, at the corner of Cortes and Kennedy). Take it when the job tells you to take the gun.",
+   "drop": {
+    "x": -1198.82,
+    "y": 1772.84,
+    "label": "Where the weapon itself lies"
+   },
+   "start": {
+    "x": -1185.76,
+    "y": 1735.89,
+    "label": "Gig: Concrete Cage Trap (near Sutter St)",
+    "text": "Gig: Concrete Cage Trap",
+    "phone": true,
+    "caller": null,
+    "marker": true,
+    "kind": "Gig"
+   }
   },
   "items": [
    "7031265d1c",
@@ -5769,15 +5814,15 @@
    "subdistrict": "Coastview",
    "spot": "Inside the Pacifica NCPD Precinct that Dodger's Barghest use as a base (one guide says basement).",
    "ft": "",
-   "x": -2229.51,
-   "y": -2274.06,
-   "prec": "exact spot (Crate in the archive, Dodger's base (old NCPD precinct))",
+   "x": -2133.18,
+   "y": -2299.81,
+   "prec": "the game's map marker (Gig: Waiting for Dodger (near Grand Imperial Mall))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "This gig is in Coastview, outside the Dogtown walls. Fallback: Herold Lowe at the stadium.",
-   "precision": "spot",
-   "pointName": "Crate in the archive, Dodger's base (old NCPD precinct)",
+   "precision": "building",
+   "pointName": "Gig: Waiting for Dodger (near Grand Imperial Mall)",
    "place": "",
    "sameSpotAs": [
     "Rosco"
@@ -5792,7 +5837,22 @@
    },
    "kind": "missable",
    "note": "During Gig: Waiting for Dodger, in Dodger's base in the old NCPD precinct, the Volkodav is in one of the crates in the archive room where you have to eliminate the threat (the room where Charles makes noise), before you reach the garage. Open the crates before you move on.",
-   "missHow": "move on without opening the crate"
+   "missHow": "move on without opening the crate",
+   "drop": {
+    "x": -2229.51,
+    "y": -2274.06,
+    "label": "Crate in the archive, Dodger's base (old NCPD precinct)"
+   },
+   "start": {
+    "x": -2133.18,
+    "y": -2299.81,
+    "label": "Gig: Waiting for Dodger (near Grand Imperial Mall)",
+    "text": "Gig: Waiting for Dodger",
+    "phone": false,
+    "caller": null,
+    "marker": true,
+    "kind": "Gig"
+   }
   },
   "items": [
    "4f7e188c21"
@@ -5855,15 +5915,15 @@
    "subdistrict": "Coastview",
    "spot": "Dropped by Carl 'Dodger' Robinson, the gig's boss, in the Pacifica NCPD Precinct.",
    "ft": "",
-   "x": -2229.51,
-   "y": -2274.06,
-   "prec": "exact spot (Dodger, in his base (old NCPD precinct))",
+   "x": -2133.18,
+   "y": -2299.81,
+   "prec": "the game's map marker (Gig: Waiting for Dodger (near Grand Imperial Mall))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Gig comes from Mr. Hands (tier 2). Missable boss drop.",
-   "precision": "spot",
-   "pointName": "Dodger, in his base (old NCPD precinct)",
+   "precision": "building",
+   "pointName": "Gig: Waiting for Dodger (near Grand Imperial Mall)",
    "place": "",
    "sameSpotAs": [
     "Volkodav"
@@ -5878,7 +5938,22 @@
    },
    "kind": "missable",
    "note": "At the end of Gig: Waiting for Dodger, confront Dodger (Carl Robinson) in his base in the old NCPD precinct. Kill him and loot the Rosco from his body.",
-   "missHow": "don't kill Dodger, or leave without looting him"
+   "missHow": "don't kill Dodger, or leave without looting him",
+   "drop": {
+    "x": -2229.51,
+    "y": -2274.06,
+    "label": "Dodger, in his base (old NCPD precinct)"
+   },
+   "start": {
+    "x": -2133.18,
+    "y": -2299.81,
+    "label": "Gig: Waiting for Dodger (near Grand Imperial Mall)",
+    "text": "Gig: Waiting for Dodger",
+    "phone": false,
+    "caller": null,
+    "marker": true,
+    "kind": "Gig"
+   }
   },
   "items": [
    "08697e471c"
@@ -5997,15 +6072,15 @@
    "subdistrict": "Luxor Heights",
    "spot": "Elite Robot R. Mk. 2 in the server room at Luxor High Wellness Spa.",
    "ft": "",
-   "x": -1348.3,
-   "y": -2511.42,
-   "prec": "exact spot (Robot R Mk.2, server room at Luxor High Wellness Spa)",
+   "x": -1393.66,
+   "y": -2446.36,
+   "prec": "the game's map marker (Gig: Treating Symptoms (near Luxor High Wellness Spa))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Gig from Mr. Hands; target Milko Alexis. Subdistrict inferred from the spa location.",
-   "precision": "spot",
-   "pointName": "Robot R Mk.2, server room at Luxor High Wellness Spa",
+   "precision": "building",
+   "pointName": "Gig: Treating Symptoms (near Luxor High Wellness Spa)",
    "place": "Luxor High Wellness Spa",
    "sameSpotAs": [],
    "before_game": [
@@ -6018,7 +6093,22 @@
    },
    "kind": "missable",
    "note": "During Gig: Treating Symptoms, while you look for Milko Alexis in the Voodoo Boys' base at Luxor High Wellness Spa, the elite Robot R Mk.2 in the server room drops the Ogou. Destroy it and loot the pistol before you leave.",
-   "missHow": "leave without destroying and looting the robot"
+   "missHow": "leave without destroying and looting the robot",
+   "drop": {
+    "x": -1348.3,
+    "y": -2511.42,
+    "label": "Robot R Mk.2, server room at Luxor High Wellness Spa"
+   },
+   "start": {
+    "x": -1393.66,
+    "y": -2446.36,
+    "label": "Gig: Treating Symptoms (near Luxor High Wellness Spa)",
+    "text": "Gig: Treating Symptoms",
+    "phone": false,
+    "caller": null,
+    "marker": true,
+    "kind": "Gig"
+   }
   },
   "items": [
    "4c6a9a7c18"
@@ -6239,15 +6329,15 @@
    "subdistrict": "Heavy Hearts",
    "spot": "Inside the Heavy Hearts club during the gig, in a travel bag (pink suitcase near the entrance) in VIP room 06.",
    "ft": "Golden Pacific",
-   "x": -1718.92,
-   "y": -2344.58,
-   "prec": "where the quest starts (Meet with Michael (near The Black Sapphire))",
+   "x": -1718.37,
+   "y": -2346.01,
+   "prec": "the game's map marker (Gig: Heaviest of Hearts (near Golden Pacific))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Picked up mid-gig, so marked false (multi-step gig). Fast travel is a guess: guides put Heavy Hearts a short drive north of Golden Pacific.",
    "precision": "building",
-   "pointName": "Meet with Michael (near The Black Sapphire)",
+   "pointName": "Gig: Heaviest of Hearts (near Golden Pacific)",
    "place": "Heavy Hearts",
    "sameSpotAs": [],
    "before_game": [
@@ -6267,12 +6357,14 @@
     "label": "Suitcase in VIP Room 6, Heavy Hearts"
    },
    "start": {
-    "x": -1718.92,
-    "y": -2344.58,
-    "label": "Meet with Michael (near The Black Sapphire)",
-    "text": "Meet with Michael.",
+    "x": -1718.37,
+    "y": -2346.01,
+    "label": "Gig: Heaviest of Hearts (near Golden Pacific)",
+    "text": "Gig: Heaviest of Hearts",
     "phone": false,
-    "caller": null
+    "caller": null,
+    "marker": true,
+    "kind": "Gig"
    }
   },
   "items": [
@@ -6407,15 +6499,15 @@
    "subdistrict": "Terra Cognita",
    "spot": "Gated cache at the ESC Explorer (shuttle model); key from the Arasaka drone. Go up to the upper level.",
    "ft": "Terra Cognita",
-   "x": -2262.95,
-   "y": -2916.99,
-   "prec": "exact spot (Gated cache at the ESC Explorer, Terra Cognita)",
+   "x": -2269.15,
+   "y": -2951.08,
+   "prec": "the game's map marker (Increased Criminal Activity: Scavengers (near Terra Cognita))",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Missable. Rpgsite and wiki agree. Fast travel inferred from guides.",
-   "precision": "spot",
-   "pointName": "Gated cache at the ESC Explorer, Terra Cognita",
+   "precision": "building",
+   "pointName": "Increased Criminal Activity: Scavengers (near Terra Cognita)",
    "place": "Terra Cognita (ESC Explorer)",
    "sameSpotAs": [],
    "before_game": [
@@ -6427,7 +6519,22 @@
     "ref": "general single item token holding Items.Preset_Grad_Scav"
    },
    "kind": "no_job",
-   "note": "At the Scavengers' Increased Criminal Activity by the ESC Explorer shuttle model in Terra Cognita, get the key from the Arasaka drone. Then go up to the upper level and open the gated cache to take the Sparky."
+   "note": "At the Scavengers' Increased Criminal Activity by the ESC Explorer shuttle model in Terra Cognita, get the key from the Arasaka drone. Then go up to the upper level and open the gated cache to take the Sparky.",
+   "drop": {
+    "x": -2262.95,
+    "y": -2916.99,
+    "label": "Gated cache at the ESC Explorer, Terra Cognita"
+   },
+   "start": {
+    "x": -2269.15,
+    "y": -2951.08,
+    "label": "Increased Criminal Activity: Scavengers (near Terra Cognita)",
+    "text": "Increased Criminal Activity: Scavengers",
+    "phone": false,
+    "caller": null,
+    "marker": true,
+    "kind": "Increased Criminal Activity"
+   }
   },
   "areaGate": "Dogtown",
   "items": [
@@ -6476,15 +6583,15 @@
    "subdistrict": "Luxor Heights",
    "spot": "South side of Luxor High Wellness Spa; Ayo Zarin drops it.",
    "ft": "",
-   "x": -1438.31,
-   "y": -2648.87,
-   "prec": "exact spot (Ayo Zarin, south side of Luxor High Wellness Spa)",
+   "x": -1539.6,
+   "y": -2602.53,
+   "prec": "the game's map marker (Increased Criminal Activity: Voodoo Boys (near Luxor High Wellness Spa))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Missable. Fast travel unconfirmed.",
-   "precision": "spot",
-   "pointName": "Ayo Zarin, south side of Luxor High Wellness Spa",
+   "precision": "building",
+   "pointName": "Increased Criminal Activity: Voodoo Boys (near Luxor High Wellness Spa)",
    "place": "Luxor High Wellness Spa (Voodoo Boys base)",
    "sameSpotAs": [],
    "before_game": [
@@ -6496,7 +6603,22 @@
     "ref": "Ayo Zarin (Character.we_ep1_05_mini_boss), boss drop"
    },
    "kind": "no_job",
-   "note": "At the Voodoo Boys' Increased Criminal Activity on the south side of Luxor High Wellness Spa, defeat Ayo Zarin, the boss there, and loot the Agaou from the body."
+   "note": "At the Voodoo Boys' Increased Criminal Activity on the south side of Luxor High Wellness Spa, defeat Ayo Zarin, the boss there, and loot the Agaou from the body.",
+   "drop": {
+    "x": -1438.31,
+    "y": -2648.87,
+    "label": "Ayo Zarin, south side of Luxor High Wellness Spa"
+   },
+   "start": {
+    "x": -1539.6,
+    "y": -2602.53,
+    "label": "Increased Criminal Activity: Voodoo Boys (near Luxor High Wellness Spa)",
+    "text": "Increased Criminal Activity: Voodoo Boys",
+    "phone": false,
+    "caller": null,
+    "marker": true,
+    "kind": "Increased Criminal Activity"
+   }
   },
   "areaGate": "Dogtown",
   "items": [
@@ -6545,15 +6667,15 @@
    "subdistrict": "Kress Street",
    "spot": "Smuggling tunnel toward West Wind Estate west of Kress Street; neutralize Ross Ulmer, then loot the cache.",
    "ft": "Kress Street",
-   "x": -2430.06,
-   "y": -2364.78,
-   "prec": "exact spot (Gated cache in the Barghest tunnel, west of Kress Street)",
+   "x": -2322.31,
+   "y": -2550.44,
+   "prec": "the game's map marker (Increased Criminal Activity: Barghest (near Kress Street))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Missable. Wiki places it at the Dogtown Tunnel to West Wind Estate, guides at Kress Street; Ulmer's key opens the cache.",
-   "precision": "spot",
-   "pointName": "Gated cache in the Barghest tunnel, west of Kress Street",
+   "precision": "building",
+   "pointName": "Increased Criminal Activity: Barghest (near Kress Street)",
    "place": "Barghest stronghold west of Kress Street",
    "sameSpotAs": [],
    "before_game": [
@@ -6565,7 +6687,22 @@
     "ref": "general single item token holding Items.Preset_Senkoh_Prototype"
    },
    "kind": "no_job",
-   "note": "At the Barghest's Increased Criminal Activity in the smuggling tunnel toward West Wind Estate, west of Kress Street, neutralize Ross Ulmer and take the key. Then open the gated cache to get the Raiju."
+   "note": "At the Barghest's Increased Criminal Activity in the smuggling tunnel toward West Wind Estate, west of Kress Street, neutralize Ross Ulmer and take the key. Then open the gated cache to get the Raiju.",
+   "drop": {
+    "x": -2430.06,
+    "y": -2364.78,
+    "label": "Gated cache in the Barghest tunnel, west of Kress Street"
+   },
+   "start": {
+    "x": -2322.31,
+    "y": -2550.44,
+    "label": "Increased Criminal Activity: Barghest (near Kress Street)",
+    "text": "Increased Criminal Activity: Barghest",
+    "phone": false,
+    "caller": null,
+    "marker": true,
+    "kind": "Increased Criminal Activity"
+   }
   },
   "areaGate": "Dogtown",
   "items": [
@@ -7437,15 +7574,15 @@
    "subdistrict": "Terra Cognita",
    "spot": "Boris Ribakov's body inside Organitopia, an old natural history museum.",
    "ft": "Terra Cognita",
-   "x": -2457.23,
-   "y": -2783.8,
-   "prec": "where the quest starts (Go to Room 203 (near Paradise Rm 203))",
+   "x": -2458.12,
+   "y": -2784.75,
+   "prec": "the game's map marker (Gig: Spy in the Jungle (near Longshore Stacks))",
    "approx": false,
    "line": [],
    "conf": "high",
    "notes": "Mr. Hands gig, tier 3; briefing at the Paradise Hotel, Longshore Stacks.",
    "precision": "building",
-   "pointName": "Go to Room 203 (near Paradise Rm 203)",
+   "pointName": "Gig: Spy in the Jungle (near Longshore Stacks)",
    "place": "Organitopia",
    "sameSpotAs": [],
    "before_game": [
@@ -7465,12 +7602,14 @@
     "label": "Boris Ribakov's body, Organitopia, Terra Cognita"
    },
    "start": {
-    "x": -2457.23,
-    "y": -2783.8,
-    "label": "Go to Room 203 (near Paradise Rm 203)",
-    "text": "Go to Room 203.",
+    "x": -2458.12,
+    "y": -2784.75,
+    "label": "Gig: Spy in the Jungle (near Longshore Stacks)",
+    "text": "Gig: Spy in the Jungle",
     "phone": false,
-    "caller": null
+    "caller": null,
+    "marker": true,
+    "kind": "Gig"
    }
   },
   "items": [
@@ -7606,17 +7745,17 @@
    "subdistrict": "Longshore Stacks",
    "spot": "Left by Lina on the counter after the braindance, at the Brainporium (Eden Plaza).",
    "ft": "",
-   "x": -2210.45,
-   "y": -2652.02,
-   "prec": "where the quest starts (Find Lina at her residence (near Lina Malina Apt))",
+   "x": -1715.85,
+   "y": -2417.99,
+   "prec": "exact spot (Counter in the Brainporium, Dogtown)",
    "approx": false,
    "line": [
     "Side Job: Dazed and Confused — starts: Mr. Hands; rescue Lina Malina at the Brainporium"
    ],
    "conf": "low",
    "notes": "Sources differ on which dialogue branch (not reading Tool's letter, sister option, or FIA clone) gives it. Brainporium closes afterward.",
-   "precision": "building",
-   "pointName": "Find Lina at her residence (near Lina Malina Apt)",
+   "precision": "spot",
+   "pointName": "Counter in the Brainporium, Dogtown",
    "place": "Brainporium",
    "sameSpotAs": [],
    "before_game": [
@@ -7629,20 +7768,7 @@
    },
    "kind": "missable",
    "note": "During Side Job: Dazed and Confused, don't read Tool's letter. After the braindance shoot, Lina leaves the bat for you on the counter at the Brainporium; go there when the job asks you to collect Lina's gift and pick it up.",
-   "missHow": "read Tool's letter",
-   "drop": {
-    "x": -1715.85,
-    "y": -2417.99,
-    "label": "Counter in the Brainporium, Dogtown"
-   },
-   "start": {
-    "x": -2210.45,
-    "y": -2652.02,
-    "label": "Find Lina at her residence (near Lina Malina Apt)",
-    "text": "Find Lina at her residence.",
-    "phone": false,
-    "caller": null
-   }
+   "missHow": "read Tool's letter"
   },
   "items": [
    "ca75487a20"
@@ -7691,15 +7817,15 @@
    "subdistrict": "EBM Petrochem Stadium",
    "spot": "Shooting-range warehouse section of the Nighthawks Rehabilitation Center (part of the stadium, once Hansen's Armory).",
    "ft": "EBM Petrochem Stadium",
-   "x": -1371.6,
-   "y": -1972.13,
-   "prec": "exact spot (Shooting-range warehouse, Nighthawks Rehabilitation Center, EBM Petrochem Stadium)",
+   "x": -1371.07,
+   "y": -2075.9,
+   "prec": "the game's map marker (Gig: Roads to Redemption (near EBM Petrochem Stadium))",
    "approx": false,
    "line": [],
    "conf": "medium",
    "notes": "Vendor fallback: Herold Lowe. Some guides spell it Road to Redemption.",
-   "precision": "spot",
-   "pointName": "Shooting-range warehouse, Nighthawks Rehabilitation Center, EBM Petrochem Stadium",
+   "precision": "building",
+   "pointName": "Gig: Roads to Redemption (near EBM Petrochem Stadium)",
    "place": "EBM Petrochem Stadium (Nighthawks Rehabilitation Center)",
    "sameSpotAs": [],
    "before_game": [
@@ -7712,7 +7838,22 @@
    },
    "kind": "missable",
    "note": "During Gig: Roads to Redemption, get into the stadium's weapons factory with the code 1701. The rifle lies in the shooting-range warehouse of the Nighthawks Rehabilitation Center, close to where you upload the software to the Net-nuke; pick it up before you leave the factory.",
-   "missHow": "leave the factory without picking it up"
+   "missHow": "leave the factory without picking it up",
+   "drop": {
+    "x": -1371.6,
+    "y": -1972.13,
+    "label": "Shooting-range warehouse, Nighthawks Rehabilitation Center, EBM Petrochem Stadium"
+   },
+   "start": {
+    "x": -1371.07,
+    "y": -2075.9,
+    "label": "Gig: Roads to Redemption (near EBM Petrochem Stadium)",
+    "text": "Gig: Roads to Redemption",
+    "phone": false,
+    "caller": null,
+    "marker": true,
+    "kind": "Gig"
+   }
   },
   "items": [
    "9de2e7961f"
