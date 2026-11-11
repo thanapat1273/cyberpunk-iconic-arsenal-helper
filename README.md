@@ -56,9 +56,10 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
   - **Round pin with a number:** several weapons close together at this zoom. Click it to zoom in until they separate.
   - **Pin with a red number:** several weapons on the same map point. Click it to fan them out with name tags. The popup says whether they're truly picked up in the same spot or only share the nearest known point.
   - **Selected pin:** bigger, cyan, with a pulsing ring; other pins dim. **Show on map** (cards and chat) jumps there and selects it the same way.
-  - **Quest weapons are pinned where their quest starts.** That's the job's first place, or the first place a call or message sends you; the popup says who calls.
+  - **Weapons with a job or activity are pinned where the game's own map shows it (since 2026-11-12).** That's the game's map marker for it (`data/gamefiles/poi_pins.json`): an Increased Criminal Activity's entrance (the three skulls), a gig's or side job's marker, an NCPD job's. Without one, the quest's start: the job's first place, or the first place a call or message sends you; the popup says who calls.
+    - **Example:** Raiju's Increased Criminal Activity shows its marker at the entrance by the Kress Street fast travel point until you go in; the loot room is 215 m on, at the end of the tunnel. So the pin is the entrance and the loot room is the gold ◆.
     - **Can't be missed** (handed to you): the pin at the quest start is all there is.
-    - **Can be missed** (found, looted, a boss or NPC drop, a choice or an optional challenge): selecting it also shows a gold ◆ where you get it, linked by a dashed line. The note says when in the job it happens and what to do. If Herold Lowe sells it as a backup, the note links to his stall.
+    - **Can be missed** (found, looted, a boss or NPC drop, a choice or an optional challenge), or **pinned on a map marker more than 30 m from where you get it**: selecting it also shows a gold ◆ where you get it, linked by a dashed line. The note says when in the job it happens and what to do. If Herold Lowe sells it as a backup, the note links to his stall.
     - **No quest** (world loot, NCPD activities, airdrops): one pin at the item.
   - **Details:** what the weapon does first (its **iconic effect** and weapon type), then where it is, the pin precision and your route. The off-map list shows the effect too.
     - **Where they open:** next to the map, which narrows while they're open and widens back when you close them, so nothing covers it. The map then pans, and zooms out only if it must, so the selected pin, the other pins of its group, the gold ◆ and their labels all stay in view.
@@ -131,7 +132,7 @@ Rebuild after editing data: `python -I build.py data`
   - **Best guess** (marked on the card): jobs the reader gives no gate (unreached, or open from the start in the scripts) follow their stage: Watson NCPD jobs and Wilson's gun while the prologue's main job runs, other Watson gigs after it, Dogtown with *Dog Eat Dog*, the rest of the city with Act 2. The endings open with the point of no return.
   - **World loot** (no job of its own) opens with its area, and the card says where to go.
   - **Test only:** saves never filter the gates. `python -I tools/gamefiles/quest_flow.py check` and `s15_unlocks` check them against the saves on this machine: on 302 saves, none of the 241 "finished" gates is contradicted, and every one of 15,897 finished jobs is open given the rest of its save.
-- **Map pins:** 103 of 116 weapons have a pin (Ozob's Nose: its job's own map pin). Every coordinate comes from a dataset (AMM teleport points, quest-NPC positions, fast travel points); none were typed in by hand.
+- **Map pins:** 103 of 116 weapons have a pin (Ozob's Nose: its job's own map pin). 21 sit on their activity's game map marker; for 12 of them the weapon's own spot is the ◆ (Raiju, Agaou and Sparky at their Increased Criminal Activity's entrance; Fenrir at Sacrum Profanum's marker; Volkodav, Rosco, Ogou, Hercules 3AX, Hypercritical, Crimestopper and Pizdets at their gig's; The Headsman at its NCPD job's). Every coordinate comes from a dataset (AMM teleport points, quest-NPC positions, fast travel points); none were typed in by hand.
 
   | Pin precision | Weapons |
   |---|---|
