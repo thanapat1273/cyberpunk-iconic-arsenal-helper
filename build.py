@@ -593,24 +593,51 @@ for w in out:
     if n.get("drop_label") and loc["x"] is not None:
         loc["pointName"] = clean(n["drop_label"])
         loc["prec"] = PREC_LABEL.get(loc.get("precision") or "building", "") + f" ({loc['pointName']})"
-    show = q.get("show_start") and o.get("show_start", True) and kind in ("guaranteed", "missable") and loc["x"] is not None
-    if show and math.hypot(q["start"]["x"] - loc["x"], q["start"]["y"] - loc["y"]) <= 100:
+    # the game's own map marker for the weapon's activity (quest_starts.json "marker", from data/gamefiles/poi_pins.json)
+    # is where the in-game map shows it: it becomes the pin for any weapon, and the weapon's spot the gold diamond once
+    # it lies more than 30 m away. Without a marker, the job's first located objective (missable/guaranteed jobs only).
+    mk = q.get("marker")
+    show = q.get("show_start") and o.get("show_start", True) and (mk or kind in ("guaranteed", "missable")) and loc["x"] is not None
+    if show and math.hypot(q["start"]["x"] - loc["x"], q["start"]["y"] - loc["y"]) <= (30 if mk else 100):
         show = False                          # an override moved the drop next to the start: one pin
     if show:
         st = q["start"]
         place, word = near_name(st["x"], st["y"]), "near"
         if not place:
             place, word = near_name(st["x"], st["y"], 1000.0), "around"
-        label = st["text"].rstrip(".") + (f" ({word} {place})" if place and place.lower() not in st["text"].lower() else "")
+        text = st["text"]
+        if mk:                                # name the activity the marker stands for, as the game's map calls it
+            what = re.sub(r"^(Side Job|Main Job):\s*", "", re.sub(r"\s*\(.*?\)\s*$", "", loc.get("job") or q.get("job_title") or "")) or mk["kind"]
+            # the journal's own titles: gigs carry "Gig:", side jobs only their name; activities without a journal job
+            # (Increased Criminal Activity, NCPD) get the marker's kind in front, as the game's map tooltip does
+            text = what if what.startswith((mk["kind"], "Gig", "Side Job", "Main Job")) or mk["kind"] == "Side Job" else f"{mk['kind']}: {what}"
+            # and where it is by the game's own fast travel names (the in-game map's), not a dataset point's name
+            fts = [p for p in ft_pts if p.get("onMap") and p.get("name")]
+            fp = min(fts, key=lambda p: math.hypot(p["x"] - st["x"], p["y"] - st["y"])) if fts else None
+            fd = math.hypot(fp["x"] - st["x"], fp["y"] - st["y"]) if fp else 1e9
+            place, word = (fp["name"], "near") if fd <= 300 else ((fp.get("subdistrict") or ""), "in") if fp and fd <= 1000 else ("", "")
+        label = text.rstrip(".") + (f" ({word} {place})" if place and place.lower() not in text.lower() else "")
         loc["drop"] = {"x": loc["x"], "y": loc["y"], "label": clean(n.get("drop_label") or loc.get("pointName") or "")}
-        loc["start"] = {"x": st["x"], "y": st["y"], "label": label, "text": st["text"], "phone": bool(q.get("phone")), "caller": q.get("caller")}
+        loc["start"] = {"x": st["x"], "y": st["y"], "label": label, "text": text, "phone": bool(q.get("phone")), "caller": q.get("caller")}
+        if mk:
+            loc["start"].update({"marker": True, "kind": mk["kind"]})
         loc["x"], loc["y"] = float(st["x"]), float(st["y"])
         loc["precision"], loc["approx"] = "building", False
         loc["pointName"] = label
-        loc["prec"] = "where the quest starts (" + label + ")"
+        loc["prec"] = ("the game's map marker (" if mk else "where the quest starts (") + label + ")"
     if loc["subdistrict"] or loc["district"]:
         w["location"] = ", ".join(x for x in (loc["place"], loc["subdistrict"], loc["district"]) if x)
 print("quest-start pass:", kinds, "| start pins:", sum(1 for w in out if (w.get("loc") or {}).get("start")), "| notes:", len(notes))
+# check: every weapon whose activity has a game map marker is pinned on it (or lies within 30 m of it)
+n_mk = off_mk = 0
+for w in out:
+    q, loc = starts.get(w["id"]) or {}, w.get("loc") or {}
+    if not q.get("marker") or loc.get("x") is None: continue
+    n_mk += 1
+    d = math.hypot(q["start"]["x"] - loc["x"], q["start"]["y"] - loc["y"])
+    if d > 30:
+        off_mk += 1; print(f"  {w['id']}: pinned {d:.0f} m from its game map marker ({q['marker']['id']})")
+print(f"weapons on their game map marker: {n_mk - off_mk} of {n_mk} | with the weapon's own spot as a diamond: {sum(1 for w in out if (w.get('loc') or {}).get('start', {}).get('marker'))}")
 
 MAP = None
 mp = os.path.join(HERE, "img", "_map.webp")

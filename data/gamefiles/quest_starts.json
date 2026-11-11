@@ -562,7 +562,25 @@
    7.45
   ],
   "show_start": false,
-  "why": "no job"
+  "why": "the weapon lies at the game's map marker (15 m): one pin",
+  "marker": {
+   "id": "ma_std_arr_03",
+   "path": "points_of_interest/minor_activities/ma_std_arr_03",
+   "kind": "Suspected Organized Crime Activity",
+   "variant": "OutpostVariant",
+   "node": "#ma_std_arr_03_loot",
+   "why": ""
+  },
+  "start": {
+   "x": -597.76,
+   "y": -1035.63,
+   "z": 8.48,
+   "objective": null,
+   "text": "The game's map marker for this Suspected Organized Crime Activity",
+   "ref": "#ma_std_arr_03_loot",
+   "marker": true
+  },
+  "start_to_drop_m": 16
  },
  {
   "id": "buzzsaw",
@@ -576,17 +594,18 @@
   "job_key": "ma_wat_nid_01",
   "job_title": "Suspected Organized Crime Activity: Vice Control",
   "start": {
-   "x": -1727.68,
-   "y": 2435.63,
-   "z": 7.29,
-   "objective": "kill",
-   "text": "Defeat the scavengers.",
-   "ref": "#nid_01_area_mp"
+   "x": -1730.03,
+   "y": 2447.3,
+   "z": 8.27,
+   "objective": null,
+   "text": "The game's map marker for this Suspected Organized Crime Activity",
+   "ref": "#ma_wat_nid_01_loot_with_shard",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 24,
+  "start_to_drop_m": 16,
   "start_index": 0,
   "weapon_step": {
    "index": 0,
@@ -595,7 +614,15 @@
    "basis": "nearest objective pin (23 m from the drop spot)"
   },
   "show_start": false,
-  "why": "start and drop spot within 100 m: one pin"
+  "why": "the weapon lies at the game's map marker (16 m): one pin",
+  "marker": {
+   "id": "ma_wat_nid_01",
+   "path": "points_of_interest/minor_activities/ma_wat_nid_01",
+   "kind": "Suspected Organized Crime Activity",
+   "variant": "OutpostVariant",
+   "node": "#ma_wat_nid_01_loot_with_shard",
+   "why": ""
+  }
  },
  {
   "id": "fenrir",
@@ -609,17 +636,18 @@
   "job_key": "mq032_sacrum",
   "job_title": "Sacrum Profanum",
   "start": {
-   "x": -2156.28,
-   "y": 2880.63,
-   "z": 7.2,
-   "objective": "01_hook",
-   "text": "Save the monk.",
-   "ref": "#mq032_com_monk_brother"
+   "x": -1921.0,
+   "y": 2765.42,
+   "z": 7.23,
+   "objective": null,
+   "text": "The game's map marker for this Side Job",
+   "ref": "#mq032_mp_sacrum_start",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 8,
+  "start_to_drop_m": 255,
   "start_index": 0,
   "weapon_step": {
    "index": 3,
@@ -627,8 +655,16 @@
    "text": "Take Maelstrom's gear.",
    "basis": "nearest objective pin (2 m from the drop spot)"
   },
-  "show_start": false,
-  "why": "start and drop spot within 100 m: one pin"
+  "show_start": true,
+  "why": "the game's map marker for the Side Job is 254 m from the weapon's spot",
+  "marker": {
+   "id": "mq032_sacrum",
+   "path": "points_of_interest/minor_quests/mq032_sacrum",
+   "kind": "Side Job",
+   "variant": "DefaultQuestVariant",
+   "node": "#mq032_mp_sacrum_start",
+   "why": ""
+  }
  },
  {
   "id": "problem-solver",
@@ -712,40 +748,67 @@
   "job_key": "ma_hey_spr_11",
   "job_title": "Suspected Organized Crime Activity: Living the Big Life",
   "show_start": false,
-  "why": "job has no located objective"
+  "why": "the weapon lies at the game's map marker (15 m): one pin",
+  "marker": {
+   "id": "ma_hey_spr_11",
+   "path": "points_of_interest/minor_activities/ma_hey_spr_11",
+   "kind": "Suspected Organized Crime Activity",
+   "variant": "OutpostVariant",
+   "node": "#ma_hey_spr_11_main_loot",
+   "why": ""
+  },
+  "start": {
+   "x": -2041.05,
+   "y": -1323.95,
+   "z": 7.29,
+   "objective": null,
+   "text": "The game's map marker for this Suspected Organized Crime Activity",
+   "ref": "#ma_hey_spr_11_main_loot",
+   "marker": true
+  },
+  "start_to_drop_m": 15
  },
  {
   "id": "divided-we-stand",
   "name": "Divided We Stand",
   "job": "Side Job: Stadium Love",
   "drop": [
-   670.0,
-   -2140.0,
+   503.0,
+   -2120.0,
    null
   ],
   "job_key": "mq008_party",
   "job_title": "Stadium Love",
   "start": {
-   "x": 495.72,
-   "y": -2143.43,
-   "z": 27.29,
-   "objective": "01_check_whats_up",
-   "text": "See what's going on.",
-   "ref": "#mq008_com_representative"
+   "x": 504.4,
+   "y": -2120.2,
+   "z": 27.69,
+   "objective": null,
+   "text": "The game's map marker for this Side Job",
+   "ref": "#mq008_mp_poi_start",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 174,
+  "start_to_drop_m": 1,
   "start_index": 0,
   "weapon_step": {
-   "index": 14,
-   "objective": "05_shoot_bottles4",
-   "text": "Hit as many targets as you can in 12 seconds.",
-   "basis": "nearest objective pin (87 m from the drop spot)"
+   "index": 18,
+   "objective": "17_pick_up_the_reward",
+   "text": "Collect your reward.",
+   "basis": "nearest objective pin (0 m from the drop spot)"
   },
-  "show_start": true,
-  "why": "start 174 m from the drop spot; the weapon is at step 14, after the start (step 0)"
+  "show_start": false,
+  "why": "the weapon lies at the game's map marker (1 m): one pin",
+  "marker": {
+   "id": "mq008_party",
+   "path": "points_of_interest/minor_quests/mq008_party",
+   "kind": "Side Job",
+   "variant": "DefaultQuestVariant",
+   "node": "#mq008_mp_poi_start",
+   "why": ""
+  }
  },
  {
   "id": "moron-labe",
@@ -757,7 +820,25 @@
    21.55
   ],
   "show_start": false,
-  "why": "no job"
+  "why": "the weapon lies at the game's map marker (20 m): one pin",
+  "marker": {
+   "id": "ma_pac_wwd_02",
+   "path": "points_of_interest/minor_activities/ma_pac_wwd_02",
+   "kind": "Suspected Organized Crime Activity",
+   "variant": "OutpostVariant",
+   "node": "#ma_pac_wwd_02_main_loot",
+   "why": ""
+  },
+  "start": {
+   "x": -2801.88,
+   "y": -2715.24,
+   "z": 22.31,
+   "objective": null,
+   "text": "The game's map marker for this Suspected Organized Crime Activity",
+   "ref": "#ma_pac_wwd_02_main_loot",
+   "marker": true
+  },
+  "start_to_drop_m": 20
  },
  {
   "id": "prejudice",
@@ -807,17 +888,18 @@
   "job_key": "ma_wat_nid_02",
   "job_title": "Suspected Organized Crime Activity: Just Say No",
   "start": {
-   "x": -1815.99,
-   "y": 2551.78,
-   "z": 26.01,
-   "objective": "kill",
-   "text": "Defeat all the gangoons.",
-   "ref": "#ma_wat_nid_02_tr_area_mappin"
+   "x": -1806.01,
+   "y": 2544.14,
+   "z": 27.11,
+   "objective": null,
+   "text": "The game's map marker for this Suspected Organized Crime Activity",
+   "ref": "#ma_wat_nid_02_mappin",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 12,
+  "start_to_drop_m": 24,
   "start_index": 0,
   "weapon_step": {
    "index": 0,
@@ -826,15 +908,23 @@
    "basis": "nearest objective pin (11 m from the drop spot)"
   },
   "show_start": false,
-  "why": "start and drop spot within 100 m: one pin"
+  "why": "the weapon lies at the game's map marker (24 m): one pin",
+  "marker": {
+   "id": "ma_wat_nid_02",
+   "path": "points_of_interest/minor_activities/ma_wat_nid_02",
+   "kind": "Suspected Organized Crime Activity",
+   "variant": "OutpostVariant",
+   "node": "#ma_wat_nid_02_mappin",
+   "why": ""
+  }
  },
  {
   "id": "guts",
   "name": "Guts",
   "job": "World loot: Memorial Park",
   "drop": [
-   -1466.0,
-   -120.0,
+   -1447.79,
+   -125.87,
    null
   ],
   "show_start": false,
@@ -886,7 +976,25 @@
    18.3
   ],
   "show_start": false,
-  "why": "no job"
+  "why": "the weapon lies at the game's map marker (9 m): one pin",
+  "marker": {
+   "id": "ma_wbr_jpn_20",
+   "path": "points_of_interest/minor_activities/ma_wbr_jpn_20",
+   "kind": "Suspected Organized Crime Activity",
+   "variant": "OutpostVariant",
+   "node": "#ma_wbr_jpn_20_loot",
+   "why": ""
+  },
+  "start": {
+   "x": -554.54,
+   "y": 525.4,
+   "z": 18.28,
+   "objective": null,
+   "text": "The game's map marker for this Suspected Organized Crime Activity",
+   "ref": "#ma_wbr_jpn_20_loot",
+   "marker": true
+  },
+  "start_to_drop_m": 9
  },
  {
   "id": "the-headsman",
@@ -899,8 +1007,26 @@
   ],
   "job_key": "ma_wbr_nok_05",
   "job_title": "Suspected Organized Crime Activity: Privacy Policy Violation",
-  "show_start": false,
-  "why": "job has no located objective"
+  "show_start": true,
+  "why": "the game's map marker for the Suspected Organized Crime Activity is 41 m from the weapon's spot",
+  "marker": {
+   "id": "ma_wbr_nok_05",
+   "path": "points_of_interest/minor_activities/ma_wbr_nok_05",
+   "kind": "Suspected Organized Crime Activity",
+   "variant": "OutpostVariant",
+   "node": "#ma_wbr_nok_05_loot",
+   "why": ""
+  },
+  "start": {
+   "x": 304.36,
+   "y": 1480.54,
+   "z": 163.15,
+   "objective": null,
+   "text": "The game's map marker for this Suspected Organized Crime Activity",
+   "ref": "#ma_wbr_nok_05_loot",
+   "marker": true
+  },
+  "start_to_drop_m": 42
  },
  {
   "id": "bloody-maria",
@@ -958,19 +1084,20 @@
   "job_key": "sts_wat_kab_01",
   "job_title": "Gig: Concrete Cage Trap",
   "start": {
-   "x": -1199.16,
-   "y": 1776.48,
-   "z": 27.37,
-   "objective": "consult_with_mike",
-   "text": "Talk to Tiny Mike.",
-   "ref": "#kab_01_com_tiny_mike"
+   "x": -1185.76,
+   "y": 1735.89,
+   "z": 23.48,
+   "objective": null,
+   "text": "The game's map marker for this Gig",
+   "ref": "#kab_01_dvc_door_001",
+   "marker": true
   },
   "phone": true,
   "caller": null,
   "opening": [
    "Rescue Tiny Mike."
   ],
-  "start_to_drop_m": 4,
+  "start_to_drop_m": 39,
   "start_index": 1,
   "weapon_step": {
    "index": 14,
@@ -978,8 +1105,16 @@
    "text": "Take gun.",
    "basis": "nearest objective pin (0 m from the drop spot)"
   },
-  "show_start": false,
-  "why": "start and drop spot within 100 m: one pin"
+  "show_start": true,
+  "why": "the game's map marker for the Gig is 39 m from the weapon's spot",
+  "marker": {
+   "id": "sts_wat_kab_01",
+   "path": "points_of_interest/street_stories/sts_wat_kab_01",
+   "kind": "Gig",
+   "variant": "ClientInDistressVariant",
+   "node": "#kab_01_dvc_door_001",
+   "why": ""
+  }
  },
  {
   "id": "widow-maker",
@@ -1019,8 +1154,8 @@
   "name": "O'Five",
   "job": "Side Job: Beat on the Brat",
   "drop": [
-   -972.0,
-   -1590.0,
+   -985.38,
+   -1605.1,
    null
   ],
   "job_key": "mq025_psycho_brawl",
@@ -1039,16 +1174,16 @@
    "Defeat all opponents to get to the final round.",
    "Wait for Fred to send the list of opponents."
   ],
-  "start_to_drop_m": 1400,
+  "start_to_drop_m": 1382,
   "start_index": 2,
   "weapon_step": {
    "index": 19,
    "objective": "fin_arroyo",
    "text": "Find the ring in Arroyo.",
-   "basis": "nearest objective pin (7 m from the drop spot)"
+   "basis": "nearest objective pin (16 m from the drop spot)"
   },
   "show_start": true,
-  "why": "start 1400 m from the drop spot; the weapon is at step 19, after the start (step 2)"
+  "why": "start 1382 m from the drop spot; the weapon is at step 19, after the start (step 2)"
  },
  {
   "id": "overwatch",
@@ -1097,7 +1232,25 @@
    1.31
   ],
   "show_start": false,
-  "why": "no job"
+  "why": "the weapon lies at the game's map marker (0 m): one pin",
+  "marker": {
+   "id": "ma_std_rcr_08",
+   "path": "points_of_interest/minor_activities/ma_std_rcr_08",
+   "kind": "Suspected Organized Crime Activity",
+   "variant": "OutpostVariant",
+   "node": "#ma_std_rcr_08_loot_mp",
+   "why": ""
+  },
+  "start": {
+   "x": -161.61,
+   "y": -2188.76,
+   "z": 5.73,
+   "objective": null,
+   "text": "The game's map marker for this Suspected Organized Crime Activity",
+   "ref": "#ma_std_rcr_08_loot_mp",
+   "marker": true
+  },
+  "start_to_drop_m": 1
  },
  {
   "id": "yasha",
@@ -2117,17 +2270,18 @@
   "job_key": "sts_ep1_10",
   "job_title": "Gig: Waiting for Dodger",
   "start": {
-   "x": -2186.17,
-   "y": -2280.57,
-   "z": 17.61,
-   "objective": "01_get_inside",
-   "text": "Enter Dodger’s base.",
-   "ref": "#sts_ep1_10_outpost_mappin"
+   "x": -2133.18,
+   "y": -2299.81,
+   "z": 19.22,
+   "objective": null,
+   "text": "The game's map marker for this Gig",
+   "ref": "#sts_ep1_10_evo_poi",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 44,
+  "start_to_drop_m": 100,
   "start_index": 0,
   "weapon_step": {
    "index": 17,
@@ -2135,8 +2289,16 @@
    "text": "Eliminate the threat.",
    "basis": "nearest objective pin (13 m from the drop spot)"
   },
-  "show_start": false,
-  "why": "start and drop spot within 100 m: one pin"
+  "show_start": true,
+  "why": "the game's map marker for the Gig is 99 m from the weapon's spot",
+  "marker": {
+   "id": "sts_ep1_10",
+   "path": "ep1/points_of_interest/street_stories/sts_ep1_10",
+   "kind": "Gig",
+   "variant": "ClientInDistressVariant",
+   "node": "#sts_ep1_10_evo_poi",
+   "why": ""
+  }
  },
  {
   "id": "rosco",
@@ -2150,17 +2312,18 @@
   "job_key": "sts_ep1_10",
   "job_title": "Gig: Waiting for Dodger",
   "start": {
-   "x": -2186.17,
-   "y": -2280.57,
-   "z": 17.61,
-   "objective": "01_get_inside",
-   "text": "Enter Dodger’s base.",
-   "ref": "#sts_ep1_10_outpost_mappin"
+   "x": -2133.18,
+   "y": -2299.81,
+   "z": 19.22,
+   "objective": null,
+   "text": "The game's map marker for this Gig",
+   "ref": "#sts_ep1_10_evo_poi",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 44,
+  "start_to_drop_m": 100,
   "start_index": 0,
   "weapon_step": {
    "index": 17,
@@ -2168,8 +2331,16 @@
    "text": "Eliminate the threat.",
    "basis": "nearest objective pin (13 m from the drop spot)"
   },
-  "show_start": false,
-  "why": "start and drop spot within 100 m: one pin"
+  "show_start": true,
+  "why": "the game's map marker for the Gig is 99 m from the weapon's spot",
+  "marker": {
+   "id": "sts_ep1_10",
+   "path": "ep1/points_of_interest/street_stories/sts_ep1_10",
+   "kind": "Gig",
+   "variant": "ClientInDistressVariant",
+   "node": "#sts_ep1_10_evo_poi",
+   "why": ""
+  }
  },
  {
   "id": "ambition",
@@ -2216,17 +2387,18 @@
   "job_key": "sts_ep1_12",
   "job_title": "Gig: Treating Symptoms",
   "start": {
-   "x": -1395.89,
-   "y": -2466.16,
-   "z": 82.92,
-   "objective": "01_get_inside_complex",
-   "text": "Get inside the Voodoo Boys’ base.",
-   "ref": "#sts_ep1_12_tr_enter"
+   "x": -1393.66,
+   "y": -2446.36,
+   "z": 83,
+   "objective": null,
+   "text": "The game's map marker for this Gig",
+   "ref": "$/03_night_city/c_pacifica/combat_zone_prefabUEX7DCY/hillpark_prefabUSVYBBQ/loc_sts_ep1_12_prefabIXVVBAA/loc_sts_ep1_12_gameplay_prefabMBXAXII/loc_sts_ep1_12_devices_prefab5VP4ATI/double_door_sliding_f_002_prefabUTS4GCA/door1",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 66,
+  "start_to_drop_m": 79,
   "start_index": 0,
   "weapon_step": {
    "index": 4,
@@ -2234,8 +2406,16 @@
    "text": "Find Milko Alexis.",
    "basis": "nearest objective pin (10 m from the drop spot)"
   },
-  "show_start": false,
-  "why": "start and drop spot within 100 m: one pin"
+  "show_start": true,
+  "why": "the game's map marker for the Gig is 79 m from the weapon's spot",
+  "marker": {
+   "id": "sts_ep1_12",
+   "path": "ep1/points_of_interest/street_stories/sts_ep1_12",
+   "kind": "Gig",
+   "variant": "BountyHuntVariant",
+   "node": "$/03_night_city/c_pacifica/combat_zone_prefabUEX7DCY/hillpark_prefabUSVYBBQ/loc_sts_ep1_12_prefabIXVVBAA/loc_sts_ep1_12_gameplay_prefabMBXAXII/loc_sts_ep1_12_devices_prefab5VP4ATI/double_door_sliding_f_002_prefabUTS4GCA/door1",
+   "why": ""
+  }
  },
  {
   "id": "riskit",
@@ -2323,17 +2503,18 @@
   "job_key": "sts_ep1_06",
   "job_title": "Gig: Heaviest of Hearts",
   "start": {
-   "x": -1718.92,
-   "y": -2344.58,
-   "z": 33.09,
-   "objective": "meet_hands_client",
-   "text": "Meet with Michael.",
-   "ref": "#sts_ep1_06_com_client"
+   "x": -1718.37,
+   "y": -2346.01,
+   "z": 32.33,
+   "objective": null,
+   "text": "The game's map marker for this Gig",
+   "ref": "#sts_ep1_06_dvc_poi_mappin",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 102,
+  "start_to_drop_m": 101,
   "start_index": 0,
   "weapon_step": {
    "index": 16,
@@ -2342,7 +2523,15 @@
    "basis": "nearest objective pin (4 m from the drop spot)"
   },
   "show_start": true,
-  "why": "start 101 m from the drop spot; the weapon is at step 16, after the start (step 0)"
+  "why": "the game's map marker for the Gig is 101 m from the weapon's spot",
+  "marker": {
+   "id": "sts_ep1_06",
+   "path": "ep1/points_of_interest/street_stories/sts_ep1_06",
+   "kind": "Gig",
+   "variant": "ThieveryVariant",
+   "node": "#sts_ep1_06_dvc_poi_mappin",
+   "why": ""
+  }
  },
  {
   "id": "mancinella",
@@ -2386,8 +2575,26 @@
    -2916.99,
    118.75
   ],
-  "show_start": false,
-  "why": "no job"
+  "show_start": true,
+  "why": "the game's map marker for the Increased Criminal Activity is 34 m from the weapon's spot",
+  "marker": {
+   "id": "we_ep1_17_entry_mappin",
+   "path": "ep1/points_of_interest/minor_activities/we_ep1_17_entry_mappin",
+   "kind": "Increased Criminal Activity",
+   "variant": "Zzz12_WorldEncounterVariant",
+   "node": "#we_ep1_17_entry_mapping",
+   "why": "the entrance marker: shown until you go in"
+  },
+  "start": {
+   "x": -2269.15,
+   "y": -2951.08,
+   "z": 112.73,
+   "objective": null,
+   "text": "The game's map marker for this Increased Criminal Activity",
+   "ref": "#we_ep1_17_entry_mapping",
+   "marker": true
+  },
+  "start_to_drop_m": 35
  },
  {
   "id": "agaou",
@@ -2398,8 +2605,26 @@
    -2648.87,
    87.41
   ],
-  "show_start": false,
-  "why": "no job"
+  "show_start": true,
+  "why": "the game's map marker for the Increased Criminal Activity is 111 m from the weapon's spot",
+  "marker": {
+   "id": "we_ep1_05_entry_mappin",
+   "path": "ep1/points_of_interest/minor_activities/we_ep1_05_entry_mappin",
+   "kind": "Increased Criminal Activity",
+   "variant": "Zzz12_WorldEncounterVariant",
+   "node": "#we_ep1_05_entry_mappin",
+   "why": "the entrance marker: shown until you go in"
+  },
+  "start": {
+   "x": -1539.6,
+   "y": -2602.53,
+   "z": 85.75,
+   "objective": null,
+   "text": "The game's map marker for this Increased Criminal Activity",
+   "ref": "#we_ep1_05_entry_mappin",
+   "marker": true
+  },
+  "start_to_drop_m": 111
  },
  {
   "id": "raiju",
@@ -2410,8 +2635,26 @@
    -2364.78,
    11.84
   ],
-  "show_start": false,
-  "why": "no job"
+  "show_start": true,
+  "why": "the game's map marker for the Increased Criminal Activity is 214 m from the weapon's spot",
+  "marker": {
+   "id": "we_ep1_01_entry_mappin",
+   "path": "ep1/points_of_interest/minor_activities/we_ep1_01_entry_mappin",
+   "kind": "Increased Criminal Activity",
+   "variant": "Zzz12_WorldEncounterVariant",
+   "node": "#we_ep1_01_entry_mappin",
+   "why": "the entrance marker: shown until you go in"
+  },
+  "start": {
+   "x": -2322.31,
+   "y": -2550.44,
+   "z": 15.14,
+   "objective": null,
+   "text": "The game's map marker for this Increased Criminal Activity",
+   "ref": "#we_ep1_01_entry_mappin",
+   "marker": true
+  },
+  "start_to_drop_m": 215
  },
  {
   "id": "kyubi-x-mod2",
@@ -2557,12 +2800,13 @@
   "job_key": "sts_ep1_08",
   "job_title": "Gig: Spy in the Jungle",
   "start": {
-   "x": -2457.23,
-   "y": -2783.8,
-   "z": 40.75,
-   "objective": "01_meet_the_client",
-   "text": "Go to Room 203.",
-   "ref": "#sts_ep1_08_client_room_mp"
+   "x": -2458.12,
+   "y": -2784.75,
+   "z": 38.91,
+   "objective": null,
+   "text": "The game's map marker for this Gig",
+   "ref": "#sts_ep1_08_poi_mappin_correct",
+   "marker": true
   },
   "phone": false,
   "caller": null,
@@ -2576,7 +2820,15 @@
    "basis": "hand-over event"
   },
   "show_start": true,
-  "why": "start 443 m from the drop spot; the weapon is at step 4, after the start (step 0)"
+  "why": "the game's map marker for the Gig is 443 m from the weapon's spot",
+  "marker": {
+   "id": "sts_ep1_08",
+   "path": "ep1/points_of_interest/street_stories/sts_ep1_08",
+   "kind": "Gig",
+   "variant": "ThieveryVariant",
+   "node": "#sts_ep1_08_poi_mappin_correct",
+   "why": ""
+  }
  },
  {
   "id": "dezerter",
@@ -2623,17 +2875,18 @@
   "job_key": "mq303_addict",
   "job_title": "Dazed and Confused",
   "start": {
-   "x": -2210.45,
-   "y": -2652.02,
-   "z": 23.64,
-   "objective": "05_go_to_lina",
-   "text": "Find Lina at her residence.",
-   "ref": "#mq303_mp_linas_mansion"
+   "x": -1718.09,
+   "y": -2415,
+   "z": 62.6,
+   "objective": null,
+   "text": "The game's map marker for this Side Job",
+   "ref": "#mq303_mp_addict_poi",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 547,
+  "start_to_drop_m": 4,
   "start_index": 0,
   "weapon_step": {
    "index": 9,
@@ -2641,8 +2894,16 @@
    "text": "Rescue Lina from the BD store.",
    "basis": "nearest objective pin (1 m from the drop spot)"
   },
-  "show_start": true,
-  "why": "start 547 m from the drop spot; the weapon is at step 9, after the start (step 0)"
+  "show_start": false,
+  "why": "the weapon lies at the game's map marker (3 m): one pin",
+  "marker": {
+   "id": "mq303_addict",
+   "path": "ep1/points_of_interest/minor_quests/mq303_addict",
+   "kind": "Side Job",
+   "variant": "DefaultQuestVariant",
+   "node": "#mq303_mp_addict_poi",
+   "why": ""
+  }
  },
  {
   "id": "hercules-3ax",
@@ -2656,17 +2917,18 @@
   "job_key": "sts_ep1_07",
   "job_title": "Gig: Roads to Redemption",
   "start": {
-   "x": -1411.74,
-   "y": -1975.89,
-   "z": 69.76,
-   "objective": "get_inside",
-   "text": "Enter the factory using the code: 1701.",
-   "ref": "#sts_ep1_07_trigger_enter"
+   "x": -1371.07,
+   "y": -2075.9,
+   "z": 75.84,
+   "objective": null,
+   "text": "The game's map marker for this Gig",
+   "ref": "#sts_ep1_07_poi_mappin",
+   "marker": true
   },
   "phone": false,
   "caller": null,
   "opening": [],
-  "start_to_drop_m": 40,
+  "start_to_drop_m": 104,
   "start_index": 0,
   "weapon_step": {
    "index": 1,
@@ -2674,8 +2936,16 @@
    "text": "Upload the software to the Net-nuke.",
    "basis": "nearest objective pin (11 m from the drop spot)"
   },
-  "show_start": false,
-  "why": "start and drop spot within 100 m: one pin"
+  "show_start": true,
+  "why": "the game's map marker for the Gig is 103 m from the weapon's spot",
+  "marker": {
+   "id": "sts_ep1_07",
+   "path": "ep1/points_of_interest/street_stories/sts_ep1_07",
+   "kind": "Gig",
+   "variant": "SabotageVariant",
+   "node": "#sts_ep1_07_poi_mappin",
+   "why": ""
+  }
  },
  {
   "id": "carmen",
@@ -2913,6 +3183,18 @@
   "name": "Scorch",
   "job": "",
   "drop": null,
+  "show_start": false,
+  "why": "no job"
+ },
+ {
+  "id": "ozob-s-nose",
+  "name": "Ozob's Nose",
+  "job": "",
+  "drop": [
+   -706.22,
+   920.66,
+   null
+  ],
   "show_start": false,
   "why": "no job"
  }

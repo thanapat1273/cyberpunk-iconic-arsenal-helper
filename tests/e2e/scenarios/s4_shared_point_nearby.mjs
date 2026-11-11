@@ -1,6 +1,7 @@
 // s4: a weapon whose pin now comes from the game files sits on its own spot, and a pair that the game puts on one
 // spot still fans out. Crimestopper used to share Heavy Hearts' entrance point with three others; the game files put
-// it in its own suitcase (LootTables.sts_ep1_06_gun_loot_table). Volkodav and Rosco share the old NCPD station.
+// it in its own suitcase (LootTables.sts_ep1_06_gun_loot_table). Volkodav and Rosco share their gig's map marker, and
+// both are picked up in the old NCPD station (one gold ◆).
 export const meta = { title: "S4: Crimestopper on its own suitcase; Volkodav + Rosco fan", viewport: { width: 1280, height: 800, dpr: 1 } };
 
 export default async function ({ page, shot, check, note, state }) {
@@ -34,6 +35,7 @@ export default async function ({ page, shot, check, note, state }) {
   await shot("volkodav-rosco-fan");
   check("Volkodav selected", s.selName === "Volkodav", s.selName);
   check("fan of 2 (Volkodav + Rosco)", s.fanPins === 2, s.fanPins);
-  check("note says same spot as Rosco", /Same spot as Rosco/.test(s.popupNote || ""), s.popupNote);
+  // since 2026-11-12 both sit on their gig's map marker (Waiting for Dodger) and share the ◆ in the old NCPD station
+  check("note says Rosco is from the same gig and picked up in the same spot", /Rosco comes from the same quest, and you get both in the same spot/.test(s.popupNote || ""), s.popupNote);
   check("selected pin in view and not under popup", s.selectedPinInView && !s.selectedPinCoveredByPopup);
 }
