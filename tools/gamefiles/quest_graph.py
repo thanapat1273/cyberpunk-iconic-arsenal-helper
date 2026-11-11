@@ -1,6 +1,8 @@
 """When does each job become available? Shared reading of the game's quest scripts, and the unlock step.
 
 usage: python -I tools/gamefiles/quest_graph.py index      index every questphase (facts set/checked, phases loaded)
+       python -I tools/gamefiles/quest_graph.py scenes     the facts each scene sets
+       python -I tools/gamefiles/quest_graph.py codefacts  the fact names the game's code and TweakDB name
        python -I tools/gamefiles/quest_flow.py             the full reader -> data/gamefiles/quest_graph.json
        python -I tools/gamefiles/quest_graph.py unlocks    quest_graph.json + stage rules -> data/gamefiles/unlocks.json
        python -I tools/gamefiles/quest_flow.py check       test the gates against your saves (finishedQuests)
@@ -69,6 +71,53 @@ def cmd_index():
     sets = collections.Counter(f for v in out.values() for f, _, _ in v["sets"])
     print("files %d | facts set %d | fact checks %d | phase loads %d -> %s" % (
         len(out), len(sets), sum(len(v["conds"]) for v in out.values()), sum(len(v["loads"]) for v in out.values()), INDEX))
+
+
+SCENES = r"D:\Tools\cp77_extract\scenes\raw"
+SCENE_INDEX = os.path.join(WORK, "scene_facts.json")
+
+
+def _scan_scene(p):
+    t = open(p, encoding="utf-8").read()
+    return os.path.relpath(p, SCENES)[:-len(".json")].replace("\\", "/").lower(), sorted({(f, int(e), int(v)) for f, e, v in SET_RE.findall(t)})
+
+
+def cmd_scenes():
+    """the facts each scene sets (its quest nodes use the same questSetVar_NodeType as quest scripts): a quest's scene
+    step sets them too. All 7,639 scenes of game 2.31, WolvenKit JSON under D:/Tools/cp77_extract/scenes/raw"""
+    paths = glob.glob(os.path.join(SCENES, "**", "*.scene.json"), recursive=True)
+    with Pool() as pool:
+        out = {k: v for k, v in pool.imap_unordered(_scan_scene, paths, chunksize=8) if v}
+    os.makedirs(WORK, exist_ok=True)
+    json.dump(out, open(SCENE_INDEX, "w", encoding="utf-8"))
+    print("scenes %d | that set facts %d | facts %d -> %s" % (len(paths), len(out), len({f for v in out.values() for f, _, _ in v}), SCENE_INDEX))
+
+
+GAME = r"F:\SteamLibrary\steamapps\common\Cyberpunk 2077"
+CODE_FILES = [r"bin\x64\Cyberpunk2077.exe", r"r6\cache\final.redscripts", r"r6\cache\tweakdb.bin", r"r6\cache\tweakdb_ep1.bin"]
+CODE_FACTS = os.path.join(WORK, "code_facts.json")
+
+
+def cmd_codefacts():
+    """the quest fact names the game's own code and data name (the exe, the compiled scripts, TweakDB): a fact no quest
+    file or scene sets but the code names (wanted_level, ep1_standalone) may be set by the code. Plain strings only, so
+    a fact set by a device or a world object is missed: quest_flow.py uses this only to choose between the
+    alternatives of one check, never to call a way dead. The vanilla final.redscripts is read (redscript writes the
+    modded copy next to it)"""
+    idx = json.load(open(INDEX, encoding="utf-8"))
+    names = {s[0] for x in idx.values() for s in x["sets"]} | {c[1] for x in idx.values() for c in x["conds"]}
+    tok = re.compile(rb"[A-Za-z0-9_#.]{3,}")
+    found = collections.defaultdict(list)
+    for rel in CODE_FILES:
+        b = open(os.path.join(GAME, rel), "rb").read()
+        toks = {m.decode("ascii") for m in tok.findall(b)}
+        if rel.endswith(".exe"):                   # UTF-16 strings too
+            toks |= {m.decode("ascii") for m in tok.findall(b.replace(b"\x00", b""))}
+        for n in names & toks:
+            found[n].append(os.path.basename(rel))
+        print("%-28s %4d MB  %d fact names" % (os.path.basename(rel), len(b) >> 20, len(names & toks)))
+    json.dump(dict(sorted(found.items())), open(CODE_FACTS, "w", encoding="utf-8"), indent=0)
+    print("fact names the game's code names: %d of %d -> %s" % (len(found), len(names), CODE_FACTS))
 
 
 # ----------------------------------------------------------------------------- graphs (WolvenKit JSON)
@@ -178,6 +227,10 @@ class QFile:
             elif t == "questJournalNodeDefinition":
                 for p in find_all(n.get("type"), lambda o: o.get("$type") == "gameJournalPath", H, []):
                     info["journal"].append(p.get("realPath") or val(p.get("editorPath")))
+            elif t == "questSceneNodeDefinition":                 # the scene it plays (scenes set facts too: see cmd_scenes)
+                sf = val(n.get("sceneFile"))
+                if sf and sf != "0":
+                    info["scene"] = str(sf).replace("\\", "/").lower()
             if t in ("questConditionNodeDefinition", "questPauseConditionNodeDefinition"):
                 info["conds"] = self._reqs(n.get("condition"))
             # facts this step sets above 0 (the full reader traces a fact check back to the steps that set it)
@@ -227,8 +280,9 @@ def qfile(rel):
 
 
 # ----------------------------------------------------------------------------- start conditions per job
-NOISE = re.compile(r"bugfix|/test/|_test\b|performance|_perf\b|gamedef|debug|cheat|showcase|/demo|^ep1/quest/ep1\.questphase|"
-                   r"persistent_content|loading_screen", re.I)
+# test and debug files (CDPR's test setups are "chicken tests": mq018_00_chickentest, sts_ep1_06_chicken_test.scene)
+NOISE = re.compile(r"bugfix|/test/|_test\b|/tests/|chicken|performance|_perf\b|gamedef|debug|cheat|showcase|/demo|"
+                   r"^ep1/quest/ep1\.questphase|persistent_content|loading_screen", re.I)
 STARTED_WORDS = re.compile(r"start|active|enable|available|unlock|ready|met\b|_met_|call|meet|intro|began|begin|known|hook", re.I)
 
 
@@ -313,13 +367,14 @@ def cmd_unlocks():
     out, stats = {}, collections.Counter()
     for job in sorted(G):
         v = G[job]
-        keep = [{"any": g["any"], "kind": g["kind"], "why": g["why"], "basis": "game scripts"} for g in v.get("groups", [])]
+        keep = [dict({"any": g["any"], "kind": g["kind"], "why": g["why"], "basis": "game scripts"},
+                     **({"count": g["count"], "counter": g["counter"]} if g.get("count") else {})) for g in v.get("groups", [])]
         stats["script gates"] += len(keep)
         if not keep and job not in STORY:
             keep.append(default_gate(job))
             stats["rule gates"] += 1
         d, sub = area_of(job)
-        out[job] = {"pre": keep, "reached": bool(v.get("reached")), "district": d, "subdistrict": sub,
+        out[job] = {"pre": keep, "facts": v.get("facts", []), "reached": bool(v.get("reached")), "district": d, "subdistrict": sub,
                     "contacts": contacts_of(job, idx) if job.startswith(("sts_", "ma_", "sa_", "wst_")) else []}
         stats["jobs"] += 1
     json.dump({"source": "quest_graph.json: the full reader of the game's quest scripts (tools/gamefiles/quest_flow.py); "
@@ -332,6 +387,10 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "index"
     if cmd == "index":
         cmd_index()
+    elif cmd == "scenes":
+        cmd_scenes()
+    elif cmd == "codefacts":
+        cmd_codefacts()
     elif cmd == "unlocks":
         cmd_unlocks()
     else:

@@ -62,11 +62,14 @@ export default async function ({ page, shot, check, note }) {
     .map(f => { try { return String(JSON.parse(fs.readFileSync(f, "utf8")).Data.metadata.finishedQuests || "").split(/\s+/).filter(Boolean); } catch { return null; } })
     .filter(Boolean);
   if (!lists.length) { note("no saves on this machine: save check skipped"); return; }
-  const res = await page.eval(`(() => { const lists = ${JSON.stringify(lists)}, A = new Set(); let jobs = 0; const bad = {};
+  // jobs Phantom Liberty's quick start marks done for its premade V (mq024 without Regina's Watson gigs): not held to their gates
+  const quick = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "../../../data/gamefiles/quest_graph.json"), "utf8")).quick_start_done || [];
+  note("quick start marks done: " + quick.join(", "));
+  const res = await page.eval(`(() => { const lists = ${JSON.stringify(lists)}, A = new Set(), quick = new Set(${JSON.stringify(quick)}); let jobs = 0; const bad = {};
     for(const L of lists){
       const F = new Set(L.map(keyOf));
       Object.entries(QUESTS).forEach(([k, q]) => { if(q.doneIf && q.doneIf.some(j => F.has(j))) F.add(k); });
-      for(const k of F){ if(!QUESTS[k]) continue; jobs++;
+      for(const k of F){ if(!QUESTS[k] || quick.has(k)) continue; jobs++;
         const G = new Set(F); G.delete(k);
         if(!unlocked(k, G, A)) bad[k] = (bad[k] || 0) + 1; }
     }
