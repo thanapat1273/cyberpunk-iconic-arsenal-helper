@@ -50,9 +50,10 @@ class World:
                     if o.get("nodeType", "").startswith("worldCommunityRegistryNode"):
                         continue                  # communities are handled above
                     for i in o.get("ids") or []:
-                        for p in o.get("pos") or []:
+                        for k, p in enumerate(o.get("pos") or []):
+                            refs = o.get("refs") or []
                             self.ids[i].append((p[0], p[1], p[2], o.get("nodeType") or "", o.get("debugName") or "",
-                                                o.get("tpl") or "", (o.get("f") or {})))
+                                                o.get("tpl") or "", (o.get("f") or {}), refs[k] if k < len(refs) else (refs[0] if refs else "")))
 
     def ref(self, ref):
         """[(x, y, z, how, detail)] for a NodeRef: exact full ref, else tail, else a community name."""
@@ -73,7 +74,8 @@ class World:
         return self.char.get(rec, [])
 
     def tdb(self, tid):
-        """Placed nodes holding a TweakDB id: [(x, y, z, nodeType, debugName, template, fields)]."""
+        """Placed nodes holding a TweakDB id: [(x, y, z, nodeType, debugName, template, fields, world path)]. The world
+        path names the prefabs it sits in ($/03_night_city/c_westbrook/north_oaks/loc_q113_arasaka_estate_prefab.../)"""
         return self.ids.get(tid, [])
 
 

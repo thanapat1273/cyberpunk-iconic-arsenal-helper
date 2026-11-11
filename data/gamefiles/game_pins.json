@@ -22,6 +22,7 @@
   "spread_m": 0,
   "moved_m": 17,
   "others": {},
+  "anchor_m": 3,
   "pointName": "Where the game places it (q005 saburo av loot new)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -55,6 +56,7 @@
     2209.6
    ]
   },
+  "anchor_m": 4,
   "pointName": "Simon \"Royce\" Randall's spawn point (drops it)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -112,6 +114,7 @@
     1582.9
    ]
   },
+  "anchor_m": 1232,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -157,6 +160,7 @@
     1310.3
    ]
   },
+  "anchor_m": 1,
   "pointName": "The loot container or pickup the job uses",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -174,6 +178,28 @@
    "placed": true
   },
   "ambiguous": [],
+  "appearances": [
+   {
+    "x": -900.71,
+    "y": 1853.29,
+    "z": 43.18,
+    "spread_m": 0,
+    "job": "sq026",
+    "place": "judys apartment",
+    "label": "general single item token holding Items.Preset_Nue_Maiko",
+    "path": "$/03_night_city/c_watson/kabuki/loc_q026_judys_apartment/loc_sq026_judys_apartment_gameplay/#loc_pr_sq026_judys_apartment_loot/general_single_item_token_001"
+   },
+   {
+    "x": -651.93,
+    "y": 800.49,
+    "z": 132.77,
+    "spread_m": 0,
+    "job": "sq026",
+    "place": "dollhouse",
+    "label": "general single item token holding Items.Preset_Nue_Maiko",
+    "path": "$/03_night_city/c_westbrook/japan_town/loc_q105_dollhouse/#loc_q105_dollhouse/loc_q105_dollhouse_loot/#sq026_lt_maiko_death_and_taxes"
+   }
+  ],
   "source": "placed",
   "x": -651.93,
   "y": 800.49,
@@ -184,6 +210,7 @@
   "spread_m": 0,
   "moved_m": 9,
   "others": {},
+  "anchor_m": 2,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -205,8 +232,8 @@
   "name": "Lizzie",
   "job": "Main Job: Automatic Love",
   "current": [
-   -908.5,
-   1852.9
+   -1188.9,
+   1566.2
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -241,6 +268,7 @@
     3068.9
    ]
   },
+  "anchor_m": 5,
   "pointName": "Where the hand-over scene plays (Lower the crane.)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -274,6 +302,7 @@
     110.6
    ]
   },
+  "anchor_m": 0,
   "pointName": "Where the game places it (q115 take equipment)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -301,6 +330,28 @@
   },
   "ambiguous": [
    "placed"
+  ],
+  "appearances": [
+   {
+    "x": 290.35,
+    "y": 1037.45,
+    "z": 226.74,
+    "spread_m": 0,
+    "job": "q113",
+    "place": "arasaka estate",
+    "label": "general single item token holding Items.Preset_Yukimura_Kiji",
+    "path": "$/03_night_city/c_westbrook/north_oaks/loc_q113_arasaka_estate/loc_q113_arasaka_estate_gameplay/loc_q113_arasaka_estate_loot/general_single_item_token_007"
+   },
+   {
+    "x": -486.45,
+    "y": 774.83,
+    "z": 160.13,
+    "spread_m": 0,
+    "job": "q112",
+    "place": "parade area",
+    "label": "general single item token holding Items.Preset_Yukimura_Kiji",
+    "path": "$/03_night_city/c_westbrook/japan_town/{loc_q112_parade_area}/loc_q112_parade_area_gameplay/#loc_q112_parade_area_loot/general_single_item_token"
+   }
   ]
  },
  {
@@ -326,6 +377,7 @@
   "spread_m": 0,
   "moved_m": 45,
   "others": {},
+  "anchor_m": 18,
   "pointName": "Where the hand-over scene plays (Talk to the nomads.)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -359,6 +411,7 @@
     -1000.4
    ]
   },
+  "anchor_m": 3,
   "pointName": "Where the hand-over scene plays (Leave Denny's villa and wait a day for Nancy's call.)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -392,6 +445,7 @@
     -504.6
    ]
   },
+  "anchor_m": 2,
   "pointName": "Where the hand-over scene plays (Join Joss at the table.)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -419,6 +473,7 @@
   "spread_m": 0,
   "moved_m": 21,
   "others": {},
+  "anchor_m": 1,
   "pointName": "Where the hand-over scene plays (Enter the Totentanz.)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -473,6 +528,7 @@
   "spread_m": 0,
   "moved_m": 42,
   "others": {},
+  "anchor_m": 24,
   "pointName": "Yelena Sidorova's spawn point (drops it)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -485,7 +541,7 @@
    -1928.6,
    2771.0
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -500,6 +556,7 @@
   "spread_m": 0,
   "moved_m": 246,
   "others": {},
+  "anchor_m": 3,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -509,8 +566,8 @@
   "name": "Problem Solver",
   "job": "Side Job: Riders on the Storm",
   "current": [
-   3000.0,
-   -2390.0
+   3079.3,
+   -2223.9
   ],
   "current_precision": "building",
   "sources_found": {
@@ -526,13 +583,14 @@
   "label": "Wraith Boss (Character.sq004_raffen_shiv_boss_alpha), boss drop",
   "note": "nearest of 2 to the job's own pins (9 m)",
   "spread_m": 18,
-  "moved_m": 32,
+  "moved_m": 152,
   "others": {
    "npc": [
     3010.6,
     -2359.9
    ]
   },
+  "anchor_m": 9,
   "pointName": "Wraith Boss's spawn point (drops it)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -542,8 +600,8 @@
   "name": "Prototype: Shingen Mark V",
   "job": "Main Job: Gimme Danger",
   "current": [
-   -246.0,
-   -1367.0
+   -235.8,
+   -1501.5
   ],
   "current_precision": "building",
   "sources_found": {
@@ -558,8 +616,9 @@
   "label": "general single item token holding Items.Preset_Shingen_Prototype",
   "note": "nearest of 1 to the job's own pins (46 m)",
   "spread_m": 0,
-  "moved_m": 80,
+  "moved_m": 114,
   "others": {},
+  "anchor_m": 46,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -596,10 +655,10 @@
   "name": "Divided We Stand",
   "job": "Side Job: Stadium Love",
   "current": [
-   495.7,
-   -2143.4
+   431.3,
+   -2137.5
   ],
-  "current_precision": "building",
+  "current_precision": "spot",
   "sources_found": {},
   "ambiguous": []
  },
@@ -638,7 +697,7 @@
    -1453.7,
    1016.4
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true,
    "pickup": true
@@ -659,6 +718,7 @@
     1008.3
    ]
   },
+  "anchor_m": 0,
   "pointName": "Where the game places it (q115 take equipment)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -686,6 +746,7 @@
   "spread_m": 0,
   "moved_m": 23,
   "others": {},
+  "anchor_m": 12,
   "pointName": "Tom Ayer's spawn point (drops it)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -695,8 +756,8 @@
   "name": "Guts",
   "job": "World loot: Memorial Park",
   "current": [
-   -1466.0,
-   -120.0
+   -1333.3,
+   -86.1
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -749,7 +810,7 @@
    345.2,
    1490.0
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "boss": true
   },
@@ -800,6 +861,7 @@
   "spread_m": 0,
   "moved_m": 18,
   "others": {},
+  "anchor_m": 1872,
   "pointName": "The container that holds it",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -812,7 +874,7 @@
    -1218.8,
    1880.0
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -827,6 +889,7 @@
   "spread_m": 0,
   "moved_m": 109,
   "others": {},
+  "anchor_m": 0,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -836,8 +899,8 @@
   "name": "Widow Maker",
   "job": "Main Job: Ghost Town",
   "current": [
-   1900.0,
-   50.0
+   2534.7,
+   -95.2
   ],
   "current_precision": "building",
   "sources_found": {
@@ -852,19 +915,20 @@
   "label": "Nash carries it (#q103_com_mine_ambush_raffen_shiv, phase bossfight)",
   "note": "nearest of 1 to the job's own pins (20 m)",
   "spread_m": 0,
-  "moved_m": 69,
+  "moved_m": 682,
   "others": {},
+  "anchor_m": 21,
   "pointName": "Nash during the job",
   "apply": true,
-  "apply_reason": "NPC spot in the job's own phase, within 80 m of our pin"
+  "apply_reason": "NPC spot in the job's own phase, 21 m from the job's own map pins; our pin was a rough area"
  },
  {
   "id": "o-five",
   "name": "O'Five",
   "job": "Side Job: Beat on the Brat",
   "current": [
-   -2274.9,
-   -2103.4
+   -966.8,
+   -1772.5
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -899,6 +963,7 @@
     -377.0
    ]
   },
+  "anchor_m": 0,
   "pointName": "The loot container or pickup the job uses",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -908,8 +973,8 @@
   "name": "Breakthrough",
   "job": "Suspected Organized Crime Activity: New Boss, New Rules",
   "current": [
-   -160.0,
-   -2194.0
+   312.6,
+   -1571.3
   ],
   "current_precision": "spot",
   "sources_found": {
@@ -924,7 +989,7 @@
   "label": "Olga Elisabeth Longmead (Character.ma_std_rcr_08_outpost_miniboss), boss drop",
   "note": "5 place(s), spread 0 m",
   "spread_m": 0,
-  "moved_m": 5,
+  "moved_m": 779,
   "others": {},
   "pointName": "Olga Elisabeth Longmead's spawn point (drops it)",
   "apply": true,
@@ -962,6 +1027,7 @@
   "spread_m": 0,
   "moved_m": 16,
   "others": {},
+  "anchor_m": 1,
   "pointName": "Where the game places it (q005 saburo av loot new)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -989,6 +1055,7 @@
   "spread_m": 0,
   "moved_m": 17,
   "others": {},
+  "anchor_m": 3,
   "pointName": "The container that holds it",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1016,6 +1083,7 @@
   "spread_m": 0,
   "moved_m": 5,
   "others": {},
+  "anchor_m": 7,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1055,6 +1123,7 @@
   "spread_m": 22,
   "moved_m": 14,
   "others": {},
+  "anchor_m": 8,
   "pointName": "Sandayu Oda's spawn point (drops it)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1088,8 +1157,8 @@
   "name": "Stinger",
   "job": "Side Job: I'll Fly Away",
   "current": [
-   3332.0,
-   -464.0
+   3444.6,
+   -365.6
   ],
   "current_precision": "building",
   "sources_found": {
@@ -1104,8 +1173,9 @@
   "label": "scene mq001_03_cliff.scene (I'll Fly Away: Talk to Mitch.)",
   "note": "nearest of 1 to the job's own pins (2 m)",
   "spread_m": 0,
-  "moved_m": 1330,
+  "moved_m": 1206,
   "others": {},
+  "anchor_m": 2,
   "pointName": "Where the hand-over scene plays (Talk to Mitch.)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1127,8 +1197,8 @@
   "name": "Gold-Plated Baseball Bat",
   "job": "Side Job: Second Conflict",
   "current": [
-   -865.8,
-   2208.5
+   -1708.7,
+   2216.9
   ],
   "current_precision": "building",
   "sources_found": {},
@@ -1169,6 +1239,7 @@
   "spread_m": 0,
   "moved_m": 32,
   "others": {},
+  "anchor_m": 7,
   "pointName": "Where the game places it (q115 take equipment)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1196,6 +1267,7 @@
   "spread_m": 0,
   "moved_m": 23,
   "others": {},
+  "anchor_m": 4,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1286,6 +1358,7 @@
   "spread_m": 0,
   "moved_m": 64,
   "others": {},
+  "anchor_m": 14,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1316,10 +1389,10 @@
   "name": "Hawk",
   "job": "Main Job: Lucretia My Reflection",
   "current": [
-   -2229.3,
-   -2563.0
+   -2084.6,
+   -2427.8
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {},
   "ambiguous": []
  },
@@ -1346,6 +1419,7 @@
   "spread_m": 0,
   "moved_m": 75,
   "others": {},
+  "anchor_m": 405,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1373,6 +1447,7 @@
   "spread_m": 0,
   "moved_m": 10,
   "others": {},
+  "anchor_m": 7,
   "pointName": "Where the hand-over scene plays (Meet with Reed at The Moth.)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1382,10 +1457,10 @@
   "name": "Rasetsu",
   "job": "Main Job: You Know My Name",
   "current": [
-   -1726.7,
-   -2742.2
+   -1851.0,
+   -2315.5
   ],
-  "current_precision": "building",
+  "current_precision": "spot",
   "sources_found": {},
   "ambiguous": []
  },
@@ -1430,6 +1505,7 @@
     -1887.2
    ]
   },
+  "anchor_m": 14,
   "pointName": "Kurt Hansen's spawn point (drops it)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1463,6 +1539,7 @@
     -1887.2
    ]
   },
+  "anchor_m": 14,
   "pointName": "Kurt Hansen's spawn point (drops it)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1490,6 +1567,7 @@
   "spread_m": 37,
   "moved_m": 121,
   "others": {},
+  "anchor_m": 32,
   "pointName": "Kurt Hansen's spawn point (drops it)",
   "apply": true,
   "apply_reason": "same spot as Wild Dog (boss)"
@@ -1517,6 +1595,7 @@
   "spread_m": 1,
   "moved_m": 175,
   "others": {},
+  "anchor_m": 5,
   "pointName": "#kruger during the job",
   "apply": false,
   "apply_reason": "NPC spot only; left for review"
@@ -1550,6 +1629,7 @@
     -266.2
    ]
   },
+  "anchor_m": 1,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1568,16 +1648,17 @@
   },
   "ambiguous": [],
   "source": "placed",
-  "x": -2113.2,
-  "y": -2230.46,
-  "z": -193.08,
+  "x": -2142.51,
+  "y": -2376.39,
+  "z": -191.84,
   "precision": "spot",
-  "label": "document file holding LootTables.ep1_q305_haunted_deck_recipe",
-  "note": "nearest of 2 to the job's own pins (13 m)",
+  "label": "q305 ent bunker recipe token ererbus holding LootTables.ep1_q305_haunted_gun_recipe",
+  "note": "nearest of 1 to the job's own pins (22 m)",
   "spread_m": 0,
-  "moved_m": 48,
+  "moved_m": 186,
   "others": {},
-  "pointName": "The container that holds it",
+  "anchor_m": 22,
+  "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
  },
@@ -1604,6 +1685,7 @@
   "spread_m": 0,
   "moved_m": 518,
   "others": {},
+  "anchor_m": 1,
   "pointName": "The container that holds it",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1631,6 +1713,7 @@
   "spread_m": 0,
   "moved_m": 16,
   "others": {},
+  "anchor_m": 1,
   "pointName": "Angelica Whelan during the job",
   "apply": true,
   "apply_reason": "NPC spot in the job's own phase, within 80 m of our pin"
@@ -1643,7 +1726,7 @@
    -2187.5,
    -2206.0
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -1658,6 +1741,7 @@
   "spread_m": 0,
   "moved_m": 80,
   "others": {},
+  "anchor_m": 13,
   "pointName": "Airdrop container that holds it",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1670,7 +1754,7 @@
    -2187.5,
    -2206.0
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "npc": true
   },
@@ -1685,6 +1769,7 @@
   "spread_m": 12,
   "moved_m": 80,
   "others": {},
+  "anchor_m": 3,
   "pointName": "Airdrop container that holds it",
   "apply": true,
   "apply_reason": "same spot as Volkodav (placed)"
@@ -1712,6 +1797,7 @@
   "spread_m": 0,
   "moved_m": 3,
   "others": {},
+  "anchor_m": 0,
   "pointName": "Where the game places it (wst ep1 05 gun)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1724,7 +1810,7 @@
    -1537.9,
    -2519.2
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "boss": true,
    "npc": true
@@ -1745,6 +1831,7 @@
     -2511.4
    ]
   },
+  "anchor_m": 11,
   "pointName": "Robot R Mk.2's spawn point (drops it)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1778,6 +1865,7 @@
     -2607.0
    ]
   },
+  "anchor_m": 5,
   "pointName": "The loot container or pickup the job uses",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1811,6 +1899,7 @@
     -2610.9
    ]
   },
+  "anchor_m": 3,
   "pointName": "Where the hand-over scene plays (Kill Dante.)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1838,6 +1927,7 @@
   "spread_m": 0,
   "moved_m": 61,
   "others": {},
+  "anchor_m": 4,
   "pointName": "The container that holds it",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1871,6 +1961,7 @@
     484.1
    ]
   },
+  "anchor_m": 6,
   "pointName": "Where the hand-over scene plays (Meet with Mr. Hands.)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -1883,7 +1974,7 @@
    -2139.1,
    -2950.0
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -1910,7 +2001,7 @@
    -1458.7,
    -2593.7
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "boss": true
   },
@@ -1937,7 +2028,7 @@
    -2374.5,
    -2475.6
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -2282,6 +2373,7 @@
     -3094.8
    ]
   },
+  "anchor_m": 15,
   "pointName": "Boris Ribakov's spawn point (drops it)",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -2309,6 +2401,7 @@
   "spread_m": 0,
   "moved_m": 6,
   "others": {},
+  "anchor_m": 0,
   "pointName": "The container that holds it",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -2321,7 +2414,7 @@
    -1711.2,
    -2427.6
   ],
-  "current_precision": "building",
+  "current_precision": "spot",
   "sources_found": {
    "placed": true
   },
@@ -2336,6 +2429,7 @@
   "spread_m": 0,
   "moved_m": 11,
   "others": {},
+  "anchor_m": 2,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -2348,7 +2442,7 @@
    -1394.2,
    -2116.8
   ],
-  "current_precision": "spot",
+  "current_precision": "building",
   "sources_found": {
    "placed": true
   },
@@ -2363,6 +2457,7 @@
   "spread_m": 0,
   "moved_m": 146,
   "others": {},
+  "anchor_m": 12,
   "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -2375,7 +2470,7 @@
    -1760.1,
    -2315.7
   ],
-  "current_precision": "building",
+  "current_precision": "spot",
   "sources_found": {
    "pickup": true,
    "scene": true,
@@ -2401,6 +2496,7 @@
     -2398.7
    ]
   },
+  "anchor_m": 2,
   "pointName": "The loot container or pickup the job uses",
   "apply": true,
   "apply_reason": "direct game reference"
@@ -2455,6 +2551,7 @@
   "spread_m": 0,
   "moved_m": 107,
   "others": {},
+  "anchor_m": 9,
   "pointName": "Where the hand-over scene plays (Talk to Meshuga.)",
   "apply": true,
   "apply_reason": "direct game reference"

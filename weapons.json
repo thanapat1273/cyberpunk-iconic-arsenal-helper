@@ -559,13 +559,14 @@
    {
     "id": "sq026_02_maiko",
     "name": "Ex-Factor",
-    "state": "active"
+    "state": "active",
+    "fact": "sq026_02_done"
    }
   ],
   "unlockSummary": "",
   "phase": "Act 2",
-  "missable": false,
-  "missableNote": "",
+  "missable": true,
+  "missableNote": "Only during Ex-Factor at Clouds; if you leave it, it turns up in Judy's apartment.",
   "choiceDependent": "",
   "dlc": "Base",
   "playstyle": "High-risk high-damage pistol.",
@@ -607,7 +608,9 @@
    },
    "kind": "missable",
    "note": "During Ex-Factor, Death and Taxes lies in Maiko's office at Clouds; take it when you go into the office. If you miss it, Maiko later leaves it at Judy's apartment.",
-   "missHow": "leave Maiko's office without it (a copy turns up at Judy's apartment later)"
+   "missHow": "leave Maiko's office without it (a copy turns up at Judy's apartment later)",
+   "start": null,
+   "drop": null
   },
   "items": [
    "0ec92f0a1b",
@@ -628,7 +631,107 @@
      "job": "sq026"
     }
    ]
-  }
+  },
+  "areaGate": null,
+  "occ": [
+   {
+    "tab": "Clouds (Ex-Factor)",
+    "loc": {
+     "act": "Side Job",
+     "job": "Side Job: Ex-Factor",
+     "oneAndDone": true,
+     "district": "Westbrook",
+     "subdistrict": "Japantown",
+     "spot": "Maiko's office at Clouds; backup copy is later left at Judy's apartment",
+     "ft": "Clouds (Japantown)",
+     "x": -651.93,
+     "y": 800.49,
+     "prec": "exact spot (Maiko's office, Clouds, Japantown)",
+     "approx": false,
+     "line": [],
+     "conf": "medium",
+     "notes": "Clouds is in Japantown; fast travel name not verified.",
+     "precision": "spot",
+     "pointName": "Maiko's office, Clouds, Japantown",
+     "place": "Clouds",
+     "sameSpotAs": [],
+     "before_game": [
+      -647.81,
+      792.4
+     ],
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "general single item token holding Items.Preset_Nue_Maiko"
+     },
+     "kind": "missable",
+     "note": "During Ex-Factor, Death and Taxes lies in Maiko's office at Clouds; take it when you go into the office. If you miss it, Maiko later leaves it at Judy's apartment.",
+     "missHow": "leave Maiko's office without it (a copy turns up at Judy's apartment later)",
+     "start": null,
+     "drop": null
+    },
+    "location": "Clouds, Japantown, Westbrook",
+    "howToGet": "Ex-Factor: in Maiko's office at Clouds. If missed, Maiko later leaves it at Judy's apartment.",
+    "requires": [
+     {
+      "id": "sq026_02_maiko",
+      "name": "Ex-Factor",
+      "state": "active",
+      "fact": "sq026_02_done"
+     }
+    ],
+    "missable": true,
+    "missableNote": "Only during Ex-Factor at Clouds; if you leave it, it turns up in Judy's apartment.",
+    "areaGate": null
+   },
+   {
+    "tab": "Judy's apartment",
+    "loc": {
+     "act": "Side Job",
+     "job": "Side Job: Ex-Factor",
+     "oneAndDone": true,
+     "district": "Watson",
+     "subdistrict": "Kabuki",
+     "spot": "Maiko's office at Clouds; backup copy is later left at Judy's apartment",
+     "ft": "Clouds (Japantown)",
+     "x": -900.71,
+     "y": 1853.29,
+     "prec": "exact spot (Judy's apartment)",
+     "approx": false,
+     "line": [],
+     "conf": "medium",
+     "notes": "Clouds is in Japantown; fast travel name not verified.",
+     "precision": "spot",
+     "pointName": "Judy's apartment",
+     "place": "Judy's apartment",
+     "sameSpotAs": [],
+     "before_game": [
+      -647.81,
+      792.4
+     ],
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "general single item token holding Items.Preset_Nue_Maiko"
+     },
+     "kind": "no_job",
+     "note": "If you leave Death and Taxes at Clouds, the game takes it away from there once Ex-Factor is done and puts it in Judy's apartment in Kabuki instead. Pick it up the next time you're there.",
+     "start": null,
+     "drop": null
+    },
+    "location": "Judy's apartment, Kabuki, Watson",
+    "howToGet": "Missed it at Clouds? Once Ex-Factor is done and V doesn't have it, the game moves it to Judy's apartment in Kabuki.",
+    "requires": [
+     {
+      "id": "sq026_02_maiko",
+      "name": "Ex-Factor",
+      "state": "done",
+      "fact": "sq026_02_done"
+     }
+    ],
+    "missable": false,
+    "missableNote": "",
+    "areaGate": ""
+   }
+  ]
  },
  {
   "id": "la-chingona-dorada",
@@ -1023,7 +1126,7 @@
   "manufacturer": "Arasaka",
   "effect": "4-round bursts that lock onto 4 targets, with a bigger magazine and bonus Electrical damage and Shock.",
   "stats": "Pistol · 40 dmg/hit · 7.8 shots/s · 40 rds",
-  "howToGet": "Arasaka Estate: on a desk, any time in Act 2. Another copy sits behind a locked door (code 2906) during Play It Safe.",
+  "howToGet": "Arasaka Estate (North Oak): on a desk inside the estate, any time in Act 2.",
   "location": "Arasaka Estate, North Oak, Westbrook",
   "requires": [
    {
@@ -1055,24 +1158,118 @@
    "subdistrict": "North Oak",
    "spot": "Desk inside Arasaka Estate (a second copy is behind a keypad-locked door during Play It Safe)",
    "ft": "",
-   "x": 485.984,
-   "y": 1224.233,
-   "prec": "the building (Desk in the Arasaka Estate, North Oak)",
+   "x": 290.35,
+   "y": 1037.45,
+   "prec": "exact spot (Desk inside the Arasaka Estate)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Job attribution taken from the provided data; floor and room not verified. Estate is only reachable during story missions. Corrected 2026-11-08 from the precise-spot pass: Main Job: Love Like Fire did not fit; it's on a desk in the Arasaka Estate in Act 2 (another copy behind a code-2906 door during",
-   "precision": "building",
-   "pointName": "Desk in the Arasaka Estate, North Oak",
+   "precision": "spot",
+   "pointName": "Desk inside the Arasaka Estate",
    "place": "Arasaka Estate",
    "sameSpotAs": [],
    "kind": "no_job",
-   "note": "Genjiroh lies on a desk inside the Arasaka Estate in North Oak, any time in Act 2. Another copy sits behind a keypad-locked door (code 2906) during the Main Job Play It Safe."
+   "note": "Genjiroh lies on a desk inside the Arasaka Estate in North Oak. The game places this copy in the estate's own loot (the estate Last Caress takes you to); you can get it from Act 2 on.",
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "general single item token holding Items.Preset_Yukimura_Kiji"
+   },
+   "start": null,
+   "drop": null
   },
   "areaGate": "Westbrook",
   "items": [
    "014b809f1a",
    "95a82d0b24"
+  ],
+  "occ": [
+   {
+    "tab": "Arasaka Estate",
+    "loc": {
+     "act": "Main Job",
+     "job": "",
+     "oneAndDone": true,
+     "district": "Westbrook",
+     "subdistrict": "North Oak",
+     "spot": "Desk inside Arasaka Estate (a second copy is behind a keypad-locked door during Play It Safe)",
+     "ft": "",
+     "x": 290.35,
+     "y": 1037.45,
+     "prec": "exact spot (Desk inside the Arasaka Estate)",
+     "approx": false,
+     "line": [],
+     "conf": "low",
+     "notes": "Job attribution taken from the provided data; floor and room not verified. Estate is only reachable during story missions. Corrected 2026-11-08 from the precise-spot pass: Main Job: Love Like Fire did not fit; it's on a desk in the Arasaka Estate in Act 2 (another copy behind a code-2906 door during",
+     "precision": "spot",
+     "pointName": "Desk inside the Arasaka Estate",
+     "place": "Arasaka Estate",
+     "sameSpotAs": [],
+     "kind": "no_job",
+     "note": "Genjiroh lies on a desk inside the Arasaka Estate in North Oak. The game places this copy in the estate's own loot (the estate Last Caress takes you to); you can get it from Act 2 on.",
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "general single item token holding Items.Preset_Yukimura_Kiji"
+     },
+     "start": null,
+     "drop": null
+    },
+    "location": "Arasaka Estate, North Oak, Westbrook",
+    "howToGet": "Arasaka Estate (North Oak): on a desk inside the estate, any time in Act 2.",
+    "requires": [
+     {
+      "id": "q101",
+      "name": "Love Like Fire",
+      "state": "open"
+     }
+    ],
+    "missable": false,
+    "missableNote": "Only during the mission.",
+    "areaGate": "Westbrook"
+   },
+   {
+    "tab": "Play It Safe",
+    "loc": {
+     "act": "Main Job",
+     "job": "",
+     "oneAndDone": true,
+     "district": "Westbrook",
+     "subdistrict": "Japantown",
+     "spot": "Desk inside Arasaka Estate (a second copy is behind a keypad-locked door during Play It Safe)",
+     "ft": "",
+     "x": -486.45,
+     "y": 774.83,
+     "prec": "exact spot (Behind the code-2906 door, parade area)",
+     "approx": false,
+     "line": [],
+     "conf": "low",
+     "notes": "Job attribution taken from the provided data; floor and room not verified. Estate is only reachable during story missions. Corrected 2026-11-08 from the precise-spot pass: Main Job: Love Like Fire did not fit; it's on a desk in the Arasaka Estate in Act 2 (another copy behind a code-2906 door during",
+     "precision": "spot",
+     "pointName": "Behind the code-2906 door, parade area",
+     "place": "Parade area",
+     "sameSpotAs": [],
+     "kind": "missable",
+     "note": "During Play It Safe, a second copy sits behind a keypad-locked door (code 2906) in the parade area in Japantown. If you skip it, the Arasaka Estate copy is still there.",
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "general single item token holding Items.Preset_Yukimura_Kiji"
+     },
+     "start": null,
+     "drop": null
+    },
+    "location": "Parade area, Japantown, Westbrook",
+    "howToGet": "Play It Safe: behind a keypad-locked door (code 2906) at the parade in Japantown, during the job.",
+    "requires": [
+     {
+      "id": "q112_03_dashi_parade",
+      "name": "Play It Safe",
+      "state": "active"
+     }
+    ],
+    "missable": true,
+    "missableNote": "Only during Play It Safe; the Arasaka Estate copy stays.",
+    "areaGate": ""
+   }
   ]
  },
  {
@@ -5583,8 +5780,8 @@
    "subdistrict": "Terra Cognita",
    "spot": "Cynosure maintenance room (Sector 2); needs the Cerberus component and the job This Corrosion.",
    "ft": "",
-   "x": -2113.2,
-   "y": -2230.46,
+   "x": -2142.51,
+   "y": -2376.39,
    "prec": "exact spot (Maintenance room, Cynosure Sector 2)",
    "approx": false,
    "line": [
@@ -5603,7 +5800,7 @@
    ],
    "game": {
     "source": "the item placed in the world",
-    "ref": "document file holding LootTables.ep1_q305_haunted_deck_recipe"
+    "ref": "q305 ent bunker recipe token ererbus holding LootTables.ep1_q305_haunted_gun_recipe"
    },
    "kind": "missable",
    "note": "During Somewhat Damaged (Reed path only), the Erebus crafting spec is in the Cynosure maintenance room in Sector 2, close to where you destroy the firewall device to disable a subsystem. Unlocking it needs the Cerberus component and the job This Corrosion, and the component gives either the Erebus spec or the Canto deck, not both.",

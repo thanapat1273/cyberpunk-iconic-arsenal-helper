@@ -1,6 +1,6 @@
 """Build Iconic Arsenal: merge researched weapon data + quest data into template.html -> index.html.
 Usage: python -I build.py <research_dir>"""
-import base64, collections, json, math, os, re, sys
+import base64, collections, copy, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = sys.argv[1]
@@ -790,10 +790,74 @@ for w in out:
         print(f"  {w['id']}: marked as a Herold backup, but he doesn't stock it: flag dropped"); w["lowe"] = False
 print(f"Herold Lowe's rules: {n_her} weapons | backups: {sum(1 for w in out if w.get('lowe'))}")
 
+# iconics the game puts in more than one place (game_pins.json "appearances", from tools/gamefiles/resolve_pins.py:
+# placed copies more than 120 m apart, each with the job and place its world path names) get one occasion per place
+# (data/gamefiles/occasions.json: order, words, needs). The page shows a toggle; the card, the pin and "Show on map"
+# follow the chosen occasion. Occasion 0 is the weapon's own fields (the same objects), so every other view sees it.
+OCP = os.path.join(HERE, "data", "gamefiles", "occasions.json")
+OCC_SPEC = {k: v for k, v in (json.load(open(OCP, encoding="utf-8")).items() if os.path.exists(OCP) else []) if not k.startswith("_")}
+OCC_KEYS = ("howToGet", "requires", "missable", "missableNote", "areaGate", "loc", "location")
+onmap_ft = [p for p in ft_pts if p.get("onMap")]
+n_occ = 0
+for w in out:
+    apps = (GPIN.get(w["id"]) or {}).get("appearances") or []
+    spec = OCC_SPEC.get(w["id"])
+    if apps and not spec:
+        print(f"  {w['id']}: the game places it in {len(apps)} places ({', '.join(a['place'] or a['job'] for a in apps)}), "
+              "but data/gamefiles/occasions.json has no entry for it: one pin only")
+    if not spec or not w.get("loc"):
+        continue
+    occ = []
+    for i, o in enumerate(spec):
+        a = next((a for a in apps if o["match"] in (a["job"], a["place"])), None)
+        if not a:
+            raise SystemExit(f"occasions.json: {w['id']} '{o['match']}' matches none of the places the game puts it: "
+                             f"{[(a['job'], a['place']) for a in apps]}")
+        loc = copy.deepcopy(w["loc"])
+        loc.update({"x": float(a["x"]), "y": float(a["y"]), "precision": "spot" if a.get("spread_m", 0) <= 15 else "building",
+                    "approx": False, "game": {"source": SRC_TEXT["placed"], "ref": clean(a["label"])[:160]},
+                    "start": None, "drop": None, "sameSpotAs": [], "line": []})
+        for k in ("pointName", "place", "note", "kind", "missHow"):
+            if k in o: loc[k] = o[k]
+        if "missHow" not in o and o.get("kind") and o["kind"] != "missable": loc.pop("missHow", None)
+        loc["prec"] = PREC_LABEL[loc["precision"]] + (f" ({loc['pointName']})" if loc.get("pointName") else "")
+        p = min(onmap_ft, key=lambda q: math.hypot(q["x"] - a["x"], q["y"] - a["y"])) if onmap_ft else None
+        if p and math.hypot(p["x"] - a["x"], p["y"] - a["y"]) <= 300 and p.get("subdistrict"):
+            loc["subdistrict"] = p["subdistrict"]
+            loc["district"] = p.get("district") or ("Badlands" if p["subdistrict"] in BADLANDS else loc.get("district"))
+        v = {"tab": o["tab"], "loc": loc,
+             "location": ", ".join(x for x in (loc.get("place"), loc.get("subdistrict"), loc.get("district")) if x)}
+        for k in ("howToGet", "requires", "missable", "missableNote", "areaGate"):
+            v[k] = copy.deepcopy(o[k]) if k in o else (w.get(k) if i == 0 else copy.deepcopy(w.get(k)))
+        occ.append(v)
+    for k in OCC_KEYS:                          # occasion 0 is the weapon itself: the same objects
+        w[k] = occ[0][k]
+    w["occ"] = occ
+    n_occ += 1
+print(f"weapons with several occasions (places the game puts them): {n_occ}")
+
+# audit: a pin that comes neither from the game files nor from a game map marker, and sits on a fast travel point or a
+# named landmark (within 5 m), is a stand-in, not where the weapon is (Genjiroh was the "Arasaka Estate" fast travel
+# point at the gate, 270 m from its desk). Listed on every build until the game files place it.
+named_pts = [(p["name"], p["x"], p["y"]) for p in ft_pts] + [(n, x, y) for n, x, y in named]
+stand_in = []
+for w in out:
+    l = w.get("loc") or {}
+    if l.get("x") is None or l.get("game") or l.get("start"):
+        continue
+    hit = min(named_pts, key=lambda q: math.hypot(q[1] - l["x"], q[2] - l["y"]), default=None)
+    if hit and math.hypot(hit[1] - l["x"], hit[2] - l["y"]) <= 5:
+        stand_in.append(f"{w['id']} (on {hit[0]})")
+print(f"pins standing in on a named point, not from the game files: {len(stand_in)}" + (": " + ", ".join(stand_in) if stand_in else ""))
+
+def all_reqs(w):
+    """the weapon's requirements and those of its other occasions"""
+    return w["requires"] + [r for o in (w.get("occ") or [])[1:] for r in o["requires"]]
+
 # requirement labels: the game's own journal title for the exact journal entry a requirement names
 n_lab = 0
 for w in out:
-    for r in w["requires"]:
+    for r in all_reqs(w):
         t = (JPINS.get(r["id"]) or {}).get("title") or ""
         if t and not t.startswith(("!", "LocKey")) and t != r["name"]:
             print(f"  label {w['id']}: {r['name']} -> {t}".encode("ascii", "replace").decode()); r["name"] = t; n_lab += 1
@@ -801,7 +865,7 @@ print(f"requirement labels set to the journal title: {n_lab}")
 
 # keep only quests that exist; make sure every referenced key has a name and an unlock gate
 for w in out:
-    for r in w["requires"]:
+    for r in all_reqs(w):
         k = key_of(r["id"])
         if k not in quests:
             t = "gig" if k.startswith("sts_") or k.endswith("_reward") else "ncpd" if k.startswith("ma_") else "other"

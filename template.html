@@ -140,6 +140,18 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
 .pill.available{color:var(--ok);border-color:#2c5a3c} .pill.locked{color:var(--muted);border-color:var(--line-2)}
 .pill.passed{color:var(--warn);border-color:#6a4a26} .pill.owned{color:var(--gold);border-color:#6b5524}
 .card .body{padding:0 14px 12px 16px;display:flex;flex-direction:column;gap:9px;font-size:14px;flex:1}
+/* several places the game puts it: a toggle; the card, the pin and "Show on map" follow the chosen one */
+.occ{display:flex;flex-direction:column;gap:5px}
+.occh{font-size:12.5px;color:var(--muted)}
+.occrow{display:flex;flex-wrap:wrap;gap:6px}
+.occb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:transparent;color:var(--ink);padding:5px 10px;font-size:13px;cursor:pointer;min-height:32px}
+.occb:hover{border-color:var(--cyan)}
+.occb[aria-pressed="true"]{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan);color:var(--cyan)}
+.occb .n{font-family:var(--display);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.occb[aria-pressed="true"] .n{color:var(--cyan)}
+.occb .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.occb .dot.available{background:var(--ok)} .occb .dot.passed{background:var(--warn)} .occb .dot.owned{background:var(--gold)}
+.popup .occ{margin-top:8px}
 .effect{color:var(--ink)}
 .stats{font-family:var(--mono);font-size:12px;color:var(--cyan);overflow-wrap:anywhere}
 .badges{display:flex;flex-wrap:wrap;gap:5px}
@@ -734,6 +746,7 @@ function factNames(){
     WEAPONS.forEach(w => {
       if(w.herold){ w.herold.rule.forEach(c => names.add(c[0])); if(w.herold.owned) names.add(w.herold.owned); }
       if(w.lostIf) w.lostIf.any.forEach(f => names.add(f));
+      (w.occ || [w]).forEach(o => o.requires.forEach(r => { if(r.fact) names.add(r.fact); }));   // one part of a job done
     });
     Object.values(QUESTS).forEach(q => (q.facts || []).forEach(f => names.add(f)));   // what the game checks before a job opens
     FACT_NAMES = new Map([...names].map(n => [fnv1a32(n), n]));
@@ -831,8 +844,45 @@ const S = {
   save: null,           // current save summary (parsed or stored)
   prog: {manual:{}, owned:{}, custom:false},
   filter: {status:"available", classes:new Set(), techs:new Set(), q:"", fit:false},
-  showAllQuests:false
+  showAllQuests:false,
+  occPicked: {}         // weapons whose occasion the visitor chose (this visit); the others show their best one
 };
+
+/* ===== Occasions: iconics the game puts in more than one place (build.py, data/gamefiles/occasions.json) =====
+   w.occ[i] holds that occasion's how-to-get, needs, missable flag and loc (pin, notes, game source). The chosen one's
+   fields are copied onto the weapon, so the card, the map pin, the details and "Show on map" all follow it. */
+const OCC_KEYS = ["howToGet", "requires", "missable", "missableNote", "areaGate", "loc", "location"];
+const OCC_RANK = {owned:0, available:1, locked:2, passed:3};
+const occIndex = w => w.occ ? Math.max(0, w.occ.findIndex(o => o.loc === w.loc)) : 0;
+function setOcc(w, i){
+  if(!w.occ || !w.occ[i]) return;
+  OCC_KEYS.forEach(k => { w[k] = w.occ[i][k]; });
+}
+/* until the visitor picks one, each such weapon shows its best occasion for this save (Genjiroh after Play It Safe:
+   the Arasaka Estate copy) */
+function autoOcc(){
+  const F = finishedSet(), A = activeSet();
+  WEAPONS.forEach(w => {
+    if(!w.occ || w.occ.length < 2 || S.occPicked[w.id]) return;
+    const st = weaponStatus(w, F, A);
+    if(st.occBest !== occIndex(w)) setOcc(w, st.occBest);
+  });
+}
+/* search finds a weapon by any of its places, not just the one showing (search caches its words per weapon) */
+const occOthers = w => (w.occ || []).filter(o => o.loc !== w.loc);
+const occWhere = w => occOthers(w).flatMap(o => [o.location, o.loc.place, o.loc.pointName]);
+const occHow = w => occOthers(w).flatMap(o => [o.howToGet, o.loc.note, ...o.requires.map(r => qLabel(keyOf(r.id), r.name))]);
+/* missable only if every place the game puts it is (Death and Taxes left at Clouds turns up at Judy's) */
+const isMissable = w => w.occ ? w.occ.every(o => o.missable) : !!w.missable;
+const ORD = ["1st", "2nd", "3rd", "4th"];
+function occHTML(w, st){
+  if(!w.occ || w.occ.length < 2) return "";
+  const cur = occIndex(w);
+  return `<div class="occ"><div class="occh">The game puts it in ${w.occ.length} places. Pick one to see how to get it there:</div>
+    <div class="occrow" role="group" aria-label="Where ${esc(w.name)} can be found">${w.occ.map((o, i) =>
+      `<button type="button" class="occb" data-occ="${esc(w.id)}" data-i="${i}" aria-pressed="${i === cur}" title="${esc(STATUS_LABEL[(st.occSt || [])[i]] || "")}">`
+      + `<i class="dot ${esc((st.occSt || [])[i] || "")}"></i><span class="n">${ORD[i] || i + 1 + "th"}</span> ${esc(o.tab)}</button>`).join("")}</div></div>`;
+}
 
 function finishedSet(){
   const F = new Set(S.save ? S.save.finished.map(keyOf) : []);
@@ -877,6 +927,11 @@ function questState(key, F, A){
   if(A.has(key)) return "active";
   return unlocked(key, F, A) ? "open" : "locked";
 }
+/* a requirement's state. A save lists a job line done only when all of it is (sq026: Judy's four jobs); a requirement
+   on one part can name the game's own fact for that part (Ex-Factor: sq026_02_done), read from the save's sav.dat */
+function reqState(r, F, A){
+  return r.fact && fact(r.fact) > 0 ? "done" : questState(keyOf(r.id), F, A);
+}
 function qName(key){ const q = QUESTS[key]; return q ? q.names.join(" · ") : key; }
 /* the job's in-game type, as the journal names it */
 function qType(key){
@@ -895,7 +950,16 @@ function qLabel(key, name){
 /* Progress counts only once the visitor gives some: a loaded save, or "Custom progression" in the Journal (ticks).
    Until then every iconic shows as available (except the few no one can get any more, e.g. an ended Twitch drop). */
 function tracking(){ return !!S.save || !!(S.prog && S.prog.custom); }
+/* a weapon with several occasions: its status is the best of them (still at the Arasaka Estate after Play It Safe),
+   with the shown occasion's own needs and notes; occSt lists each occasion's status, occBest the best one */
 function weaponStatus(w, F, A){
+  if(!w.occ || w.occ.length < 2) return weaponStatus1(w, F, A);
+  const sts = w.occ.map(o => weaponStatus1(Object.assign({}, w, o), F, A));
+  let best = 0;
+  sts.forEach((s, i) => { if(OCC_RANK[s.status] < OCC_RANK[sts[best].status]) best = i; });
+  return Object.assign({}, sts[occIndex(w)], {status: sts[best].status, occSt: sts.map(s => s.status), occBest: best});
+}
+function weaponStatus1(w, F, A){
   if(!tracking()){
     const reqs = w.requires.map(r => ({...r, key: keyOf(r.id)}));
     if(S.prog.owned && S.prog.owned[w.id]) return {status:"owned", reqs};
@@ -904,8 +968,8 @@ function weaponStatus(w, F, A){
     return {status:"available", reqs, free:true};
   }
   const held = invKnown() ? S.save.inv.ids[w.id] : "";       // found in the save's inventory: backpack, stash or other
-  if(held || (S.prog.owned && S.prog.owned[w.id])) return {status:"owned", place: held || "", reqs: w.requires.map(r => ({...r, st: questState(keyOf(r.id),F,A)}))};
-  const reqs = w.requires.map(r => ({...r, key: keyOf(r.id), st: questState(keyOf(r.id), F, A)}));
+  if(held || (S.prog.owned && S.prog.owned[w.id])) return {status:"owned", place: held || "", reqs: w.requires.map(r => ({...r, st: reqState(r, F, A)}))};
+  const reqs = w.requires.map(r => ({...r, key: keyOf(r.id), st: reqState(r, F, A)}));
   // Herold sells it right now: his rule holds on this save, or it has no condition to check (Yasha, Apparition)
   const hs = w.lowe ? heroldSells(w) : false;
   const sellsNow = !!(w.lowe && w.herold && hasPL() && F.has("q301") && (hs === true || (hs === null && !w.herold.rule.length)));
@@ -1059,9 +1123,9 @@ function searchIndex(w){
     words([w.type, w.category, group, w.tech, w.manufacturer, w.damageType, w.dlc === "PL" ? "Phantom Liberty" : ""]),
     words([w.effect, w.stats]),
     words([w.playstyle, w.build]),
-    words([w.location, l.district, l.subdistrict, l.place, l.ft, l.spot, l.pointName]),
+    words([w.location, l.district, l.subdistrict, l.place, l.ft, l.spot, l.pointName, ...occWhere(w)]),
     words([w.howToGet, w.unlockSummary, l.note, l.missHow, l.start && (l.start.label || l.start.text), l.drop && l.drop.label,
-           ...w.requires.map(r => r.name), ...w.requires.map(r => qName(keyOf(r.id))), ...(l.line || [])])]};
+           ...w.requires.map(r => r.name), ...w.requires.map(r => qName(keyOf(r.id))), ...(l.line || []), ...occHow(w)])]};
 }
 /* one typo: a letter wrong, missing, extra, or two swapped */
 function oneOff(a, b){
@@ -1121,9 +1185,9 @@ function searchSources(w){
     [[w.type, w.manufacturer].filter(Boolean).join(" · "), w.category, group, w.tech, w.damageType, w.dlc === "PL" ? "Phantom Liberty" : ""],
     [w.effect, w.stats],
     [w.playstyle, w.build],
-    [crumbs(w).join(" › "), w.location, l.place, l.spot, l.ft ? "Nearest fast travel: " + l.ft : "", l.pointName],
+    [crumbs(w).join(" › "), w.location, l.place, l.spot, l.ft ? "Nearest fast travel: " + l.ft : "", l.pointName, ...occWhere(w)],
     [l.start && (l.start.label || l.start.text), w.howToGet, w.unlockSummary, l.note, l.missHow, l.drop && l.drop.label,
-     ...w.requires.map(r => qLabel(keyOf(r.id), r.name)), ...(l.line || []).map(s => s.replace(" — starts: ", " · starts with "))]
+     ...w.requires.map(r => qLabel(keyOf(r.id), r.name)), ...(l.line || []).map(s => s.replace(" — starts: ", " · starts with ")), ...occHow(w)]
   ].map(a => a.filter(Boolean));
 }
 /* where a match came from: {lv, label, text}, the text cut around the matched word. For a name match, the type. */
@@ -1227,7 +1291,7 @@ function card(w, st, note){
   if(w.verified) badges.push(`<span class="badge ok" title="Checked against the Cyberpunk Wiki">Wiki-checked</span>`);
   // a backup only when Herold's rule is just "its job is done"; a rule with a choice in it (Doom Doom) leaves it missable
   const heroldAlways = w.lowe && w.herold && w.herold.words.every(x => typeof x !== "string");
-  if(w.missable && !heroldAlways) badges.push(`<span class="badge miss" title="${esc(w.missableNote||"")}">Missable</span>`);
+  if(isMissable(w) && !heroldAlways) badges.push(`<span class="badge miss" title="${esc(w.missableNote||"")}">Missable</span>`);
   if(w.lowe) badges.push(`<span class="badge lowe" title="Herold Lowe at the EBM Petrochem Stadium (Dogtown, Phantom Liberty) sells it while V doesn't have it${heroldWhen(w) ? " and " + esc(heroldWhen(w)) : ""}">Herold Lowe backup</span>`);
   if(w.minLevel) badges.push(`<span class="badge">Level ${w.minLevel}+</span>`);
   if(w.dlc === "PL") badges.push(`<span class="badge pl">Phantom Liberty</span>`);
@@ -1258,6 +1322,7 @@ function card(w, st, note){
       ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
       <div class="effect">${hesc(w.effect)}</div>
       ${w.stats ? `<div class="stats">${hesc(w.stats)}</div>` : ""}
+      ${occHTML(w, st)}
       <dl class="kv">
         <dt>Get it</dt><dd>${hesc(w.howToGet)}</dd>
         ${whereHTML(w)}
@@ -1280,6 +1345,7 @@ function render(){
   const tc = document.querySelector('#statusChips .chip[data-v="passed"]'); if(tc) tc.textContent = STATUS_LABEL.passed;
   renderSaveChip();
   renderQuests();
+  autoOcc();
   const F = finishedSet(), A = activeSet();
   const statuses = WEAPONS.map(w => ({w, st: weaponStatus(w, F, A)}));
   const n = {available:0, locked:0, passed:0, owned:0};
@@ -1838,6 +1904,7 @@ function mapList(){
 function siteOf(id){ return MV.sites.find(s => s.items.some(i => i.w.id === id)); }
 function renderMap(){        // filters, ticks or the save changed
   if(!MAP || MV.view !== "map" || !MV.built) return;
+  autoOcc();
   const sites = new Map(), off = [];
   for(const x of mapList()){
     const l = x.w.loc;
@@ -2061,6 +2128,7 @@ function popHTML(id){
       <b>${esc(w.name)}</b> <span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span>
       ${l.job ? `<div class="sm">${esc(l.job)}</div>` : ""}
       <div class="locline">${esc(crumbs(w).join(" › "))}</div></div></div>
+    ${occHTML(w, st)}
     ${quirkHTML(w)}
     ${obtainHTML(w)}
     ${l.spot && !l.note ? `<div class="sm">${esc(cut(l.spot, 260))}</div>` : ""}
@@ -2123,6 +2191,15 @@ document.addEventListener("click", e => {
     $("#mapWrap").scrollIntoView({block: "start"});
   }
   const m = e.target.closest("[data-map]"); if(m) showOnMap(m.dataset.map);
+  const oc = e.target.closest("[data-occ]");            // another place the game puts it: the card and the pin follow
+  if(oc){
+    const w = WEAPONS.find(x => x.id === oc.dataset.occ);
+    if(w){
+      S.occPicked[w.id] = true; setOcc(w, +oc.dataset.i);
+      render();                                        // the cards, and the map's pins when it shows
+      if(MV.view === "map" && MV.sel === w.id) select(w.id, true);   // the details stay open on the new pin
+    }
+  }
   const g = e.target.closest("#mapWrap [data-goto]");
   if(g){ const w = WEAPONS.find(x => x.id === g.dataset.goto); if(w){ S.filter.status = "all"; S.filter.q = w.name.toLowerCase(); $("#search").value = w.name; setView("cards"); render(); $("#cards").scrollIntoView({block: "start"}); } }
 });
@@ -2138,7 +2215,7 @@ function wTags(w){
   const hay = [w.effect, w.stats, w.playstyle, w.type].join(" ").toLowerCase();
   const t = TAGS.filter(([,re]) => re.test(hay)).map(([n]) => n);
   if(w.tech === "Smart") t.push("smart"); if(w.tech === "Tech") t.push("tech"); if(w.category === "Throwable") t.push("throwable");
-  if(w.missable) t.push("missable"); if(w.lowe) t.push("lowe-backup"); if(w.dlc === "PL") t.push("phantom-liberty");
+  if(isMissable(w)) t.push("missable"); if(w.lowe) t.push("lowe-backup"); if(w.dlc === "PL") t.push("phantom-liberty");
   return [...new Set(t)];
 }
 /* the jobs to play, in order, before a job opens: each unmet gate's first job, finished ("done") or just started */
@@ -2198,7 +2275,8 @@ function weaponIndex(focus){
     }
     else if(st.status === "owned" && st.place) s += ` (${PLACE_LABEL[st.place].toLowerCase()})`;
     const head = [w.id, w.name, [w.type, w.tech && w.tech !== "n/a" ? w.tech : ""].filter(Boolean).join("/"), s, wTags(w).join(",")];
-    return (full ? head.concat([cut(w.effect, 150), cut(w.howToGet, 150), whereText(w)]) : head).join(" | ");
+    const how = [w.howToGet, ...occOthers(w).map(o => o.howToGet)].join(" Also: ");    // every place the game puts it
+    return (full ? head.concat([cut(w.effect, 150), cut(how, occOthers(w).length ? 300 : 150), whereText(w)]) : head).join(" | ");
   }).join("\n");
 }
 /* The weapons a question is about: best keyword matches for it and the two questions before it, the ones the last
