@@ -2,27 +2,52 @@
  "_about": "Iconics the game puts in more than one place, each an occasion of its own (card toggle, its own text, needs and pin). Positions come from the game files: tools/gamefiles/resolve_pins.py 'appearances' (placed copies more than 120 m apart, each with the job and place its world path names). Here, by hand: the order, the words and what makes each occasion available. 'match' picks the appearance by its job code or place. Fields left out keep the weapon's own. A requirement may name 'fact', the game's own fact for that part of a job line being done (a save lists sq026 only once all of Judy's jobs are). build.py fails if an occasion matches no appearance, and warns about a weapon with appearances and no entry here.",
  "genjiroh": [
   {
-   "match": "q113",
-   "tab": "Arasaka Estate",
-   "howToGet": "Arasaka Estate (North Oak): on a desk inside the estate, any time in Act 2.",
-   "note": "Genjiroh lies on a desk inside the Arasaka Estate in North Oak. The game places this copy in the estate's own loot (the estate Last Caress takes you to); you can get it from Act 2 on.",
-   "pointName": "Desk inside the Arasaka Estate",
-   "place": "Arasaka Estate",
-   "evidence": "world index: general_single_item_token_007 holding Items.Preset_Yukimura_Kiji at (290.35, 1037.45, 226.74) in $/03_night_city/c_westbrook/north_oaks/loc_q113_arasaka_estate/loc_q113_arasaka_estate_gameplay/loc_q113_arasaka_estate_loot (sector exterior_4_16_3_0). The old pin was the 'Arasaka Estate' fast travel point at the gate, 270 m away."
-  },
-  {
    "match": "q112",
    "tab": "Play It Safe",
    "howToGet": "Play It Safe: behind a keypad-locked door (code 2906) at the parade in Japantown, during the job.",
-   "requires": [{"id": "q112_03_dashi_parade", "name": "Play It Safe", "state": "active"}],
+   "requires": [{"id": "q112_03_dashi_parade", "name": "Play It Safe", "state": "active", "fact": "q112_safehouse_call_done"}],
    "missable": true,
    "missableNote": "Only during Play It Safe; the Arasaka Estate copy stays.",
+   "factEvidence": "Saves list q112 only once all of Takemura's line is done. q112_06_abduction hides the parade's gameplay prefab (node 35, with this copy) at the end of Play It Safe; q112_safehouse_call_done is raised in q112_07_safe_house, the call that starts Search and Destroy. On the 348 local saves: all 230 with q112 done have it, and 2 more have it mid-line.",
    "kind": "missable",
    "areaGate": "",
-   "note": "During Play It Safe, a second copy sits behind a keypad-locked door (code 2906) in the parade area in Japantown. If you skip it, the Arasaka Estate copy is still there.",
+   "note": "During Play It Safe, a copy sits behind a keypad-locked door (code 2906) in the parade area in Japantown. If you skip it, the Arasaka Estate copy is still there.",
    "pointName": "Behind the code-2906 door, parade area",
    "place": "Parade area",
    "evidence": "world index: general_single_item_token holding Items.Preset_Yukimura_Kiji at (-486.45, 774.83, 160.13) in $/03_night_city/c_westbrook/japan_town/{loc_q112_parade_area}/loc_q112_parade_area_gameplay/#loc_q112_parade_area_loot (Play It Safe is q112_03_dashi_parade)."
+  },
+  {
+   "match": "q113",
+   "tab": "Arasaka Estate",
+   "howToGet": "Arasaka Estate (North Oak): on a desk inside the mansion, any time from Act 2.",
+   "note": "Genjiroh lies on a desk inside the Arasaka Estate's mansion in North Oak. You can take it any time from Act 2.",
+   "pointName": "Desk inside the Arasaka Estate mansion",
+   "place": "Arasaka Estate",
+   "evidence": "world index: general_single_item_token_007 holding Items.Preset_Yukimura_Kiji at (290.35, 1037.45, 226.74) in $/03_night_city/c_westbrook/north_oaks/loc_q113_arasaka_estate/loc_q113_arasaka_estate_gameplay/loc_q113_arasaka_estate_loot, in an open-world sector (exterior_4_16_3_0), 27 m from the estate's security system. CDPR names the estate's folder after q113 (the Arasaka ending), the job that also takes you there; the folder name doesn't limit when the token exists. The old pin was the 'Arasaka Estate' fast travel point at the gate, 270 m away."
+  }
+ ],
+ "skippy": [
+  {
+   "match": "pr gun pickup body",
+   "tab": "Vista del Rey alley",
+   "howToGet": "Machine Gun: next to a body in an alley in Vista del Rey; picking it up starts the job.",
+   "missable": true,
+   "missableNote": "If you hand it back to Regina, it waits in a case at her place instead.",
+   "evidence": "world index: general_single_item_token holding Items.mq007_skippy in $/03_night_city/#c_heywood/vista_del_rey/hvdr_03/hvdr_03_questdesign/#mq007_pr_gun_pickup_body/#mq007_skippy_token."
+  },
+  {
+   "match": "pr gun return",
+   "tab": "Regina's case",
+   "howToGet": "Handed Skippy back to Regina in Machine Gun? It waits in a case at her place in Kabuki, and you can pick it up again.",
+   "requires": [{"id": "mq007_smartgun", "name": "Machine Gun", "state": "done"}],
+   "missable": false,
+   "missableNote": "",
+   "kind": "no_job",
+   "areaGate": "",
+   "note": "If you return Skippy to Regina at the end of Machine Gun, the game puts it in a case at her place in Kabuki afterwards; pick it up there.",
+   "pointName": "Case at Regina's place",
+   "place": "Regina's place",
+   "evidence": "template_items.py: mq007_case.ent names LootTables.mq007_loot_skippy_post_quest; placed at $/03_night_city/c_watson/kabuki/loc_wat_kab_fixer_01/loc_wat_kab_fixer_01_gameplay/#mq007_pr_gun_return/mq007_case. Machine Gun sets mq007_skippy_re_acquiring_done."
   }
  ],
  "death-and-taxes": [

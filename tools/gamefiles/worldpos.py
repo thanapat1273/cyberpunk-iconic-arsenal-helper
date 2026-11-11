@@ -17,6 +17,7 @@ DEF = os.environ.get("WORLD_INDEX", r"D:\Tools\cp77_extract\world\index")
 
 class World:
     def __init__(self, index=DEF, load_ids=True):
+        self.index = index
         self.by_ref, self.by_tail = defaultdict(list), defaultdict(list)
         with open(os.path.join(index, "refs.jsonl"), encoding="utf-8") as f:
             for line in f:
@@ -72,6 +73,40 @@ class World:
     def character(self, rec):
         """Community spawn spots of a character record: [(x, y, z, community, entry, phase)]."""
         return self.char.get(rec, [])
+
+    def siblings(self, ref):
+        """Positions of the other nodes in the same prefab (the ref's parent path), from refs.jsonl"""
+        if not hasattr(self, "by_parent"):
+            self.by_parent = defaultdict(list)
+            for r, ps in self.by_ref.items():
+                for p in ps:
+                    self.by_parent[r.rsplit("/", 1)[0]].append((r, p[0], p[1], p[2]))
+        return [(x, y, z) for r, x, y, z in self.by_parent.get((ref or "").rsplit("/", 1)[0], []) if r != ref]
+
+    def checked(self, x, y, z, ref, limit=300.0):
+        """A node's position, checked against its prefab siblings: where the sector index paired a node with another
+        row's spot (mq301_paco_gun_token in ep1/exterior_-12_8_0_1, all 11 nodes on one point in Little China while
+        its prefab's other nodes sit in Dogtown), the siblings' median. Returns (x, y, z, moved)"""
+        sib = self.siblings(ref) if ref else []
+        if len(sib) < 2:
+            return x, y, z, False
+        c, _ = centre(sib)
+        if ((x - c[0]) ** 2 + (y - c[1]) ** 2) ** 0.5 > limit:
+            return c[0], c[1], c[2], True
+        return x, y, z, False
+
+    def tpl_nodes(self, tpl):
+        """Placed nodes of an entity template: [(x, y, z, nodeType, debugName, template, {}, world path)]. Read from
+        templates.jsonl on first use (template_items.py says which templates hold which items)"""
+        if not hasattr(self, "by_tpl"):
+            self.by_tpl = defaultdict(list)
+            with open(os.path.join(self.index, "templates.jsonl"), encoding="utf-8") as f:
+                for line in f:
+                    o = json.loads(line)
+                    if o.get("tpl") and o.get("x") is not None:
+                        self.by_tpl[o["tpl"]].append((o["x"], o["y"], o["z"], o.get("nodeType") or "", o.get("debugName") or "",
+                                                      o["tpl"], {}, o.get("ref") or ""))
+        return self.by_tpl.get(tpl, [])
 
     def tdb(self, tid):
         """Placed nodes holding a TweakDB id: [(x, y, z, nodeType, debugName, template, fields, world path)]. The world

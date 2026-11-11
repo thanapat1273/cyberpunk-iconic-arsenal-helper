@@ -31,6 +31,15 @@ WEAP = WEAP["weapons"] if isinstance(WEAP, dict) else WEAP
 TDB, QE, SE, JP = G("tweakdb_iconics.json"), G("quest_item_events.json")["events"], G("scene_item_events.json")["events"], G("journal_pins.json")
 CC = {r["id"]: r for r in G("crosscheck.json")}
 world = World()
+# entity templates that name an item or loot table (template_items.py index). Not the stash wall's display copies
+# (mq000 stash_weapons, "fake" props) or test templates: they show what V already owns, they don't give it
+TPL_INDEX = r"D:\Tools\cp77_extract\investigate\template_items.json"
+TPL_SKIP = re.compile(r"stash_weapons|_fake_|\\test\\|_test\b|debug|showcase", re.I)
+TPL_OF = defaultdict(list)
+for t_, ids_ in (json.load(open(TPL_INDEX, encoding="utf-8")).items() if os.path.exists(TPL_INDEX) else []):
+    if not TPL_SKIP.search(t_):
+        for i_ in ids_:
+            TPL_OF[i_].append(t_)
 
 PREFIX = r"^(main job|side job|gig|ncpd scanner|suspected organized crime activity|cyberpsycho sighting|reported crime|airdrop)\s*:\s*"
 
@@ -206,11 +215,20 @@ for m in TDB["our_weapons"]["mapping"]:
     items, tables, terms = weapon_sources(m)
     picks = {}
 
-    # placed: item records or their loot tables on a world object
+    # placed: item records or their loot tables on a world object, or in the entity template a node places
+    # (template_items.py: Lizzie's q105_mox_gun_token.ent holds Items.Preset_Omaha_Suzie)
     pl = []
+
+    def add_placed(h, label):
+        ref = h[7] if len(h) > 7 else ""
+        x, y, z, moved = world.checked(h[0], h[1], h[2], ref)
+        pl.append((x, y, z, label + (" (position from its prefab's other nodes)" if moved else ""), ref))
     for i in sorted(items | (tables - POOLS)):
         for h in world.tdb(i) + world.tdb(tdb_hash(i)):
-            pl.append((h[0], h[1], h[2], "%s holding %s" % (readable_tpl(h[5]) or h[4] or h[3], i), h[7] if len(h) > 7 else ""))
+            add_placed(h, "%s holding %s" % (readable_tpl(h[5]) or h[4] or h[3], i))
+        for t in TPL_OF.get(i, []):
+            for h in world.tpl_nodes(t):
+                add_placed(h, "%s holding %s" % (readable_tpl(t), i))
     if pl: picks["placed"] = narrow(pl, anchors)
     apps = appearances(pl)
 

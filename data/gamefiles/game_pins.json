@@ -70,8 +70,23 @@
    -1974.1
   ],
   "current_precision": "spot",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": 1547.54,
+  "y": -1977.55,
+  "z": 73.36,
+  "precision": "spot",
+  "label": "q101 dex corpse holding LootTables.q101_dex_corpse_lt",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 5,
+  "others": {},
+  "pointName": "Where the game places it (q101 dex corpse)",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "apparition",
@@ -99,23 +114,45 @@
    "quest": true
   },
   "ambiguous": [],
+  "appearances": [
+   {
+    "x": -995.78,
+    "y": -710.86,
+    "z": 8.28,
+    "spread_m": 0,
+    "job": "mq007",
+    "place": "pr gun pickup body",
+    "label": "general single item token holding Items.mq007_skippy",
+    "path": "$/03_night_city/#c_heywood/vista_del_rey/hvdr_03/hvdr_03_questdesign/#mq007_pr_gun_pickup_body/#mq007_skippy_token"
+   },
+   {
+    "x": -1146.81,
+    "y": 1580.65,
+    "z": 72.66,
+    "spread_m": 0,
+    "job": "mq007",
+    "place": "pr gun return",
+    "label": "mq007 case holding LootTables.mq007_loot_skippy_post_quest",
+    "path": "$/03_night_city/c_watson/kabuki/loc_wat_kab_fixer_01/loc_wat_kab_fixer_01_gameplay/#mq007_pr_gun_return/mq007_case"
+   }
+  ],
   "source": "placed",
-  "x": -995.78,
-  "y": -710.86,
-  "z": 8.28,
+  "x": -1146.81,
+  "y": 1580.65,
+  "z": 72.66,
   "precision": "spot",
-  "label": "general single item token holding Items.mq007_skippy",
-  "note": "nearest of 1 to the job's own pins (1231 m)",
+  "label": "mq007 case holding LootTables.mq007_loot_skippy_post_quest",
+  "note": "nearest of 2 to the job's own pins (7 m)",
   "spread_m": 0,
-  "moved_m": 3,
+  "moved_m": 2296,
   "others": {
    "quest": [
     -1154.7,
     1582.9
    ]
   },
-  "anchor_m": 1232,
-  "pointName": "Where the weapon itself lies",
+  "anchor_m": 8,
+  "pointName": "The container that holds it",
   "apply": true,
   "apply_reason": "direct game reference"
  },
@@ -224,8 +261,24 @@
    1270.2
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1246.16,
+  "y": -1006.08,
+  "z": 13.55,
+  "precision": "spot",
+  "label": "sq018 jackies gun holding Items.Preset_Nue_Jackie",
+  "note": "nearest of 2 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 2281,
+  "others": {},
+  "anchor_m": 1,
+  "pointName": "Where the game places it (sq018 jackies gun)",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "lizzie",
@@ -236,8 +289,24 @@
    1566.2
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1189.6,
+  "y": 1580.79,
+  "z": 19.39,
+  "precision": "spot",
+  "label": "q105 mox gun token holding Items.Preset_Omaha_Suzie",
+  "note": "nearest of 1 to the job's own pins (6 m)",
+  "spread_m": 0,
+  "moved_m": 15,
+  "others": {},
+  "anchor_m": 7,
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "malorian-arms-3516",
@@ -321,10 +390,10 @@
   "name": "Genjiroh",
   "job": "",
   "current": [
-   486.0,
-   1224.2
+   -486.4,
+   774.8
   ],
-  "current_precision": "building",
+  "current_precision": "spot",
   "sources_found": {
    "placed": false
   },
@@ -659,8 +728,24 @@
    -2137.5
   ],
   "current_precision": "spot",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": 503.98,
+  "y": -2119.62,
+  "z": 28.28,
+  "precision": "spot",
+  "label": "mq008 take golden knuckles holding Items.mq008_golden_knuckledusters",
+  "note": "nearest of 2 to the job's own pins (0 m)",
+  "spread_m": 1,
+  "moved_m": 75,
+  "others": {},
+  "anchor_m": 1,
+  "pointName": "Where the game places it (mq008 take golden knuckles)",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "moron-labe",
@@ -760,8 +845,23 @@
    -86.1
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1461.26,
+  "y": -121.14,
+  "z": 31.16,
+  "precision": "spot",
+  "label": "mq049 rebecca gun token holding LootTables.mq049_rebeccas_gun_loot",
+  "note": "1 place(s), spread 0 m",
+  "spread_m": 0,
+  "moved_m": 133,
+  "others": {},
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "mox",
@@ -772,8 +872,24 @@
    1860.8
   ],
   "current_precision": "spot",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -905.54,
+  "y": 1860.17,
+  "z": 43.48,
+  "precision": "spot",
+  "label": "q105 mox shotgun token holding Items.Preset_Carnage_Mox",
+  "note": "nearest of 1 to the job's own pins (5576 m)",
+  "spread_m": 0,
+  "moved_m": 8,
+  "others": {},
+  "anchor_m": 5577,
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "sovereign",
@@ -931,8 +1047,24 @@
    -1772.5
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -983.2,
+  "y": -1593.88,
+  "z": 11.46,
+  "precision": "spot",
+  "label": "mq025 buck weapon token holding Items.mq025_buck_gun",
+  "note": "nearest of 1 to the job's own pins (5 m)",
+  "spread_m": 0,
+  "moved_m": 179,
+  "others": {},
+  "anchor_m": 6,
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "overwatch",
@@ -944,27 +1076,32 @@
   ],
   "current_precision": "building",
   "sources_found": {
+   "placed": true,
    "pickup": true,
    "npc": true
   },
   "ambiguous": [],
-  "source": "pickup",
+  "source": "placed",
   "x": 1849.09,
   "y": -1067.78,
   "z": 57.99,
   "precision": "spot",
-  "label": "#sq004_ent_sniper (Riders on the Storm)",
+  "label": "sq004 panam sniper loot holding Items.Preset_Grad_Panam",
   "note": "nearest of 1 to the job's own pins (0 m)",
   "spread_m": 0,
   "moved_m": 1743,
   "others": {
+   "pickup": [
+    1849.1,
+    -1067.8
+   ],
    "npc": [
     3455.7,
     -377.0
    ]
   },
   "anchor_m": 0,
-  "pointName": "The loot container or pickup the job uses",
+  "pointName": "Where the game places it (sq004 panam sniper loot)",
   "apply": true,
   "apply_reason": "direct game reference"
  },
@@ -1097,8 +1234,24 @@
    798.6
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -563.97,
+  "y": 800.87,
+  "z": 25.78,
+  "precision": "spot",
+  "label": "q105 fingers cane token holding Items.Preset_Cane_Fingers",
+  "note": "nearest of 1 to the job's own pins (4 m)",
+  "spread_m": 0,
+  "moved_m": 25,
+  "others": {},
+  "anchor_m": 5,
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "jinchu-maru",
@@ -1137,8 +1290,24 @@
    1333.7
   ],
   "current_precision": "spot",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1202.32,
+  "y": 1336.45,
+  "z": 20.55,
+  "precision": "spot",
+  "label": "q003 dildo token holding Items.Preset_Dildo_Stout",
+  "note": "nearest of 1 to the job's own pins (0 m)",
+  "spread_m": 0,
+  "moved_m": 3,
+  "others": {},
+  "anchor_m": 1,
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "scalpel",
@@ -1149,8 +1318,24 @@
    2576.4
   ],
   "current_precision": "area",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -1341.93,
+  "y": 2018.39,
+  "z": 18.99,
+  "precision": "spot",
+  "label": "mq038 katana token holding Items.Preset_Katana_Surgeon",
+  "note": "nearest of 1 to the job's own pins (8 m)",
+  "spread_m": 0,
+  "moved_m": 561,
+  "others": {},
+  "anchor_m": 9,
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "stinger",
@@ -1189,8 +1374,24 @@
    835.3
   ],
   "current_precision": "spot",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -695.28,
+  "y": 839.99,
+  "z": 327.88,
+  "precision": "spot",
+  "label": "sq026 lt katana holding LootTables.sq026_lt_katana_hiromi",
+  "note": "nearest of 1 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 5,
+  "others": {},
+  "anchor_m": 3,
+  "pointName": "Where the game places it (sq026 lt katana)",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "gold-plated-baseball-bat",
@@ -1201,8 +1402,24 @@
    2216.9
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": 492.72,
+  "y": 1319.8,
+  "z": 230.74,
+  "precision": "spot",
+  "label": "sq011 bat token holding Items.Preset_Baseball_Bat_Denny",
+  "note": "nearest of 1 to the job's own pins (28 m)",
+  "spread_m": 0,
+  "moved_m": 2377,
+  "others": {},
+  "anchor_m": 29,
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "tinker-bell",
@@ -1213,8 +1430,24 @@
    -594.6
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": 2414.85,
+  "y": -1361.09,
+  "z": 69.2,
+  "precision": "spot",
+  "label": "sq021 take peter pan weapon holding Items.sq021_peter_pan_baton",
+  "note": "nearest of 1 to the job's own pins (2 m)",
+  "spread_m": 0,
+  "moved_m": 4019,
+  "others": {},
+  "anchor_m": 3,
+  "pointName": "Where the game places it (sq021 take peter pan weapon)",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "caretaker-s-spade",
@@ -1372,8 +1605,24 @@
    -510.1
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": 62.3,
+  "y": -493.16,
+  "z": -15.7,
+  "precision": "spot",
+  "label": "q105 thermal katana token holding Items.Preset_Katana_E3",
+  "note": "nearest of 1 to the job's own pins (18 m)",
+  "spread_m": 0,
+  "moved_m": 60,
+  "others": {},
+  "anchor_m": 18,
+  "pointName": "Where the weapon itself lies",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "black-unicorn",
@@ -1393,8 +1642,24 @@
    -2427.8
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "source": "placed",
+  "x": -2236.61,
+  "y": -2561.48,
+  "z": 80.84,
+  "precision": "spot",
+  "label": "q302 loot myers rifle holding Items.Preset_Kyubi_Myers",
+  "note": "nearest of 1 to the job's own pins (3 m)",
+  "spread_m": 0,
+  "moved_m": 202,
+  "others": {},
+  "anchor_m": 3,
+  "pointName": "Where the game places it (q302 loot myers rifle)",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "gris-gris",
@@ -1473,8 +1738,46 @@
    -2649.0
   ],
   "current_precision": "building",
-  "sources_found": {},
-  "ambiguous": []
+  "sources_found": {
+   "placed": true
+  },
+  "ambiguous": [],
+  "appearances": [
+   {
+    "x": -2101.33,
+    "y": -2031.91,
+    "z": 14.85,
+    "spread_m": 3,
+    "job": "",
+    "place": "",
+    "label": "mws pac 06 crate holding Items.Preset_Osprey_Prototype",
+    "path": "$/03_night_city/c_pacifica/coastview/#pcv_01/pcv_01_d_env/#mws_pac_06_crate"
+   },
+   {
+    "x": -2417.27,
+    "y": -2659.5,
+    "z": 12.88,
+    "spread_m": 0,
+    "job": "q304",
+    "place": "nighthawks bar",
+    "label": "q304 alex weapon case holding LootTables.q304_osprey_prototype_loot",
+    "path": "$/03_night_city/c_pacifica/combat_zone/container_zone/loc_q303_nighthawks_bar/loc_q303_nighthawks_bar_gameplay/#q304_pr_safehouse_props/#q304_alex_weapon_case"
+   }
+  ],
+  "source": "placed",
+  "x": -2417.27,
+  "y": -2659.5,
+  "z": 12.88,
+  "precision": "spot",
+  "label": "q304 alex weapon case holding LootTables.q304_osprey_prototype_loot",
+  "note": "nearest of 3 to the job's own pins (11 m)",
+  "spread_m": 0,
+  "moved_m": 720,
+  "others": {},
+  "anchor_m": 11,
+  "pointName": "The container that holds it",
+  "apply": true,
+  "apply_reason": "direct game reference"
  },
  {
   "id": "wild-dog",
@@ -1653,7 +1956,7 @@
   "z": -191.84,
   "precision": "spot",
   "label": "q305 ent bunker recipe token ererbus holding LootTables.ep1_q305_haunted_gun_recipe",
-  "note": "nearest of 1 to the job's own pins (22 m)",
+  "note": "nearest of 2 to the job's own pins (22 m)",
   "spread_m": 0,
   "moved_m": 186,
   "others": {},
@@ -2472,21 +2775,26 @@
   ],
   "current_precision": "spot",
   "sources_found": {
+   "placed": true,
    "pickup": true,
    "scene": true,
    "npc": true
   },
   "ambiguous": [],
-  "source": "pickup",
-  "x": -1826.62,
-  "y": -2399.28,
-  "z": 40.19,
+  "source": "placed",
+  "x": -1825.49,
+  "y": -2400.59,
+  "z": 40.28,
   "precision": "spot",
-  "label": "#mq301_loot_paco_reward (Balls to the Wall)",
-  "note": "nearest of 6 to the job's own pins (2 m)",
+  "label": "mq301 paco gun token holding Items.Preset_Umbra_Bebe (position from its prefab's other nodes)",
+  "note": "nearest of 1 to the job's own pins (0 m)",
   "spread_m": 0,
   "moved_m": 107,
   "others": {
+   "pickup": [
+    -1826.6,
+    -2399.3
+   ],
    "scene": [
     -1809.8,
     -2398.8
@@ -2496,8 +2804,8 @@
     -2398.7
    ]
   },
-  "anchor_m": 2,
-  "pointName": "The loot container or pickup the job uses",
+  "anchor_m": 1,
+  "pointName": "Where the weapon itself lies",
   "apply": true,
   "apply_reason": "direct game reference"
  },

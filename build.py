@@ -539,8 +539,8 @@ for a in json.load(open(AP, encoding="utf-8"))["pins"] if os.path.exists(AP) els
     loc["before_game"] = [round(loc["x"], 2), round(loc["y"], 2)] if loc["x"] is not None else None
     loc["x"], loc["y"] = float(a["x"]), float(a["y"])
     loc["precision"] = a["precision"] if a.get("precision") in PREC_LABEL else "building"
-    loc["pointName"] = ""; loc["approx"] = loc["precision"] == "area"; loc["sameSpotAs"] = []
-    loc["prec"] = PREC_LABEL[loc["precision"]]
+    loc["pointName"] = a.get("pointName", ""); loc["approx"] = loc["precision"] == "area"; loc["sameSpotAs"] = []
+    loc["prec"] = PREC_LABEL[loc["precision"]] + (f" ({loc['pointName']})" if loc["pointName"] else "")
     loc["game"] = {"source": SRC_TEXT.get(a["source"], a["source"]), "ref": clean(a["label"])[:160]}
     n_anchor += 1
 print(f"hand-picked game-data pins applied: {n_anchor}")
@@ -610,8 +610,9 @@ for w in out:
     gc = GC.get(w["id"]) or {}                        # the guide cross-check's corrections win over the research notes
     if gc.get("where"): loc["note"] = gc["where"]
     if kind == "missable" and gc.get("missHow"): loc["missHow"] = gc["missHow"]
-    if n.get("drop_label") and loc["x"] is not None:
-        loc["pointName"] = clean(n["drop_label"])
+    drop_label = gc.get("pointName") or n.get("drop_label")      # a correction names the spot too (Erebus's repair bay)
+    if drop_label and loc["x"] is not None:
+        loc["pointName"] = clean(drop_label)
         loc["prec"] = PREC_LABEL.get(loc.get("precision") or "building", "") + f" ({loc['pointName']})"
     # the game's own map marker for the weapon's activity (quest_starts.json "marker", from data/gamefiles/poi_pins.json)
     # is where the in-game map shows it: it becomes the pin for any weapon, and the weapon's spot the gold diamond once
@@ -839,14 +840,15 @@ print(f"weapons with several occasions (places the game puts them): {n_occ}")
 # audit: a pin that comes neither from the game files nor from a game map marker, and sits on a fast travel point or a
 # named landmark (within 5 m), is a stand-in, not where the weapon is (Genjiroh was the "Arasaka Estate" fast travel
 # point at the gate, 270 m from its desk). Listed on every build until the game files place it.
-named_pts = [(p["name"], p["x"], p["y"]) for p in ft_pts] + [(n, x, y) for n, x, y in named]
+# A landmark recorded as the exact spot (Rasetsu: the sniper nest's AMM point, z 344) is a real spot, not a stand-in.
+named_pts = [(p["name"], p["x"], p["y"], True) for p in ft_pts] + [(n, x, y, False) for n, x, y in named]
 stand_in = []
 for w in out:
     l = w.get("loc") or {}
     if l.get("x") is None or l.get("game") or l.get("start"):
         continue
     hit = min(named_pts, key=lambda q: math.hypot(q[1] - l["x"], q[2] - l["y"]), default=None)
-    if hit and math.hypot(hit[1] - l["x"], hit[2] - l["y"]) <= 5:
+    if hit and math.hypot(hit[1] - l["x"], hit[2] - l["y"]) <= 5 and (hit[3] or l.get("precision") != "spot"):
         stand_in.append(f"{w['id']} (on {hit[0]})")
 print(f"pins standing in on a named point, not from the game files: {len(stand_in)}" + (": " + ", ".join(stand_in) if stand_in else ""))
 

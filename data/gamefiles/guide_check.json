@@ -1,5 +1,5 @@
 {
- "_about": "Corrections from cross-checking the page against a Steam community guide (2026-11-11). Each entry was settled in the game files, not taken from the guide; 'evidence' says where. Applied by build.py after data/verified.json. Fields: get (how to get it), miss (missable), missableNote, choice, confidence, where / missHow (the map card's note and how you can miss it), lostIf (facts in a save that mean the job can no longer give it).",
+ "_about": "Corrections from cross-checking the page against a Steam community guide (2026-11-11). Each entry was settled in the game files, not taken from the guide; 'evidence' says where. Applied by build.py after data/verified.json. Fields: get (how to get it), miss (missable), missableNote, choice, confidence, where / missHow (the map card's note and how you can miss it), pointName (the pin's label), lostIf (facts in a save that mean the job can no longer give it).",
  "chaos": {
   "get": "The Pickup: dropped by Royce when you kill him in his boss fight. That fight only happens if the deal turns hostile or you go in without one.",
   "choice": "Fight Royce in The Pickup",
@@ -67,6 +67,12 @@
   "get": "A 2023 Twitch Drops reward (gift 2 subs) that has ended. With Phantom Liberty, Herold Lowe sells it in Dogtown any time you don't have it.",
   "evidence": "Vendors.BlackMarketer_HUB stocks Items.Preset_Ashura_Twitch with only ashura_twitch_owned <= 0 as its condition.",
   "where": "A Twitch Drops reward (gift 2 subs, Sept-Oct 2023) that was delivered to your stash; the campaign has ended. With Phantom Liberty, Herold Lowe sells it at the EBM Petrochem Stadium any time you don't have it."
+ },
+ "erebus": {
+  "get": "Somewhat Damaged (Reed path): Crafting Spec in the engineering repair bay of Cynosure's outer bunker, behind the door under the big ventilation fan (signposted Maintenance). Unlocking it needs the Cerberus component and the job This Corrosion.",
+  "where": "During Somewhat Damaged (Reed path only), the Erebus Crafting Spec is in the engineering repair bay of Cynosure's outer bunker: the door just below the big ventilation fan, where the sign points straight on to Maintenance (Storage is to the left). Unlocking the spec needs the Cerberus component and the job This Corrosion, and it's either Erebus or the Canto deck, not both. Players without Technical Ability 20 report a way in: just in front of the door there's a hole you can drop into; from there, scan the door and switch off the keypad inside it remotely.",
+  "pointName": "Engineering repair bay, Cynosure outer bunker",
+  "evidence": "World index: the token that holds LootTables.ep1_q305_haunted_gun_recipe (template q305_ent_bunker_recipe_token_ererbus.ent) is at (-2142.51, -2376.39, -191.8). Next to it: #q305_mappin_engineering (2 m), #q305_08h_sm_ob_engineering_repair_bay_001 and the trigger #q305_08h_tr_ob_engineering_repair_bay, a double_door_cerberus (6 m), the repair bay's door terminals outside and inside (#q305_dvc_outer_bunker_doorterminal_repair_bay[_inside], 6-7 m), the repair bay fuse box, and the storage room's computer (23 m). The old pin was the Canto deck's spec (ep1_q305_haunted_deck_recipe, a document file next to the inner bunker's loot room, 149 m away); that recipe names Erebus only in hideOnItemsAdded. The no-Technical-20 route is a player report (Reddit), not from the game files."
  },
  "_new": {
   "Ozob's Nose": {
