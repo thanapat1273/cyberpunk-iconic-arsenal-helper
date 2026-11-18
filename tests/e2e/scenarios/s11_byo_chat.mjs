@@ -28,7 +28,12 @@ const b64url = buf => buf.toString("base64").replace(/\+/g, "-").replace(/\//g, 
 
 export default async function ({ page, shot, check, note }) {
   const html = fs.readFileSync(PAGE_FILE);
-  const srv = http.createServer((req, res) => { res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }); res.end(html); });
+  // modded fork: index.html may load local/mods-local.js (the mods' own icons and texts); serve it, or an empty script
+  const localJs = PAGE_FILE.replace(/index\.html$/, "local/mods-local.js");
+  const srv = http.createServer((req, res) => {
+    if (/\/local\/mods-local\.js/.test(req.url)) { res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" }); return res.end(fs.existsSync(localJs) ? fs.readFileSync(localJs) : ""); }
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }); res.end(html);
+  });
   await new Promise(r => srv.listen(0, "127.0.0.1", r));
   const ORIGIN = `http://127.0.0.1:${srv.address().port}`;
 

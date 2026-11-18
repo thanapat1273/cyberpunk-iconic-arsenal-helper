@@ -20,3 +20,7 @@ data/gamefiles/moves/
 
 # Offline layout previews (built copies of index.html)
 previews/
+
+# Modded fork: the mod authors' own icons and in-game texts are rebuilt from the installed mods, never committed
+local/
+img/mods/

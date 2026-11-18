@@ -790,6 +790,39 @@ for w in out:
         print(f"  {w['id']}: marked as a Herold backup, but he doesn't stock it: flag dropped"); w["lowe"] = False
 print(f"Herold Lowe's rules: {n_her} weapons | backups: {sum(1 for w in out if w.get('lowe'))}")
 
+# ---------- modded weapons (this fork only): data/mods/<key>.json, written by tools/mods/modscan.py ----------
+# Each module's "page" entries are already in the cards' shape (same fields as the game's own weapons, plus "modded" and
+# "mod"). They are added after everything above, so no step that reads the game's data touches them, and the page keeps
+# them hidden until its Modded filter is ticked.
+# The mods' own icons and in-game texts are not part of the committed data: on a PC that has the mod installed the scan
+# leaves them under img/mods/ and local/mods/ (both ignored by git). Here they go into local/mods-local.js, which
+# index.html loads when it is there; the public copy (site/) never loads it and shows our own short effect text.
+MODS_DIR = os.path.join(HERE, "data", "mods")
+mod_local, mod_names = {}, []
+game_ids = {w["id"] for w in out}
+for f in sorted(os.listdir(MODS_DIR)) if os.path.isdir(MODS_DIR) else []:
+    if not f.endswith(".json") or f == "registry.json": continue
+    m = json.load(open(os.path.join(MODS_DIR, f), encoding="utf-8"))
+    if "page" not in m: continue
+    tp = os.path.join(HERE, "local", "mods", m["mod"]["key"], "texts.json")
+    texts = json.load(open(tp, encoding="utf-8")) if os.path.exists(tp) else {}
+    mod_names.append(f"{m['mod']['name']} ({len(m['page'])})")
+    for w in m["page"]:
+        if w["id"] in game_ids or w["id"] in mod_local or any(x["id"] == w["id"] for x in out):
+            raise SystemExit(f"modded weapon id clashes with another weapon: {w['id']} ({f}); rerun tools/mods/modscan.py scan")
+        for r in w["requires"]: r.setdefault("name", qname(r["id"]))
+        w["build"] = build_text(w)
+        out.append(w); by_id[w["id"]] = w
+        x = {}
+        ip = os.path.join(HERE, "img", "mods", w["id"] + ".webp")
+        if os.path.exists(ip): x["img"] = "data:image/webp;base64," + base64.b64encode(open(ip, "rb").read()).decode("ascii")
+        t = texts.get(w["id"]) or {}
+        if t.get("effect"): x["effect"] = t["effect"]
+        if t.get("description"): x["description"] = t["description"]
+        mod_local[w["id"]] = x
+mod_local = {k: v for k, v in mod_local.items() if v}
+print(f"modded weapons: {sum(1 for w in out if w.get('modded'))} from {len(mod_names)} mods: {', '.join(mod_names) or 'none'} | local icons {sum(1 for v in mod_local.values() if v.get('img'))}, in-game texts {sum(1 for v in mod_local.values() if v.get('effect'))}")
+
 # requirement labels: the game's own journal title for the exact journal entry a requirement names
 n_lab = 0
 for w in out:
@@ -848,6 +881,21 @@ head_end = html.index("</style>\n") + len("</style>\n")
 html = ('<!doctype html>\n<html lang="en">\n<head>\n' + html[:head_end] + "</head>\n<body>\n"
         + html[head_end:].lstrip("\n") + "</body>\n</html>\n")
 print(f"located {sum(1 for w in out if w.get('loc'))} | pinned {sum(1 for w in out if w.get('loc') and w['loc']['x'] is not None)} | approx {sum(1 for w in out if w.get('loc') and w['loc']['approx'])}")
+# the mods' own icons and in-game texts: a separate file beside index.html, loaded only by index.html (see the modded
+# weapons step above). The public copy below gets the page without the tag.
+MOD_TAG = "<!--__MOD_LOCAL__-->"
+assert html.count(MOD_TAG) == 1, "template.html lost its " + MOD_TAG + " placeholder"
+public_html = html.replace(MOD_TAG, "")
+LOCAL_JS = os.path.join(HERE, "local", "mods-local.js")
+if mod_local:
+    os.makedirs(os.path.dirname(LOCAL_JS), exist_ok=True)
+    open(LOCAL_JS, "w", encoding="utf-8", newline="\n").write(
+        "/* Written by build.py from the installed mods (img/mods/, local/mods/). Not committed: the icons and texts are the mod authors'. */\n"
+        "window.MOD_LOCAL = " + js(mod_local) + ";\n")
+    html = html.replace(MOD_TAG, '<script src="local/mods-local.js"></script>\n')
+    print(f"local/mods-local.js: {os.path.getsize(LOCAL_JS) // 1024} KB for {len(mod_local)} modded weapons")
+else:
+    html = public_html
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8", newline="\n").write(html)
 json.dump(out, open(os.path.join(HERE, "weapons.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"verified {sum(1 for w in out if w.get('verified'))} | images {sum(1 for w in out if w.get('img'))} | lowe {sum(1 for w in out if w.get('lowe'))} |")
@@ -859,7 +907,7 @@ print(f"weapons {len(out)} | quests {len(quests)} | main {len(MAIN_ORDER)} | pl 
 import hashlib
 SITE = os.path.join(HERE, "site")
 PUB_MAP = MAP
-site_html = html
+site_html = public_html
 scripts = re.findall(r"<script>([\s\S]*?)</script>", site_html)
 assert len(scripts) == 1, "the CSP below allows exactly one inline script"
 script_sha = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode("ascii")

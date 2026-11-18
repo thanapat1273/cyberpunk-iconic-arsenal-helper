@@ -1,0 +1,144 @@
+{
+ "about": "What the mod's files can't say: hints from the mod page, in our own words, and checks made in the game files. tools/mods/modscan.py merges this into data/mods/extra-iconics.json. Keys under 'weapons' are the in-game names. Fields: effect (short summary, used when the mod's own in-game text isn't available), page (the page's hint), hint and caveat (shown on the card), requires / missable / missableNote / minLevel / primary / console (override what the scan works out).",
+ "page": {
+  "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+  "read": "2026-11-19",
+  "how": "description and bug reports read in the browser (Nexus blocks plain fetches); the page showed version 2.3.2, last updated 6 Nov 2026",
+  "says": [
+   "The summary says 17 weapons; its list has 18 entries (Scylla & Charybdis are one entry, two weapons). The files define 19.",
+   "It gives one location hint per weapon; the hints are paraphrased per weapon below.",
+   "Level gates on the page: 9 (Tzijimura), 17 (High Doom, Firestorm), 25 (PS-11A, Desert Snake, Dice), 41 (Net Hound). The files agree except Net Hound: its stock entry uses the level 25 tier.",
+   "Bug report 'Gambiteer unobtainable without code' (31 Jan 2026, status 'Being looked at'): a player found the doors to its underground area locked after finishing the gig Tyger and Vulture."
+  ]
+ },
+ "checks": [
+  {
+   "what": "Gambiteer can't be reached once Gig: Tyger and Vulture is finished",
+   "found": "The gig's own scripts disable the casino door (#hil_07_dvc_door_casino, action ForceDisabled) once the fact hil_07_finished is 1. Gambiteer's pickup lies inside the gig's site, about 3 m from its safe (#sts_hil_07_final_loot).",
+   "where": "game quest scripts base/open_world/street_stories/westbrook/charter_hill/sts_wbr_hil_07/phase/sts_wbr_hil_07_bugfixing.questphase (phase 4: check hil_07_finished == 1, two steps before the door action) and ..._ow.questphase (phase 5, node 29); world index refs within 30 m of the pickup",
+   "date": "2026-11-19",
+   "inGame": "not checked in game"
+  },
+  {
+   "what": "Ghost Blade is above Johnny Silverhand's plaque, not beside it",
+   "found": "The pickup is 2.8 m from #q204_johnny_plaque on the map but 11.1 m higher (pickup z 135.3, plaque z 124.2). Nothing named in the game's world data sits at the pickup's height within 14 m. The mod places a vinyl record mesh with it.",
+   "where": "mod sector seijax\\iconic_weapons\\streaming\\ghost_sword\\ghost_sword.streamingsector (2 nodes); world index refs and templates",
+   "date": "2026-11-19",
+   "inGame": "not checked in game: how you see or reach it is the riddle"
+  },
+  {
+   "what": "Four weapons switch fire mode with a key",
+   "found": "The tag ManualTriggerSwap is on Desert Snake, Firestorm, Mercy and Thunderstrike; Trigger Mode Control reads it.",
+   "where": "r6/tweaks/SeijaxIconics/DesertSnake.yaml, Firestorm.yaml, Mercy.yaml, Thunderstrike.yaml",
+   "date": "2026-11-19"
+  }
+ ],
+ "weapons": {
+  "Danger Room": {
+   "effect": "Fires bouncing shrapnel; a hit after two or more ricochets always crits. Doesn't work with Ballistic Coprocessor.",
+   "page": "The page says: Kabuki's gunshop."
+  },
+  "Desert Snake": {
+   "effect": "Primary fire hits harder and adds Chemical damage; secondary fire bursts into small poison clouds that also block healing. The fire mode switches with a key (Trigger Mode Control).",
+   "page": "The page says: Rancho Coronado's gunshop, from level 25."
+  },
+  "Dice": {
+   "effect": "Shots can apply a random status effect; charged shots deal extra Electrical damage, more on stunned or malfunctioning targets. Charged shots ricochet instead of piercing cover.",
+   "page": "The page says: Pacifica's gunshop, from level 25."
+  },
+  "Firestorm": {
+   "effect": "Full auto stacks elemental vulnerability on the target (10 s, up to 5 stacks); semi-auto fires incendiary blasts with extra Thermal damage. The fire mode switches with a key (Trigger Mode Control).",
+   "page": "The page says: the Totentanz's bartender, from level 17."
+  },
+  "Gambiteer": {
+   "effect": "A smart shotgun that prefers to lock onto legs: leg hits knock the target down, wound the limb and never kill.",
+   "page": "The page says: at the site of the gig Tyger and Vulture.",
+   "requires": [
+    {
+     "id": "sts_wbr_hil_07",
+     "state": "active"
+    }
+   ],
+   "missable": true,
+   "missableNote": "The gig's own script disables the casino door once the gig is finished, and a player's open bug report on the mod page (31 Jan 2026) says the den can't be reached after that. Then only the console code gets it.",
+   "hint": "It lies in the den under the casino, about 3 m from the gig's safe. Search the den before you leave.",
+   "pointName": "the mod's pickup in the gig's den"
+  },
+  "Ghost Blade": {
+   "effect": "Its damage is split between Thermal, Electrical and Chemical and ignores armor, but it can't block.",
+   "page": "The page gives only a riddle (the same one as the item's in-game description) and says it's worth the search.",
+   "hint": "North Oak Columbarium: the pickup is straight above Johnny Silverhand's plaque, about 11 m higher than the plaque. How you see or reach it is the riddle; it isn't checked in game.",
+   "pointName": "above Johnny Silverhand's plaque",
+   "site": "not a gate: the q204 nodes around it are the Columbarium's plaques (the epilogue's scene uses them), which stand there all game"
+  },
+  "High Doom": {
+   "effect": "Fires explosive rounds; with the Smart Link engaged it fans the hammer with guided shots instead.",
+   "page": "The page says: Frank's Emporium in Kabuki, from level 17."
+  },
+  "Mercy": {
+   "effect": "A non-lethal air rifle: sedative darts slow the target and hurt over time, and enemies they knock out release toxic fumes. The fire mode switches with a key (Trigger Mode Control).",
+   "page": "The page says: near the junk vendor of Jackson Plains.",
+   "hint": "It lies inside the junk shop, about 1 m from where its customers stand.",
+   "pointName": "the mod's pickup in the junk shop"
+  },
+  "Mistifier": {
+   "effect": "Shots that pierce a barrier burst into shrapnel that knocks down the enemies behind it.",
+   "page": "The page says: forgotten in Charter Hill's shopping area.",
+   "hint": "It lies at the Charter Hill clothing shop, on the same floor as the shop's staff.",
+   "pointName": "the mod's pickup at the clothing shop"
+  },
+  "Net Hound": {
+   "effect": "An aimed headshot from stealth fires a sniffer dart: no damage, but it tracks every device on the target's network and wipes their memory of it. Silenced.",
+   "page": "The page says: the netrunner shop in Japantown, from level 41. The mod's stock entry uses the level 25 tier, so the files say 25."
+  },
+  "Net Ram": {
+   "effect": "An aimed headshot fires a breaching dart: no damage, but it briefly jams the target's cyberware and tracks the devices on their network.",
+   "page": "The page says: at the site of an op gone wrong, in Biotechnica Flats.",
+   "hint": "The body lies at an NCPD Scanner site (the game's activity ma_bls_ina_se5_19), next to a shard case.",
+   "pointName": "a body at an NCPD Scanner site",
+   "site": "not a gate: an NCPD Scanner site is open ground, and the body's container is placed with it"
+  },
+  "PS-11A Plasma Gun": {
+   "effect": "Fires one slow plasma shell that sets enemies on fire and weakens their armor.",
+   "page": "The page says: the gun shop outside the Sunset Motel, from level 25."
+  },
+  "Raijin": {
+   "effect": "Fires continuously; the second shot of a charged burst hits harder on targets the first one primed, and harder still if they're burning.",
+   "page": "The page says: near the second-northernmost gate of Arasaka Waterfront, and that reaching it needs Fortified Ankles.",
+   "hint": "It lies by a pile of cargo crates; the mod adds three crates of its own a few metres away and higher up.",
+   "caveat": "The mod page says you need Fortified Ankles (the charged jump) to reach it.",
+   "pointName": "the mod's pickup by the cargo crates"
+  },
+  "Scylla": {
+   "effect": "A twin pistol: hits weaken defences and can cause Bleeding, and Poison on the target deals double damage. A little Adrenaline per hit in its preferred hand.",
+   "page": "The page says: the Medpoint of the Badlands (with Charybdis)."
+  },
+  "Charybdis": {
+   "effect": "A twin pistol: hits weaken defences and can Poison, and Bleeding on the target deals double damage. A little Adrenaline per hit in its preferred hand.",
+   "page": "The page says: the Medpoint of the Badlands (with Scylla)."
+  },
+  "Slice": {
+   "effect": "Leap attacks cut the target's armor; blocking an attack stuns the attacker.",
+   "page": "The page says: on Kabuki's rooftops.",
+   "hint": "It lies on a rooftop, about 8 m above the street. The mod places a corpse and a blood trail next to it.",
+   "pointName": "the mod's pickup on a rooftop",
+   "site": "not a gate: the gig Small Man, Big Evil plays in the building below; the rooftop is open"
+  },
+  "Special Delivery": {
+   "effect": "Fires explosive darts that stick in a target and arm; reloading detonates every armed dart in range.",
+   "page": "The page says only that it's 'on the Akuma'.",
+   "hint": "It lies at the waterside, next to a freight door and a weapon case.",
+   "pointName": "the mod's pickup at the waterside"
+  },
+  "Thunderstrike": {
+   "effect": "A Tech LMG: charged shots from the secondary fire cause stunning EMP blasts. The fire mode switches with a key (Trigger Mode Control).",
+   "page": "The page says: a shady corner of Downtown. It also says photo-mode poses don't grip it, and gives a prop copy for photos (Items.SJ_Thunderstrike_Prop).",
+   "hint": "It lies by a gate with an intercom, at a spot where the game places enemies (its encounter ce_cct_dtn_01).",
+   "pointName": "the mod's pickup by the gate"
+  },
+  "Tzijimura": {
+   "effect": "A fully automatic smart SMG; while aiming, homing turns off but bullets fly faster and pierce walls.",
+   "page": "The page says: the gun shop by the docks, from level 9."
+  }
+ }
+}

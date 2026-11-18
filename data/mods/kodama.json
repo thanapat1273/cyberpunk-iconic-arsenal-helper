@@ -1,0 +1,246 @@
+{
+ "mod": {
+  "key": "kodama",
+  "name": "Kodama - Unique Throwing Knife",
+  "author": "RemmyInit",
+  "version": "1.2",
+  "nexus": 37155,
+  "url": "https://www.nexusmods.com/cyberpunk2077/mods/37155"
+ },
+ "scanned": "2026-11-19",
+ "files": [
+  {
+   "path": "archive/pc/mod/QuickhackThrowingKnife.archive",
+   "kind": "archive",
+   "sha256": "f4e45d86e14964dfb96f2a49b75f6d6b3b0c81d0255e50668b335fd8dc38db9a",
+   "asInstalled": true
+  },
+  {
+   "path": "archive/pc/mod/QuickhackThrowingKnife.archive.xl",
+   "kind": "xl",
+   "sha256": "4b87e8fe74aaa5d631646d5f8ec3f0772f45225834fb1468dea2bb90a96e685f",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/QuickhackThrowingKnife/Kodama.reds",
+   "kind": "script",
+   "sha256": "ce4049faf4e4266321dadf7f23e577feef373ed214b1dc8060ec0b9f0d9a4bba",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/QuickhackThrowingKnife/Kodama.yaml",
+   "kind": "tweak",
+   "sha256": "6949da7e456f7506f08800bd47c250413bd3ef486879ad0d927fa8b97ae343f4",
+   "asInstalled": true
+  }
+ ],
+ "tweakFiles": [
+  "r6/tweaks/QuickhackThrowingKnife/Kodama.yaml"
+ ],
+ "records": 10,
+ "weapons": [
+  {
+   "name": "Kodama",
+   "record": "Items.Kodama",
+   "console": "Items.Kodama",
+   "records": [
+    "Items.Kodama"
+   ],
+   "props": [],
+   "items": [
+    "5e8811d60c"
+   ],
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Knife_Kurtz_1",
+    "name": "Fang"
+   },
+   "keys": {
+    "name": "Kodama_Name",
+    "description": "Kodama_Description",
+    "effect": [
+     "Kodama_Perk_Desc"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.Kodama",
+     "from": {
+      "file": "r6/tweaks/QuickhackThrowingKnife/Kodama.yaml",
+      "sha256": "6949da7e456f7506",
+      "lines": [
+       5,
+       34
+      ]
+     }
+    },
+    {
+     "claim": "name \"Kodama\" (text key Kodama_Name)",
+     "from": {
+      "file": "archive/pc/mod/QuickhackThrowingKnife.archive :: pc\\mod\\QuickhackThrowingKnife\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Knife, cloned from the game's Items.Preset_Knife_Kurtz_1 (\"Fang\")",
+     "from": {
+      "file": "r6/tweaks/QuickhackThrowingKnife/Kodama.yaml",
+      "sha256": "6949da7e456f7506",
+      "lines": [
+       5,
+       34
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"Kodama\" of pc\\mod\\quickhackthrowingknife\\icons\\kodama_icon.inkatlas",
+     "from": {
+      "file": "r6/tweaks/QuickhackThrowingKnife/Kodama.yaml",
+      "sha256": "6949da7e456f7506",
+      "lines": [
+       5,
+       34
+      ]
+     }
+    },
+    {
+     "claim": "named in a script (its effect code)",
+     "from": {
+      "file": "r6/scripts/QuickhackThrowingKnife/Kodama.reds",
+      "sha256": "ce4049faf4e42663",
+      "lines": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "claim": "named in a script (its effect code)",
+     "from": {
+      "file": "r6/scripts/QuickhackThrowingKnife/Kodama.reds",
+      "sha256": "ce4049faf4e42663",
+      "lines": [
+       21,
+       21
+      ]
+     }
+    },
+    {
+     "claim": "nothing hands it out: no vendor stock entry, loot table, placed pickup, recipe, reward or store script in the mod's 4 files names any of its records, so the console command is the only way",
+     "from": {
+      "file": "every file of the mod (the list is in the module's \"files\")"
+     }
+    }
+   ],
+   "sources": [],
+   "icon": {
+    "atlas": "pc\\mod\\quickhackthrowingknife\\icons\\kodama_icon.inkatlas",
+    "part": "Kodama",
+    "cut": "img/mods/kodama.webp",
+    "texture": "pc/mod/quickhackthrowingknife/icons/kodama_icon.png"
+   },
+   "id": "kodama"
+  }
+ ],
+ "page": [
+  {
+   "id": "kodama",
+   "name": "Kodama",
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A thrown headshot or weak-point hit uploads a free Sonic Shock; if that hit kills, the shock jumps to the nearest other enemy (from Rare up).",
+   "stats": "Throwing knife · built on the Fang",
+   "howToGet": "It can't be found or bought anywhere in the game: nothing in the mod's files places it in the world, a shop or a loot table. Get it with the console command below. The mod's page also sells it in the author's Virtual Atelier store (Remmy's Store, 20,000 eddies); that needs the Virtual Atelier mod, which isn't among the scanned mods.",
+   "location": "",
+   "requires": [],
+   "unlockSummary": "Nothing in the game: the console command",
+   "phase": "Any time",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Console",
+    "oneAndDone": false,
+    "district": "",
+    "subdistrict": "",
+    "ft": "",
+    "x": null,
+    "y": null,
+    "prec": "",
+    "precision": "",
+    "pointName": "",
+    "kind": "no_pin"
+   },
+   "items": [
+    "5e8811d60c"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "kodama",
+    "name": "Kodama - Unique Throwing Knife",
+    "author": "RemmyInit",
+    "version": "1.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/37155",
+    "console": "Items.Kodama",
+    "consoleOnly": true,
+    "also": [],
+    "page": "The page says: the author's Virtual Atelier store (20,000), or the console command.",
+    "proof": [
+     "its own iconic weapon record Items.Kodama [r6/tweaks/QuickhackThrowingKnife/Kodama.yaml lines 5-34]",
+     "name \"Kodama\" (text key Kodama_Name) [archive/pc/mod/QuickhackThrowingKnife.archive :: pc\\mod\\QuickhackThrowingKnife\\localization\\en-us.json]",
+     "type Wea_Knife, cloned from the game's Items.Preset_Knife_Kurtz_1 (\"Fang\") [r6/tweaks/QuickhackThrowingKnife/Kodama.yaml lines 5-34]",
+     "icon part \"Kodama\" of pc\\mod\\quickhackthrowingknife\\icons\\kodama_icon.inkatlas [r6/tweaks/QuickhackThrowingKnife/Kodama.yaml lines 5-34]",
+     "named in a script (its effect code) [r6/scripts/QuickhackThrowingKnife/Kodama.reds line 1]",
+     "named in a script (its effect code) [r6/scripts/QuickhackThrowingKnife/Kodama.reds line 21]",
+     "nothing hands it out: no vendor stock entry, loot table, placed pickup, recipe, reward or store script in the mod's 4 files names any of its records, so the console command is the only way [every file of the mod (the list is in the module's \"files\")]"
+    ]
+   }
+  }
+ ],
+ "log": [
+  "Kodama: no source in the mod's files (console code Items.Kodama; the notes name a store)"
+ ],
+ "notes": {
+  "file": "data/mods/notes/kodama.json",
+  "page": {
+   "url": "https://www.nexusmods.com/cyberpunk2077/mods/37155",
+   "read": "2026-11-19",
+   "how": "description read in the browser; the page showed last updated 9 Nov 2026 (files: 1.2), tested by its author on 2.31",
+   "says": [
+    "Getting it: sold in the author's Virtual Atelier store ('Remmy's Store') for 20,000, or spawned with the console command Items.Kodama.",
+    "The store is not part of this mod's files: nothing in them registers a store, so the scan finds no source.",
+    "It starts at Common and upgrades normally; the Sonic Shock level and its spread range grow with rarity (spread from Rare: 10 m, Epic 15 m, Legendary 20 m)."
+   ]
+  },
+  "checks": [],
+  "weapons": {
+   "Kodama": {
+    "effect": "A thrown headshot or weak-point hit uploads a free Sonic Shock; if that hit kills, the shock jumps to the nearest other enemy (from Rare up).",
+    "page": "The page says: the author's Virtual Atelier store (20,000), or the console command.",
+    "store": true,
+    "storeNote": "The mod's page also sells it in the author's Virtual Atelier store (Remmy's Store, 20,000 eddies); that needs the Virtual Atelier mod, which isn't among the scanned mods."
+   }
+  }
+ }
+}

@@ -1,0 +1,4733 @@
+{
+ "mod": {
+  "key": "extra-iconics",
+  "name": "Extra Iconics",
+  "author": "Seijax",
+  "version": "2.3.2",
+  "nexus": 15889,
+  "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889"
+ },
+ "scanned": "2026-11-19",
+ "files": [
+  {
+   "path": "archive/pc/mod/ExtraIconics.archive",
+   "kind": "archive",
+   "sha256": "9e7ecda81918f28f345bccf49bfa7a2a0d976162a0cf3fbe84ed46496f7298c9",
+   "asInstalled": true
+  },
+  {
+   "path": "archive/pc/mod/ExtraIconics.archive.xl",
+   "kind": "xl",
+   "sha256": "1901b89729e18a69ac22340433c1bc450655801874239b920f42e81d0fc39272",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/SeijaxIconics/Effects.reds",
+   "kind": "script",
+   "sha256": "e2a4905dce72d197c8957b2600eaa5129000164a45dfefbd6298cd5c22bc1320",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/SeijaxIconics/HitHasPiercedSurfacePrereq.reds",
+   "kind": "script",
+   "sha256": "4c101aa9e861ed844740eee7e907e1875fa41c6317692c5abce5c3ea1cd22e05",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/SeijaxIconics/HitIsLeapAttackPrereq.reds",
+   "kind": "script",
+   "sha256": "7ca935523ac4dcad48f2543b7ecbc8f20f5c91bd1830d8d02955ca923ecf251a",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/SeijaxIconics/HitIsMultipleRicochetPrereq.reds",
+   "kind": "script",
+   "sha256": "e86c7f0dd5b424a4e31addce32a83f3bee2855993364a2949ee46d90b60570da",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/SeijaxIconics/HitIsTargetBreachedPrereq.reds",
+   "kind": "script",
+   "sha256": "c5eac820f4126dde664673328c48b8a270d4f33ee788013b5460113095ad0ba8",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/SeijaxIconics/ReloadStartPrereq.reds",
+   "kind": "script",
+   "sha256": "1231548c2a029e6adf275853d2b4640de1773be7a540ee2ac78af8946d640064",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/SeijaxIconics/RemoveStatusEffectInAreaEffector.reds",
+   "kind": "script",
+   "sha256": "a9979bad72e624855ec9a2deb301252bfc394aebc37daacbb20c171c031772a6",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/!Resources.yaml",
+   "kind": "tweak",
+   "sha256": "5129d692e91f27e1b82fca025ffcbe40d4b87f02b124cc4b655377efdb2c38eb",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/DangerRoom.yaml",
+   "kind": "tweak",
+   "sha256": "1c7fac956aed83317e81c7dba8741abfbb99f571dca1c32c48d0f66b99a6a8bd",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/DesertSnake.yaml",
+   "kind": "tweak",
+   "sha256": "cc714858ac4c856761dd1106df7393426c83c9766222134abc250cfbd539a0b1",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/Dice.yaml",
+   "kind": "tweak",
+   "sha256": "c5c9a808424998909ea178c30759d1468758929c03d63297f6cf379c3acd0180",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/Firestorm.yaml",
+   "kind": "tweak",
+   "sha256": "c9a1f469b9132bdc4896fac1d2504cf3a4b40d11dc19b5c1bd236ae90c1aaa84",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/Gambiteer.yaml",
+   "kind": "tweak",
+   "sha256": "d9ae2b4178f1ea70b23ebb890c11943c00eb68d7be30d6ff048dace4809b65c7",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/GhostBlade.yaml",
+   "kind": "tweak",
+   "sha256": "a144e9fca436dda3e28df6ca26732b101adfdf27d52f125da13b94a8650ef3af",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/HighDoom.yaml",
+   "kind": "tweak",
+   "sha256": "714ea9320766359565eaeedab86becb48c3adbe302cb96777df920115e7a58d2",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/Mercy.yaml",
+   "kind": "tweak",
+   "sha256": "28f26ff6e6a548ca16e1a61badc0410c2044904a41303bffbcc444ab5ee8ae5e",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/Mistifier.yaml",
+   "kind": "tweak",
+   "sha256": "7953bc99013f853b5d0a995544b3fc4b39e68b57150b9e4875463c65689e52ba",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/NetHound.yaml",
+   "kind": "tweak",
+   "sha256": "a94b82c32e25332c6f94c54d3202358eb8f211b9e83a4d059be89a72ff692231",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/NetRam.yaml",
+   "kind": "tweak",
+   "sha256": "9b782547bc9c0a6b7d4078dd89414db2108da40a941462e799c50785cf4d26f9",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml",
+   "kind": "tweak",
+   "sha256": "4f6801b94c0f654903068b260f6bd35faa5ab355b920dcd3ea0cb89551bf2358",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/Raijin.yaml",
+   "kind": "tweak",
+   "sha256": "63dfdf18bbd97112f5b57d04667757f0e310a4d97a450af5d3b5f093cdc69156",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+   "kind": "tweak",
+   "sha256": "fd81304d1c1d4853c72a70a07952c26559c67aab85598b7a9d0e6b4b1289707c",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/Slice.yaml",
+   "kind": "tweak",
+   "sha256": "98fe54e5cedf1f2dbde5e79a13e8fc343be933b3e8f8b7f518f7509bccf0ae87",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/SpecialDelivery.yaml",
+   "kind": "tweak",
+   "sha256": "b1ea8bf8f496a88380d31dc919b512b95fe1b6b46b993751f1d67f582fdcaada",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/Thunderstrike.yaml",
+   "kind": "tweak",
+   "sha256": "5d81fd31ed40d295dc6a9ce7507280c0b5bd161100541fb21c0a3d428c9fd28e",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/Tzijimura.yaml",
+   "kind": "tweak",
+   "sha256": "c0294e037bee2c406a4789be33e16e602655c3d53b0f64111f2a493c4dd96b6f",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/SeijaxIconics/zzz_mods.yaml",
+   "kind": "tweak",
+   "sha256": "fc619816526b1ba8035889db9532e732800fa4ed414a16e6750346cd6d279793",
+   "asInstalled": true
+  }
+ ],
+ "tweakFiles": [
+  "r6/tweaks/SeijaxIconics/!Resources.yaml",
+  "r6/tweaks/SeijaxIconics/DangerRoom.yaml",
+  "r6/tweaks/SeijaxIconics/DesertSnake.yaml",
+  "r6/tweaks/SeijaxIconics/Dice.yaml",
+  "r6/tweaks/SeijaxIconics/Firestorm.yaml",
+  "r6/tweaks/SeijaxIconics/Gambiteer.yaml",
+  "r6/tweaks/SeijaxIconics/GhostBlade.yaml",
+  "r6/tweaks/SeijaxIconics/HighDoom.yaml",
+  "r6/tweaks/SeijaxIconics/Mercy.yaml",
+  "r6/tweaks/SeijaxIconics/Mistifier.yaml",
+  "r6/tweaks/SeijaxIconics/NetHound.yaml",
+  "r6/tweaks/SeijaxIconics/NetRam.yaml",
+  "r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml",
+  "r6/tweaks/SeijaxIconics/Raijin.yaml",
+  "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+  "r6/tweaks/SeijaxIconics/Slice.yaml",
+  "r6/tweaks/SeijaxIconics/SpecialDelivery.yaml",
+  "r6/tweaks/SeijaxIconics/Thunderstrike.yaml",
+  "r6/tweaks/SeijaxIconics/Tzijimura.yaml",
+  "r6/tweaks/SeijaxIconics/zzz_mods.yaml"
+ ],
+ "records": 239,
+ "weapons": [
+  {
+   "name": "Danger Room",
+   "record": "Items.SJ_DangerRoom",
+   "console": "Items.SJ_DangerRoom",
+   "records": [
+    "Items.SJ_DangerRoom",
+    "Items.SJ_DangerRoom_Shop"
+   ],
+   "props": [],
+   "items": [
+    "5eba66b618",
+    "e9c1b4d713"
+   ],
+   "category": "SMG",
+   "type": "SMG",
+   "tech": "Power",
+   "base": {
+    "record": "Items.Preset_Saratoga_Arasaka_2077",
+    "name": "Shigure"
+   },
+   "keys": {
+    "name": "SJ_DangerRoom_name",
+    "description": "SJ_DangerRoom_description",
+    "effect": [
+     "SJ_DangerRoom_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_DangerRoom",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/DangerRoom.yaml",
+      "sha256": "1c7fac956aed8331",
+      "lines": [
+       48,
+       140
+      ]
+     }
+    },
+    {
+     "claim": "name \"Danger Room\" (text key SJ_DangerRoom_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_SubmachineGun, cloned from the game's Items.Preset_Saratoga_Arasaka_2077 (\"Shigure\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/DangerRoom.yaml",
+      "sha256": "1c7fac956aed8331",
+      "lines": [
+       48,
+       140
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_dangerroom\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/DangerRoom.yaml",
+      "sha256": "1c7fac956aed8331",
+      "lines": [
+       48,
+       140
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 3.9 shots/s · 50 rds · 7 pellets (the sum of its stat modifiers: burst add 1; cycle add 0.06 add 0 add 0.2; cycleBonus add 0; mag add 50 add 0; magBonus add 0; pellets add 1 add 6)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_kab_gunsmith_01 (\"Straight Shooters\", Gunsmith): stock entry for Items.SJ_DangerRoom_Shop, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/DangerRoom.yaml",
+      "sha256": "1c7fac956aed8331",
+      "lines": [
+       149,
+       155
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_kab_gunsmith_01, who stands at (-1209.0, 2047.8, 7.8) (spot #wat_kab_ws_gun_trainer_01_idle, phase \"default\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_kab_gunsmith_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_kab_gunsmith_01",
+     "vendorType": "Gunsmith",
+     "vendorName": "Straight Shooters",
+     "item": "Items.SJ_DangerRoom_Shop",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.wat_kab_gunsmith_01"
+     ],
+     "x": -1209.03,
+     "y": 2047.85,
+     "z": 7.83,
+     "ft": "Kabuki Market",
+     "ftDist": 60,
+     "district": "Watson",
+     "subdistrict": "Kabuki"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_dangerroom",
+    "cut": "img/mods/danger-room.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 50,
+    "aps": 3.85,
+    "cycle": 0.26,
+    "pellets": 7,
+    "unsure": []
+   },
+   "id": "danger-room"
+  },
+  {
+   "name": "Desert Snake",
+   "record": "Items.SJ_Desert_Snake",
+   "console": "Items.SJ_DesertSnake",
+   "records": [
+    "Items.SJ_Desert_Snake",
+    "Items.SJ_DesertSnake",
+    "Items.SJ_DesertSnake_Shop"
+   ],
+   "props": [],
+   "items": [
+    "6213a28d14",
+    "7fdcefa915",
+    "d320f2a419"
+   ],
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Power",
+   "base": {
+    "record": "Items.Preset_Nue_Arasaka_2020",
+    "name": "Tamayura"
+   },
+   "keys": {
+    "name": "SJ_DesertSnake_name",
+    "description": "SJ_DesertSnake_description",
+    "effect": [
+     "SJ_DesertSnake_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Desert_Snake",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/DesertSnake.yaml",
+      "sha256": "cc714858ac4c8567",
+      "lines": [
+       158,
+       222
+      ]
+     }
+    },
+    {
+     "claim": "name \"Desert Snake\" (text key SJ_DesertSnake_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Handgun, cloned from the game's Items.Preset_Nue_Arasaka_2020 (\"Tamayura\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/DesertSnake.yaml",
+      "sha256": "cc714858ac4c8567",
+      "lines": [
+       158,
+       222
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_deserts\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/DesertSnake.yaml",
+      "sha256": "cc714858ac4c8567",
+      "lines": [
+       158,
+       222
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 2.5 shots/s · 8 rds (the sum of its stat modifiers: burst add 1; cycle add 0.4 add 0; cycleBonus add 0; mag add 8 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.std_rcr_gunsmith_01 (\"Gun Vendor\", Gunsmith): stock entry for Items.SJ_DesertSnake_Shop, from level 25, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/DesertSnake.yaml",
+      "sha256": "cc714858ac4c8567",
+      "lines": [
+       234,
+       241
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.std_rcr_gunsmith_01, who stands at (572.0, -2203.4, 35.4) (spot #std_rcr_ws_gunsmith_01, phase \"default\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.std_rcr_gunsmith_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.std_rcr_gunsmith_01",
+     "vendorType": "Gunsmith",
+     "vendorName": "Gun Vendor",
+     "item": "Items.SJ_DesertSnake_Shop",
+     "minLevel": 25,
+     "always": true,
+     "characters": [
+      "Character.std_rcr_gunsmith_01"
+     ],
+     "x": 572.01,
+     "y": -2203.39,
+     "z": 35.35,
+     "ft": "Woodhaven Street",
+     "ftDist": 65,
+     "district": "Santo Domingo",
+     "subdistrict": "Rancho Coronado"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_deserts",
+    "cut": "img/mods/desert-snake.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 8,
+    "aps": 2.5,
+    "cycle": 0.4,
+    "unsure": []
+   },
+   "id": "desert-snake"
+  },
+  {
+   "name": "Dice",
+   "record": "Items.SND_Dice",
+   "console": "Items.SJ_Dice",
+   "records": [
+    "Items.SND_Dice",
+    "Items.SJ_Dice",
+    "Items.SJ_Dice_Shop"
+   ],
+   "props": [],
+   "items": [
+    "1ba9681e12",
+    "c84dad140d",
+    "feb88af90e"
+   ],
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Tech",
+   "base": {
+    "record": "Items.Preset_Lexington_Default",
+    "name": "M-10AF Lexington"
+   },
+   "keys": {
+    "name": "SJ_Dice_name",
+    "description": "SJ_Dice_description",
+    "effect": [
+     "SJ_Dice_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SND_Dice",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Dice.yaml",
+      "sha256": "c5c9a80842499890",
+      "lines": [
+       178,
+       234
+      ]
+     }
+    },
+    {
+     "claim": "name \"Dice\" (text key SJ_Dice_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Handgun, cloned from the game's Items.Preset_Lexington_Default (\"M-10AF Lexington\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Dice.yaml",
+      "sha256": "c5c9a80842499890",
+      "lines": [
+       178,
+       234
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_dice\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Dice.yaml",
+      "sha256": "c5c9a80842499890",
+      "lines": [
+       178,
+       234
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 8 shots/s · 20 rds (the sum of its stat modifiers: burst add 1; cycle add 0.125 add 0; cycleBonus add 0; mag add 20 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.pac_wwd_gunsmith_01 (\"Gun Vendor\", Gunsmith): stock entry for Items.SJ_Dice_Shop, from level 25, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Dice.yaml",
+      "sha256": "c5c9a80842499890",
+      "lines": [
+       246,
+       251
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.pac_wwd_guns_01, who stands at (-2440.7, -2401.4, 16.7) (spot #pac_wwd_guns_01_ws, phase \"A\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.pac_wwd_guns_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.pac_wwd_gunsmith_01",
+     "vendorType": "Gunsmith",
+     "vendorName": "Gun Vendor",
+     "item": "Items.SJ_Dice_Shop",
+     "minLevel": 25,
+     "always": true,
+     "characters": [
+      "Character.pac_wwd_guns_01"
+     ],
+     "x": -2440.71,
+     "y": -2401.45,
+     "z": 16.72,
+     "ft": "West Wind Apartments",
+     "ftDist": 234,
+     "district": "Pacifica",
+     "subdistrict": "West Wind Estate"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_dice",
+    "cut": "img/mods/dice.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 20,
+    "aps": 8.0,
+    "cycle": 0.125,
+    "unsure": []
+   },
+   "id": "dice"
+  },
+  {
+   "name": "Firestorm",
+   "record": "Items.SJ_Preset_Firestorm",
+   "console": "Items.SJ_Firestorm",
+   "records": [
+    "Items.SJ_Preset_Firestorm",
+    "Items.SJ_Firestorm",
+    "Items.SJ_Firestorm_Shop"
+   ],
+   "props": [],
+   "items": [
+    "2555c65112",
+    "6e89d21919",
+    "844a0d9217"
+   ],
+   "category": "Assault Rifle",
+   "type": "Assault Rifle",
+   "tech": "Power",
+   "base": {
+    "record": "Items.Preset_Ajax_Default",
+    "name": "M251s Ajax"
+   },
+   "keys": {
+    "name": "SJ_Firestorm_name",
+    "description": "SJ_Firestorm_description",
+    "effect": [
+     "SJ_Firestorm_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Preset_Firestorm",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Firestorm.yaml",
+      "sha256": "c9a1f469b9132bdc",
+      "lines": [
+       103,
+       166
+      ]
+     }
+    },
+    {
+     "claim": "name \"Firestorm\" (text key SJ_Firestorm_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Rifle, cloned from the game's Items.Preset_Ajax_Default (\"M251s Ajax\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Firestorm.yaml",
+      "sha256": "c9a1f469b9132bdc",
+      "lines": [
+       103,
+       166
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_firestorm\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Firestorm.yaml",
+      "sha256": "c9a1f469b9132bdc",
+      "lines": [
+       103,
+       166
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 2.51 shots/s · 30 rds (the sum of its stat modifiers: burst add 1; cycle add 0.133 add 0; cycleBonus add 0 add 2; mag add 30 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_nid_foodshop_02 (\"Totentanz\", Food): stock entry for Items.SJ_Firestorm_Shop, from level 17, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Firestorm.yaml",
+      "sha256": "c9a1f469b9132bdc",
+      "lines": [
+       178,
+       184
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_nid_foodshop_02, who stands at (-1714.1, 2223.5, 86.2) (spot #wat_nid_ws_foodshop_02, phase \"default\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_nid_foodshop_02.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_nid_foodshop_02",
+     "vendorType": "Food",
+     "vendorName": "Totentanz",
+     "item": "Items.SJ_Firestorm_Shop",
+     "minLevel": 17,
+     "always": true,
+     "characters": [
+      "Character.wat_nid_foodshop_02"
+     ],
+     "x": -1714.08,
+     "y": 2223.5,
+     "z": 86.2,
+     "ft": "Pershing St",
+     "ftDist": 87,
+     "district": "Watson",
+     "subdistrict": "Northside"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_firestorm",
+    "cut": "img/mods/firestorm.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 30,
+    "aps": 2.51,
+    "cycle": 0.399,
+    "unsure": []
+   },
+   "id": "firestorm"
+  },
+  {
+   "name": "Gambiteer",
+   "record": "Items.SJ_Gambiteer",
+   "console": "Items.SJ_Gambiteer",
+   "records": [
+    "Items.SJ_Gambiteer",
+    "Items.SJ_Gambiteer_Pickup"
+   ],
+   "props": [],
+   "items": [
+    "346ba0db19",
+    "da0587b612"
+   ],
+   "category": "Shotgun",
+   "type": "Double-barrel shotgun",
+   "tech": "Smart",
+   "base": {
+    "record": "Items.Preset_Palica_Default",
+    "name": "DB-4 Palica"
+   },
+   "keys": {
+    "name": "SJ_Gambiteer_name",
+    "description": "SJ_Gambiteer_description",
+    "effect": [
+     "SJ_Gambiteer_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Gambiteer",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Gambiteer.yaml",
+      "sha256": "d9ae2b4178f1ea70",
+      "lines": [
+       73,
+       125
+      ]
+     }
+    },
+    {
+     "claim": "name \"Gambiteer\" (text key SJ_Gambiteer_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_ShotgunDual, cloned from the game's Items.Preset_Palica_Default (\"DB-4 Palica\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Gambiteer.yaml",
+      "sha256": "d9ae2b4178f1ea70",
+      "lines": [
+       73,
+       125
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_gambiteer\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Gambiteer.yaml",
+      "sha256": "d9ae2b4178f1ea70",
+      "lines": [
+       73,
+       125
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 5 shots/s · 2 rds · 16 pellets (the sum of its stat modifiers: burst add 1; cycle add 0.2 add 0; cycleBonus add 0; mag add 2 add 0; magBonus add 0; pellets add 16)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "placed in the world at (-51.0, -281.1, 0.8): general_single_item_token.ent holding Items.SJ_Gambiteer_Pickup; loaded always (no quest condition)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\gambiteer\\gambiteer.streamingsector",
+      "sha256": "9e7ecda81918f28f",
+      "at": "node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers"
+     }
+    },
+    {
+     "claim": "it lies inside a job's site: 468 of the 718 named world nodes within 30 m belong to sts_wbr_hil_07 (Gig: Tyger and Vulture)",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    },
+    {
+     "claim": "the notes make that job its requirement",
+     "from": {
+      "file": "data/mods/notes/extra-iconics.json"
+     }
+    },
+    {
+     "claim": "nearest named things: #hil_07_tr_bouncer_attack 2.9 m away; #sts_hil_07_final_loot 2.9 m away, 1.7 m higher; #hil_07_dvc_camera_003 3.0 m away, 2.9 m higher; #hil_07_tr_den_trigger_001 4.2 m away",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "placed",
+     "item": "Items.SJ_Gambiteer_Pickup",
+     "x": -51.05,
+     "y": -281.1,
+     "z": 0.76,
+     "sector": "seijax\\iconic_weapons\\streaming\\gambiteer\\gambiteer.streamingsector",
+     "template": "base\\gameplay\\loot\\tokens\\general_single_item_token.ent",
+     "always": true,
+     "others": [],
+     "around": {
+      "n": 718,
+      "jobs": [
+       [
+        "sts_wbr_hil_07",
+        "Gig: Tyger and Vulture",
+        468
+       ]
+      ],
+      "nearest": [
+       [
+        2.9,
+        -1.2,
+        "#hil_07_tr_bouncer_attack"
+       ],
+       [
+        2.9,
+        1.7,
+        "#sts_hil_07_final_loot"
+       ],
+       [
+        3.0,
+        2.9,
+        "#hil_07_dvc_camera_003"
+       ],
+       [
+        4.2,
+        1.2,
+        "#hil_07_tr_den_trigger_001"
+       ],
+       [
+        4.3,
+        -0.2,
+        "#hil_07_dvc_security_system"
+       ],
+       [
+        4.6,
+        -0.2,
+        "#hil_07_bouncer_investigation_spot"
+       ]
+      ]
+     },
+     "site": {
+      "job": "sts_wbr_hil_07",
+      "title": "Gig: Tyger and Vulture",
+      "nodes": 468,
+      "gate": true
+     },
+     "ft": "Longshore South",
+     "ftDist": 84,
+     "district": "Westbrook",
+     "subdistrict": "Charter Hill"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_gambiteer",
+    "cut": "img/mods/gambiteer.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 2,
+    "aps": 5.0,
+    "cycle": 0.2,
+    "pellets": 16,
+    "unsure": []
+   },
+   "id": "gambiteer"
+  },
+  {
+   "name": "Ghost Blade",
+   "record": "Items.SJ_GhostBlade",
+   "console": "Items.SJ_GhostBlade",
+   "records": [
+    "Items.SJ_GhostBlade",
+    "Items.SJ_GhostBlade_Off",
+    "Items.SJ_GhostBlade_Pickup"
+   ],
+   "props": [],
+   "items": [
+    "2beef55113",
+    "367b90ad1a",
+    "56a372ff17"
+   ],
+   "category": "Blade",
+   "type": "Katana",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Katana_Default",
+    "name": "Katana"
+   },
+   "keys": {
+    "name": "SJ_GhostBlade_name",
+    "description": "SJ_GhostBlade_description",
+    "effect": [
+     "SJ_GhostBlade_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_GhostBlade",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/GhostBlade.yaml",
+      "sha256": "a144e9fca436dda3",
+      "lines": [
+       141,
+       173
+      ]
+     }
+    },
+    {
+     "claim": "name \"Ghost Blade\" (text key SJ_GhostBlade_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Katana, cloned from the game's Items.Preset_Katana_Default (\"Katana\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/GhostBlade.yaml",
+      "sha256": "a144e9fca436dda3",
+      "lines": [
+       141,
+       173
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_ghostblade\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/GhostBlade.yaml",
+      "sha256": "a144e9fca436dda3",
+      "lines": [
+       141,
+       173
+      ]
+     }
+    },
+    {
+     "claim": "placed in the world at (246.0, 615.8, 135.3): general_single_item_token.ent holding Items.SJ_GhostBlade_Pickup; loaded always (no quest condition); placed with it: worldMeshNode",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\ghost_sword\\ghost_sword.streamingsector",
+      "sha256": "9e7ecda81918f28f",
+      "at": "node 0 of 2 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers"
+     }
+    },
+    {
+     "claim": "it lies inside a job's site: 17 of the 19 named world nodes within 30 m belong to q204 (New Dawn Fades)",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    },
+    {
+     "claim": "the notes on that site: not a gate: the q204 nodes around it are the Columbarium's plaques (the epilogue's scene uses them), which stand there all game",
+     "from": {
+      "file": "data/mods/notes/extra-iconics.json"
+     }
+    },
+    {
+     "claim": "nearest named things: #q204_johnny_plaque 2.8 m away, 11.1 m lower; #q204_alt_plaque 3.2 m away, 11.3 m lower; #gloria_martinez_plaque 12.2 m away, 11.7 m lower; #david_martinez_plaque 12.2 m away, 10.9 m lower",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "placed",
+     "item": "Items.SJ_GhostBlade_Pickup",
+     "x": 246,
+     "y": 615.82,
+     "z": 135.27,
+     "sector": "seijax\\iconic_weapons\\streaming\\ghost_sword\\ghost_sword.streamingsector",
+     "template": "base\\gameplay\\loot\\tokens\\general_single_item_token.ent",
+     "always": true,
+     "others": [
+      "worldMeshNode"
+     ],
+     "around": {
+      "n": 19,
+      "jobs": [
+       [
+        "q204",
+        "New Dawn Fades",
+        17
+       ]
+      ],
+      "nearest": [
+       [
+        2.8,
+        -11.1,
+        "#q204_johnny_plaque"
+       ],
+       [
+        3.2,
+        -11.3,
+        "#q204_alt_plaque"
+       ],
+       [
+        12.2,
+        -11.7,
+        "#gloria_martinez_plaque"
+       ],
+       [
+        12.2,
+        -10.9,
+        "#david_martinez_plaque"
+       ],
+       [
+        12.7,
+        -10.9,
+        "#q204_weyland_plaque"
+       ],
+       [
+        12.9,
+        -11.1,
+        "#q204_batty_plaque"
+       ]
+      ]
+     },
+     "site": {
+      "job": "q204",
+      "title": "New Dawn Fades",
+      "nodes": 17,
+      "gate": false
+     },
+     "ft": "Columbarium",
+     "ftDist": 100,
+     "district": "Westbrook",
+     "subdistrict": "North Oak"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_ghostblade",
+    "cut": "img/mods/ghost-blade.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "id": "ghost-blade"
+  },
+  {
+   "name": "High Doom",
+   "record": "Items.Preset_High_Doom",
+   "console": "Items.SJ_HighDoom",
+   "records": [
+    "Items.Preset_High_Doom",
+    "Items.SJ_HighDoom",
+    "Items.SJ_HighDoom_Shop"
+   ],
+   "props": [],
+   "items": [
+    "16262e0116",
+    "267556e216",
+    "adabb95911"
+   ],
+   "category": "Handgun",
+   "type": "Revolver",
+   "tech": "Smart",
+   "base": {
+    "record": "Items.Preset_Overture_Default",
+    "name": "Overture"
+   },
+   "keys": {
+    "name": "SJ_HighDoom_name",
+    "description": "SJ_HighDoom_description",
+    "effect": [
+     "SJ_HighDoom_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.Preset_High_Doom",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/HighDoom.yaml",
+      "sha256": "714ea93207663595",
+      "lines": [
+       188,
+       250
+      ]
+     }
+    },
+    {
+     "claim": "name \"High Doom\" (text key SJ_HighDoom_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Revolver, cloned from the game's Items.Preset_Overture_Default (\"Overture\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/HighDoom.yaml",
+      "sha256": "714ea93207663595",
+      "lines": [
+       188,
+       250
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_highdoom\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/HighDoom.yaml",
+      "sha256": "714ea93207663595",
+      "lines": [
+       188,
+       250
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 2.5 shots/s · 8 rds (the sum of its stat modifiers: burst add 1; cycle add 0.4 add 0; cycleBonus add 0; mag add 6 add 0; magBonus add 0 add 0.34; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_kab_junkshop_01 (\"Frank's Emporium\", Junk): stock entry for Items.SJ_HighDoom_Shop, from level 17, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/HighDoom.yaml",
+      "sha256": "714ea93207663595",
+      "lines": [
+       262,
+       267
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_kab_junkshop_01, who stands at (-1022.7, 1440.8, 16.5) (spot #wat_kab_junk_01_ws_default, phase \"default\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_kab_junkshop_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_kab_junkshop_01",
+     "vendorType": "Junk",
+     "vendorName": "Frank's Emporium",
+     "item": "Items.SJ_HighDoom_Shop",
+     "minLevel": 17,
+     "always": true,
+     "characters": [
+      "Character.wat_kab_junkshop_01"
+     ],
+     "x": -1022.67,
+     "y": 1440.83,
+     "z": 16.5,
+     "ft": "Allen Street",
+     "ftDist": 42,
+     "district": "Watson",
+     "subdistrict": "Kabuki"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_highdoom",
+    "cut": "img/mods/high-doom.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 8,
+    "aps": 2.5,
+    "cycle": 0.4,
+    "unsure": []
+   },
+   "id": "high-doom"
+  },
+  {
+   "name": "Mercy",
+   "record": "Items.SJ_Mercy",
+   "console": "Items.SJ_Mercy",
+   "records": [
+    "Items.SJ_Mercy",
+    "Items.SJ_Mercy_Pickup"
+   ],
+   "props": [],
+   "items": [
+    "a711e86415",
+    "d27208620e"
+   ],
+   "category": "Assault Rifle",
+   "type": "Assault Rifle",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Masamune_Arasaka_2020",
+    "name": "Nowaki"
+   },
+   "keys": {
+    "name": "SJ_Mercy_name",
+    "description": "SJ_Mercy_description",
+    "effect": [
+     "SJ_Mercy_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Mercy",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Mercy.yaml",
+      "sha256": "28f26ff6e6a548ca",
+      "lines": [
+       150,
+       235
+      ]
+     }
+    },
+    {
+     "claim": "name \"Mercy\" (text key SJ_Mercy_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Rifle, cloned from the game's Items.Preset_Masamune_Arasaka_2020 (\"Nowaki\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Mercy.yaml",
+      "sha256": "28f26ff6e6a548ca",
+      "lines": [
+       150,
+       235
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_mercy\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Mercy.yaml",
+      "sha256": "28f26ff6e6a548ca",
+      "lines": [
+       150,
+       235
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 4 shots/s · 21 rds (the sum of its stat modifiers: burst add 1; cycle add 0.25 add 0; cycleBonus add 0; mag add 21 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "placed in the world at (-985.7, -4420.6, 65.0): general_single_item_token.ent holding Items.SJ_Mercy_Pickup; loaded always (no quest condition)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\mercy\\mercy.streamingsector",
+      "sha256": "9e7ecda81918f28f",
+      "at": "node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers"
+     }
+    },
+    {
+     "claim": "nearest named things: #bls_ina_se5_junkshop_01_ws_client_002 1.2 m away; #bls_ina_se5_junkshop_01_ws_client_001 2.1 m away; #bls_ina_junk_se5_01_tr_interior 2.5 m away; #bls_sm_ina_se5_junkshop_01 2.7 m away",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "placed",
+     "item": "Items.SJ_Mercy_Pickup",
+     "x": -985.74,
+     "y": -4420.64,
+     "z": 64.96,
+     "sector": "seijax\\iconic_weapons\\streaming\\mercy\\mercy.streamingsector",
+     "template": "base\\gameplay\\loot\\tokens\\general_single_item_token.ent",
+     "always": true,
+     "others": [],
+     "around": {
+      "n": 23,
+      "jobs": [],
+      "nearest": [
+       [
+        1.2,
+        -0.5,
+        "#bls_ina_se5_junkshop_01_ws_client_002"
+       ],
+       [
+        2.1,
+        -0.8,
+        "#bls_ina_se5_junkshop_01_ws_client_001"
+       ],
+       [
+        2.5,
+        -0.7,
+        "#bls_ina_junk_se5_01_tr_interior"
+       ],
+       [
+        2.7,
+        -0.6,
+        "#bls_sm_ina_se5_junkshop_01"
+       ],
+       [
+        2.9,
+        -0.8,
+        "#bls_ina_se5_junkshop_01_tr"
+       ],
+       [
+        2.9,
+        -0.8,
+        "#bls_ina_se5_junkshop_01_ws_client_005"
+       ]
+      ]
+     },
+     "ft": "Solar Arrays",
+     "ftDist": 668,
+     "district": "Badlands",
+     "subdistrict": "Southern Badlands"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_mercy",
+    "cut": "img/mods/mercy.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 21,
+    "aps": 4.0,
+    "cycle": 0.25,
+    "unsure": []
+   },
+   "id": "mercy"
+  },
+  {
+   "name": "Mistifier",
+   "record": "Items.SJ_Mistifier",
+   "console": "Items.SJ_Mistifier",
+   "records": [
+    "Items.SJ_Mistifier",
+    "Items.SJ_Mistifier_Pickup"
+   ],
+   "props": [],
+   "items": [
+    "94f428e112",
+    "f090f7b519"
+   ],
+   "category": "SMG",
+   "type": "SMG",
+   "tech": "Tech",
+   "base": {
+    "record": "Items.Preset_Senkoh_Default",
+    "name": "Senkoh LX"
+   },
+   "keys": {
+    "name": "SJ_Mistifier_name",
+    "description": "SJ_Mistifier_description",
+    "effect": [
+     "SJ_Mistifier_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Mistifier",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Mistifier.yaml",
+      "sha256": "7953bc99013f853b",
+      "lines": [
+       58,
+       111
+      ]
+     }
+    },
+    {
+     "claim": "name \"Mistifier\" (text key SJ_Mistifier_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_SubmachineGun, cloned from the game's Items.Preset_Senkoh_Default (\"Senkoh LX\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Mistifier.yaml",
+      "sha256": "7953bc99013f853b",
+      "lines": [
+       58,
+       111
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_mistifier\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Mistifier.yaml",
+      "sha256": "7953bc99013f853b",
+      "lines": [
+       58,
+       111
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 15.4 shots/s · 30 rds (the sum of its stat modifiers: burst add 1; cycle add 0.13 add 0; cycleBonus add 0 add -0.5; mag add 30 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "placed in the world at (-242.6, -33.4, 1.4): general_single_item_token.ent holding Items.SJ_Mistifier_Pickup; loaded always (no quest condition)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\mistifier\\mistifier.streamingsector",
+      "sha256": "9e7ecda81918f28f",
+      "at": "node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers"
+     }
+    },
+    {
+     "claim": "nearest named things: #wbr_hil_ws_wech_01_237 1.4 m away, 5.8 m higher; #wbr_hil_clothingshop_01_ws_020 1.7 m away; #wbr_hil_clothingshop_01_ws_janitor_004 2.0 m away; #wbr_hil_clothingshop_01_ws_manager_001 2.6 m away",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "placed",
+     "item": "Items.SJ_Mistifier_Pickup",
+     "x": -242.56,
+     "y": -33.41,
+     "z": 1.39,
+     "sector": "seijax\\iconic_weapons\\streaming\\mistifier\\mistifier.streamingsector",
+     "template": "base\\gameplay\\loot\\tokens\\general_single_item_token.ent",
+     "always": true,
+     "others": [],
+     "around": {
+      "n": 298,
+      "jobs": [],
+      "nearest": [
+       [
+        1.4,
+        5.8,
+        "#wbr_hil_ws_wech_01_237"
+       ],
+       [
+        1.7,
+        -0.1,
+        "#wbr_hil_clothingshop_01_ws_020"
+       ],
+       [
+        2.0,
+        -0.1,
+        "#wbr_hil_clothingshop_01_ws_janitor_004"
+       ],
+       [
+        2.6,
+        -0.1,
+        "#wbr_hil_clothingshop_01_ws_manager_001"
+       ],
+       [
+        2.7,
+        -0.1,
+        "#wbr_hil_clothingshop_01_ws_026"
+       ],
+       [
+        2.9,
+        -0.1,
+        "#wbr_hil_clothingshop_01_ws_janitor_002"
+       ]
+      ]
+     },
+     "ft": "Lele Park",
+     "ftDist": 84,
+     "district": "Westbrook",
+     "subdistrict": "Charter Hill"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_mistifier",
+    "cut": "img/mods/mistifier.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 30,
+    "aps": 15.38,
+    "cycle": 0.065,
+    "unsure": []
+   },
+   "id": "mistifier"
+  },
+  {
+   "name": "Net Hound",
+   "record": "Items.Preset_NetHound",
+   "console": "Items.SJ_NetHound",
+   "records": [
+    "Items.Preset_NetHound",
+    "Items.SJ_NetHound",
+    "Items.SJ_NetHound_Shop"
+   ],
+   "props": [],
+   "items": [
+    "07c33ae415",
+    "1310b01a11",
+    "812d575316"
+   ],
+   "category": "Sniper Rifle",
+   "type": "Sniper Rifle",
+   "tech": "Smart",
+   "base": {
+    "record": "Items.Preset_Ashura_Default",
+    "name": "Ashura"
+   },
+   "keys": {
+    "name": "SJ_NetHound_name",
+    "description": "SJ_NetHound_description",
+    "effect": [
+     "SJ_NetHound_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.Preset_NetHound",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/NetHound.yaml",
+      "sha256": "a94b82c32e25332c",
+      "lines": [
+       143,
+       166
+      ]
+     }
+    },
+    {
+     "claim": "name \"Net Hound\" (text key SJ_NetHound_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_SniperRifle, cloned from the game's Items.Preset_Ashura_Default (\"Ashura\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/NetHound.yaml",
+      "sha256": "a94b82c32e25332c",
+      "lines": [
+       143,
+       166
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_nethound\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/NetHound.yaml",
+      "sha256": "a94b82c32e25332c",
+      "lines": [
+       143,
+       166
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 1.67 shots/s · 1 rds (the sum of its stat modifiers: burst add 1; cycle add 0.6 add 0; cycleBonus add 0; mag add 1 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.wbr_jpn_netrunner_01 (\"Netrunner\", SkillTrainer): stock entry for Items.SJ_NetHound_Shop, from level 25, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/NetHound.yaml",
+      "sha256": "a94b82c32e25332c",
+      "lines": [
+       223,
+       228
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wbr_jpn_netrun_01, who stands at (-354.5, 1366.7, 42.1) (spot #wbr_jpn_netrun_01_ws, phase \"default\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wbr_jpn_netrun_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wbr_jpn_netrunner_01",
+     "vendorType": "SkillTrainer",
+     "vendorName": "Netrunner",
+     "item": "Items.SJ_NetHound_Shop",
+     "minLevel": 25,
+     "always": true,
+     "characters": [
+      "Character.wbr_jpn_netrun_01"
+     ],
+     "x": -354.53,
+     "y": 1366.74,
+     "z": 42.13,
+     "ft": "Skyline & Salinas",
+     "ftDist": 108,
+     "district": "Westbrook",
+     "subdistrict": "Japantown"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_nethound",
+    "cut": "img/mods/net-hound.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 1,
+    "aps": 1.67,
+    "cycle": 0.6,
+    "unsure": []
+   },
+   "id": "net-hound"
+  },
+  {
+   "name": "Net Ram",
+   "record": "Items.Preset_NetRam",
+   "console": "Items.SJ_NetRam",
+   "records": [
+    "Items.Preset_NetRam",
+    "Items.SJ_NetRam",
+    "Items.SJ_NetRam_Pickup"
+   ],
+   "props": [],
+   "items": [
+    "16e5689b13",
+    "6e73f38d0f",
+    "f4d799f916"
+   ],
+   "category": "Sniper Rifle",
+   "type": "Sniper Rifle",
+   "tech": "Smart",
+   "base": {
+    "record": "Items.Preset_Ashura_Default",
+    "name": "Ashura"
+   },
+   "keys": {
+    "name": "SJ_NetRam_name",
+    "description": "SJ_NetRam_description",
+    "effect": [
+     "SJ_NetRam_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.Preset_NetRam",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/NetRam.yaml",
+      "sha256": "9b782547bc9c0a6b",
+      "lines": [
+       69,
+       90
+      ]
+     }
+    },
+    {
+     "claim": "name \"Net Ram\" (text key SJ_NetRam_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_SniperRifle, cloned from the game's Items.Preset_Ashura_Default (\"Ashura\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/NetRam.yaml",
+      "sha256": "9b782547bc9c0a6b",
+      "lines": [
+       69,
+       90
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_netram\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/NetRam.yaml",
+      "sha256": "9b782547bc9c0a6b",
+      "lines": [
+       69,
+       90
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 1.67 shots/s · 1 rds (the sum of its stat modifiers: burst add 1; cycle add 0.6 add 0; cycleBonus add 0; mag add 1 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.BlackMarketer_HUB (\"Herold\", Market): stock entry for Items.SJ_NetRam_Pickup, from level 17, always in stock, only with EP1",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/NetRam.yaml",
+      "sha256": "9b782547bc9c0a6b",
+      "lines": [
+       160,
+       165
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.cz_stadium_black_market_01, who stands at (-1400.7, -2007.4, 71.9) (spot #cz_stadium_ws_black_market_01, phase \"A\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.cz_stadium_black_market_01.vendorID"
+     }
+    },
+    {
+     "claim": "added to the loot table LootTables.Loot_ma_bls_ina_se5_19 (drop chance 1)",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/NetRam.yaml",
+      "sha256": "9b782547bc9c0a6b",
+      "lines": [
+       147,
+       154
+      ]
+     }
+    },
+    {
+     "claim": "that loot table is on a body at (-3217.6, -3453.2, 68.0): #ma_bls_ina_se5_19_loot",
+     "from": {
+      "file": "the game's world index (ids), sector exterior_-51_-54_1_0, base\\gameplay\\loot\\containers\\bodies\\mb_corpse_container.ent"
+     }
+    },
+    {
+     "claim": "it lies inside a job's site: 19 of the 32 named world nodes within 30 m belong to ma_bls_ina_se5_19",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    },
+    {
+     "claim": "the notes on that site: not a gate: an NCPD Scanner site is open ground, and the body's container is placed with it",
+     "from": {
+      "file": "data/mods/notes/extra-iconics.json"
+     }
+    },
+    {
+     "claim": "nearest named things: #ma_bls_ina_se5_19_loot 0.0 m away; #ma_bls_ina_se5_19_tr 0.1 m away, 1.5 m lower; #ma_bls_ina_se5_19 0.1 m away",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.BlackMarketer_HUB",
+     "vendorType": "Market",
+     "vendorName": "Herold",
+     "item": "Items.SJ_NetRam_Pickup",
+     "minLevel": 17,
+     "always": true,
+     "characters": [
+      "Character.cz_stadium_black_market_01"
+     ],
+     "dlc": "EP1",
+     "x": -1400.66,
+     "y": -2007.36,
+     "z": 71.9,
+     "ft": "EBM Petrochem Stadium",
+     "ftDist": 119,
+     "district": "Dogtown",
+     "subdistrict": ""
+    },
+    {
+     "kind": "loot",
+     "table": "LootTables.Loot_ma_bls_ina_se5_19",
+     "item": "Items.SJ_NetRam_Pickup",
+     "x": -3217.62,
+     "y": -3453.23,
+     "z": 67.98,
+     "template": "base\\gameplay\\loot\\containers\\bodies\\mb_corpse_container.ent",
+     "ref": "#ma_bls_ina_se5_19_loot",
+     "sector": "exterior_-51_-54_1_0",
+     "holder": "a body",
+     "around": {
+      "n": 32,
+      "jobs": [
+       [
+        "ma_bls_ina_se5_19",
+        "",
+        19
+       ]
+      ],
+      "nearest": [
+       [
+        0.0,
+        0.0,
+        "#ma_bls_ina_se5_19_loot"
+       ],
+       [
+        0.1,
+        -1.5,
+        "#ma_bls_ina_se5_19_tr"
+       ],
+       [
+        0.1,
+        -0.5,
+        "#ma_bls_ina_se5_19"
+       ]
+      ]
+     },
+     "site": {
+      "job": "ma_bls_ina_se5_19",
+      "title": "",
+      "nodes": 19,
+      "gate": false
+     },
+     "ft": "Protein Farm",
+     "ftDist": 777,
+     "district": "Badlands",
+     "subdistrict": "Southern Badlands"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_netram",
+    "cut": "img/mods/net-ram.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 1,
+    "aps": 1.67,
+    "cycle": 0.6,
+    "unsure": []
+   },
+   "id": "net-ram"
+  },
+  {
+   "name": "PS-11A Plasma Gun",
+   "record": "Items.Preset_PlasmaShotgun",
+   "console": "Items.SJ_PlasmaShotgun",
+   "records": [
+    "Items.Preset_PlasmaShotgun",
+    "Items.SJ_PlasmaShotgun",
+    "Items.SJ_PlasmaShotgun_Shop"
+   ],
+   "props": [],
+   "items": [
+    "0610667a16",
+    "5617ae171b",
+    "56657abd1a"
+   ],
+   "category": "Shotgun",
+   "type": "Shotgun",
+   "tech": "Power",
+   "base": {
+    "record": "Items.Preset_Carnage_Default",
+    "name": "Carnage"
+   },
+   "keys": {
+    "name": "SJ_PS11A_name",
+    "description": "SJ_PS11A_description",
+    "effect": [
+     "SJ_PS11A_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.Preset_PlasmaShotgun",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml",
+      "sha256": "4f6801b94c0f6549",
+      "lines": [
+       172,
+       225
+      ]
+     }
+    },
+    {
+     "claim": "name \"PS-11A Plasma Gun\" (text key SJ_PS11A_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Shotgun, cloned from the game's Items.Preset_Carnage_Default (\"Carnage\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml",
+      "sha256": "4f6801b94c0f6549",
+      "lines": [
+       172,
+       225
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_plasmashotgun\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml",
+      "sha256": "4f6801b94c0f6549",
+      "lines": [
+       172,
+       225
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 0.8 shots/s · 1 rds (the sum of its stat modifiers: burst add 1; cycle add 1.25 add 0; cycleBonus add 0; mag add 1 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.bls_ina_se1_gunsmith_02 (\"Gun Vendor\", Gunsmith): stock entry for Items.SJ_PlasmaShotgun_Shop, from level 25, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml",
+      "sha256": "4f6801b94c0f6549",
+      "lines": [
+       237,
+       242
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.bls_ina_se1_gunsmith_02, who stands at (1677.8, -776.0, 50.4) (spot #bls_ina_se1_ws_gunsmith_02, phase \"default\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.bls_ina_se1_gunsmith_02.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.bls_ina_se1_gunsmith_02",
+     "vendorType": "Gunsmith",
+     "vendorName": "Gun Vendor",
+     "item": "Items.SJ_PlasmaShotgun_Shop",
+     "minLevel": 25,
+     "always": true,
+     "characters": [
+      "Character.bls_ina_se1_gunsmith_02"
+     ],
+     "x": 1677.83,
+     "y": -776.03,
+     "z": 50.37,
+     "ft": "Sunset Motel",
+     "ftDist": 58,
+     "district": "Badlands",
+     "subdistrict": "Northern Badlands"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_plasmashotgun",
+    "cut": "img/mods/ps-11a-plasma-gun.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 1,
+    "aps": 0.8,
+    "cycle": 1.25,
+    "unsure": []
+   },
+   "id": "ps-11a-plasma-gun"
+  },
+  {
+   "name": "Raijin",
+   "record": "Items.SJ_Raijin",
+   "console": "Items.SJ_Raijin",
+   "records": [
+    "Items.SJ_Raijin"
+   ],
+   "props": [],
+   "items": [
+    "96f7bcd50f"
+   ],
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Tech",
+   "base": {
+    "record": "Items.Preset_Kenshin_Default",
+    "name": "JKE-X2 Kenshin"
+   },
+   "keys": {
+    "name": "SJ_Raijin_name",
+    "description": "SJ_Raijin_description",
+    "effect": [
+     "SJ_Raijin_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Raijin",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Raijin.yaml",
+      "sha256": "63dfdf18bbd97112",
+      "lines": [
+       112,
+       172
+      ]
+     }
+    },
+    {
+     "claim": "name \"Raijin\" (text key SJ_Raijin_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Handgun, cloned from the game's Items.Preset_Kenshin_Default (\"JKE-X2 Kenshin\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Raijin.yaml",
+      "sha256": "63dfdf18bbd97112",
+      "lines": [
+       112,
+       172
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_raiju\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Raijin.yaml",
+      "sha256": "63dfdf18bbd97112",
+      "lines": [
+       112,
+       172
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 5 shots/s · 20 rds (the sum of its stat modifiers: burst add 1; cycle add 0.2 add 0; cycleBonus add 0; mag add 20 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "placed in the world at (-2095.1, 2559.2, 18.2): general_single_item_token.ent holding Items.SJ_Raijin; loaded always (no quest condition); placed with it: stack_of_crates_a.ent, crate_grey.ent, crate_grey.ent",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\raijin\\raijin.streamingsector",
+      "sha256": "9e7ecda81918f28f",
+      "at": "node 3 of 4 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "placed",
+     "item": "Items.SJ_Raijin",
+     "x": -2095.12,
+     "y": 2559.18,
+     "z": 18.21,
+     "sector": "seijax\\iconic_weapons\\streaming\\raijin\\raijin.streamingsector",
+     "template": "base\\gameplay\\loot\\tokens\\general_single_item_token.ent",
+     "always": true,
+     "others": [
+      "stack_of_crates_a.ent",
+      "crate_grey.ent",
+      "crate_grey.ent"
+     ],
+     "around": {
+      "n": 53,
+      "jobs": [],
+      "nearest": []
+     },
+     "ft": "NID: Docks",
+     "ftDist": 267,
+     "district": "Watson",
+     "subdistrict": "Northside"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_raiju",
+    "cut": "img/mods/raijin.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 20,
+    "aps": 5.0,
+    "cycle": 0.2,
+    "unsure": []
+   },
+   "id": "raijin"
+  },
+  {
+   "name": "Scylla",
+   "record": "Items.SJ_Scylla",
+   "console": "Items.SJ_Scylla",
+   "records": [
+    "Items.SJ_Scylla"
+   ],
+   "props": [],
+   "items": [
+    "aab57cdd0f"
+   ],
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Power",
+   "base": {
+    "record": "Items.Preset_Unity_Default",
+    "name": "Unity"
+   },
+   "keys": {
+    "name": "SJ_Scylla_name",
+    "description": "SJ_Scylla_description",
+    "effect": [
+     "SJ_Scylla_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Scylla",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+      "sha256": "fd81304d1c1d4853",
+      "lines": [
+       242,
+       295
+      ]
+     }
+    },
+    {
+     "claim": "name \"Scylla\" (text key SJ_Scylla_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Handgun, cloned from the game's Items.Preset_Unity_Default (\"Unity\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+      "sha256": "fd81304d1c1d4853",
+      "lines": [
+       242,
+       295
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_scylla\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+      "sha256": "fd81304d1c1d4853",
+      "lines": [
+       242,
+       295
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 3.3 shots/s · 12 rds (the sum of its stat modifiers: burst add 1; cycle add 0.3 add 0; cycleBonus add 0; mag add 12 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.bls_ina_se1_medicstore_01 (\"Meds Vendor\", Medical): stock entry for Items.SJ_Scylla, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+      "sha256": "fd81304d1c1d4853",
+      "lines": [
+       352,
+       356
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.bls_ina_se1_medicstore_01, who stands at (3443.6, -1979.4, 99.5) (spot #bls_ina_se1_ws_medicstore_01, phase \"default\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.bls_ina_se1_medicstore_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.bls_ina_se1_medicstore_01",
+     "vendorType": "Medical",
+     "vendorName": "Meds Vendor",
+     "item": "Items.SJ_Scylla",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.bls_ina_se1_medicstore_01"
+     ],
+     "x": 3443.63,
+     "y": -1979.41,
+     "z": 99.48,
+     "ft": "Old Turbines",
+     "ftDist": 394,
+     "district": "Badlands",
+     "subdistrict": "Northern Badlands"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_scylla",
+    "cut": "img/mods/scylla.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 12,
+    "aps": 3.33,
+    "cycle": 0.3,
+    "unsure": []
+   },
+   "id": "scylla"
+  },
+  {
+   "name": "Charybdis",
+   "record": "Items.SJ_Charybdis",
+   "console": "Items.SJ_Charybdis",
+   "records": [
+    "Items.SJ_Charybdis"
+   ],
+   "props": [],
+   "items": [
+    "7eadb0ff12"
+   ],
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Power",
+   "base": {
+    "record": "Items.Preset_Unity_Default",
+    "name": "Unity"
+   },
+   "keys": {
+    "name": "SJ_Charybdis_name",
+    "description": "SJ_Charybdis_description",
+    "effect": [
+     "SJ_Charybdis_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Charybdis",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+      "sha256": "fd81304d1c1d4853",
+      "lines": [
+       296,
+       349
+      ]
+     }
+    },
+    {
+     "claim": "name \"Charybdis\" (text key SJ_Charybdis_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Handgun, cloned from the game's Items.Preset_Unity_Default (\"Unity\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+      "sha256": "fd81304d1c1d4853",
+      "lines": [
+       296,
+       349
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_scylla\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+      "sha256": "fd81304d1c1d4853",
+      "lines": [
+       296,
+       349
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 3.3 shots/s · 12 rds (the sum of its stat modifiers: burst add 1; cycle add 0.3 add 0; cycleBonus add 0; mag add 12 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.bls_ina_se1_medicstore_01 (\"Meds Vendor\", Medical): stock entry for Items.SJ_Charybdis, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml",
+      "sha256": "fd81304d1c1d4853",
+      "lines": [
+       357,
+       360
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.bls_ina_se1_medicstore_01, who stands at (3443.6, -1979.4, 99.5) (spot #bls_ina_se1_ws_medicstore_01, phase \"default\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.bls_ina_se1_medicstore_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.bls_ina_se1_medicstore_01",
+     "vendorType": "Medical",
+     "vendorName": "Meds Vendor",
+     "item": "Items.SJ_Charybdis",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.bls_ina_se1_medicstore_01"
+     ],
+     "x": 3443.63,
+     "y": -1979.41,
+     "z": 99.48,
+     "ft": "Old Turbines",
+     "ftDist": 394,
+     "district": "Badlands",
+     "subdistrict": "Northern Badlands"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_scylla",
+    "cut": "img/mods/charybdis.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 12,
+    "aps": 3.33,
+    "cycle": 0.3,
+    "unsure": []
+   },
+   "id": "charybdis"
+  },
+  {
+   "name": "Slice",
+   "record": "Items.SND_Slice",
+   "console": "Items.SJ_Slice",
+   "records": [
+    "Items.SND_Slice",
+    "Items.SJ_Slice",
+    "Items.SJ_Slice_Pickup"
+   ],
+   "props": [],
+   "items": [
+    "09b6f50b0f",
+    "6504a2c40e",
+    "bb4fd60e15"
+   ],
+   "category": "Blade",
+   "type": "Machete",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Machete_Valentinos",
+    "name": "Machete"
+   },
+   "keys": {
+    "name": "SJ_Slice_name",
+    "description": "SJ_Slice_description",
+    "effect": [
+     "SJ_Slice_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SND_Slice",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Slice.yaml",
+      "sha256": "98fe54e5cedf1f2d",
+      "lines": [
+       96,
+       127
+      ]
+     }
+    },
+    {
+     "claim": "name \"Slice\" (text key SJ_Slice_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Machete, cloned from the game's Items.Preset_Machete_Valentinos (\"Machete\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Slice.yaml",
+      "sha256": "98fe54e5cedf1f2d",
+      "lines": [
+       96,
+       127
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_slice\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Slice.yaml",
+      "sha256": "98fe54e5cedf1f2d",
+      "lines": [
+       96,
+       127
+      ]
+     }
+    },
+    {
+     "claim": "placed in the world at (-1063.9, 1421.9, 14.1): general_single_item_token.ent holding Items.SJ_Slice_Pickup; loaded always (no quest condition); placed with it: mq003_clue_blood.ent, mq003_corpse.ent",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\slice\\slice.streamingsector",
+      "sha256": "9e7ecda81918f28f",
+      "at": "node 0 of 3 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers"
+     }
+    },
+    {
+     "claim": "it lies inside a job's site: 45 of the 468 named world nodes within 30 m belong to sts_wat_kab_101 (Gig: Small Man, Big Evil)",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    },
+    {
+     "claim": "the notes on that site: not a gate: the gig Small Man, Big Evil plays in the building below; the rooftop is open",
+     "from": {
+      "file": "data/mods/notes/extra-iconics.json"
+     }
+    },
+    {
+     "claim": "nearest named things: #wat_kab_ws_wk_02_street_130 4.6 m away, 8.5 m lower; #wat_kab_ws_wk_02_huts_com_043 11.9 m away, 6.7 m higher; #wat_kab_ws_wk_02_street_128 12.4 m away, 8.4 m lower; #kids_template_medium_day_com_010 13.2 m away, 10.8 m lower",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "placed",
+     "item": "Items.SJ_Slice_Pickup",
+     "x": -1063.86,
+     "y": 1421.94,
+     "z": 14.08,
+     "sector": "seijax\\iconic_weapons\\streaming\\slice\\slice.streamingsector",
+     "template": "base\\gameplay\\loot\\tokens\\general_single_item_token.ent",
+     "always": true,
+     "others": [
+      "mq003_clue_blood.ent",
+      "mq003_corpse.ent"
+     ],
+     "around": {
+      "n": 468,
+      "jobs": [
+       [
+        "sts_wat_kab_101",
+        "Gig: Small Man, Big Evil",
+        45
+       ]
+      ],
+      "nearest": [
+       [
+        4.6,
+        -8.5,
+        "#wat_kab_ws_wk_02_street_130"
+       ],
+       [
+        11.9,
+        6.7,
+        "#wat_kab_ws_wk_02_huts_com_043"
+       ],
+       [
+        12.4,
+        -8.4,
+        "#wat_kab_ws_wk_02_street_128"
+       ],
+       [
+        13.2,
+        -10.8,
+        "#kids_template_medium_day_com_010"
+       ],
+       [
+        13.8,
+        -10.3,
+        "#wat_kab_glamdoc_intro_trigger"
+       ],
+       [
+        13.9,
+        -10.3,
+        "#wat_kab_glamdoc_shard_001"
+       ]
+      ]
+     },
+     "site": {
+      "job": "sts_wat_kab_101",
+      "title": "Gig: Small Man, Big Evil",
+      "nodes": 45,
+      "gate": false
+     },
+     "ft": "Allen Street",
+     "ftDist": 14,
+     "district": "Watson",
+     "subdistrict": "Kabuki"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_slice",
+    "cut": "img/mods/slice.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "id": "slice"
+  },
+  {
+   "name": "Special Delivery",
+   "record": "Items.SJ_Nailer",
+   "console": "Items.SJ_SpecialDelivery",
+   "records": [
+    "Items.SJ_Nailer",
+    "Items.SJ_SpecialDelivery",
+    "Items.SJ_SpecialDelivery_Pickup"
+   ],
+   "props": [],
+   "items": [
+    "875a911d0f",
+    "8b67d2aa18",
+    "fa8f02f11f"
+   ],
+   "category": "Precision Rifle",
+   "type": "Precision Rifle",
+   "tech": "Power",
+   "base": {
+    "record": "Items.Preset_Sor22_Default",
+    "name": "SOR-22"
+   },
+   "keys": {
+    "name": "SJ_SDelivery_name",
+    "description": "SJ_SDelivery_description",
+    "effect": [
+     "SJ_SDelivery_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Nailer",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/SpecialDelivery.yaml",
+      "sha256": "b1ea8bf8f496a883",
+      "lines": [
+       118,
+       178
+      ]
+     }
+    },
+    {
+     "claim": "name \"Special Delivery\" (text key SJ_SDelivery_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_PrecisionRifle, cloned from the game's Items.Preset_Sor22_Default (\"SOR-22\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/SpecialDelivery.yaml",
+      "sha256": "b1ea8bf8f496a883",
+      "lines": [
+       118,
+       178
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_nailer\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/SpecialDelivery.yaml",
+      "sha256": "b1ea8bf8f496a883",
+      "lines": [
+       118,
+       178
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 2 shots/s · 3 rds (the sum of its stat modifiers: burst add 1; cycle add 0.5 add 0; cycleBonus add 0; mag add 10 add 0 add -7; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "placed in the world at (-1238.6, 587.4, 3.6): general_single_item_token.ent holding Items.SJ_SpecialDelivery_Pickup; loaded always (no quest condition)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\s_delivery\\s_delivery.streamingsector",
+      "sha256": "9e7ecda81918f28f",
+      "at": "node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers"
+     }
+    },
+    {
+     "claim": "nearest named things: #sa_ep1_courier_outro_vehicle_004 6.5 m away; #sa_ep1_courier_outro_vehicle_003 7.0 m away; #sa_ep1_courier_outro_trg_whole_boat_search 9.4 m away; #sa_ep1_courier_outro_enemy_14_ws_002 10.1 m away",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "placed",
+     "item": "Items.SJ_SpecialDelivery_Pickup",
+     "x": -1238.57,
+     "y": 587.38,
+     "z": 3.65,
+     "sector": "seijax\\iconic_weapons\\streaming\\s_delivery\\s_delivery.streamingsector",
+     "template": "base\\gameplay\\loot\\tokens\\general_single_item_token.ent",
+     "always": true,
+     "others": [],
+     "around": {
+      "n": 436,
+      "jobs": [],
+      "nearest": [
+       [
+        6.5,
+        0.3,
+        "#sa_ep1_courier_outro_vehicle_004"
+       ],
+       [
+        7.0,
+        0.3,
+        "#sa_ep1_courier_outro_vehicle_003"
+       ],
+       [
+        9.4,
+        -0.2,
+        "#sa_ep1_courier_outro_trg_whole_boat_search"
+       ],
+       [
+        10.1,
+        -0.0,
+        "#sa_ep1_courier_outro_enemy_14_ws_002"
+       ],
+       [
+        12.2,
+        -0.2,
+        "#sa_ep1_courier_outro_reflector_014"
+       ],
+       [
+        12.9,
+        -0.2,
+        "#sa_ep1_courier_outro_enemy_04_ws_002"
+       ]
+      ]
+     },
+     "ft": "Metro: Sarasti & Republic",
+     "ftDist": 252,
+     "district": "City Center",
+     "subdistrict": "Corpo Plaza"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_nailer",
+    "cut": "img/mods/special-delivery.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 3,
+    "aps": 2.0,
+    "cycle": 0.5,
+    "unsure": []
+   },
+   "id": "special-delivery"
+  },
+  {
+   "name": "Thunderstrike",
+   "record": "Items.SJ_Thunderstrike",
+   "console": "Items.SJ_Thunderstrike",
+   "records": [
+    "Items.SJ_Thunderstrike",
+    "Items.SJ_Thunderstrike_Pickup"
+   ],
+   "props": [
+    "Items.SJ_Thunderstrike_Prop"
+   ],
+   "items": [
+    "3db6c22616",
+    "eba4aaac1d"
+   ],
+   "category": "LMG",
+   "type": "LMG",
+   "tech": "Tech",
+   "base": {
+    "record": "Items.Preset_Nekomata_Default",
+    "name": "Nekomata"
+   },
+   "keys": {
+    "name": "SJ_Thunderstrike_name",
+    "description": "SJ_Thunderstrike_description",
+    "effect": [
+     "SJ_Thunderstrike_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.SJ_Thunderstrike",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Thunderstrike.yaml",
+      "sha256": "5d81fd31ed40d295",
+      "lines": [
+       205,
+       293
+      ]
+     }
+    },
+    {
+     "claim": "name \"Thunderstrike\" (text key SJ_Thunderstrike_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_LightMachineGun (set by the mod), cloned from the game's Items.Preset_Nekomata_Default (\"Nekomata\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Thunderstrike.yaml",
+      "sha256": "5d81fd31ed40d295",
+      "lines": [
+       205,
+       293
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"sj_thunderstrike\" of seijax\\iconic_weapons\\icons\\icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Thunderstrike.yaml",
+      "sha256": "5d81fd31ed40d295",
+      "lines": [
+       205,
+       293
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 4 shots/s · 50 rds (the sum of its stat modifiers: burst add 1; cycle add 0.6 add 0 add -0.35; cycleBonus add 0; mag add 4 add 0 add 46; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "placed in the world at (-2338.4, 529.3, 11.6): general_single_item_token.ent holding Items.SJ_Thunderstrike_Pickup; loaded always (no quest condition)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\thunderstrike\\thunderstrike.streamingsector",
+      "sha256": "9e7ecda81918f28f",
+      "at": "node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers"
+     }
+    },
+    {
+     "claim": "nearest named things: #ce_cct_dtn_01_dvc_intercom_neomilitary_001 1.6 m away; #ce_cct_dtn_01_ws_enemy_002_B 2.5 m away; #ce_cct_dtn_01_ws_enemy_006_B 3.7 m away; #ce_cct_dtn_01_ws_enemy_006_A 4.6 m away",
+     "from": {
+      "file": "the game's world index (refs.jsonl: every placed node that has a NodeRef)"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "placed",
+     "item": "Items.SJ_Thunderstrike_Pickup",
+     "x": -2338.36,
+     "y": 529.3,
+     "z": 11.61,
+     "sector": "seijax\\iconic_weapons\\streaming\\thunderstrike\\thunderstrike.streamingsector",
+     "template": "base\\gameplay\\loot\\tokens\\general_single_item_token.ent",
+     "always": true,
+     "others": [],
+     "around": {
+      "n": 141,
+      "jobs": [],
+      "nearest": [
+       [
+        1.6,
+        0.9,
+        "#ce_cct_dtn_01_dvc_intercom_neomilitary_001"
+       ],
+       [
+        2.5,
+        -0.4,
+        "#ce_cct_dtn_01_ws_enemy_002_B"
+       ],
+       [
+        3.7,
+        -0.4,
+        "#ce_cct_dtn_01_ws_enemy_006_B"
+       ],
+       [
+        4.6,
+        -0.4,
+        "#ce_cct_dtn_01_ws_enemy_006_A"
+       ],
+       [
+        4.7,
+        -0.4,
+        "#ce_cct_dtn_01_dvc_explosive_tank_medium_003"
+       ],
+       [
+        4.9,
+        -0.4,
+        "#ce_cct_dtn_01_ws_enemy_004_B_002"
+       ]
+      ]
+     },
+     "ft": "Skyline & Republic",
+     "ftDist": 99,
+     "district": "City Center",
+     "subdistrict": "Downtown"
+    }
+   ],
+   "icon": {
+    "atlas": "seijax\\iconic_weapons\\icons\\icons.inkatlas",
+    "part": "sj_thunderstrike",
+    "cut": "img/mods/thunderstrike.webp",
+    "texture": "seijax/iconic_weapons/icons/icons.png"
+   },
+   "numbers": {
+    "mag": 50,
+    "aps": 4.0,
+    "cycle": 0.25,
+    "unsure": []
+   },
+   "id": "thunderstrike"
+  },
+  {
+   "name": "Tzijimura",
+   "record": "Items.Preset_Tzijimura",
+   "console": "Items.SJ_Tzijimura",
+   "records": [
+    "Items.Preset_Tzijimura",
+    "Items.SJ_Tzijimura",
+    "Items.SJ_Tzijimura_Shop"
+   ],
+   "props": [],
+   "items": [
+    "408e0daa12",
+    "eed029b016",
+    "f6cd385817"
+   ],
+   "category": "SMG",
+   "type": "SMG",
+   "tech": "Smart",
+   "base": {
+    "record": "Items.Preset_Shingen_Pimp",
+    "name": "TKI-20 Shingen"
+   },
+   "keys": {
+    "name": "SJ_Tzijimura_name",
+    "description": "SJ_Tzijimura_description",
+    "effect": [
+     "SJ_Tzijimura_iconic_description"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.Preset_Tzijimura",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Tzijimura.yaml",
+      "sha256": "c0294e037bee2c40",
+      "lines": [
+       35,
+       91
+      ]
+     }
+    },
+    {
+     "claim": "name \"Tzijimura\" (text key SJ_Tzijimura_name)",
+     "from": {
+      "file": "archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_SubmachineGun, cloned from the game's Items.Preset_Shingen_Pimp (\"TKI-20 Shingen\")",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Tzijimura.yaml",
+      "sha256": "c0294e037bee2c40",
+      "lines": [
+       35,
+       91
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"weapon_Preset_Shingen_Default_None__Pimp\" of base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Tzijimura.yaml",
+      "sha256": "c0294e037bee2c40",
+      "lines": [
+       35,
+       91
+      ]
+     }
+    },
+    {
+     "claim": "numbers: 6.7 shots/s · 30 rds (the sum of its stat modifiers: burst add 1; cycle add 0.15 add 0; cycleBonus add 0; mag add 30 add 0; magBonus add 0; pellets add 1)",
+     "from": {
+      "file": "the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)"
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_nid_gunsmith_01 (\"Iron & Lead\", Gunsmith): stock entry for Items.SJ_Tzijimura_Shop, from level 9, always in stock",
+     "from": {
+      "file": "r6/tweaks/SeijaxIconics/Tzijimura.yaml",
+      "sha256": "c0294e037bee2c40",
+      "lines": [
+       116,
+       121
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_nid_gunsmith_01, who stands at (-1891.0, 2730.5, 7.5) (spot #wat_nid_ws_gunsmith_01, phase \"default\")",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_nid_gunsmith_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_nid_gunsmith_01",
+     "vendorType": "Gunsmith",
+     "vendorName": "Iron & Lead",
+     "item": "Items.SJ_Tzijimura_Shop",
+     "minLevel": 9,
+     "always": true,
+     "characters": [
+      "Character.wat_nid_gunsmith_01"
+     ],
+     "x": -1891.04,
+     "y": 2730.46,
+     "z": 7.45,
+     "ft": "NID: Docks",
+     "ftDist": 37,
+     "district": "Watson",
+     "subdistrict": "Northside"
+    }
+   ],
+   "icon": {
+    "atlas": "base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas",
+    "part": "weapon_Preset_Shingen_Default_None__Pimp",
+    "game": true,
+    "cut": "img/mods/tzijimura.webp",
+    "texture": "base/gameplay/gui/common/icons/items/item_icons1.png"
+   },
+   "numbers": {
+    "mag": 30,
+    "aps": 6.67,
+    "cycle": 0.15,
+    "unsure": []
+   },
+   "id": "tzijimura"
+  }
+ ],
+ "page": [
+  {
+   "id": "danger-room",
+   "name": "Danger Room",
+   "category": "SMG",
+   "type": "SMG",
+   "tech": "Power",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Fires bouncing shrapnel; a hit after two or more ricochets always crits. Doesn't work with Ballistic Coprocessor.",
+   "stats": "SMG · 3.9 shots/s · 50 rds · 7 pellets · built on the Shigure",
+   "howToGet": "Buy it from Straight Shooters (the gunsmith) in Kabuki, Watson, near the Kabuki Market fast travel point (60 m). In stock at any level.",
+   "location": "Kabuki, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Kabuki",
+    "ft": "Kabuki Market",
+    "x": -1209.03,
+    "y": 2047.85,
+    "prec": "exact spot (Straight Shooters)",
+    "precision": "spot",
+    "pointName": "Straight Shooters",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 7.83
+    }
+   },
+   "items": [
+    "5eba66b618",
+    "e9c1b4d713"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_DangerRoom",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Kabuki's gunshop.",
+    "proof": [
+     "its own iconic weapon record Items.SJ_DangerRoom [r6/tweaks/SeijaxIconics/DangerRoom.yaml lines 48-140]",
+     "name \"Danger Room\" (text key SJ_DangerRoom_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_SubmachineGun, cloned from the game's Items.Preset_Saratoga_Arasaka_2077 (\"Shigure\") [r6/tweaks/SeijaxIconics/DangerRoom.yaml lines 48-140]",
+     "icon part \"sj_dangerroom\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/DangerRoom.yaml lines 48-140]",
+     "numbers: 3.9 shots/s · 50 rds · 7 pellets (the sum of its stat modifiers: burst add 1; cycle add 0.06 add 0 add 0.2; cycleBonus add 0; mag add 50 add 0; magBonus add 0; pellets add 1 add 6) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.wat_kab_gunsmith_01 (\"Straight Shooters\", Gunsmith): stock entry for Items.SJ_DangerRoom_Shop, at any level, always in stock [r6/tweaks/SeijaxIconics/DangerRoom.yaml lines 149-155]",
+     "the vendor is Character.wat_kab_gunsmith_01, who stands at (-1209.0, 2047.8, 7.8) (spot #wat_kab_ws_gun_trainer_01_idle, phase \"default\") [the game's world index (communities) + TweakDB Character.wat_kab_gunsmith_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "desert-snake",
+   "name": "Desert Snake",
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Power",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Primary fire hits harder and adds Chemical damage; secondary fire bursts into small poison clouds that also block healing. The fire mode switches with a key (Trigger Mode Control).",
+   "stats": "Pistol · 2.5 shots/s · 8 rds · built on the Tamayura",
+   "howToGet": "Buy it from the gunsmith in Rancho Coronado, Santo Domingo, near the Woodhaven Street fast travel point (65 m). In stock from level 25.",
+   "location": "Rancho Coronado, Santo Domingo",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Santo Domingo",
+    "subdistrict": "Rancho Coronado",
+    "ft": "Woodhaven Street",
+    "x": 572.01,
+    "y": -2203.39,
+    "prec": "exact spot (the gunsmith near Woodhaven Street)",
+    "precision": "spot",
+    "pointName": "the gunsmith near Woodhaven Street",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 35.35
+    }
+   },
+   "items": [
+    "6213a28d14",
+    "7fdcefa915",
+    "d320f2a419"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_DesertSnake",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Rancho Coronado's gunshop, from level 25.",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Desert_Snake [r6/tweaks/SeijaxIconics/DesertSnake.yaml lines 158-222]",
+     "name \"Desert Snake\" (text key SJ_DesertSnake_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Handgun, cloned from the game's Items.Preset_Nue_Arasaka_2020 (\"Tamayura\") [r6/tweaks/SeijaxIconics/DesertSnake.yaml lines 158-222]",
+     "icon part \"sj_deserts\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/DesertSnake.yaml lines 158-222]",
+     "numbers: 2.5 shots/s · 8 rds (the sum of its stat modifiers: burst add 1; cycle add 0.4 add 0; cycleBonus add 0; mag add 8 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.std_rcr_gunsmith_01 (\"Gun Vendor\", Gunsmith): stock entry for Items.SJ_DesertSnake_Shop, from level 25, always in stock [r6/tweaks/SeijaxIconics/DesertSnake.yaml lines 234-241]",
+     "the vendor is Character.std_rcr_gunsmith_01, who stands at (572.0, -2203.4, 35.4) (spot #std_rcr_ws_gunsmith_01, phase \"default\") [the game's world index (communities) + TweakDB Character.std_rcr_gunsmith_01.vendorID]"
+    ]
+   },
+   "areaGate": "Santo Domingo",
+   "minLevel": 25
+  },
+  {
+   "id": "dice",
+   "name": "Dice",
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Tech",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Shots can apply a random status effect; charged shots deal extra Electrical damage, more on stunned or malfunctioning targets. Charged shots ricochet instead of piercing cover.",
+   "stats": "Pistol · 8 shots/s · 20 rds · built on the M-10AF Lexington",
+   "howToGet": "Buy it from the gunsmith in West Wind Estate, Pacifica, near the West Wind Apartments fast travel point (234 m). In stock from level 25.",
+   "location": "West Wind Estate, Pacifica",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Pacifica",
+    "subdistrict": "West Wind Estate",
+    "ft": "West Wind Apartments",
+    "x": -2440.71,
+    "y": -2401.45,
+    "prec": "exact spot (the gunsmith near West Wind Apartments)",
+    "precision": "spot",
+    "pointName": "the gunsmith near West Wind Apartments",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 16.72
+    }
+   },
+   "items": [
+    "1ba9681e12",
+    "c84dad140d",
+    "feb88af90e"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Dice",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Pacifica's gunshop, from level 25.",
+    "proof": [
+     "its own iconic weapon record Items.SND_Dice [r6/tweaks/SeijaxIconics/Dice.yaml lines 178-234]",
+     "name \"Dice\" (text key SJ_Dice_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Handgun, cloned from the game's Items.Preset_Lexington_Default (\"M-10AF Lexington\") [r6/tweaks/SeijaxIconics/Dice.yaml lines 178-234]",
+     "icon part \"sj_dice\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/Dice.yaml lines 178-234]",
+     "numbers: 8 shots/s · 20 rds (the sum of its stat modifiers: burst add 1; cycle add 0.125 add 0; cycleBonus add 0; mag add 20 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.pac_wwd_gunsmith_01 (\"Gun Vendor\", Gunsmith): stock entry for Items.SJ_Dice_Shop, from level 25, always in stock [r6/tweaks/SeijaxIconics/Dice.yaml lines 246-251]",
+     "the vendor is Character.pac_wwd_guns_01, who stands at (-2440.7, -2401.4, 16.7) (spot #pac_wwd_guns_01_ws, phase \"A\") [the game's world index (communities) + TweakDB Character.pac_wwd_guns_01.vendorID]"
+    ]
+   },
+   "areaGate": "Pacifica",
+   "minLevel": 25
+  },
+  {
+   "id": "firestorm",
+   "name": "Firestorm",
+   "category": "Assault Rifle",
+   "type": "Assault Rifle",
+   "tech": "Power",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Full auto stacks elemental vulnerability on the target (10 s, up to 5 stacks); semi-auto fires incendiary blasts with extra Thermal damage. The fire mode switches with a key (Trigger Mode Control).",
+   "stats": "Assault Rifle · 2.51 shots/s · 30 rds · built on the M251s Ajax",
+   "howToGet": "Buy it from Totentanz (the food and drink vendor) in Northside, Watson, near the Pershing St fast travel point (87 m). In stock from level 17.",
+   "location": "Northside, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Northside",
+    "ft": "Pershing St",
+    "x": -1714.08,
+    "y": 2223.5,
+    "prec": "exact spot (Totentanz)",
+    "precision": "spot",
+    "pointName": "Totentanz",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 86.2
+    }
+   },
+   "items": [
+    "2555c65112",
+    "6e89d21919",
+    "844a0d9217"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Firestorm",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: the Totentanz's bartender, from level 17.",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Preset_Firestorm [r6/tweaks/SeijaxIconics/Firestorm.yaml lines 103-166]",
+     "name \"Firestorm\" (text key SJ_Firestorm_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Rifle, cloned from the game's Items.Preset_Ajax_Default (\"M251s Ajax\") [r6/tweaks/SeijaxIconics/Firestorm.yaml lines 103-166]",
+     "icon part \"sj_firestorm\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/Firestorm.yaml lines 103-166]",
+     "numbers: 2.51 shots/s · 30 rds (the sum of its stat modifiers: burst add 1; cycle add 0.133 add 0; cycleBonus add 0 add 2; mag add 30 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.wat_nid_foodshop_02 (\"Totentanz\", Food): stock entry for Items.SJ_Firestorm_Shop, from level 17, always in stock [r6/tweaks/SeijaxIconics/Firestorm.yaml lines 178-184]",
+     "the vendor is Character.wat_nid_foodshop_02, who stands at (-1714.1, 2223.5, 86.2) (spot #wat_nid_ws_foodshop_02, phase \"default\") [the game's world index (communities) + TweakDB Character.wat_nid_foodshop_02.vendorID]"
+    ]
+   },
+   "areaGate": "Watson",
+   "minLevel": 17
+  },
+  {
+   "id": "gambiteer",
+   "name": "Gambiteer",
+   "category": "Shotgun",
+   "type": "Double-barrel shotgun",
+   "tech": "Smart",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A smart shotgun that prefers to lock onto legs: leg hits knock the target down, wound the limb and never kill.",
+   "stats": "Double-barrel shotgun · 5 shots/s · 2 rds · 16 pellets · built on the DB-4 Palica",
+   "howToGet": "Pick it up in Charter Hill, Westbrook, near the Longshore South fast travel point (84 m): the mod places a single pickup there. It lies at the site of Gig: Tyger and Vulture.",
+   "location": "Charter Hill, Westbrook",
+   "requires": [
+    {
+     "id": "sts_wbr_hil_07",
+     "state": "active"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": true,
+   "missableNote": "The gig's own script disables the casino door once the gig is finished, and a player's open bug report on the mod page (31 Jan 2026) says the den can't be reached after that. Then only the console code gets it.",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "It lies in the den under the casino, about 3 m from the gig's safe. Search the den before you leave.",
+    "act": "World loot",
+    "oneAndDone": true,
+    "district": "Westbrook",
+    "subdistrict": "Charter Hill",
+    "ft": "Longshore South",
+    "x": -51.05,
+    "y": -281.1,
+    "prec": "exact spot (the mod's pickup in the gig's den)",
+    "precision": "spot",
+    "pointName": "the mod's pickup in the gig's den",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the pickup in the mod's own sector file",
+     "z": 0.76
+    }
+   },
+   "items": [
+    "346ba0db19",
+    "da0587b612"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Gambiteer",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: at the site of the gig Tyger and Vulture.",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Gambiteer [r6/tweaks/SeijaxIconics/Gambiteer.yaml lines 73-125]",
+     "name \"Gambiteer\" (text key SJ_Gambiteer_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_ShotgunDual, cloned from the game's Items.Preset_Palica_Default (\"DB-4 Palica\") [r6/tweaks/SeijaxIconics/Gambiteer.yaml lines 73-125]",
+     "icon part \"sj_gambiteer\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/Gambiteer.yaml lines 73-125]",
+     "numbers: 5 shots/s · 2 rds · 16 pellets (the sum of its stat modifiers: burst add 1; cycle add 0.2 add 0; cycleBonus add 0; mag add 2 add 0; magBonus add 0; pellets add 16) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "placed in the world at (-51.0, -281.1, 0.8): general_single_item_token.ent holding Items.SJ_Gambiteer_Pickup; loaded always (no quest condition) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\gambiteer\\gambiteer.streamingsector, node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers]",
+     "it lies inside a job's site: 468 of the 718 named world nodes within 30 m belong to sts_wbr_hil_07 (Gig: Tyger and Vulture) [the game's world index (refs.jsonl: every placed node that has a NodeRef)]",
+     "the notes make that job its requirement [data/mods/notes/extra-iconics.json]",
+     "nearest named things: #hil_07_tr_bouncer_attack 2.9 m away; #sts_hil_07_final_loot 2.9 m away, 1.7 m higher; #hil_07_dvc_camera_003 3.0 m away, 2.9 m higher; #hil_07_tr_den_trigger_001 4.2 m away [the game's world index (refs.jsonl: every placed node that has a NodeRef)]"
+    ]
+   }
+  },
+  {
+   "id": "ghost-blade",
+   "name": "Ghost Blade",
+   "category": "Blade",
+   "type": "Katana",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Its damage is split between Thermal, Electrical and Chemical and ignores armor, but it can't block.",
+   "stats": "Katana · built on the Katana",
+   "howToGet": "Pick it up in North Oak, Westbrook, near the Columbarium fast travel point (100 m): the mod places a single pickup there.",
+   "location": "North Oak, Westbrook",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "North Oak Columbarium: the pickup is straight above Johnny Silverhand's plaque, about 11 m higher than the plaque. How you see or reach it is the riddle; it isn't checked in game.",
+    "act": "World loot",
+    "oneAndDone": true,
+    "district": "Westbrook",
+    "subdistrict": "North Oak",
+    "ft": "Columbarium",
+    "x": 246,
+    "y": 615.82,
+    "prec": "exact spot (above Johnny Silverhand's plaque)",
+    "precision": "spot",
+    "pointName": "above Johnny Silverhand's plaque",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the pickup in the mod's own sector file",
+     "z": 135.27
+    }
+   },
+   "items": [
+    "2beef55113",
+    "367b90ad1a",
+    "56a372ff17"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_GhostBlade",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page gives only a riddle (the same one as the item's in-game description) and says it's worth the search.",
+    "proof": [
+     "its own iconic weapon record Items.SJ_GhostBlade [r6/tweaks/SeijaxIconics/GhostBlade.yaml lines 141-173]",
+     "name \"Ghost Blade\" (text key SJ_GhostBlade_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Katana, cloned from the game's Items.Preset_Katana_Default (\"Katana\") [r6/tweaks/SeijaxIconics/GhostBlade.yaml lines 141-173]",
+     "icon part \"sj_ghostblade\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/GhostBlade.yaml lines 141-173]",
+     "placed in the world at (246.0, 615.8, 135.3): general_single_item_token.ent holding Items.SJ_GhostBlade_Pickup; loaded always (no quest condition); placed with it: worldMeshNode [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\ghost_sword\\ghost_sword.streamingsector, node 0 of 2 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers]",
+     "it lies inside a job's site: 17 of the 19 named world nodes within 30 m belong to q204 (New Dawn Fades) [the game's world index (refs.jsonl: every placed node that has a NodeRef)]",
+     "the notes on that site: not a gate: the q204 nodes around it are the Columbarium's plaques (the epilogue's scene uses them), which stand there all game [data/mods/notes/extra-iconics.json]",
+     "nearest named things: #q204_johnny_plaque 2.8 m away, 11.1 m lower; #q204_alt_plaque 3.2 m away, 11.3 m lower; #gloria_martinez_plaque 12.2 m away, 11.7 m lower; #david_martinez_plaque 12.2 m away, 10.9 m lower [the game's world index (refs.jsonl: every placed node that has a NodeRef)]"
+    ]
+   },
+   "areaGate": "Westbrook"
+  },
+  {
+   "id": "high-doom",
+   "name": "High Doom",
+   "category": "Handgun",
+   "type": "Revolver",
+   "tech": "Smart",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Fires explosive rounds; with the Smart Link engaged it fans the hammer with guided shots instead.",
+   "stats": "Revolver · 2.5 shots/s · 8 rds · built on the Overture",
+   "howToGet": "Buy it from Frank's Emporium (the junk shop) in Kabuki, Watson, near the Allen Street fast travel point (42 m). In stock from level 17.",
+   "location": "Kabuki, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Kabuki",
+    "ft": "Allen Street",
+    "x": -1022.67,
+    "y": 1440.83,
+    "prec": "exact spot (Frank's Emporium)",
+    "precision": "spot",
+    "pointName": "Frank's Emporium",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 16.5
+    }
+   },
+   "items": [
+    "16262e0116",
+    "267556e216",
+    "adabb95911"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_HighDoom",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Frank's Emporium in Kabuki, from level 17.",
+    "proof": [
+     "its own iconic weapon record Items.Preset_High_Doom [r6/tweaks/SeijaxIconics/HighDoom.yaml lines 188-250]",
+     "name \"High Doom\" (text key SJ_HighDoom_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Revolver, cloned from the game's Items.Preset_Overture_Default (\"Overture\") [r6/tweaks/SeijaxIconics/HighDoom.yaml lines 188-250]",
+     "icon part \"sj_highdoom\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/HighDoom.yaml lines 188-250]",
+     "numbers: 2.5 shots/s · 8 rds (the sum of its stat modifiers: burst add 1; cycle add 0.4 add 0; cycleBonus add 0; mag add 6 add 0; magBonus add 0 add 0.34; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.wat_kab_junkshop_01 (\"Frank's Emporium\", Junk): stock entry for Items.SJ_HighDoom_Shop, from level 17, always in stock [r6/tweaks/SeijaxIconics/HighDoom.yaml lines 262-267]",
+     "the vendor is Character.wat_kab_junkshop_01, who stands at (-1022.7, 1440.8, 16.5) (spot #wat_kab_junk_01_ws_default, phase \"default\") [the game's world index (communities) + TweakDB Character.wat_kab_junkshop_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson",
+   "minLevel": 17
+  },
+  {
+   "id": "mercy",
+   "name": "Mercy",
+   "category": "Assault Rifle",
+   "type": "Assault Rifle",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A non-lethal air rifle: sedative darts slow the target and hurt over time, and enemies they knock out release toxic fumes. The fire mode switches with a key (Trigger Mode Control).",
+   "stats": "Assault Rifle · 4 shots/s · 21 rds · built on the Nowaki",
+   "howToGet": "Pick it up in the Southern Badlands, 668 m from the Solar Arrays fast travel point: the mod places a single pickup there.",
+   "location": "Southern Badlands, Badlands",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "It lies inside the junk shop, about 1 m from where its customers stand.",
+    "act": "World loot",
+    "oneAndDone": true,
+    "district": "Badlands",
+    "subdistrict": "Southern Badlands",
+    "ft": "Solar Arrays",
+    "x": -985.74,
+    "y": -4420.64,
+    "prec": "exact spot (the mod's pickup in the junk shop)",
+    "precision": "spot",
+    "pointName": "the mod's pickup in the junk shop",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the pickup in the mod's own sector file",
+     "z": 64.96
+    }
+   },
+   "items": [
+    "a711e86415",
+    "d27208620e"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Mercy",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: near the junk vendor of Jackson Plains.",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Mercy [r6/tweaks/SeijaxIconics/Mercy.yaml lines 150-235]",
+     "name \"Mercy\" (text key SJ_Mercy_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Rifle, cloned from the game's Items.Preset_Masamune_Arasaka_2020 (\"Nowaki\") [r6/tweaks/SeijaxIconics/Mercy.yaml lines 150-235]",
+     "icon part \"sj_mercy\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/Mercy.yaml lines 150-235]",
+     "numbers: 4 shots/s · 21 rds (the sum of its stat modifiers: burst add 1; cycle add 0.25 add 0; cycleBonus add 0; mag add 21 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "placed in the world at (-985.7, -4420.6, 65.0): general_single_item_token.ent holding Items.SJ_Mercy_Pickup; loaded always (no quest condition) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\mercy\\mercy.streamingsector, node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers]",
+     "nearest named things: #bls_ina_se5_junkshop_01_ws_client_002 1.2 m away; #bls_ina_se5_junkshop_01_ws_client_001 2.1 m away; #bls_ina_junk_se5_01_tr_interior 2.5 m away; #bls_sm_ina_se5_junkshop_01 2.7 m away [the game's world index (refs.jsonl: every placed node that has a NodeRef)]"
+    ]
+   },
+   "areaGate": "Badlands"
+  },
+  {
+   "id": "mistifier",
+   "name": "Mistifier",
+   "category": "SMG",
+   "type": "SMG",
+   "tech": "Tech",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Shots that pierce a barrier burst into shrapnel that knocks down the enemies behind it.",
+   "stats": "SMG · 15.4 shots/s · 30 rds · built on the Senkoh LX",
+   "howToGet": "Pick it up in Charter Hill, Westbrook, near the Lele Park fast travel point (84 m): the mod places a single pickup there.",
+   "location": "Charter Hill, Westbrook",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "It lies at the Charter Hill clothing shop, on the same floor as the shop's staff.",
+    "act": "World loot",
+    "oneAndDone": true,
+    "district": "Westbrook",
+    "subdistrict": "Charter Hill",
+    "ft": "Lele Park",
+    "x": -242.56,
+    "y": -33.41,
+    "prec": "exact spot (the mod's pickup at the clothing shop)",
+    "precision": "spot",
+    "pointName": "the mod's pickup at the clothing shop",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the pickup in the mod's own sector file",
+     "z": 1.39
+    }
+   },
+   "items": [
+    "94f428e112",
+    "f090f7b519"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Mistifier",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: forgotten in Charter Hill's shopping area.",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Mistifier [r6/tweaks/SeijaxIconics/Mistifier.yaml lines 58-111]",
+     "name \"Mistifier\" (text key SJ_Mistifier_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_SubmachineGun, cloned from the game's Items.Preset_Senkoh_Default (\"Senkoh LX\") [r6/tweaks/SeijaxIconics/Mistifier.yaml lines 58-111]",
+     "icon part \"sj_mistifier\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/Mistifier.yaml lines 58-111]",
+     "numbers: 15.4 shots/s · 30 rds (the sum of its stat modifiers: burst add 1; cycle add 0.13 add 0; cycleBonus add 0 add -0.5; mag add 30 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "placed in the world at (-242.6, -33.4, 1.4): general_single_item_token.ent holding Items.SJ_Mistifier_Pickup; loaded always (no quest condition) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\mistifier\\mistifier.streamingsector, node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers]",
+     "nearest named things: #wbr_hil_ws_wech_01_237 1.4 m away, 5.8 m higher; #wbr_hil_clothingshop_01_ws_020 1.7 m away; #wbr_hil_clothingshop_01_ws_janitor_004 2.0 m away; #wbr_hil_clothingshop_01_ws_manager_001 2.6 m away [the game's world index (refs.jsonl: every placed node that has a NodeRef)]"
+    ]
+   },
+   "areaGate": "Westbrook"
+  },
+  {
+   "id": "net-hound",
+   "name": "Net Hound",
+   "category": "Sniper Rifle",
+   "type": "Sniper Rifle",
+   "tech": "Smart",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "An aimed headshot from stealth fires a sniffer dart: no damage, but it tracks every device on the target's network and wipes their memory of it. Silenced.",
+   "stats": "Sniper Rifle · 1.67 shots/s · 1 rds · built on the Ashura",
+   "howToGet": "Buy it from the trainer in Japantown, Westbrook, near the Skyline & Salinas fast travel point (108 m). In stock from level 25.",
+   "location": "Japantown, Westbrook",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Westbrook",
+    "subdistrict": "Japantown",
+    "ft": "Skyline & Salinas",
+    "x": -354.53,
+    "y": 1366.74,
+    "prec": "exact spot (the trainer near Skyline & Salinas)",
+    "precision": "spot",
+    "pointName": "the trainer near Skyline & Salinas",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 42.13
+    }
+   },
+   "items": [
+    "07c33ae415",
+    "1310b01a11",
+    "812d575316"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_NetHound",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: the netrunner shop in Japantown, from level 41. The mod's stock entry uses the level 25 tier, so the files say 25.",
+    "proof": [
+     "its own iconic weapon record Items.Preset_NetHound [r6/tweaks/SeijaxIconics/NetHound.yaml lines 143-166]",
+     "name \"Net Hound\" (text key SJ_NetHound_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_SniperRifle, cloned from the game's Items.Preset_Ashura_Default (\"Ashura\") [r6/tweaks/SeijaxIconics/NetHound.yaml lines 143-166]",
+     "icon part \"sj_nethound\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/NetHound.yaml lines 143-166]",
+     "numbers: 1.67 shots/s · 1 rds (the sum of its stat modifiers: burst add 1; cycle add 0.6 add 0; cycleBonus add 0; mag add 1 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.wbr_jpn_netrunner_01 (\"Netrunner\", SkillTrainer): stock entry for Items.SJ_NetHound_Shop, from level 25, always in stock [r6/tweaks/SeijaxIconics/NetHound.yaml lines 223-228]",
+     "the vendor is Character.wbr_jpn_netrun_01, who stands at (-354.5, 1366.7, 42.1) (spot #wbr_jpn_netrun_01_ws, phase \"default\") [the game's world index (communities) + TweakDB Character.wbr_jpn_netrun_01.vendorID]"
+    ]
+   },
+   "areaGate": "Westbrook",
+   "minLevel": 25
+  },
+  {
+   "id": "net-ram",
+   "name": "Net Ram",
+   "category": "Sniper Rifle",
+   "type": "Sniper Rifle",
+   "tech": "Smart",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "An aimed headshot fires a breaching dart: no damage, but it briefly jams the target's cyberware and tracks the devices on their network.",
+   "stats": "Sniper Rifle · 1.67 shots/s · 1 rds · built on the Ashura",
+   "howToGet": "Loot it from a body in the Southern Badlands, 777 m from the Protein Farm fast travel point.",
+   "location": "Southern Badlands, Badlands",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "The body lies at an NCPD Scanner site (the game's activity ma_bls_ina_se5_19), next to a shard case.",
+    "act": "World loot",
+    "oneAndDone": true,
+    "district": "Badlands",
+    "subdistrict": "Southern Badlands",
+    "ft": "Protein Farm",
+    "x": -3217.62,
+    "y": -3453.23,
+    "prec": "exact spot (a body at an NCPD Scanner site)",
+    "precision": "spot",
+    "pointName": "a body at an NCPD Scanner site",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the game's container whose loot table the mod adds it to",
+     "z": 67.98
+    }
+   },
+   "items": [
+    "16e5689b13",
+    "6e73f38d0f",
+    "f4d799f916"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_NetRam",
+    "consoleOnly": false,
+    "also": [
+     "Buy it from Herold (the black market) in Dogtown, near the EBM Petrochem Stadium fast travel point (119 m). In stock from level 17. Needs Phantom Liberty."
+    ],
+    "page": "The page says: at the site of an op gone wrong, in Biotechnica Flats.",
+    "proof": [
+     "its own iconic weapon record Items.Preset_NetRam [r6/tweaks/SeijaxIconics/NetRam.yaml lines 69-90]",
+     "name \"Net Ram\" (text key SJ_NetRam_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_SniperRifle, cloned from the game's Items.Preset_Ashura_Default (\"Ashura\") [r6/tweaks/SeijaxIconics/NetRam.yaml lines 69-90]",
+     "icon part \"sj_netram\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/NetRam.yaml lines 69-90]",
+     "numbers: 1.67 shots/s · 1 rds (the sum of its stat modifiers: burst add 1; cycle add 0.6 add 0; cycleBonus add 0; mag add 1 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.BlackMarketer_HUB (\"Herold\", Market): stock entry for Items.SJ_NetRam_Pickup, from level 17, always in stock, only with EP1 [r6/tweaks/SeijaxIconics/NetRam.yaml lines 160-165]",
+     "the vendor is Character.cz_stadium_black_market_01, who stands at (-1400.7, -2007.4, 71.9) (spot #cz_stadium_ws_black_market_01, phase \"A\") [the game's world index (communities) + TweakDB Character.cz_stadium_black_market_01.vendorID]",
+     "added to the loot table LootTables.Loot_ma_bls_ina_se5_19 (drop chance 1) [r6/tweaks/SeijaxIconics/NetRam.yaml lines 147-154]",
+     "that loot table is on a body at (-3217.6, -3453.2, 68.0): #ma_bls_ina_se5_19_loot [the game's world index (ids), sector exterior_-51_-54_1_0, base\\gameplay\\loot\\containers\\bodies\\mb_corpse_container.ent]",
+     "it lies inside a job's site: 19 of the 32 named world nodes within 30 m belong to ma_bls_ina_se5_19 [the game's world index (refs.jsonl: every placed node that has a NodeRef)]",
+     "the notes on that site: not a gate: an NCPD Scanner site is open ground, and the body's container is placed with it [data/mods/notes/extra-iconics.json]",
+     "nearest named things: #ma_bls_ina_se5_19_loot 0.0 m away; #ma_bls_ina_se5_19_tr 0.1 m away, 1.5 m lower; #ma_bls_ina_se5_19 0.1 m away [the game's world index (refs.jsonl: every placed node that has a NodeRef)]"
+    ]
+   },
+   "areaGate": "Badlands"
+  },
+  {
+   "id": "ps-11a-plasma-gun",
+   "name": "PS-11A Plasma Gun",
+   "category": "Shotgun",
+   "type": "Shotgun",
+   "tech": "Power",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Fires one slow plasma shell that sets enemies on fire and weakens their armor.",
+   "stats": "Shotgun · 0.8 shots/s · 1 rds · built on the Carnage",
+   "howToGet": "Buy it from the gunsmith in the Northern Badlands, near the Sunset Motel fast travel point (58 m). In stock from level 25.",
+   "location": "Northern Badlands, Badlands",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Badlands",
+    "subdistrict": "Northern Badlands",
+    "ft": "Sunset Motel",
+    "x": 1677.83,
+    "y": -776.03,
+    "prec": "exact spot (the gunsmith near Sunset Motel)",
+    "precision": "spot",
+    "pointName": "the gunsmith near Sunset Motel",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 50.37
+    }
+   },
+   "items": [
+    "0610667a16",
+    "5617ae171b",
+    "56657abd1a"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_PlasmaShotgun",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: the gun shop outside the Sunset Motel, from level 25.",
+    "proof": [
+     "its own iconic weapon record Items.Preset_PlasmaShotgun [r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml lines 172-225]",
+     "name \"PS-11A Plasma Gun\" (text key SJ_PS11A_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Shotgun, cloned from the game's Items.Preset_Carnage_Default (\"Carnage\") [r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml lines 172-225]",
+     "icon part \"sj_plasmashotgun\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml lines 172-225]",
+     "numbers: 0.8 shots/s · 1 rds (the sum of its stat modifiers: burst add 1; cycle add 1.25 add 0; cycleBonus add 0; mag add 1 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.bls_ina_se1_gunsmith_02 (\"Gun Vendor\", Gunsmith): stock entry for Items.SJ_PlasmaShotgun_Shop, from level 25, always in stock [r6/tweaks/SeijaxIconics/PlasmaShotgun.yaml lines 237-242]",
+     "the vendor is Character.bls_ina_se1_gunsmith_02, who stands at (1677.8, -776.0, 50.4) (spot #bls_ina_se1_ws_gunsmith_02, phase \"default\") [the game's world index (communities) + TweakDB Character.bls_ina_se1_gunsmith_02.vendorID]"
+    ]
+   },
+   "areaGate": "Badlands",
+   "minLevel": 25
+  },
+  {
+   "id": "raijin",
+   "name": "Raijin",
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Tech",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Fires continuously; the second shot of a charged burst hits harder on targets the first one primed, and harder still if they're burning.",
+   "stats": "Pistol · 5 shots/s · 20 rds · built on the JKE-X2 Kenshin",
+   "howToGet": "Pick it up in Northside, Watson, near the NID: Docks fast travel point (267 m): the mod places a single pickup there.",
+   "location": "Northside, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "It lies by a pile of cargo crates; the mod adds three crates of its own a few metres away and higher up. The mod page says you need Fortified Ankles (the charged jump) to reach it.",
+    "act": "World loot",
+    "oneAndDone": true,
+    "district": "Watson",
+    "subdistrict": "Northside",
+    "ft": "NID: Docks",
+    "x": -2095.12,
+    "y": 2559.18,
+    "prec": "exact spot (the mod's pickup by the cargo crates)",
+    "precision": "spot",
+    "pointName": "the mod's pickup by the cargo crates",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the pickup in the mod's own sector file",
+     "z": 18.21
+    }
+   },
+   "items": [
+    "96f7bcd50f"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Raijin",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: near the second-northernmost gate of Arasaka Waterfront, and that reaching it needs Fortified Ankles.",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Raijin [r6/tweaks/SeijaxIconics/Raijin.yaml lines 112-172]",
+     "name \"Raijin\" (text key SJ_Raijin_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Handgun, cloned from the game's Items.Preset_Kenshin_Default (\"JKE-X2 Kenshin\") [r6/tweaks/SeijaxIconics/Raijin.yaml lines 112-172]",
+     "icon part \"sj_raiju\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/Raijin.yaml lines 112-172]",
+     "numbers: 5 shots/s · 20 rds (the sum of its stat modifiers: burst add 1; cycle add 0.2 add 0; cycleBonus add 0; mag add 20 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "placed in the world at (-2095.1, 2559.2, 18.2): general_single_item_token.ent holding Items.SJ_Raijin; loaded always (no quest condition); placed with it: stack_of_crates_a.ent, crate_grey.ent, crate_grey.ent [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\raijin\\raijin.streamingsector, node 3 of 4 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "scylla",
+   "name": "Scylla",
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Power",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A twin pistol: hits weaken defences and can cause Bleeding, and Poison on the target deals double damage. A little Adrenaline per hit in its preferred hand.",
+   "stats": "Pistol · 3.3 shots/s · 12 rds · built on the Unity",
+   "howToGet": "Buy it from the medpoint in the Northern Badlands, 394 m from the Old Turbines fast travel point. In stock at any level.",
+   "location": "Northern Badlands, Badlands",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Badlands",
+    "subdistrict": "Northern Badlands",
+    "ft": "Old Turbines",
+    "x": 3443.63,
+    "y": -1979.41,
+    "prec": "exact spot (the medpoint near Old Turbines)",
+    "precision": "spot",
+    "pointName": "the medpoint near Old Turbines",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 99.48
+    }
+   },
+   "items": [
+    "aab57cdd0f"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Scylla",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: the Medpoint of the Badlands (with Charybdis).",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Scylla [r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml lines 242-295]",
+     "name \"Scylla\" (text key SJ_Scylla_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Handgun, cloned from the game's Items.Preset_Unity_Default (\"Unity\") [r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml lines 242-295]",
+     "icon part \"sj_scylla\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml lines 242-295]",
+     "numbers: 3.3 shots/s · 12 rds (the sum of its stat modifiers: burst add 1; cycle add 0.3 add 0; cycleBonus add 0; mag add 12 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.bls_ina_se1_medicstore_01 (\"Meds Vendor\", Medical): stock entry for Items.SJ_Scylla, at any level, always in stock [r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml lines 352-356]",
+     "the vendor is Character.bls_ina_se1_medicstore_01, who stands at (3443.6, -1979.4, 99.5) (spot #bls_ina_se1_ws_medicstore_01, phase \"default\") [the game's world index (communities) + TweakDB Character.bls_ina_se1_medicstore_01.vendorID]"
+    ]
+   },
+   "areaGate": "Badlands"
+  },
+  {
+   "id": "charybdis",
+   "name": "Charybdis",
+   "category": "Handgun",
+   "type": "Pistol",
+   "tech": "Power",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A twin pistol: hits weaken defences and can Poison, and Bleeding on the target deals double damage. A little Adrenaline per hit in its preferred hand.",
+   "stats": "Pistol · 3.3 shots/s · 12 rds · built on the Unity",
+   "howToGet": "Buy it from the medpoint in the Northern Badlands, 394 m from the Old Turbines fast travel point. In stock at any level.",
+   "location": "Northern Badlands, Badlands",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Badlands",
+    "subdistrict": "Northern Badlands",
+    "ft": "Old Turbines",
+    "x": 3443.63,
+    "y": -1979.41,
+    "prec": "exact spot (the medpoint near Old Turbines)",
+    "precision": "spot",
+    "pointName": "the medpoint near Old Turbines",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 99.48
+    }
+   },
+   "items": [
+    "7eadb0ff12"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Charybdis",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: the Medpoint of the Badlands (with Scylla).",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Charybdis [r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml lines 296-349]",
+     "name \"Charybdis\" (text key SJ_Charybdis_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Handgun, cloned from the game's Items.Preset_Unity_Default (\"Unity\") [r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml lines 296-349]",
+     "icon part \"sj_scylla\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml lines 296-349]",
+     "numbers: 3.3 shots/s · 12 rds (the sum of its stat modifiers: burst add 1; cycle add 0.3 add 0; cycleBonus add 0; mag add 12 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.bls_ina_se1_medicstore_01 (\"Meds Vendor\", Medical): stock entry for Items.SJ_Charybdis, at any level, always in stock [r6/tweaks/SeijaxIconics/ScyllaAndCharybdis.yaml lines 357-360]",
+     "the vendor is Character.bls_ina_se1_medicstore_01, who stands at (3443.6, -1979.4, 99.5) (spot #bls_ina_se1_ws_medicstore_01, phase \"default\") [the game's world index (communities) + TweakDB Character.bls_ina_se1_medicstore_01.vendorID]"
+    ]
+   },
+   "areaGate": "Badlands"
+  },
+  {
+   "id": "slice",
+   "name": "Slice",
+   "category": "Blade",
+   "type": "Machete",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Leap attacks cut the target's armor; blocking an attack stuns the attacker.",
+   "stats": "Machete · built on the Machete",
+   "howToGet": "Pick it up in Kabuki, Watson, near the Allen Street fast travel point: the mod places a single pickup there.",
+   "location": "Kabuki, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "It lies on a rooftop, about 8 m above the street. The mod places a corpse and a blood trail next to it.",
+    "act": "World loot",
+    "oneAndDone": true,
+    "district": "Watson",
+    "subdistrict": "Kabuki",
+    "ft": "Allen Street",
+    "x": -1063.86,
+    "y": 1421.94,
+    "prec": "exact spot (the mod's pickup on a rooftop)",
+    "precision": "spot",
+    "pointName": "the mod's pickup on a rooftop",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the pickup in the mod's own sector file",
+     "z": 14.08
+    }
+   },
+   "items": [
+    "09b6f50b0f",
+    "6504a2c40e",
+    "bb4fd60e15"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Slice",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: on Kabuki's rooftops.",
+    "proof": [
+     "its own iconic weapon record Items.SND_Slice [r6/tweaks/SeijaxIconics/Slice.yaml lines 96-127]",
+     "name \"Slice\" (text key SJ_Slice_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_Machete, cloned from the game's Items.Preset_Machete_Valentinos (\"Machete\") [r6/tweaks/SeijaxIconics/Slice.yaml lines 96-127]",
+     "icon part \"sj_slice\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/Slice.yaml lines 96-127]",
+     "placed in the world at (-1063.9, 1421.9, 14.1): general_single_item_token.ent holding Items.SJ_Slice_Pickup; loaded always (no quest condition); placed with it: mq003_clue_blood.ent, mq003_corpse.ent [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\slice\\slice.streamingsector, node 0 of 3 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers]",
+     "it lies inside a job's site: 45 of the 468 named world nodes within 30 m belong to sts_wat_kab_101 (Gig: Small Man, Big Evil) [the game's world index (refs.jsonl: every placed node that has a NodeRef)]",
+     "the notes on that site: not a gate: the gig Small Man, Big Evil plays in the building below; the rooftop is open [data/mods/notes/extra-iconics.json]",
+     "nearest named things: #wat_kab_ws_wk_02_street_130 4.6 m away, 8.5 m lower; #wat_kab_ws_wk_02_huts_com_043 11.9 m away, 6.7 m higher; #wat_kab_ws_wk_02_street_128 12.4 m away, 8.4 m lower; #kids_template_medium_day_com_010 13.2 m away, 10.8 m lower [the game's world index (refs.jsonl: every placed node that has a NodeRef)]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "special-delivery",
+   "name": "Special Delivery",
+   "category": "Precision Rifle",
+   "type": "Precision Rifle",
+   "tech": "Power",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Fires explosive darts that stick in a target and arm; reloading detonates every armed dart in range.",
+   "stats": "Precision Rifle · 2 shots/s · 3 rds · built on the SOR-22",
+   "howToGet": "Pick it up in Corpo Plaza, City Center, near the Metro: Sarasti & Republic fast travel point (252 m): the mod places a single pickup there.",
+   "location": "Corpo Plaza, City Center",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "It lies at the waterside, next to a freight door and a weapon case.",
+    "act": "World loot",
+    "oneAndDone": true,
+    "district": "City Center",
+    "subdistrict": "Corpo Plaza",
+    "ft": "Metro: Sarasti & Republic",
+    "x": -1238.57,
+    "y": 587.38,
+    "prec": "exact spot (the mod's pickup at the waterside)",
+    "precision": "spot",
+    "pointName": "the mod's pickup at the waterside",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the pickup in the mod's own sector file",
+     "z": 3.65
+    }
+   },
+   "items": [
+    "875a911d0f",
+    "8b67d2aa18",
+    "fa8f02f11f"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_SpecialDelivery",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says only that it's 'on the Akuma'.",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Nailer [r6/tweaks/SeijaxIconics/SpecialDelivery.yaml lines 118-178]",
+     "name \"Special Delivery\" (text key SJ_SDelivery_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_PrecisionRifle, cloned from the game's Items.Preset_Sor22_Default (\"SOR-22\") [r6/tweaks/SeijaxIconics/SpecialDelivery.yaml lines 118-178]",
+     "icon part \"sj_nailer\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/SpecialDelivery.yaml lines 118-178]",
+     "numbers: 2 shots/s · 3 rds (the sum of its stat modifiers: burst add 1; cycle add 0.5 add 0; cycleBonus add 0; mag add 10 add 0 add -7; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "placed in the world at (-1238.6, 587.4, 3.6): general_single_item_token.ent holding Items.SJ_SpecialDelivery_Pickup; loaded always (no quest condition) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\s_delivery\\s_delivery.streamingsector, node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers]",
+     "nearest named things: #sa_ep1_courier_outro_vehicle_004 6.5 m away; #sa_ep1_courier_outro_vehicle_003 7.0 m away; #sa_ep1_courier_outro_trg_whole_boat_search 9.4 m away; #sa_ep1_courier_outro_enemy_14_ws_002 10.1 m away [the game's world index (refs.jsonl: every placed node that has a NodeRef)]"
+    ]
+   },
+   "areaGate": "City Center"
+  },
+  {
+   "id": "thunderstrike",
+   "name": "Thunderstrike",
+   "category": "LMG",
+   "type": "LMG",
+   "tech": "Tech",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A Tech LMG: charged shots from the secondary fire cause stunning EMP blasts. The fire mode switches with a key (Trigger Mode Control).",
+   "stats": "LMG · 4 shots/s · 50 rds · built on the Nekomata",
+   "howToGet": "Pick it up in Downtown, City Center, near the Skyline & Republic fast travel point (99 m): the mod places a single pickup there.",
+   "location": "Downtown, City Center",
+   "requires": [
+    {
+     "id": "q101",
+     "state": "open"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Act 2",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "It lies by a gate with an intercom, at a spot where the game places enemies (its encounter ce_cct_dtn_01).",
+    "act": "World loot",
+    "oneAndDone": true,
+    "district": "City Center",
+    "subdistrict": "Downtown",
+    "ft": "Skyline & Republic",
+    "x": -2338.36,
+    "y": 529.3,
+    "prec": "exact spot (the mod's pickup by the gate)",
+    "precision": "spot",
+    "pointName": "the mod's pickup by the gate",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the pickup in the mod's own sector file",
+     "z": 11.61
+    }
+   },
+   "items": [
+    "3db6c22616",
+    "eba4aaac1d"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Thunderstrike",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: a shady corner of Downtown. It also says photo-mode poses don't grip it, and gives a prop copy for photos (Items.SJ_Thunderstrike_Prop).",
+    "proof": [
+     "its own iconic weapon record Items.SJ_Thunderstrike [r6/tweaks/SeijaxIconics/Thunderstrike.yaml lines 205-293]",
+     "name \"Thunderstrike\" (text key SJ_Thunderstrike_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_LightMachineGun (set by the mod), cloned from the game's Items.Preset_Nekomata_Default (\"Nekomata\") [r6/tweaks/SeijaxIconics/Thunderstrike.yaml lines 205-293]",
+     "icon part \"sj_thunderstrike\" of seijax\\iconic_weapons\\icons\\icons.inkatlas [r6/tweaks/SeijaxIconics/Thunderstrike.yaml lines 205-293]",
+     "numbers: 4 shots/s · 50 rds (the sum of its stat modifiers: burst add 1; cycle add 0.6 add 0 add -0.35; cycleBonus add 0; mag add 4 add 0 add 46; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "placed in the world at (-2338.4, 529.3, 11.6): general_single_item_token.ent holding Items.SJ_Thunderstrike_Pickup; loaded always (no quest condition) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\streaming\\thunderstrike\\thunderstrike.streamingsector, node 0 of 1 (by its node index, read from the field the older sector layout keeps it in); listed in seijax\\iconic_weapons\\streaming\\extra_iconics.streamingblock, which archive/pc/mod/ExtraIconics.archive.xl registers]",
+     "nearest named things: #ce_cct_dtn_01_dvc_intercom_neomilitary_001 1.6 m away; #ce_cct_dtn_01_ws_enemy_002_B 2.5 m away; #ce_cct_dtn_01_ws_enemy_006_B 3.7 m away; #ce_cct_dtn_01_ws_enemy_006_A 4.6 m away [the game's world index (refs.jsonl: every placed node that has a NodeRef)]"
+    ]
+   },
+   "areaGate": "City Center"
+  },
+  {
+   "id": "tzijimura",
+   "name": "Tzijimura",
+   "category": "SMG",
+   "type": "SMG",
+   "tech": "Smart",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A fully automatic smart SMG; while aiming, homing turns off but bullets fly faster and pierce walls.",
+   "stats": "SMG · 6.7 shots/s · 30 rds · built on the TKI-20 Shingen",
+   "howToGet": "Buy it from Iron & Lead (the gunsmith) in Northside, Watson, near the NID: Docks fast travel point. In stock from level 9.",
+   "location": "Northside, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Northside",
+    "ft": "NID: Docks",
+    "x": -1891.04,
+    "y": 2730.46,
+    "prec": "exact spot (Iron & Lead)",
+    "precision": "spot",
+    "pointName": "Iron & Lead",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 7.45
+    }
+   },
+   "items": [
+    "408e0daa12",
+    "eed029b016",
+    "f6cd385817"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "extra-iconics",
+    "name": "Extra Iconics",
+    "author": "Seijax",
+    "version": "2.3.2",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+    "console": "Items.SJ_Tzijimura",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: the gun shop by the docks, from level 9.",
+    "proof": [
+     "its own iconic weapon record Items.Preset_Tzijimura [r6/tweaks/SeijaxIconics/Tzijimura.yaml lines 35-91]",
+     "name \"Tzijimura\" (text key SJ_Tzijimura_name) [archive/pc/mod/ExtraIconics.archive :: seijax\\iconic_weapons\\localization\\en-us.json]",
+     "type Wea_SubmachineGun, cloned from the game's Items.Preset_Shingen_Pimp (\"TKI-20 Shingen\") [r6/tweaks/SeijaxIconics/Tzijimura.yaml lines 35-91]",
+     "icon part \"weapon_Preset_Shingen_Default_None__Pimp\" of base\\gameplay\\gui\\common\\icons\\items\\item_icons1.inkatlas [r6/tweaks/SeijaxIconics/Tzijimura.yaml lines 35-91]",
+     "numbers: 6.7 shots/s · 30 rds (the sum of its stat modifiers: burst add 1; cycle add 0.15 add 0; cycleBonus add 0; mag add 30 add 0; magBonus add 0; pellets add 1) [the mod's tweak records laid over the game's TweakDB (tools/mods/stats.py; the same sum gives the game's own 83 iconic guns their known magazine and fire rate)]",
+     "sold by Vendors.wat_nid_gunsmith_01 (\"Iron & Lead\", Gunsmith): stock entry for Items.SJ_Tzijimura_Shop, from level 9, always in stock [r6/tweaks/SeijaxIconics/Tzijimura.yaml lines 116-121]",
+     "the vendor is Character.wat_nid_gunsmith_01, who stands at (-1891.0, 2730.5, 7.5) (spot #wat_nid_ws_gunsmith_01, phase \"default\") [the game's world index (communities) + TweakDB Character.wat_nid_gunsmith_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson",
+   "minLevel": 9
+  }
+ ],
+ "log": [
+  "sectors in archive/pc/mod/ExtraIconics.archive that no streaming block lists (the game doesn't load them): seijax\\iconic_weapons\\streaming\\ghost_sword\\ghost_sword_chippin_in.streamingsector, seijax\\iconic_weapons\\streaming\\slice\\slice_backup.streamingsector"
+ ],
+ "notes": {
+  "file": "data/mods/notes/extra-iconics.json",
+  "page": {
+   "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+   "read": "2026-11-19",
+   "how": "description and bug reports read in the browser (Nexus blocks plain fetches); the page showed version 2.3.2, last updated 6 Nov 2026",
+   "says": [
+    "The summary says 17 weapons; its list has 18 entries (Scylla & Charybdis are one entry, two weapons). The files define 19.",
+    "It gives one location hint per weapon; the hints are paraphrased per weapon below.",
+    "Level gates on the page: 9 (Tzijimura), 17 (High Doom, Firestorm), 25 (PS-11A, Desert Snake, Dice), 41 (Net Hound). The files agree except Net Hound: its stock entry uses the level 25 tier.",
+    "Bug report 'Gambiteer unobtainable without code' (31 Jan 2026, status 'Being looked at'): a player found the doors to its underground area locked after finishing the gig Tyger and Vulture."
+   ]
+  },
+  "checks": [
+   {
+    "what": "Gambiteer can't be reached once Gig: Tyger and Vulture is finished",
+    "found": "The gig's own scripts disable the casino door (#hil_07_dvc_door_casino, action ForceDisabled) once the fact hil_07_finished is 1. Gambiteer's pickup lies inside the gig's site, about 3 m from its safe (#sts_hil_07_final_loot).",
+    "where": "game quest scripts base/open_world/street_stories/westbrook/charter_hill/sts_wbr_hil_07/phase/sts_wbr_hil_07_bugfixing.questphase (phase 4: check hil_07_finished == 1, two steps before the door action) and ..._ow.questphase (phase 5, node 29); world index refs within 30 m of the pickup",
+    "date": "2026-11-19",
+    "inGame": "not checked in game"
+   },
+   {
+    "what": "Ghost Blade is above Johnny Silverhand's plaque, not beside it",
+    "found": "The pickup is 2.8 m from #q204_johnny_plaque on the map but 11.1 m higher (pickup z 135.3, plaque z 124.2). Nothing named in the game's world data sits at the pickup's height within 14 m. The mod places a vinyl record mesh with it.",
+    "where": "mod sector seijax\\iconic_weapons\\streaming\\ghost_sword\\ghost_sword.streamingsector (2 nodes); world index refs and templates",
+    "date": "2026-11-19",
+    "inGame": "not checked in game: how you see or reach it is the riddle"
+   },
+   {
+    "what": "Four weapons switch fire mode with a key",
+    "found": "The tag ManualTriggerSwap is on Desert Snake, Firestorm, Mercy and Thunderstrike; Trigger Mode Control reads it.",
+    "where": "r6/tweaks/SeijaxIconics/DesertSnake.yaml, Firestorm.yaml, Mercy.yaml, Thunderstrike.yaml",
+    "date": "2026-11-19"
+   }
+  ],
+  "weapons": {
+   "Danger Room": {
+    "effect": "Fires bouncing shrapnel; a hit after two or more ricochets always crits. Doesn't work with Ballistic Coprocessor.",
+    "page": "The page says: Kabuki's gunshop."
+   },
+   "Desert Snake": {
+    "effect": "Primary fire hits harder and adds Chemical damage; secondary fire bursts into small poison clouds that also block healing. The fire mode switches with a key (Trigger Mode Control).",
+    "page": "The page says: Rancho Coronado's gunshop, from level 25."
+   },
+   "Dice": {
+    "effect": "Shots can apply a random status effect; charged shots deal extra Electrical damage, more on stunned or malfunctioning targets. Charged shots ricochet instead of piercing cover.",
+    "page": "The page says: Pacifica's gunshop, from level 25."
+   },
+   "Firestorm": {
+    "effect": "Full auto stacks elemental vulnerability on the target (10 s, up to 5 stacks); semi-auto fires incendiary blasts with extra Thermal damage. The fire mode switches with a key (Trigger Mode Control).",
+    "page": "The page says: the Totentanz's bartender, from level 17."
+   },
+   "Gambiteer": {
+    "effect": "A smart shotgun that prefers to lock onto legs: leg hits knock the target down, wound the limb and never kill.",
+    "page": "The page says: at the site of the gig Tyger and Vulture.",
+    "requires": [
+     {
+      "id": "sts_wbr_hil_07",
+      "state": "active"
+     }
+    ],
+    "missable": true,
+    "missableNote": "The gig's own script disables the casino door once the gig is finished, and a player's open bug report on the mod page (31 Jan 2026) says the den can't be reached after that. Then only the console code gets it.",
+    "hint": "It lies in the den under the casino, about 3 m from the gig's safe. Search the den before you leave.",
+    "pointName": "the mod's pickup in the gig's den"
+   },
+   "Ghost Blade": {
+    "effect": "Its damage is split between Thermal, Electrical and Chemical and ignores armor, but it can't block.",
+    "page": "The page gives only a riddle (the same one as the item's in-game description) and says it's worth the search.",
+    "hint": "North Oak Columbarium: the pickup is straight above Johnny Silverhand's plaque, about 11 m higher than the plaque. How you see or reach it is the riddle; it isn't checked in game.",
+    "pointName": "above Johnny Silverhand's plaque",
+    "site": "not a gate: the q204 nodes around it are the Columbarium's plaques (the epilogue's scene uses them), which stand there all game"
+   },
+   "High Doom": {
+    "effect": "Fires explosive rounds; with the Smart Link engaged it fans the hammer with guided shots instead.",
+    "page": "The page says: Frank's Emporium in Kabuki, from level 17."
+   },
+   "Mercy": {
+    "effect": "A non-lethal air rifle: sedative darts slow the target and hurt over time, and enemies they knock out release toxic fumes. The fire mode switches with a key (Trigger Mode Control).",
+    "page": "The page says: near the junk vendor of Jackson Plains.",
+    "hint": "It lies inside the junk shop, about 1 m from where its customers stand.",
+    "pointName": "the mod's pickup in the junk shop"
+   },
+   "Mistifier": {
+    "effect": "Shots that pierce a barrier burst into shrapnel that knocks down the enemies behind it.",
+    "page": "The page says: forgotten in Charter Hill's shopping area.",
+    "hint": "It lies at the Charter Hill clothing shop, on the same floor as the shop's staff.",
+    "pointName": "the mod's pickup at the clothing shop"
+   },
+   "Net Hound": {
+    "effect": "An aimed headshot from stealth fires a sniffer dart: no damage, but it tracks every device on the target's network and wipes their memory of it. Silenced.",
+    "page": "The page says: the netrunner shop in Japantown, from level 41. The mod's stock entry uses the level 25 tier, so the files say 25."
+   },
+   "Net Ram": {
+    "effect": "An aimed headshot fires a breaching dart: no damage, but it briefly jams the target's cyberware and tracks the devices on their network.",
+    "page": "The page says: at the site of an op gone wrong, in Biotechnica Flats.",
+    "hint": "The body lies at an NCPD Scanner site (the game's activity ma_bls_ina_se5_19), next to a shard case.",
+    "pointName": "a body at an NCPD Scanner site",
+    "site": "not a gate: an NCPD Scanner site is open ground, and the body's container is placed with it"
+   },
+   "PS-11A Plasma Gun": {
+    "effect": "Fires one slow plasma shell that sets enemies on fire and weakens their armor.",
+    "page": "The page says: the gun shop outside the Sunset Motel, from level 25."
+   },
+   "Raijin": {
+    "effect": "Fires continuously; the second shot of a charged burst hits harder on targets the first one primed, and harder still if they're burning.",
+    "page": "The page says: near the second-northernmost gate of Arasaka Waterfront, and that reaching it needs Fortified Ankles.",
+    "hint": "It lies by a pile of cargo crates; the mod adds three crates of its own a few metres away and higher up.",
+    "caveat": "The mod page says you need Fortified Ankles (the charged jump) to reach it.",
+    "pointName": "the mod's pickup by the cargo crates"
+   },
+   "Scylla": {
+    "effect": "A twin pistol: hits weaken defences and can cause Bleeding, and Poison on the target deals double damage. A little Adrenaline per hit in its preferred hand.",
+    "page": "The page says: the Medpoint of the Badlands (with Charybdis)."
+   },
+   "Charybdis": {
+    "effect": "A twin pistol: hits weaken defences and can Poison, and Bleeding on the target deals double damage. A little Adrenaline per hit in its preferred hand.",
+    "page": "The page says: the Medpoint of the Badlands (with Scylla)."
+   },
+   "Slice": {
+    "effect": "Leap attacks cut the target's armor; blocking an attack stuns the attacker.",
+    "page": "The page says: on Kabuki's rooftops.",
+    "hint": "It lies on a rooftop, about 8 m above the street. The mod places a corpse and a blood trail next to it.",
+    "pointName": "the mod's pickup on a rooftop",
+    "site": "not a gate: the gig Small Man, Big Evil plays in the building below; the rooftop is open"
+   },
+   "Special Delivery": {
+    "effect": "Fires explosive darts that stick in a target and arm; reloading detonates every armed dart in range.",
+    "page": "The page says only that it's 'on the Akuma'.",
+    "hint": "It lies at the waterside, next to a freight door and a weapon case.",
+    "pointName": "the mod's pickup at the waterside"
+   },
+   "Thunderstrike": {
+    "effect": "A Tech LMG: charged shots from the secondary fire cause stunning EMP blasts. The fire mode switches with a key (Trigger Mode Control).",
+    "page": "The page says: a shady corner of Downtown. It also says photo-mode poses don't grip it, and gives a prop copy for photos (Items.SJ_Thunderstrike_Prop).",
+    "hint": "It lies by a gate with an intercom, at a spot where the game places enemies (its encounter ce_cct_dtn_01).",
+    "pointName": "the mod's pickup by the gate"
+   },
+   "Tzijimura": {
+    "effect": "A fully automatic smart SMG; while aiming, homing turns off but bullets fly faster and pierce walls.",
+    "page": "The page says: the gun shop by the docks, from level 9."
+   }
+  }
+ }
+}

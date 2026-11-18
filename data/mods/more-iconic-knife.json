@@ -1,0 +1,1683 @@
+{
+ "mod": {
+  "key": "more-iconic-knife",
+  "name": "More Iconic Knife",
+  "author": "RollermineC",
+  "version": "1.4.5",
+  "nexus": 5899,
+  "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899"
+ },
+ "scanned": "2026-11-19",
+ "files": [
+  {
+   "path": "archive/pc/mod/More Iconic Knife.archive",
+   "kind": "archive",
+   "sha256": "083aa9c5621a66b6f281850de395584b57e351162264a45f8473c61a34b31913",
+   "asInstalled": true
+  },
+  {
+   "path": "archive/pc/mod/More Iconic Knife.xl",
+   "kind": "xl",
+   "sha256": "1b26163ea730bb9fca2127e1d65d20181c894aed5b1955ccfbf3d043c1fd8c12",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/More Iconic Knife/damage/damageSystem_mod.reds",
+   "kind": "script",
+   "sha256": "ed234f95fd1d20b21626a6e93f3e0989176a18eeb3494d78ee284cbb931f3720",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/More Iconic Knife/effectors/forceNoCrit.reds",
+   "kind": "script",
+   "sha256": "309a610e1a0641afbcdd1317f532574db1433f5d223a77304237588c5f3f65f1",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/More Iconic Knife/effectors/modifyDamageWithHitDirection.reds",
+   "kind": "script",
+   "sha256": "1e552710af337ada843cba3d1e6508379ab2d86aee5d2648706cafea0eb03b00",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/More Iconic Knife/projectiles/meleeProjectile_mod.reds",
+   "kind": "script",
+   "sha256": "961f0c571fd7ef67c765d40f26159d8a0cb6a9e6c7462c69cdf216cc71f7cbd7",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/More Iconic Knife/ui/damageDigitsControllers_mod.reds",
+   "kind": "script",
+   "sha256": "f816be08961077bc30e795bac081ee219e8d4240210b057b34f465cda7b10238",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/scripts/More Iconic Knife/util.reds",
+   "kind": "script",
+   "sha256": "1e42a3f36d90b62805e6ae0fb51f386c44e448a2a9ca2a6fbfbfe7f970fe615e",
+   "asInstalled": true
+  },
+  {
+   "path": "r6/tweaks/More Iconic Knife.yaml",
+   "kind": "tweak",
+   "sha256": "ba933120c4daf9751b163e2d263df60dd48110cfd6e7ceddca2e645daf13d45b",
+   "asInstalled": true
+  }
+ ],
+ "tweakFiles": [
+  "r6/tweaks/More Iconic Knife.yaml"
+ ],
+ "records": 44,
+ "weapons": [
+  {
+   "name": "Thunderbolt",
+   "record": "Items.MIK_Thunderbolt",
+   "console": "Items.MIK_Thunderbolt",
+   "records": [
+    "Items.MIK_Thunderbolt"
+   ],
+   "props": [],
+   "items": [
+    "c0e9f29f15"
+   ],
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Knife_Stinger",
+    "name": "Stinger"
+   },
+   "keys": {
+    "name": "MoreIconicKnife-Thunderbolt-Name",
+    "description": "MoreIconicKnife-Thunderbolt-Desc",
+    "effect": [
+     "2899444048282938699"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.MIK_Thunderbolt",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       139,
+       156
+      ]
+     }
+    },
+    {
+     "claim": "name \"Thunderbolt\" (text key MoreIconicKnife-Thunderbolt-Name)",
+     "from": {
+      "file": "archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Knife, cloned from the game's Items.Preset_Knife_Stinger (\"Stinger\")",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       139,
+       156
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"Thunderbolt\" of more_iconic_knife\\icon\\item_icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       139,
+       156
+      ]
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Thunderbolt, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       805,
+       807
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases)",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_lch_melee_01",
+     "vendorType": "SkillTrainer",
+     "vendorName": "Coach Fred",
+     "item": "Items.MIK_Thunderbolt",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.wat_lch_melee_01"
+     ],
+     "x": -1430.22,
+     "y": 1338.7,
+     "z": 119.08,
+     "ft": "Megabuilding H10: Atrium",
+     "ftDist": 70,
+     "district": "Watson",
+     "subdistrict": "Little China"
+    }
+   ],
+   "icon": {
+    "atlas": "more_iconic_knife\\icon\\item_icons.inkatlas",
+    "part": "Thunderbolt",
+    "cut": "img/mods/thunderbolt.webp",
+    "texture": "more_iconic_knife/icon/item_icons.png"
+   },
+   "id": "thunderbolt"
+  },
+  {
+   "name": "Psycho Knife",
+   "record": "Items.MIK_Psycho_Knife",
+   "console": "Items.MIK_Psycho_Knife",
+   "records": [
+    "Items.MIK_Psycho_Knife"
+   ],
+   "props": [],
+   "items": [
+    "ebf13c5316"
+   ],
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Knife_Stinger",
+    "name": "Stinger"
+   },
+   "keys": {
+    "name": "MoreIconicKnife-Psycho-Knife-Name",
+    "description": "MoreIconicKnife-Psycho-Knife-Desc",
+    "effect": [
+     "1164828636449643598"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.MIK_Psycho_Knife",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       241,
+       255
+      ]
+     }
+    },
+    {
+     "claim": "name \"Psycho Knife\" (text key MoreIconicKnife-Psycho-Knife-Name)",
+     "from": {
+      "file": "archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Knife, cloned from the game's Items.Preset_Knife_Stinger (\"Stinger\")",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       241,
+       255
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"Psycho_Knife\" of more_iconic_knife\\icon\\item_icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       241,
+       255
+      ]
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Psycho_Knife, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       808,
+       810
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases)",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_lch_melee_01",
+     "vendorType": "SkillTrainer",
+     "vendorName": "Coach Fred",
+     "item": "Items.MIK_Psycho_Knife",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.wat_lch_melee_01"
+     ],
+     "x": -1430.22,
+     "y": 1338.7,
+     "z": 119.08,
+     "ft": "Megabuilding H10: Atrium",
+     "ftDist": 70,
+     "district": "Watson",
+     "subdistrict": "Little China"
+    }
+   ],
+   "icon": {
+    "atlas": "more_iconic_knife\\icon\\item_icons.inkatlas",
+    "part": "Psycho_Knife",
+    "cut": "img/mods/psycho-knife.webp",
+    "texture": "more_iconic_knife/icon/item_icons.png"
+   },
+   "id": "psycho-knife"
+  },
+  {
+   "name": "Nostalgia",
+   "record": "Items.MIK_Nostalgia",
+   "console": "Items.MIK_Nostalgia",
+   "records": [
+    "Items.MIK_Nostalgia"
+   ],
+   "props": [],
+   "items": [
+    "ff88188313"
+   ],
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Knife_Stinger",
+    "name": "Stinger"
+   },
+   "keys": {
+    "name": "MoreIconicKnife-Nostalgia-Name",
+    "description": "MoreIconicKnife-Nostalgia-Desc",
+    "effect": [
+     "6103426679855556"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.MIK_Nostalgia",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       310,
+       330
+      ]
+     }
+    },
+    {
+     "claim": "name \"Nostalgia\" (text key MoreIconicKnife-Nostalgia-Name)",
+     "from": {
+      "file": "archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Knife, cloned from the game's Items.Preset_Knife_Stinger (\"Stinger\")",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       310,
+       330
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"Nostalgia\" of more_iconic_knife\\icon\\item_icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       310,
+       330
+      ]
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Nostalgia, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       811,
+       813
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases)",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_lch_melee_01",
+     "vendorType": "SkillTrainer",
+     "vendorName": "Coach Fred",
+     "item": "Items.MIK_Nostalgia",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.wat_lch_melee_01"
+     ],
+     "x": -1430.22,
+     "y": 1338.7,
+     "z": 119.08,
+     "ft": "Megabuilding H10: Atrium",
+     "ftDist": 70,
+     "district": "Watson",
+     "subdistrict": "Little China"
+    }
+   ],
+   "icon": {
+    "atlas": "more_iconic_knife\\icon\\item_icons.inkatlas",
+    "part": "Nostalgia",
+    "cut": "img/mods/nostalgia.webp",
+    "texture": "more_iconic_knife/icon/item_icons.png"
+   },
+   "id": "nostalgia"
+  },
+  {
+   "name": "DX Homura",
+   "record": "Items.MIK_DX_Homura",
+   "console": "Items.MIK_DX_Homura",
+   "records": [
+    "Items.MIK_DX_Homura"
+   ],
+   "props": [],
+   "items": [
+    "bba9835313"
+   ],
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Tanto_Saburo",
+    "name": "Nehan"
+   },
+   "keys": {
+    "name": "MoreIconicKnife-DX-Homura-Name",
+    "description": "MoreIconicKnife-DX-Homura-Desc",
+    "effect": [
+     "11235500129478701871"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.MIK_DX_Homura",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       403,
+       420
+      ]
+     }
+    },
+    {
+     "claim": "name \"DX Homura\" (text key MoreIconicKnife-DX-Homura-Name)",
+     "from": {
+      "file": "archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Knife, cloned from the game's Items.Preset_Tanto_Saburo (\"Nehan\")",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       403,
+       420
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"DX_Homura\" of more_iconic_knife\\icon\\item_icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       403,
+       420
+      ]
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_DX_Homura, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       814,
+       816
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases)",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_lch_melee_01",
+     "vendorType": "SkillTrainer",
+     "vendorName": "Coach Fred",
+     "item": "Items.MIK_DX_Homura",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.wat_lch_melee_01"
+     ],
+     "x": -1430.22,
+     "y": 1338.7,
+     "z": 119.08,
+     "ft": "Megabuilding H10: Atrium",
+     "ftDist": 70,
+     "district": "Watson",
+     "subdistrict": "Little China"
+    }
+   ],
+   "icon": {
+    "atlas": "more_iconic_knife\\icon\\item_icons.inkatlas",
+    "part": "DX_Homura",
+    "cut": "img/mods/dx-homura.webp",
+    "texture": "more_iconic_knife/icon/item_icons.png"
+   },
+   "id": "dx-homura"
+  },
+  {
+   "name": "Zutsuu",
+   "record": "Items.MIK_Zutsuu",
+   "console": "Items.MIK_Zutsuu",
+   "records": [
+    "Items.MIK_Zutsuu"
+   ],
+   "props": [],
+   "items": [
+    "4a73f4b110"
+   ],
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Tanto_Saburo",
+    "name": "Nehan"
+   },
+   "keys": {
+    "name": "MoreIconicKnife-Zutsuu-Name",
+    "description": "MoreIconicKnife-Zutsuu-Desc",
+    "effect": [
+     "14311952333075234972"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.MIK_Zutsuu",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       447,
+       461
+      ]
+     }
+    },
+    {
+     "claim": "name \"Zutsuu\" (text key MoreIconicKnife-Zutsuu-Name)",
+     "from": {
+      "file": "archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Knife, cloned from the game's Items.Preset_Tanto_Saburo (\"Nehan\")",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       447,
+       461
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"Zutsuu\" of more_iconic_knife\\icon\\item_icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       447,
+       461
+      ]
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Zutsuu, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       817,
+       819
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases)",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_lch_melee_01",
+     "vendorType": "SkillTrainer",
+     "vendorName": "Coach Fred",
+     "item": "Items.MIK_Zutsuu",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.wat_lch_melee_01"
+     ],
+     "x": -1430.22,
+     "y": 1338.7,
+     "z": 119.08,
+     "ft": "Megabuilding H10: Atrium",
+     "ftDist": 70,
+     "district": "Watson",
+     "subdistrict": "Little China"
+    }
+   ],
+   "icon": {
+    "atlas": "more_iconic_knife\\icon\\item_icons.inkatlas",
+    "part": "Zutsuu",
+    "cut": "img/mods/zutsuu.webp",
+    "texture": "more_iconic_knife/icon/item_icons.png"
+   },
+   "id": "zutsuu"
+  },
+  {
+   "name": "Sashimi",
+   "record": "Items.MIK_Sashimi",
+   "console": "Items.MIK_Sashimi",
+   "records": [
+    "Items.MIK_Sashimi"
+   ],
+   "props": [],
+   "items": [
+    "11a114df11"
+   ],
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Chefs_Knife_Default",
+    "name": "Chef's Knife"
+   },
+   "keys": {
+    "name": "MoreIconicKnife-Sashimi-Name",
+    "description": "MoreIconicKnife-Sashimi-Desc",
+    "effect": [
+     "9833694407747098068"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.MIK_Sashimi",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       520,
+       534
+      ]
+     }
+    },
+    {
+     "claim": "name \"Sashimi\" (text key MoreIconicKnife-Sashimi-Name)",
+     "from": {
+      "file": "archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Knife, cloned from the game's Items.Preset_Chefs_Knife_Default (\"Chef's Knife\")",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       520,
+       534
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"Sashimi\" of more_iconic_knife\\icon\\item_icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       520,
+       534
+      ]
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Sashimi, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       820,
+       822
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases)",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_lch_melee_01",
+     "vendorType": "SkillTrainer",
+     "vendorName": "Coach Fred",
+     "item": "Items.MIK_Sashimi",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.wat_lch_melee_01"
+     ],
+     "x": -1430.22,
+     "y": 1338.7,
+     "z": 119.08,
+     "ft": "Megabuilding H10: Atrium",
+     "ftDist": 70,
+     "district": "Watson",
+     "subdistrict": "Little China"
+    }
+   ],
+   "icon": {
+    "atlas": "more_iconic_knife\\icon\\item_icons.inkatlas",
+    "part": "Sashimi",
+    "cut": "img/mods/sashimi.webp",
+    "texture": "more_iconic_knife/icon/item_icons.png"
+   },
+   "id": "sashimi"
+  },
+  {
+   "name": "Flying Guillotine",
+   "record": "Items.MIK_Guillotine",
+   "console": "Items.MIK_Guillotine",
+   "records": [
+    "Items.MIK_Guillotine"
+   ],
+   "props": [],
+   "items": [
+    "801ce08014"
+   ],
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Butchers_Knife_Iconic",
+    "name": "Butcher's Cleaver"
+   },
+   "keys": {
+    "name": "MoreIconicKnife-Guillotine-Name",
+    "description": "MoreIconicKnife-Guillotine-Desc",
+    "effect": [
+     "12916677394500295628"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.MIK_Guillotine",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       665,
+       698
+      ]
+     }
+    },
+    {
+     "claim": "name \"Flying Guillotine\" (text key MoreIconicKnife-Guillotine-Name)",
+     "from": {
+      "file": "archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_LongBlade, cloned from the game's Items.Preset_Butchers_Knife_Iconic (\"Butcher's Cleaver\")",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       665,
+       698
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"Guillotine\" of more_iconic_knife\\icon\\item_icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       665,
+       698
+      ]
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Guillotine, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       823,
+       825
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases)",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_lch_melee_01",
+     "vendorType": "SkillTrainer",
+     "vendorName": "Coach Fred",
+     "item": "Items.MIK_Guillotine",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.wat_lch_melee_01"
+     ],
+     "x": -1430.22,
+     "y": 1338.7,
+     "z": 119.08,
+     "ft": "Megabuilding H10: Atrium",
+     "ftDist": 70,
+     "district": "Watson",
+     "subdistrict": "Little China"
+    }
+   ],
+   "icon": {
+    "atlas": "more_iconic_knife\\icon\\item_icons.inkatlas",
+    "part": "Guillotine",
+    "cut": "img/mods/flying-guillotine.webp",
+    "texture": "more_iconic_knife/icon/item_icons.png"
+   },
+   "id": "flying-guillotine"
+  },
+  {
+   "name": "Green Spear",
+   "record": "Items.MIK_Green_Spear",
+   "console": "Items.MIK_Green_Spear",
+   "records": [
+    "Items.MIK_Green_Spear"
+   ],
+   "props": [],
+   "items": [
+    "87b8ba3f15"
+   ],
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "base": {
+    "record": "Items.Preset_Neurotoxin_Knife_Iconic",
+    "name": "Blue Fang"
+   },
+   "keys": {
+    "name": "MoreIconicKnife-Green-Spear-Name",
+    "description": "MoreIconicKnife-Green-Spear-Desc",
+    "effect": [
+     "11936022360279808037"
+    ]
+   },
+   "evidence": [
+    {
+     "claim": "its own iconic weapon record Items.MIK_Green_Spear",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       772,
+       786
+      ]
+     }
+    },
+    {
+     "claim": "name \"Green Spear\" (text key MoreIconicKnife-Green-Spear-Name)",
+     "from": {
+      "file": "archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json"
+     }
+    },
+    {
+     "claim": "type Wea_Knife, cloned from the game's Items.Preset_Neurotoxin_Knife_Iconic (\"Blue Fang\")",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       772,
+       786
+      ]
+     }
+    },
+    {
+     "claim": "icon part \"Green_Spear\" of more_iconic_knife\\icon\\item_icons.inkatlas",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       772,
+       786
+      ]
+     }
+    },
+    {
+     "claim": "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Green_Spear, at any level, always in stock",
+     "from": {
+      "file": "r6/tweaks/More Iconic Knife.yaml",
+      "sha256": "ba933120c4daf975",
+      "lines": [
+       826,
+       827
+      ]
+     }
+    },
+    {
+     "claim": "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases)",
+     "from": {
+      "file": "the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "kind": "vendor",
+     "vendor": "Vendors.wat_lch_melee_01",
+     "vendorType": "SkillTrainer",
+     "vendorName": "Coach Fred",
+     "item": "Items.MIK_Green_Spear",
+     "minLevel": 0,
+     "always": true,
+     "characters": [
+      "Character.wat_lch_melee_01"
+     ],
+     "x": -1430.22,
+     "y": 1338.7,
+     "z": 119.08,
+     "ft": "Megabuilding H10: Atrium",
+     "ftDist": 70,
+     "district": "Watson",
+     "subdistrict": "Little China"
+    }
+   ],
+   "icon": {
+    "atlas": "more_iconic_knife\\icon\\item_icons.inkatlas",
+    "part": "Green_Spear",
+    "cut": "img/mods/green-spear.webp",
+    "texture": "more_iconic_knife/icon/item_icons.png"
+   },
+   "id": "green-spear"
+  }
+ ],
+ "page": [
+  {
+   "id": "thunderbolt",
+   "name": "Thunderbolt",
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Physical and Electrical damage with a higher Shock chance; thrown, it pierces walls and doubles its armor penetration.",
+   "stats": "Throwing knife · built on the Stinger",
+   "howToGet": "Buy it from Coach Fred (the trainer) in Little China, Watson, near the Megabuilding H10: Atrium fast travel point (70 m). In stock at any level.",
+   "location": "Little China, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Little China",
+    "ft": "Megabuilding H10: Atrium",
+    "x": -1430.22,
+    "y": 1338.7,
+    "prec": "exact spot (Coach Fred)",
+    "precision": "spot",
+    "pointName": "Coach Fred",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 119.08
+    }
+   },
+   "items": [
+    "c0e9f29f15"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "more-iconic-knife",
+    "name": "More Iconic Knife",
+    "author": "RollermineC",
+    "version": "1.4.5",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+    "console": "Items.MIK_Thunderbolt",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store.",
+    "proof": [
+     "its own iconic weapon record Items.MIK_Thunderbolt [r6/tweaks/More Iconic Knife.yaml lines 139-156]",
+     "name \"Thunderbolt\" (text key MoreIconicKnife-Thunderbolt-Name) [archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json]",
+     "type Wea_Knife, cloned from the game's Items.Preset_Knife_Stinger (\"Stinger\") [r6/tweaks/More Iconic Knife.yaml lines 139-156]",
+     "icon part \"Thunderbolt\" of more_iconic_knife\\icon\\item_icons.inkatlas [r6/tweaks/More Iconic Knife.yaml lines 139-156]",
+     "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Thunderbolt, at any level, always in stock [r6/tweaks/More Iconic Knife.yaml lines 805-807]",
+     "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases) [the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "psycho-knife",
+   "name": "Psycho Knife",
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A critical headshot (strong or thrown) deals far less damage but inflicts a 30-second minor Cyberpsychosis. Slower throw recovery.",
+   "stats": "Throwing knife · built on the Stinger",
+   "howToGet": "Buy it from Coach Fred (the trainer) in Little China, Watson, near the Megabuilding H10: Atrium fast travel point (70 m). In stock at any level.",
+   "location": "Little China, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Little China",
+    "ft": "Megabuilding H10: Atrium",
+    "x": -1430.22,
+    "y": 1338.7,
+    "prec": "exact spot (Coach Fred)",
+    "precision": "spot",
+    "pointName": "Coach Fred",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 119.08
+    }
+   },
+   "items": [
+    "ebf13c5316"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "more-iconic-knife",
+    "name": "More Iconic Knife",
+    "author": "RollermineC",
+    "version": "1.4.5",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+    "console": "Items.MIK_Psycho_Knife",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store.",
+    "proof": [
+     "its own iconic weapon record Items.MIK_Psycho_Knife [r6/tweaks/More Iconic Knife.yaml lines 241-255]",
+     "name \"Psycho Knife\" (text key MoreIconicKnife-Psycho-Knife-Name) [archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json]",
+     "type Wea_Knife, cloned from the game's Items.Preset_Knife_Stinger (\"Stinger\") [r6/tweaks/More Iconic Knife.yaml lines 241-255]",
+     "icon part \"Psycho_Knife\" of more_iconic_knife\\icon\\item_icons.inkatlas [r6/tweaks/More Iconic Knife.yaml lines 241-255]",
+     "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Psycho_Knife, at any level, always in stock [r6/tweaks/More Iconic Knife.yaml lines 808-810]",
+     "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases) [the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "nostalgia",
+   "name": "Nostalgia",
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Faster movement, double headshot multiplier and triple damage on strong-attack backstabs; melee hits can headshot, but it can never crit.",
+   "stats": "Throwing knife · built on the Stinger",
+   "howToGet": "Buy it from Coach Fred (the trainer) in Little China, Watson, near the Megabuilding H10: Atrium fast travel point (70 m). In stock at any level.",
+   "location": "Little China, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Little China",
+    "ft": "Megabuilding H10: Atrium",
+    "x": -1430.22,
+    "y": 1338.7,
+    "prec": "exact spot (Coach Fred)",
+    "precision": "spot",
+    "pointName": "Coach Fred",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 119.08
+    }
+   },
+   "items": [
+    "ff88188313"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "more-iconic-knife",
+    "name": "More Iconic Knife",
+    "author": "RollermineC",
+    "version": "1.4.5",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+    "console": "Items.MIK_Nostalgia",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store.",
+    "proof": [
+     "its own iconic weapon record Items.MIK_Nostalgia [r6/tweaks/More Iconic Knife.yaml lines 310-330]",
+     "name \"Nostalgia\" (text key MoreIconicKnife-Nostalgia-Name) [archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json]",
+     "type Wea_Knife, cloned from the game's Items.Preset_Knife_Stinger (\"Stinger\") [r6/tweaks/More Iconic Knife.yaml lines 310-330]",
+     "icon part \"Nostalgia\" of more_iconic_knife\\icon\\item_icons.inkatlas [r6/tweaks/More Iconic Knife.yaml lines 310-330]",
+     "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Nostalgia, at any level, always in stock [r6/tweaks/More Iconic Knife.yaml lines 811-813]",
+     "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases) [the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "dx-homura",
+   "name": "DX Homura",
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Physical and Thermal damage with more Burn; after a crit, all thermal damage crits for 2 seconds.",
+   "stats": "Throwing knife · built on the Nehan",
+   "howToGet": "Buy it from Coach Fred (the trainer) in Little China, Watson, near the Megabuilding H10: Atrium fast travel point (70 m). In stock at any level.",
+   "location": "Little China, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Little China",
+    "ft": "Megabuilding H10: Atrium",
+    "x": -1430.22,
+    "y": 1338.7,
+    "prec": "exact spot (Coach Fred)",
+    "precision": "spot",
+    "pointName": "Coach Fred",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 119.08
+    }
+   },
+   "items": [
+    "bba9835313"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "more-iconic-knife",
+    "name": "More Iconic Knife",
+    "author": "RollermineC",
+    "version": "1.4.5",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+    "console": "Items.MIK_DX_Homura",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store.",
+    "proof": [
+     "its own iconic weapon record Items.MIK_DX_Homura [r6/tweaks/More Iconic Knife.yaml lines 403-420]",
+     "name \"DX Homura\" (text key MoreIconicKnife-DX-Homura-Name) [archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json]",
+     "type Wea_Knife, cloned from the game's Items.Preset_Tanto_Saburo (\"Nehan\") [r6/tweaks/More Iconic Knife.yaml lines 403-420]",
+     "icon part \"DX_Homura\" of more_iconic_knife\\icon\\item_icons.inkatlas [r6/tweaks/More Iconic Knife.yaml lines 403-420]",
+     "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_DX_Homura, at any level, always in stock [r6/tweaks/More Iconic Knife.yaml lines 814-816]",
+     "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases) [the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "zutsuu",
+   "name": "Zutsuu",
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A much higher headshot multiplier for less base damage; thrown headshots always crit.",
+   "stats": "Throwing knife · built on the Nehan",
+   "howToGet": "Buy it from Coach Fred (the trainer) in Little China, Watson, near the Megabuilding H10: Atrium fast travel point (70 m). In stock at any level.",
+   "location": "Little China, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Little China",
+    "ft": "Megabuilding H10: Atrium",
+    "x": -1430.22,
+    "y": 1338.7,
+    "prec": "exact spot (Coach Fred)",
+    "precision": "spot",
+    "pointName": "Coach Fred",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 119.08
+    }
+   },
+   "items": [
+    "4a73f4b110"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "more-iconic-knife",
+    "name": "More Iconic Knife",
+    "author": "RollermineC",
+    "version": "1.4.5",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+    "console": "Items.MIK_Zutsuu",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store.",
+    "proof": [
+     "its own iconic weapon record Items.MIK_Zutsuu [r6/tweaks/More Iconic Knife.yaml lines 447-461]",
+     "name \"Zutsuu\" (text key MoreIconicKnife-Zutsuu-Name) [archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json]",
+     "type Wea_Knife, cloned from the game's Items.Preset_Tanto_Saburo (\"Nehan\") [r6/tweaks/More Iconic Knife.yaml lines 447-461]",
+     "icon part \"Zutsuu\" of more_iconic_knife\\icon\\item_icons.inkatlas [r6/tweaks/More Iconic Knife.yaml lines 447-461]",
+     "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Zutsuu, at any level, always in stock [r6/tweaks/More Iconic Knife.yaml lines 817-819]",
+     "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases) [the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "sashimi",
+   "name": "Sashimi",
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "A higher Bleeding chance, and bonus damage against bleeding enemies.",
+   "stats": "Throwing knife · built on the Chef's Knife",
+   "howToGet": "Buy it from Coach Fred (the trainer) in Little China, Watson, near the Megabuilding H10: Atrium fast travel point (70 m). In stock at any level.",
+   "location": "Little China, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Little China",
+    "ft": "Megabuilding H10: Atrium",
+    "x": -1430.22,
+    "y": 1338.7,
+    "prec": "exact spot (Coach Fred)",
+    "precision": "spot",
+    "pointName": "Coach Fred",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 119.08
+    }
+   },
+   "items": [
+    "11a114df11"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "more-iconic-knife",
+    "name": "More Iconic Knife",
+    "author": "RollermineC",
+    "version": "1.4.5",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+    "console": "Items.MIK_Sashimi",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store.",
+    "proof": [
+     "its own iconic weapon record Items.MIK_Sashimi [r6/tweaks/More Iconic Knife.yaml lines 520-534]",
+     "name \"Sashimi\" (text key MoreIconicKnife-Sashimi-Name) [archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json]",
+     "type Wea_Knife, cloned from the game's Items.Preset_Chefs_Knife_Default (\"Chef's Knife\") [r6/tweaks/More Iconic Knife.yaml lines 520-534]",
+     "icon part \"Sashimi\" of more_iconic_knife\\icon\\item_icons.inkatlas [r6/tweaks/More Iconic Knife.yaml lines 520-534]",
+     "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Sashimi, at any level, always in stock [r6/tweaks/More Iconic Knife.yaml lines 820-822]",
+     "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases) [the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "flying-guillotine",
+   "name": "Flying Guillotine",
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "No fast attack and a slow return, but it always causes Bleeding; thrown headshot crits knock down, and head hits on a downed enemy can dismember and kill.",
+   "stats": "Throwing knife · built on the Butcher's Cleaver",
+   "howToGet": "Buy it from Coach Fred (the trainer) in Little China, Watson, near the Megabuilding H10: Atrium fast travel point (70 m). In stock at any level.",
+   "location": "Little China, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Little China",
+    "ft": "Megabuilding H10: Atrium",
+    "x": -1430.22,
+    "y": 1338.7,
+    "prec": "exact spot (Coach Fred)",
+    "precision": "spot",
+    "pointName": "Coach Fred",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 119.08
+    }
+   },
+   "items": [
+    "801ce08014"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "more-iconic-knife",
+    "name": "More Iconic Knife",
+    "author": "RollermineC",
+    "version": "1.4.5",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+    "console": "Items.MIK_Guillotine",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store.",
+    "proof": [
+     "its own iconic weapon record Items.MIK_Guillotine [r6/tweaks/More Iconic Knife.yaml lines 665-698]",
+     "name \"Flying Guillotine\" (text key MoreIconicKnife-Guillotine-Name) [archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json]",
+     "type Wea_LongBlade, cloned from the game's Items.Preset_Butchers_Knife_Iconic (\"Butcher's Cleaver\") [r6/tweaks/More Iconic Knife.yaml lines 665-698]",
+     "icon part \"Guillotine\" of more_iconic_knife\\icon\\item_icons.inkatlas [r6/tweaks/More Iconic Knife.yaml lines 665-698]",
+     "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Guillotine, at any level, always in stock [r6/tweaks/More Iconic Knife.yaml lines 823-825]",
+     "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases) [the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson"
+  },
+  {
+   "id": "green-spear",
+   "name": "Green Spear",
+   "category": "Throwable",
+   "type": "Throwing knife",
+   "tech": "n/a",
+   "damageType": "",
+   "manufacturer": "",
+   "effect": "Flies fast and straight with no drop and long range; damage grows with distance (up to double at 50 m) and drops point-blank.",
+   "stats": "Throwing knife · built on the Blue Fang",
+   "howToGet": "Buy it from Coach Fred (the trainer) in Little China, Watson, near the Megabuilding H10: Atrium fast travel point (70 m). In stock at any level.",
+   "location": "Little China, Watson",
+   "requires": [
+    {
+     "id": "q001",
+     "state": "done"
+    }
+   ],
+   "unlockSummary": "",
+   "phase": "Prologue",
+   "missable": false,
+   "missableNote": "",
+   "choiceDependent": "",
+   "dlc": "Base",
+   "playstyle": "",
+   "build": "",
+   "sources": [],
+   "confidence": "high",
+   "gate": "",
+   "verified": false,
+   "img": "",
+   "loc": {
+    "job": "",
+    "line": [],
+    "conf": "high",
+    "notes": "",
+    "approx": false,
+    "sameSpotAs": [],
+    "spot": "",
+    "place": "",
+    "note": "",
+    "act": "Vendor",
+    "oneAndDone": false,
+    "district": "Watson",
+    "subdistrict": "Little China",
+    "ft": "Megabuilding H10: Atrium",
+    "x": -1430.22,
+    "y": 1338.7,
+    "prec": "exact spot (Coach Fred)",
+    "precision": "spot",
+    "pointName": "Coach Fred",
+    "kind": "no_job",
+    "modsrc": {
+     "source": "the vendor's spot in the game's world data; the stock entry is in the mod's tweak file",
+     "z": 119.08
+    }
+   },
+   "items": [
+    "87b8ba3f15"
+   ],
+   "modded": true,
+   "mod": {
+    "key": "more-iconic-knife",
+    "name": "More Iconic Knife",
+    "author": "RollermineC",
+    "version": "1.4.5",
+    "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+    "console": "Items.MIK_Green_Spear",
+    "consoleOnly": false,
+    "also": [],
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store.",
+    "proof": [
+     "its own iconic weapon record Items.MIK_Green_Spear [r6/tweaks/More Iconic Knife.yaml lines 772-786]",
+     "name \"Green Spear\" (text key MoreIconicKnife-Green-Spear-Name) [archive/pc/mod/More Iconic Knife.archive :: more_iconic_knife\\localization\\en-us.json]",
+     "type Wea_Knife, cloned from the game's Items.Preset_Neurotoxin_Knife_Iconic (\"Blue Fang\") [r6/tweaks/More Iconic Knife.yaml lines 772-786]",
+     "icon part \"Green_Spear\" of more_iconic_knife\\icon\\item_icons.inkatlas [r6/tweaks/More Iconic Knife.yaml lines 772-786]",
+     "sold by Vendors.wat_lch_melee_01 (\"Coach Fred\", SkillTrainer): stock entry for Items.MIK_Green_Spear, at any level, always in stock [r6/tweaks/More Iconic Knife.yaml lines 826-827]",
+     "the vendor is Character.wat_lch_melee_01, who stands at (-1430.2, 1338.7, 119.1) (spot #ws_wat_lch_melee_01, phase \"default\"; 5 other spots in quest phases) [the game's world index (communities) + TweakDB Character.wat_lch_melee_01.vendorID]"
+    ]
+   },
+   "areaGate": "Watson"
+  }
+ ],
+ "log": [
+  "left out as a template other weapons are cloned from: Items.MIK_Knife_Base (\"test\")",
+  "left out as a template other weapons are cloned from: Items.MIK_Tanto_Base (\"test\")",
+  "left out as a template other weapons are cloned from: Items.MIK_Chefs_Knife_Base (\"test\")",
+  "left out as a template other weapons are cloned from: Items.MIK_Butchers_Knife_Base (\"test\")",
+  "left out as a template other weapons are cloned from: Items.MIK_Neurotoxin_Knife_Base (\"test\")"
+ ],
+ "notes": {
+  "file": "data/mods/notes/more-iconic-knife.json",
+  "page": {
+   "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+   "read": "2026-11-19",
+   "how": "description read in the browser; the page showed version 1.4.5, last updated 17 May 2024, 'compatible with 2.12'",
+   "says": [
+    "The text still says 5 new knives; it lists 8, and the files define 8.",
+    "Where: Coach Fred at Megabuilding H10, or the mod's online store (an optional file that needs Virtual Atelier; not installed here).",
+    "It lists one console command per knife (Items.MIK_...), the same record names the scan finds.",
+    "Read by another session on 2026-11-17 (More-Iconic-Knife/BLUEPRINT.md): some players in the comments couldn't see the knives at Coach Fred's; the console code is the fallback."
+   ]
+  },
+  "checks": [],
+  "weapons": {
+   "Thunderbolt": {
+    "effect": "Physical and Electrical damage with a higher Shock chance; thrown, it pierces walls and doubles its armor penetration.",
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+   },
+   "Psycho Knife": {
+    "effect": "A critical headshot (strong or thrown) deals far less damage but inflicts a 30-second minor Cyberpsychosis. Slower throw recovery.",
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+   },
+   "Nostalgia": {
+    "effect": "Faster movement, double headshot multiplier and triple damage on strong-attack backstabs; melee hits can headshot, but it can never crit.",
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+   },
+   "DX Homura": {
+    "effect": "Physical and Thermal damage with more Burn; after a crit, all thermal damage crits for 2 seconds.",
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+   },
+   "Zutsuu": {
+    "effect": "A much higher headshot multiplier for less base damage; thrown headshots always crit.",
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+   },
+   "Sashimi": {
+    "effect": "A higher Bleeding chance, and bonus damage against bleeding enemies.",
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+   },
+   "Flying Guillotine": {
+    "effect": "No fast attack and a slow return, but it always causes Bleeding; thrown headshot crits knock down, and head hits on a downed enemy can dismember and kill.",
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+   },
+   "Green Spear": {
+    "effect": "Flies fast and straight with no drop and long range; damage grows with distance (up to double at 50 m) and drops point-blank.",
+    "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+   }
+  }
+ }
+}

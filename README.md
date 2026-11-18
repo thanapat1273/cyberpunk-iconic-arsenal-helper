@@ -1,3 +1,40 @@
+# Iconic Arsenal: the modded fork
+
+> **This is a fork. It never goes into the main version.**
+> - **Folder:** `Iconic-Arsenal-Modded`, branch `modded`. The main version is the `Iconic-Arsenal` folder and the `main` branch.
+> - **One way only:** `main` may be merged into `modded` to pick up its fixes. `modded` is never merged or pushed into `main` (a push hook in this copy refuses it), and no pull request goes from it to `main`.
+> - **Open it:** double-click `index.html` in this folder. Not published anywhere yet.
+
+It is the main page plus the iconic weapons your installed mods add.
+
+- **The Modded filter** (beside *Fits my build*): off, the page is the main page. On, the modded weapons are ordinary cards and map pins, with the same statuses. The choice is remembered.
+- **Where the data comes from:** each mod's own files, read by `tools/mods/modscan.py`: the weapon records, names, type and numbers, the shops that stock them with their level gates, the pickups the mod places in the world, the loot tables it adds to. Hints that are only on the mod's page are in `data/mods/notes/`, in our own words.
+- **Every fact has its source:** `data/mods/EVIDENCE.md`, and "How we know" on each card.
+- **A modded card also has:** a *Mod* badge, the console command, other ways to get it (*Also*), the mod and what its page says. A weapon that nothing in its mod hands out has a *Console command only* badge and says the console is the only way.
+- **A magenta dot** on a map pin marks a modded weapon.
+- **Your save:** a modded weapon in V's backpack or stash is read as Owned, like any other. Shop and pickup copies count as the weapon.
+- **Mods scanned so far (28 weapons):**
+
+  | Mod | Weapons | Where |
+  |---|---|---|
+  | Extra Iconics 2.3.2 | 19 | 10 shops (with level gates from 9 to 25), 8 placed pickups, 1 body's loot; Net Ram also at Herold's |
+  | More Iconic Knife 1.4.5 | 8 | Coach Fred, Megabuilding H10 |
+  | Kodama 1.2 | 1 | Console command only (its store needs Virtual Atelier) |
+
+- **After adding, updating or removing a mod:**
+  ```
+  python -I tools/mods/modscan.py discover
+  python -I tools/mods/modscan.py scan
+  python -I build.py data
+  ```
+  How it works, what it can't read yet, and the road to a fully automatic scan: [`tools/mods/README.md`](tools/mods/README.md).
+- **Not in git:** the mod authors' own icons and in-game texts (`local/`, `img/mods/`). They are rebuilt from the installed mods, and the public copy (`site/`) never carries them.
+- **Test:** `node tests/e2e/run.mjs tests/e2e/scenarios/s21_modded.mjs`.
+
+Everything below is the main version's README.
+
+---
+
 # Iconic Arsenal
 
 A standalone page that reads your Cyberpunk 2077 saves and shows which iconic weapons your current story progress has unlocked. No mod, CET or game needed.

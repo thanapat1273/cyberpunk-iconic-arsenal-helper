@@ -1,0 +1,48 @@
+{
+ "about": "What the mod's files can't say: hints from the mod page, in our own words. tools/mods/modscan.py merges this into data/mods/more-iconic-knife.json. Keys under 'weapons' are the in-game names.",
+ "page": {
+  "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+  "read": "2026-11-19",
+  "how": "description read in the browser; the page showed version 1.4.5, last updated 17 May 2024, 'compatible with 2.12'",
+  "says": [
+   "The text still says 5 new knives; it lists 8, and the files define 8.",
+   "Where: Coach Fred at Megabuilding H10, or the mod's online store (an optional file that needs Virtual Atelier; not installed here).",
+   "It lists one console command per knife (Items.MIK_...), the same record names the scan finds.",
+   "Read by another session on 2026-11-17 (More-Iconic-Knife/BLUEPRINT.md): some players in the comments couldn't see the knives at Coach Fred's; the console code is the fallback."
+  ]
+ },
+ "weapons": {
+  "Thunderbolt": {
+   "effect": "Physical and Electrical damage with a higher Shock chance; thrown, it pierces walls and doubles its armor penetration.",
+   "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+  },
+  "Psycho Knife": {
+   "effect": "A critical headshot (strong or thrown) deals far less damage but inflicts a 30-second minor Cyberpsychosis. Slower throw recovery.",
+   "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+  },
+  "Nostalgia": {
+   "effect": "Faster movement, double headshot multiplier and triple damage on strong-attack backstabs; melee hits can headshot, but it can never crit.",
+   "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+  },
+  "DX Homura": {
+   "effect": "Physical and Thermal damage with more Burn; after a crit, all thermal damage crits for 2 seconds.",
+   "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+  },
+  "Zutsuu": {
+   "effect": "A much higher headshot multiplier for less base damage; thrown headshots always crit.",
+   "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+  },
+  "Sashimi": {
+   "effect": "A higher Bleeding chance, and bonus damage against bleeding enemies.",
+   "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+  },
+  "Flying Guillotine": {
+   "effect": "No fast attack and a slow return, but it always causes Bleeding; thrown headshot crits knock down, and head hits on a downed enemy can dismember and kill.",
+   "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+  },
+  "Green Spear": {
+   "effect": "Flies fast and straight with no drop and long range; damage grows with distance (up to double at 50 m) and drops point-blank.",
+   "page": "The page says: Coach Fred at Megabuilding H10, or the online store."
+  }
+ }
+}

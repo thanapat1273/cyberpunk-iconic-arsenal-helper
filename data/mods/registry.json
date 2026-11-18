@@ -1,0 +1,35 @@
+{
+ "about": "The mods tools/mods/modscan.py scans for iconic weapons. Each entry says which installed files are the mod's: an install manifest (lines 'label | path | sha256', paths relative to the game folder) filtered by label, and/or an explicit 'files' list. 'python -I tools/mods/modscan.py discover' lists tweak folders with iconic weapons that no entry covers.",
+ "mods": [
+  {
+   "key": "extra-iconics",
+   "name": "Extra Iconics",
+   "author": "Seijax",
+   "version": "2.3.2",
+   "nexus": 15889,
+   "url": "https://www.nexusmods.com/cyberpunk2077/mods/15889",
+   "manifest": "D:\\Code\\Cyberpunk2077-Modding\\Extra-Iconics\\install-manifest.txt",
+   "labels": ["Extra Iconics", "Unlock modslots"]
+  },
+  {
+   "key": "more-iconic-knife",
+   "name": "More Iconic Knife",
+   "author": "RollermineC",
+   "version": "1.4.5",
+   "nexus": 5899,
+   "url": "https://www.nexusmods.com/cyberpunk2077/mods/5899",
+   "manifest": "D:\\Code\\Cyberpunk2077-Modding\\More-Iconic-Knife\\install-manifest.txt",
+   "labels": ["More Iconic Knife"]
+  },
+  {
+   "key": "kodama",
+   "name": "Kodama - Unique Throwing Knife",
+   "author": "RemmyInit",
+   "version": "1.2",
+   "nexus": 37155,
+   "url": "https://www.nexusmods.com/cyberpunk2077/mods/37155",
+   "manifest": "D:\\Code\\Cyberpunk2077-Modding\\Kodama-Knife\\install-manifest.txt",
+   "labels": ["Kodama"]
+  }
+ ]
+}

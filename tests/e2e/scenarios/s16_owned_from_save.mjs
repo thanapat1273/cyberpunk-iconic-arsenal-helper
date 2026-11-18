@@ -52,11 +52,16 @@ export default async function ({ page, shot, check, note }) {
   const sav = path.join(path.dirname(meta9), "sav.dat");
   const W = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "../../../weapons.json"), "utf8"));
   const map = new Map(); W.forEach(w => (w.items || []).forEach(k => map.set(k, w.id)));
-  const t0 = Date.now(); const expected = inventoryOf(sav, map); note(`Node reader: ${Object.keys(expected).length} iconics in ${Date.now() - t0} ms`);
+  // modded fork: the page reads every weapon it knows from the save, modded ones too (expectedAll), but with the Modded
+  // filter off (the default) it shows and counts only the game's own (expected)
+  const t0 = Date.now(); const expectedAll = inventoryOf(sav, map);
+  const moddedIds = new Set(W.filter(w => w.modded).map(w => w.id));
+  const expected = Object.fromEntries(Object.entries(expectedAll).filter(([id]) => !moddedIds.has(id)));
+  note(`Node reader: ${Object.keys(expected).length} iconics (+${Object.keys(expectedAll).length - Object.keys(expected).length} modded: ${Object.keys(expectedAll).filter(id => moddedIds.has(id)).join(", ") || "none"}) in ${Date.now() - t0} ms`);
 
   await page.goto();
   // a tick made before any save is loaded should carry into the playthrough; pick one the save doesn't hold
-  const tickId = W.find(w => !expected[w.id]).id;
+  const tickId = W.find(w => !expectedAll[w.id] && !w.modded).id;
   await page.eval(`document.querySelector('[data-own="${tickId}"]').click()`);
   await page.setFiles("#fileInput", [meta9, sav]);
   await page.waitFor(`S.save && S.save.inv && (S.save.inv.ids || S.save.inv.error || S.save.inv.missing)`, 30000);
@@ -65,8 +70,8 @@ export default async function ({ page, shot, check, note }) {
     tile: document.querySelector(".tile.passed .l").textContent, nOwned: +document.querySelector("#nOwned").textContent})`);
   note(got.chip.replace(/\s+/g, " ").slice(-90));
   check("page read the inventory", !!got.ids, got.err);
-  const same = got.ids && JSON.stringify(Object.entries(got.ids).sort()) === JSON.stringify(Object.entries(expected).sort());
-  check("page and the separate reader agree on every iconic and where it is", same, { page: got.ids && Object.keys(got.ids).length, node: Object.keys(expected).length });
+  const same = got.ids && JSON.stringify(Object.entries(got.ids).sort()) === JSON.stringify(Object.entries(expectedAll).sort());
+  check("page and the separate reader agree on every iconic and where it is", same, { page: got.ids && Object.keys(got.ids).length, node: Object.keys(expectedAll).length });
   check("save chip says how many iconics the inventory holds", new RegExp(`Inventory: ${Object.keys(expected).length} iconics`).test(got.chip), got.chip.slice(-120));
   check("a tick made before loading the save carries over", got.owned[tickId] === true, Object.keys(got.owned));
   check("Owned = found in the save + ticks", got.nOwned === Object.keys(expected).length + 1, got.nOwned);
@@ -91,5 +96,11 @@ export default async function ({ page, shot, check, note }) {
   await page.goto();
   await page.frames(300);
   const after = await page.eval(`({n: +document.querySelector("#nOwned").textContent, ids: S.save && S.save.inv && S.save.inv.ids ? Object.keys(S.save.inv.ids).length : 0})`);
-  check("after a reload, Owned is still read from the remembered inventory", after.ids === Object.keys(expected).length && after.n === got.nOwned, after);
+  check("after a reload, Owned is still read from the remembered inventory", after.ids === Object.keys(expectedAll).length && after.n === got.nOwned, after);
+  if (moddedIds.size && Object.keys(expectedAll).length > Object.keys(expected).length) {
+    await page.click("#modChip");
+    const on = await page.eval(`({n: +document.querySelector("#nOwned").textContent, chip: document.querySelector("#saveChip").textContent})`);
+    check("Modded on: the modded weapons the save holds count as Owned too", on.n === Object.keys(expectedAll).length + 1 && new RegExp(`Inventory: ${Object.keys(expectedAll).length} iconics`).test(on.chip), on.n);
+    await page.click("#modChip");
+  }
 }

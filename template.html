@@ -151,6 +151,18 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
 .badge.low{color:var(--warn);border-color:#6a4a26}
 .badge.ok{color:var(--cyan);border-color:#2b5c60}
 .badge.lowe{color:var(--gold);border-color:#6b5524}
+.badge.mod{color:#f0a6ff;border-color:#6a2f78;background:#20082a}
+.badge.cmd{color:var(--warn);border-color:#6a4a26}
+.chip.mod[aria-pressed="true"]{background:#d874f0;border-color:#d874f0;color:#1a0420}
+.chip.mod:hover{border-color:#d874f0}
+.code{font-family:var(--mono,ui-monospace,Consolas,monospace);font-size:12px;background:#0b1216;border:1px solid var(--line);padding:1px 5px;word-break:break-all;user-select:all}
+.flavor{font-size:12.5px;font-style:italic;color:var(--faint)}
+.proof{margin-top:5px;font-size:12px;color:var(--muted)}
+.proof summary{cursor:pointer;color:var(--faint)}
+.proof ul{margin:5px 0 0;padding-left:16px;display:grid;gap:3px;word-break:break-word}
+.modline{color:#f0a6ff}
+.pin.modded::before{content:"";position:absolute;left:-5px;top:-5px;width:8px;height:8px;border-radius:50%;background:#e56bff;border:1px solid #1a0420}
+.legend .moddot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e56bff;margin-right:6px;vertical-align:middle}
 .shot{height:132px;display:grid;place-items:center;padding:10px 14px 4px 16px;
   background:radial-gradient(ellipse at 50% 60%,var(--panel-2),var(--panel) 70%);border-bottom:1px solid var(--line)}
 .shot img{max-width:100%;max-height:118px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
@@ -454,6 +466,7 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
             <ul class="suggest" id="suggest" role="listbox" aria-label="Weapons by name" hidden></ul>
           </div>
           <button class="chip" id="fitChip" type="button" aria-pressed="false">Fits my build</button>
+          <button class="chip mod" id="modChip" type="button" aria-pressed="false" hidden title="Also show the iconic weapons your mods add, read from the mods' own files">Modded</button>
           <span class="count" id="count"></span>
         </div>
         <div class="chiprow" id="viewRow"><span class="lab">View</span>
@@ -592,9 +605,17 @@ mark.hit{background:rgba(83,225,230,.2);color:inherit;box-shadow:inset 0 -1px 0 
   </form>
 </section>
 
-<script>
+<!--__MOD_LOCAL__--><script>
 /* ===== Data (generated) ===== */
-const WEAPONS = /*__WEAPONS__*/[];
+/* ALL_WEAPONS is every weapon in the data. WEAPONS is what the page shows: the game's own iconics, plus the modded
+   ones while the Modded filter is on (setModded). Modded entries come from the mods' own files
+   (tools/mods/modscan.py -> data/mods/). */
+const ALL_WEAPONS = /*__WEAPONS__*/[];
+const WEAPONS = ALL_WEAPONS.filter(w => !w.modded);
+/* local extras for modded weapons (local/mods-local.js, written by build.py on a PC that has the mod installed, never
+   committed): the mod's own icon and in-game texts */
+if(window.MOD_LOCAL) ALL_WEAPONS.forEach(w => { const x = w.modded && window.MOD_LOCAL[w.id]; if(!x) return;
+  if(x.img) w.img = x.img; if(x.effect) w.effect = x.effect; if(x.description) w.flavor = x.description; });
 const QUESTS = /*__QUESTS__*/{};
 const MAIN_ORDER = /*__MAIN_ORDER__*/[];
 const PL_ORDER = /*__PL_ORDER__*/[];
@@ -670,7 +691,7 @@ function lz4Block(src, out, op){
 }
 let ITEM_INDEX = null;
 function itemIndex(){
-  if(!ITEM_INDEX){ ITEM_INDEX = new Map(); WEAPONS.forEach(w => (w.items || []).forEach(k => ITEM_INDEX.set(k, w.id))); }
+  if(!ITEM_INDEX){ ITEM_INDEX = new Map(); ALL_WEAPONS.forEach(w => (w.items || []).forEach(k => ITEM_INDEX.set(k, w.id))); }
   return ITEM_INDEX;
 }
 const INV_PLACE = {"1":"backpack", "1000000":"stash"};
@@ -830,7 +851,7 @@ const S = {
   pid: null,            // current playthrough id
   save: null,           // current save summary (parsed or stored)
   prog: {manual:{}, owned:{}, custom:false},
-  filter: {status:"available", classes:new Set(), techs:new Set(), q:"", fit:false},
+  filter: {status:"available", classes:new Set(), techs:new Set(), q:"", fit:false, modded:false},
   showAllQuests:false
 };
 
@@ -980,7 +1001,8 @@ function invLine(s){
   const v = s.inv;
   if(!v) return "";
   if(v.reading) return `<span>Reading V's inventory…</span>`;
-  if(v.ids){ const ids = Object.values(v.ids), n = c => ids.filter(x => x === c).length;
+  if(v.ids){ const shown = new Set(WEAPONS.map(w => w.id)), ids = Object.entries(v.ids).filter(([id]) => shown.has(id)).map(([, p]) => p),
+      n = c => ids.filter(x => x === c).length;
     return `<span>Inventory: <b>${ids.length}</b> iconics (${n("backpack")} in the backpack, ${n("stash")} in the stash${n("other") ? `, ${n("other")} elsewhere` : ""})</span>`; }
   if(v.missing) return `<span>Inventory not read: this save's <span class="mono">sav.dat</span> wasn't picked, so Owned uses your ticks.</span>`;
   return `<span>Couldn't read this save's inventory, so Owned uses your ticks.</span>`;
@@ -1056,11 +1078,12 @@ function searchIndex(w){
   const name = words([w.name]), group = (CLASS_GROUPS.find(([, cats]) => cats.includes(w.category)) || [""])[0];
   return w._sx = {name, full: name.join(" "), compact: name.join(""), levels: [
     null,
-    words([w.type, w.category, group, w.tech, w.manufacturer, w.damageType, w.dlc === "PL" ? "Phantom Liberty" : ""]),
+    words([w.type, w.category, group, w.tech, w.manufacturer, w.damageType, w.dlc === "PL" ? "Phantom Liberty" : "", w.modded ? "modded mod " + ((w.mod || {}).name || "") : ""]),
     words([w.effect, w.stats]),
     words([w.playstyle, w.build]),
     words([w.location, l.district, l.subdistrict, l.place, l.ft, l.spot, l.pointName]),
     words([w.howToGet, w.unlockSummary, l.note, l.missHow, l.start && (l.start.label || l.start.text), l.drop && l.drop.label,
+           w.mod && w.mod.console, ...((w.mod && w.mod.also) || []),
            ...w.requires.map(r => r.name), ...w.requires.map(r => qName(keyOf(r.id))), ...(l.line || [])])]};
 }
 /* one typo: a letter wrong, missing, extra, or two swapped */
@@ -1183,7 +1206,7 @@ function reqNote(r, w){
   const q = QUESTS[keyOf(r.id)] || {}, l = w.loc || {};
   const place = crumbs(w).slice(0, 2).join(" › ") || w.areaGate || "";
   if(r.state === "open" && w.areaGate)
-    return `No job of its own: from that point on, go to ${esc(place)} to pick it up.`;
+    return `No job of its own: from that point on, go to ${esc(place)} to ${l.act === "Vendor" ? "buy it" : "pick it up"}.`;
   let when = q.est && q.pre && q.pre.length ? `Opens ${esc(gateText(q))} <i title="The game's scripts set no story gate for this job, so it follows the story's stage (checked against real saves)">(best guess)</i>. ` : "";
   if(!when && r.st === "locked" && q.pre && q.pre.some(g => g.count)) when = `Opens ${esc(gateText(q, finishedSet()))}. `;
   const miss = r.st === "locked" ? missingFacts(q) : [];
@@ -1211,6 +1234,7 @@ function whereHTML(w){
   if(l.spot && !l.note) h += `<div class="sm">${hesc(cut(l.spot, 220))}</div>`;
   if(l.ft) h += `<div class="sm">Nearest fast travel: ${hesc(l.ft)}</div>`;
   if(l.game && !(l.start && !dropOf(w))) h += `<div class="sm src">${l.start ? "◆ spot from the game files" : "Pin from the game files"}: ${esc(l.game.source)}</div>`;
+  if(l.modsrc) h += `<div class="sm src">Pin from the mod's files: ${esc(l.modsrc.source)}</div>`;
   if(jobLine(w)) h += `<div class="sm">Job line: ${hesc(jobLine(w))}</div>`;
   if(MAP && l.x != null) h += `<button class="btn small maplink" type="button" data-map="${esc(w.id)}">Show on map${l.approx ? " (rough area)" : ""}</button>`;
   return h ? `<dt>Where</dt><dd>${h}</dd>` : "";
@@ -1220,9 +1244,27 @@ function whereText(w){
   return [locLine(w), l.spot ? cut(l.spot, 120) : "", l.ft ? "fast travel: " + l.ft : "", jobLine(w) ? "job line: " + jobLine(w) : "",
     "map pin: " + pinText(l)].filter(Boolean).join("; ");
 }
+/* a modded weapon's own rows on its card: other ways to get it and the console code; then the mod, what its page says,
+   and the facts the scan read from the mod's files, each with the file it was read from */
+function modRows(w){
+  if(!w.modded || !w.mod) return "";
+  const m = w.mod;
+  return (m.also && m.also.length ? `<dt>Also</dt><dd>${m.also.map(a => hesc(a)).join("<br>")}</dd>` : "") +
+    `<dt>Console</dt><dd><code class="code">Game.AddToInventory("${esc(m.console)}", 1)</code><div class="sm">${m.consoleOnly
+      ? "<b>The only way to get it.</b> One line in the CET console (Cyber Engine Tweaks)." : "One line in the CET console. It works whatever your progress."}</div></dd>`;
+}
+function modInfo(w){
+  if(!w.modded || !w.mod) return "";
+  const m = w.mod;
+  return `<dt>Mod</dt><dd>${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.name)}</a>` : esc(m.name)}${m.version ? " " + esc(m.version) : ""}${m.author ? " by " + esc(m.author) : ""}` +
+    (m.page ? `<div class="sm">${hesc(m.page)}</div>` : "") +
+    (m.proof && m.proof.length ? `<details class="proof"><summary>How we know: ${m.proof.length} facts read from the files</summary><ul>${m.proof.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : "") + `</dd>`;
+}
 function card(w, st, note){
   const fit = buildFit(w);
   const badges = [];
+  if(w.modded) badges.push(`<span class="badge mod" title="Not in the base game: added by the mod ${esc((w.mod || {}).name || "")}">Mod · ${esc((w.mod || {}).name || "modded")}</span>`);
+  if(w.modded && w.mod && w.mod.consoleOnly) badges.push(`<span class="badge cmd" title="Nothing in the mod's files places it in the world, a shop or a loot table">Console command only</span>`);
   if(fit) badges.push(`<span class="badge fit ${fit.strong ? "strong" : ""}">Fits build · ${esc(fit.attr)} ${fit.val}</span>`);
   if(w.verified) badges.push(`<span class="badge ok" title="Checked against the Cyberpunk Wiki">Wiki-checked</span>`);
   // a backup only when Herold's rule is just "its job is done"; a rule with a choice in it (Doom Doom) leaves it missable
@@ -1248,7 +1290,8 @@ function card(w, st, note){
     why = `<div class="why">${head}${tail}</div>`;
   }
   if(st.viaLowe) why = `<div class="why">${lostLine ? lostLine + " " : w.gate ? esc(w.gate) + ". " : invKnown() ? "Not in V's backpack or stash. " : "Missed it during the job? "}Buy it from <b>Herold Lowe</b> at the EBM Petrochem Stadium${st.heroldSure ? " (this save meets the game's rule for it)" : factsKnown() ? "" : heroldIf}.</div>`;
-  const src = (w.sources||[]).slice(0,1).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener" title="This weapon's page on the Cyberpunk Wiki (Fandom), text under CC BY-SA 3.0">Wiki page</a> <span class="lic">CC BY-SA</span>`).join("");
+  const src = w.modded ? (w.mod && w.mod.url ? `<a href="${esc(w.mod.url)}" target="_blank" rel="noopener" title="This weapon's mod on Nexus Mods">Mod page</a>` : "")
+    : (w.sources||[]).slice(0,1).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener" title="This weapon's page on the Cyberpunk Wiki (Fandom), text under CC BY-SA 3.0">Wiki page</a> <span class="lic">CC BY-SA</span>`).join("");
   return `<article class="card ${st.status}" data-id="${esc(w.id)}">
     ${w.img ? `<div class="shot"><img src="${esc(w.img)}" alt="${esc(w.name)}" loading="lazy" decoding="async"></div>` : `<div class="shot none"><span>${esc(w.type || w.category)}</span></div>`}
     <div class="head"><div><h3>${hesc(w.name, true)}</h3><div class="kind">${hesc([w.type, w.tech && w.tech !== "n/a" ? w.tech : "", w.damageType, w.manufacturer].filter(Boolean).join(" · "))}</div></div>
@@ -1257,13 +1300,16 @@ function card(w, st, note){
       ${note ? `<div class="matched"><i>Matched in ${esc(note.label)}</i> ${hesc(note.text)}</div>` : ""}
       ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
       <div class="effect">${hesc(w.effect)}</div>
+      ${w.flavor ? `<div class="flavor">${hesc(w.flavor)}</div>` : ""}
       ${w.stats ? `<div class="stats">${hesc(w.stats)}</div>` : ""}
       <dl class="kv">
         <dt>Get it</dt><dd>${hesc(w.howToGet)}</dd>
+        ${modRows(w)}
         ${whereHTML(w)}
         ${w.requires.length ? `<dt>Needs</dt><dd><ul class="reqs">${st.reqs.map(r => reqLine(r, st.status === "owned" ? null : w)).join("")}</ul></dd>` : `<dt>Needs</dt><dd>${hesc(w.unlockSummary || "Nothing special")}</dd>`}
         ${w.playstyle ? `<dt>Play</dt><dd>${hesc(w.playstyle)}</dd>` : ""}
         ${w.build ? `<dt>Build</dt><dd>${hesc(w.build)}</dd>` : ""}
+        ${modInfo(w)}
       </dl>
       ${why}
     </div>
@@ -1312,7 +1358,7 @@ function makeChips(){
   });
   const cc = $("#classChips");
   CLASS_GROUPS.forEach(([g, cats]) => {
-    if(!WEAPONS.some(w => cats.includes(w.category))) return;
+    if(!ALL_WEAPONS.some(w => cats.includes(w.category))) return;
     const b = document.createElement("button"); b.className = "chip"; b.type = "button"; b.textContent = g; b.setAttribute("aria-pressed","false");
     b.onclick = () => { S.filter.classes.has(g) ? S.filter.classes.delete(g) : S.filter.classes.add(g); b.setAttribute("aria-pressed", String(S.filter.classes.has(g))); render(); };
     cc.appendChild(b);
@@ -1605,6 +1651,16 @@ $("#search").addEventListener("blur", () => setTimeout(suggestClose, 120));
 $("#suggest").addEventListener("mousedown", e => e.preventDefault());          // keep focus in the box while clicking
 $("#suggest").addEventListener("click", e => { const li = e.target.closest("[data-sug]"); if(li) suggestPick(li.dataset.sug); });
 $("#fitChip").addEventListener("click", e => { S.filter.fit = !S.filter.fit; e.currentTarget.setAttribute("aria-pressed", String(S.filter.fit)); render(); });
+/* The Modded filter. Off: the game's own iconics only, as on the main page. On: the modded ones too, as ordinary cards,
+   pins, search results and chat answers. The choice is remembered. */
+function setModded(on, quiet){
+  S.filter.modded = !!on;
+  WEAPONS.length = 0; ALL_WEAPONS.forEach(w => { if(on || !w.modded) WEAPONS.push(w); });
+  $("#modChip").setAttribute("aria-pressed", String(!!on));
+  if(MV.sel && !WEAPONS.some(w => w.id === MV.sel)) closePop(true);
+  if(!quiet){ Store.set("app/modded", {on: !!on}); render(); }
+}
+$("#modChip").addEventListener("click", () => setModded(!S.filter.modded));
 document.querySelectorAll(".tile").forEach(t => t.addEventListener("click", () => { S.filter.status = t.dataset.status; render(); }));
 $("#toggleAllQuests").addEventListener("click", () => { S.showAllQuests = !S.showAllQuests; render(); });
 $("#customBox").addEventListener("click", e => {
@@ -1770,6 +1826,7 @@ function buildMap(){
   if(MV.built || !MAP) return; MV.built = true;
   $("#legend").innerHTML = LEGEND.map(([g, n]) => `<span><span class="g" style="color:${(Object.values(ACT).find(a => a[0] === g) || ["", "#aab8c0"])[1]}">${esc(g)}</span>${esc(n)}</span>`).join("") +
     `<span>Border colour = your status · dashed border = rough area only · round pin with a number = several weapons close together (tap to zoom in) · red number = several weapons on one point (tap to fan them out) · a weapon with a job is pinned where the game's own map shows it (its map marker, e.g. an activity's entrance), else where its quest starts · gold ◆ = where you then get it, when that's elsewhere (shown when you select it)</span>`;
+  if(ALL_WEAPONS.some(w => w.modded)) $("#legend").insertAdjacentHTML("beforeend", `<span><i class="moddot"></i>magenta dot on a pin = a weapon a mod adds (Modded filter)</span>`);
   initBase(); buildLabels(); sizeCanvas();
   const v = $("#mapView"); let drag = null; const pts = new Map();
   v.addEventListener("pointerdown", e => {
@@ -1889,14 +1946,14 @@ function clusterPins(){
       box.appendChild(hub); MV.pinEls.push(hub);
       s.items.forEach((it, i) => {
         const [dx, dy] = fan(n, i), [g, col] = actOf(it.w);
-        mk({cls: `fan ${it.st.status}${it.w.loc.approx ? " approx" : ""}${it.w.id === MV.sel ? " sel" : ""}`, glyph: g, color: col,
+        mk({cls: `fan ${it.st.status}${it.w.loc.approx ? " approx" : ""}${it.w.id === MV.sel ? " sel" : ""}${it.w.modded ? " modded" : ""}`, glyph: g, color: col,
           px: s.px, py: s.py, dx, dy, tag: it.w.name, label: `${it.w.name} (${STATUS_LABEL[it.st.status]})`, on: () => select(it.w.id)});
         MV.legs.push([s.px, s.py, dx, dy]);
       });
       continue;
     }
     const top = s.items[0], [g, col] = actOf(top.w);
-    mk({cls: `${top.st.status}${n > 1 ? " stack" : ""}${s.items.every(i => i.w.loc.approx) ? " approx" : ""}${n === 1 && top.w.id === MV.sel ? " sel" : ""}`,
+    mk({cls: `${top.st.status}${n > 1 ? " stack" : ""}${s.items.every(i => i.w.loc.approx) ? " approx" : ""}${n === 1 && top.w.id === MV.sel ? " sel" : ""}${s.items.every(i => i.w.modded) ? " modded" : ""}`,
       glyph: g, color: col, badge: n > 1 ? n : "", px: s.px, py: s.py,
       label: n > 1 ? `${n} weapons on one point: ${s.items.map(i => i.w.name).join(", ")}` : `${top.w.name} (${STATUS_LABEL[top.st.status]})`,
       on: () => select(top.w.id)});
@@ -2059,14 +2116,18 @@ function popHTML(id){
     <button class="fold" type="button" data-fold aria-label="${MV.folded ? "Open the details panel" : "Fold the details panel"}">${MV.folded ? "▸" : "◂"}</button><div class="foldname">${esc(w.name)}</div>
     <div class="pw">${w.img ? `<img src="${esc(w.img)}" alt="">` : "<span></span>"}<div>
       <b>${esc(w.name)}</b> <span class="pill ${st.status}">${STATUS_LABEL[st.status]}</span>
+      ${w.modded && w.mod ? `<div class="sm modline">Mod · ${esc(w.mod.name)}</div>` : ""}
       ${l.job ? `<div class="sm">${esc(l.job)}</div>` : ""}
       <div class="locline">${esc(crumbs(w).join(" › "))}</div></div></div>
     ${quirkHTML(w)}
+    ${w.modded ? `<div class="sm obtain">${esc(w.howToGet)}</div>` : ""}
     ${obtainHTML(w)}
+    ${w.modded && w.mod && w.mod.also ? w.mod.also.map(a => `<div class="sm">Also: ${esc(a)}</div>`).join("") : ""}
     ${l.spot && !l.note ? `<div class="sm">${esc(cut(l.spot, 260))}</div>` : ""}
     ${l.ft ? `<div class="sm">Nearest fast travel: <b class="c">${esc(l.ft)}</b></div>` : ""}
     <div class="sm">Pin: ${l.start ? (l.start.marker ? `the game's own map marker for this ${esc(l.start.kind || "job")}` : "where the quest starts") + (dropOf(w) ? "; the gold ◆ is where you get it" : "") : esc(pinText(l))}</div>
     ${l.game && !(l.start && !dropOf(w)) ? `<div class="sm src">${l.start ? "◆ spot from the game files" : "From the game files"}: ${esc(l.game.source)}</div>` : ""}
+    ${l.modsrc ? `<div class="sm src">From the mod's files: ${esc(l.modsrc.source)}</div>` : ""}
     ${note ? `<div class="sm note">${esc(note)}</div>` : ""}${nav}
     ${route ? `<div class="sm"><b class="c">Route:</b> ${esc(route)}</div>` : ""}
     <button class="btn small" type="button" data-goto="${esc(w.id)}">View card</button>`;
@@ -2139,6 +2200,7 @@ function wTags(w){
   const t = TAGS.filter(([,re]) => re.test(hay)).map(([n]) => n);
   if(w.tech === "Smart") t.push("smart"); if(w.tech === "Tech") t.push("tech"); if(w.category === "Throwable") t.push("throwable");
   if(w.missable) t.push("missable"); if(w.lowe) t.push("lowe-backup"); if(w.dlc === "PL") t.push("phantom-liberty");
+  if(w.modded) t.push("modded"); if(w.modded && w.mod && w.mod.consoleOnly) t.push("console-command-only");
   return [...new Set(t)];
 }
 /* the jobs to play, in order, before a job opens: each unmet gate's first job, finished ("done") or just started */
@@ -2198,7 +2260,8 @@ function weaponIndex(focus){
     }
     else if(st.status === "owned" && st.place) s += ` (${PLACE_LABEL[st.place].toLowerCase()})`;
     const head = [w.id, w.name, [w.type, w.tech && w.tech !== "n/a" ? w.tech : ""].filter(Boolean).join("/"), s, wTags(w).join(",")];
-    return (full ? head.concat([cut(w.effect, 150), cut(w.howToGet, 150), whereText(w)]) : head).join(" | ");
+    const how = (w.modded && w.mod ? `[mod: ${w.mod.name}; console ${w.mod.console}] ` : "") + w.howToGet;
+    return (full ? head.concat([cut(w.effect, 150), cut(how, w.modded ? 260 : 150), whereText(w)]) : head).join(" | ");
   }).join("\n");
 }
 /* The weapons a question is about: best keyword matches for it and the two questions before it, the ones the last
@@ -2234,6 +2297,8 @@ How to answer:
 - For every weapon you recommend, say how/where to get it and which job to do next. If one fits the player's strongest attributes (Reflexes: SMGs, assault rifles, blades; Cool: pistols, revolvers, precision and sniper rifles, throwables; Body: shotguns, LMG/HMG, blunt; Technical: Tech weapons; Intelligence: Smart weapons), say so.
 - When the user asks where something is, always give the subdistrict and district (e.g. "Kabuki, Watson"), the spot, and the nearest fast travel point when the data has one. If the data has a job line (several jobs in a row), list those jobs in order instead of pretending there is one spot. If the map pin is a rough area only, say the exact spot isn't pinned. The cards under your answer have a "Show on map" button.
 - If a weapon is missable or choice-dependent, warn briefly.
+- A weapon tagged "modded" is not in the base game: a mod the player installed adds it. Say which mod when you recommend one. Its how-to-get text names the mod and its console code.
+- A weapon tagged "console-command-only" can't be found or bought in the game at all: say it has to be spawned with its console command (CET), and give the command.
 - Never invent weapons, jobs, effects or numbers that are not in the list. If nothing matches, say so and suggest the closest options.
 WORDING (strict): use only words that exist in Cyberpunk 2077 itself or that the player community uses for it.
 - Job types, exactly as the in-game journal and map show them: Main Job, Side Job, Gig (fixer contracts, always "Gig: <name>"), NCPD Scanner activities (Assault in Progress, Reported Crime, Suspected Organized Crime Activity, Cyberpsycho Sighting), and in Dogtown Increased Criminal Activity and Airdrops.
@@ -2772,7 +2837,8 @@ $("#msgs").addEventListener("click", e => {
 ASK.ready = askInit();
 
 /* ===== Boot ===== */
-WEAPONS.forEach(w => { w.requires = w.requires || []; });
+ALL_WEAPONS.forEach(w => { w.requires = w.requires || []; });
+{ const n = ALL_WEAPONS.filter(w => w.modded).length; if(n){ const c = $("#modChip"); c.hidden = false; c.textContent = `Modded (${n})`; } }
 makeChips();
 render();
 (async () => {
@@ -2780,6 +2846,8 @@ render();
   await Store.init();
   clearTimeout(timer);
   $("#storeNote").textContent = Store.mode === "db" ? "Ticks and owned weapons are saved to your tracker." : "Ticks and owned weapons are saved in this browser.";
+  const pm = ALL_WEAPONS.some(w => w.modded) ? await Store.get("app/modded") : null;
+  if(pm && pm.on) setModded(true, true);
   const last = await Store.get("app/last");
   if(last && last.pid){ await openPlaythrough(last.pid, null); }
   else render();
