@@ -3,7 +3,8 @@
 > **This is a fork. It never goes into the main version.**
 > - **Folder:** `Iconic-Arsenal-Modded`, branch `modded`. The main version is the `Iconic-Arsenal` folder and the `main` branch.
 > - **One way only:** `main` may be merged into `modded` to pick up its fixes. `modded` is never merged or pushed into `main` (a push hook in this copy refuses it), and no pull request goes from it to `main`.
-> - **Open it:** double-click `index.html` in this folder. Not published anywhere yet.
+> - **Open it:** double-click `index.html` in this folder (with the mods' own icons and in-game texts, on a PC that has the mods installed).
+> - **Online:** the branch is on GitHub (pushed 2026-11-19), and Cloudflare builds a preview of the public copy at https://modded.iconic-arsenal.pages.dev. That copy has the facts only: no mod icons, and our own short effect summaries.
 
 It is the main page plus the iconic weapons your installed mods add.
 
