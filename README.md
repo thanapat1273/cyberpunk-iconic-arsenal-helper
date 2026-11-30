@@ -61,6 +61,7 @@ A standalone page that reads your Cyberpunk 2077 saves and shows which iconic we
     - **Can't be missed** (handed to you): the pin at the quest start is all there is.
     - **Can be missed** (found, looted, a boss or NPC drop, a choice or an optional challenge), or **pinned on a map marker more than 30 m from where you get it**: selecting it also shows a gold ◆ where you get it, linked by a dashed line. The note says when in the job it happens and what to do. If Herold Lowe sells it as a backup, the note links to his stall.
     - **No quest** (world loot, NCPD activities, airdrops): one pin at the item.
+    - **More than one place (since 2026-11-12):** some iconics are put in several places by the game. Genjiroh is behind the code-2906 door during Play It Safe, and on a desk in the Arasaka Estate any time from Act 2 (listed in story order). Death and Taxes is at Clouds during Ex-Factor, and in Judy's apartment if you left it there. Skippy lies in an alley in Vista del Rey, and waits in a case at Regina's if you hand it back. The card and the map details then show a toggle (1st, 2nd…, each with its status dot). The chosen place's words, needs and pin drive the card, the details and **Show on map**, and switching in the details moves the selected pin. The weapon counts as available if any of its places is, and that place shows first until you pick one.
   - **Details:** what the weapon does first (its **iconic effect** and weapon type), then where it is, the pin precision and your route. The off-map list shows the effect too.
     - **Where they open:** next to the map, which narrows while they're open and widens back when you close them, so nothing covers it. The map then pans, and zooms out only if it must, so the selected pin, the other pins of its group, the gold ◆ and their labels all stay in view.
     - **Map area 720 to 900 px wide:** the details dock on the map's left edge instead, and ◂ folds them to a strip.
@@ -138,14 +139,13 @@ Rebuild after editing data: `python -I build.py data`
   - **Best guess** (marked on the card): jobs the reader gives no gate (unreached, or open from the start in the scripts) follow their stage: Watson NCPD jobs and Wilson's gun while the prologue's main job runs, other Watson gigs after it, Dogtown with *Dog Eat Dog*, the rest of the city with Act 2. The endings open with the point of no return.
   - **World loot** (no job of its own) opens with its area, and the card says where to go.
   - **Test only:** saves never filter the gates. `python -I tools/gamefiles/quest_flow.py check` and `s15_unlocks` check them against the saves on this machine: on 348 saves, none of the 259 "finished" and count gates is contradicted, and every one of 15,405 finished jobs is open given the rest of its save. The jobs Phantom Liberty's quick start marks done for its premade V aren't held to their gates. `s20_gig_gates` checks each save's facts for the 11,873 finished jobs that have them.
-- **Map pins:** 103 of 116 weapons have a pin (Ozob's Nose: its job's own map pin). 21 sit on their activity's game map marker; for 12 of them the weapon's own spot is the ◆ (Raiju, Agaou and Sparky at their Increased Criminal Activity's entrance; Fenrir at Sacrum Profanum's marker; Volkodav, Rosco, Ogou, Hercules 3AX, Hypercritical, Crimestopper and Pizdets at their gig's; The Headsman at its NCPD job's). Every coordinate comes from a dataset (AMM teleport points, quest-NPC positions, fast travel points); none were typed in by hand.
+- **Map pins:** 103 of 116 weapons have a pin (Ozob's Nose: its job's own map pin). Genjiroh's pin was the Arasaka Estate's fast travel point at the gate, 270 m from the desk. The game files place it twice, and two spots read as a conflict, so the old stand-in stayed. Far-apart copies are now kept as separate places. Weapons inside quest entity templates (Lizzie, Mox, Cottonmouth, Errata, Scalpel and others) are now read from the game files too, which gives 96 game-data pins instead of 80. The build lists every pin still standing in on a fast travel point or landmark: two left, Murphy's Law and Kappa (see `tools/gamefiles/README.md`, "Pin accuracy and occasions"). Erebus now sits on its own Crafting Spec, 149 m from the Canto deck's. 21 sit on their activity's game map marker; for 12 of them the weapon's own spot is the ◆ (Raiju, Agaou and Sparky at their Increased Criminal Activity's entrance; Fenrir at Sacrum Profanum's marker; Volkodav, Rosco, Ogou, Hercules 3AX, Hypercritical, Crimestopper and Pizdets at their gig's; The Headsman at its NCPD job's). Every coordinate comes from a dataset (AMM teleport points, quest-NPC positions, fast travel points); none were typed in by hand.
 
   | Pin precision | Weapons |
   |---|---|
-  | Exact spot | 30 |
-  | Building | 43 |
-  | Nearby street | 19 |
-  | Rough area | 10 |
+  | Exact spot | 51 |
+  | Building | 51 |
+  | Rough area | 1 |
 
   The other 13 have no single spot: V's stash, promo items, and random airdrops.
 - **Fixed by the spot pass (2026-11-08):**

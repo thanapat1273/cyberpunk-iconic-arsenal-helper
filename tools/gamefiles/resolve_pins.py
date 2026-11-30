@@ -31,6 +31,15 @@ WEAP = WEAP["weapons"] if isinstance(WEAP, dict) else WEAP
 TDB, QE, SE, JP = G("tweakdb_iconics.json"), G("quest_item_events.json")["events"], G("scene_item_events.json")["events"], G("journal_pins.json")
 CC = {r["id"]: r for r in G("crosscheck.json")}
 world = World()
+# entity templates that name an item or loot table (template_items.py index). Not the stash wall's display copies
+# (mq000 stash_weapons, "fake" props) or test templates: they show what V already owns, they don't give it
+TPL_INDEX = r"D:\Tools\cp77_extract\investigate\template_items.json"
+TPL_SKIP = re.compile(r"stash_weapons|_fake_|\\test\\|_test\b|debug|showcase", re.I)
+TPL_OF = defaultdict(list)
+for t_, ids_ in (json.load(open(TPL_INDEX, encoding="utf-8")).items() if os.path.exists(TPL_INDEX) else []):
+    if not TPL_SKIP.search(t_):
+        for i_ in ids_:
+            TPL_OF[i_].append(t_)
 
 PREFIX = r"^(main job|side job|gig|ncpd scanner|suspected organized crime activity|cyberpsycho sighting|reported crime|airdrop)\s*:\s*"
 
@@ -68,6 +77,18 @@ def terminals(node, chain, out):
         terminals(x, here, out)
 
 
+def crafting_recipes(r):
+    """the recipes that make this item: <recipe>.craftingResult -> <recipe>_inline.item -> the item. A recipe that only
+    names it in hideOnItemsAdded is another item's recipe, hidden once V has this one (Erebus or the Canto deck in
+    Somewhat Damaged: the deck's spec is not where Erebus's is)"""
+    out = set()
+    for x in r.get("referenced_by") or []:
+        for y in x.get("referenced_by") or []:
+            if y.get("field") == "craftingResult":
+                out.add(y.get("record"))
+    return out
+
+
 def weapon_sources(m):
     names = set(m["records"]) | set(by_name.get((m.get("game_name") or m["name"]).lower(), []))
     items, tables, terms = set(), set(), []
@@ -75,7 +96,10 @@ def weapon_sources(m):
         r = recs.get(rid)
         if not r: continue
         items.add(rid)
+        makes = crafting_recipes(r)
         for rc in r.get("recipes") or []:
+            if rc["record"] not in makes:
+                continue
             items.add(rc["record"])
             for x in rc.get("referenced_by") or []: terminals(x, [rid, rc["record"]], terms)
         for x in r.get("referenced_by") or []:
@@ -105,6 +129,43 @@ def narrow(cands, anchors, limit=120.0):
     if spread is not None and spread <= limit:
         return (c, spread, cands[0][3], "%d place(s), spread %d m" % (len(cands), spread))
     return None
+
+
+JOB_SEG = re.compile(r"^(q\d{3}|sq\d{3}|mq\d{3}|sts_[a-z0-9]+_[a-z]+_\d+|ma_[a-z]+_[a-z]+_\d+|we_ep1_\d+)(?:_|$)")
+
+
+def path_place(path):
+    """the job and the place a world path names, from its prefabs: '.../north_oaks/loc_q113_arasaka_estate_prefabAJP5NXA/
+    ...' -> ('q113', 'arasaka estate'). The innermost job code wins (a gig's token inside a story location)"""
+    job, place = "", ""
+    for seg in (path or "").split("/"):
+        s = re.sub(r"_prefab[A-Z0-9]{7}$", "", seg).strip("{}#")
+        s = re.sub(r"^(loc_pr_|loc_)", "", s)
+        m = JOB_SEG.match(s)
+        if m:
+            job = m.group(1)
+            rest = s[len(m.group(1)):].strip("_")
+            if rest and not re.search(r"(^|_)(gameplay|loot|lt|token|prefab)(_|$)", rest) and not place:
+                place = rest.replace("_", " ")
+    return job, place
+
+
+def appearances(cands, limit=120.0):
+    """a weapon placed in several places far apart (Genjiroh: the Arasaka Estate and Play It Safe's parade; Death and
+    Taxes: Clouds and Judy's apartment) is not ambiguous: each place is an occasion of its own. Groups within 120 m,
+    each with its centre, the job and place its world path names, and its label"""
+    groups = []
+    for c in cands:
+        g = next((g for g in groups if dist(g[0], c) <= limit), None)
+        if g: g.append(c)
+        else: groups.append([c])
+    out = []
+    for g in groups:
+        (x, y, z), spread = centre(g)
+        job, place = path_place(g[0][4] if len(g[0]) > 4 else "")
+        out.append({"x": round(x, 2), "y": round(y, 2), "z": round(z, 2), "spread_m": round(spread or 0), "job": job, "place": place,
+                    "label": g[0][3], "path": re.sub(r"_prefab[A-Z0-9]{7}", "", g[0][4] if len(g[0]) > 4 else "")[:300]})
+    return out
 
 
 def job_prefixes(w):
@@ -154,12 +215,22 @@ for m in TDB["our_weapons"]["mapping"]:
     items, tables, terms = weapon_sources(m)
     picks = {}
 
-    # placed: item records or their loot tables on a world object
+    # placed: item records or their loot tables on a world object, or in the entity template a node places
+    # (template_items.py: Lizzie's q105_mox_gun_token.ent holds Items.Preset_Omaha_Suzie)
     pl = []
+
+    def add_placed(h, label):
+        ref = h[7] if len(h) > 7 else ""
+        x, y, z, moved = world.checked(h[0], h[1], h[2], ref)
+        pl.append((x, y, z, label + (" (position from its prefab's other nodes)" if moved else ""), ref))
     for i in sorted(items | (tables - POOLS)):
         for h in world.tdb(i) + world.tdb(tdb_hash(i)):
-            pl.append((h[0], h[1], h[2], "%s holding %s" % (readable_tpl(h[5]) or h[4] or h[3], i)))
+            add_placed(h, "%s holding %s" % (readable_tpl(h[5]) or h[4] or h[3], i))
+        for t in TPL_OF.get(i, []):
+            for h in world.tpl_nodes(t):
+                add_placed(h, "%s holding %s" % (readable_tpl(t), i))
     if pl: picks["placed"] = narrow(pl, anchors)
+    apps = appearances(pl)
 
     # pickups / containers from quest and scene events; NPC carriers only in phases of the weapon's own job
     pre = job_prefixes(w)
@@ -226,6 +297,8 @@ for m in TDB["our_weapons"]["mapping"]:
     row = {"id": w["id"], "name": w["name"], "job": loc.get("job"), "current": [round(cur[0], 1), round(cur[1], 1)] if cur else None,
            "current_precision": loc.get("precision"), "sources_found": {k: bool(v) for k, v in picks.items()},
            "ambiguous": [k for k, v in picks.items() if v is None]}
+    if len(apps) > 1:
+        row["appearances"] = apps
     if chosen:
         (x, y, z), spread, label, note = picks[chosen]
         prec = "spot" if chosen in ("placed", "pickup", "boss") and (spread or 0) <= 15 else "building" if (spread or 0) <= 60 else "street"
@@ -233,6 +306,8 @@ for m in TDB["our_weapons"]["mapping"]:
                     "label": label, "note": note, "spread_m": round(spread or 0),
                     "moved_m": round(dist((x, y), cur)) if cur else None})
         row["others"] = {k: [round(v[0][0], 1), round(v[0][1], 1)] for k, v in picks.items() if v and k != chosen}
+        if anchors:                                 # how far from the job's own map pins (journal_pins.json)
+            row["anchor_m"] = round(min(dist((x, y), a) for a in anchors))
     results.append(row)
 
 # ---- which results to apply, and a readable pin label ----
@@ -284,6 +359,11 @@ for r in results:
                   "pointName": partner["pointName"], "apply": True,
                   "apply_reason": "same spot as %s (%s)" % (partner["name"], partner["source"])})
         r["moved_m"] = round(dist((r["x"], r["y"]), r["current"])) if r["current"] else None
+    elif r.get("anchor_m") is not None and r["anchor_m"] <= 50 and (picks_file.get(r["name"]) or {}).get("precision") == "area":
+        # our pin is only a rough area (Widow Maker: "Rocky Ridge"), and the job's own map pins (game files) confirm the
+        # NPC's spot. A precise pin of ours that disagrees stays for review: a story NPC's spot in one phase of the job
+        # isn't always where you get the weapon (#kruger in Firestarter's deal phase, not the market where you loot Murphy)
+        r["apply"], r["apply_reason"] = True, "NPC spot in the job's own phase, %d m from the job's own map pins; our pin was a rough area" % r["anchor_m"]
     elif r.get("moved_m") is not None and r["moved_m"] <= 80:
         r["apply"], r["apply_reason"] = True, "NPC spot in the job's own phase, within 80 m of our pin"
     else:

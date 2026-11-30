@@ -7,6 +7,9 @@
   {"id": "o-five", "x": -985.38, "y": -1605.1, "precision": "building", "source": "quest",
    "label": "Beat on the Brat: Arroyo, Defeat Buck (#mq025_com_buck)",
    "why": "Comes from Buck's crew after the Arroyo fight; the journal pins Buck in the ring."},
+  {"id": "dying-night", "x": -1447.0, "y": 1318.0, "precision": "building", "source": "quest", "pointName": "Wilson at his 2nd Amendment shop, Megabuilding H10",
+   "label": "The Gun: Collect your gun from Wilson (#q001_mp_wilson_gives_gun)",
+   "why": "Wilson hands it over at his 2nd Amendment shop in Megabuilding H10; the job's journal pins that hand-over (#q001_mp_wilson_gives_gun), and Wilson's own spawn in the phase q001_give_weapon is 3 m away. The quest and scene item events show no give for it, so resolve_pins.py had no source; the old pin was the Megabuilding H10: Atrium fast travel point, 66 m away (2026-11-12)."},
   {"id": "guts", "x": -1447.79, "y": -125.87, "precision": "building", "source": "landmark",
    "label": "the three praying monks, south Memorial Park (#cs_monks_com_006)",
    "why": "World loot in the bushes next to the three praying monks in the south of Memorial Park; the monks' spot is in the world index (corpo_plaza openworld community cs_monks_001)."}

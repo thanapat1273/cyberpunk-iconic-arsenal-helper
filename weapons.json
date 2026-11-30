@@ -236,8 +236,8 @@
    "subdistrict": "Red Peaks",
    "spot": "Dex's body at the Municipal Landfill, in the spot where he was left, a bit past the end of the road south of the fast travel point; available after the Playing for Time part of the story",
    "ft": "Medeski Fuel Station (alt: Sunset Motel)",
-   "x": 1543.566,
-   "y": -1974.139,
+   "x": 1547.54,
+   "y": -1977.55,
    "prec": "exact spot (Dex's body, Municipal Landfill, Badlands)",
    "approx": false,
    "line": [],
@@ -247,6 +247,14 @@
    "pointName": "Dex's body, Municipal Landfill, Badlands",
    "place": "Municipal Landfill",
    "sameSpotAs": [],
+   "before_game": [
+    1543.57,
+    -1974.14
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "q101 dex corpse holding LootTables.q101_dex_corpse_lt"
+   },
    "kind": "no_job",
    "note": "After Playing for Time, go to Dex's body at the Municipal Landfill, a bit past the end of the road south of the fast travel point, and loot Plan B from him."
   },
@@ -339,8 +347,8 @@
   "manufacturer": "Arasaka",
   "effect": "A talking smart pistol that picks its own mode: all headshots or only limbs, depending on the choice you make.",
   "stats": "Pistol · 40 dmg/hit · 6.7 shots/s · 30 rds",
-  "howToGet": "Next to a body in an alley in Vista del Rey (Machine Gun). If you hand it back, Regina later lets you pick it up again.",
-  "location": "Vista del Rey, Heywood",
+  "howToGet": "Machine Gun: next to a body in an alley in Vista del Rey; picking it up starts the job.",
+  "location": "Vista Del Rey, Heywood",
   "requires": [
    {
     "id": "mq007_smartgun",
@@ -350,8 +358,8 @@
   ],
   "unlockSummary": "",
   "phase": "Act 2",
-  "missable": false,
-  "missableNote": "",
+  "missable": true,
+  "missableNote": "If you hand it back to Regina, it waits in a case at her place instead.",
   "choiceDependent": "",
   "dlc": "Base",
   "playstyle": "Flexible smart pistol with lethal/non-lethal modes.",
@@ -368,7 +376,7 @@
    "job": "Side Job: Machine Gun",
    "oneAndDone": true,
    "district": "Heywood",
-   "subdistrict": "Vista del Rey",
+   "subdistrict": "Vista Del Rey",
    "spot": "Alley beside a dead body; climb boxes and a fence to reach it.",
    "ft": "College St",
    "x": -995.78,
@@ -391,13 +399,112 @@
     "ref": "general single item token holding Items.mq007_skippy"
    },
    "kind": "no_job",
-   "note": "Skippy lies next to a body in an alley in Vista del Rey; climb the boxes and the fence to reach it. Picking it up starts the Side Job Machine Gun, and if you hand it back to Regina, she later lets you pick it up again."
+   "note": "Skippy lies next to a body in an alley in Vista del Rey; climb the boxes and the fence to reach it. Picking it up starts the Side Job Machine Gun, and if you hand it back to Regina, she later lets you pick it up again.",
+   "start": null,
+   "drop": null
   },
   "items": [
    "58c0fcf212",
    "a56f150f26",
    "cf702d2b1c",
    "f99509c01d"
+  ],
+  "areaGate": null,
+  "occ": [
+   {
+    "tab": "Vista del Rey alley",
+    "loc": {
+     "act": "Side Job",
+     "job": "Side Job: Machine Gun",
+     "oneAndDone": true,
+     "district": "Heywood",
+     "subdistrict": "Vista Del Rey",
+     "spot": "Alley beside a dead body; climb boxes and a fence to reach it.",
+     "ft": "College St",
+     "x": -995.78,
+     "y": -710.86,
+     "prec": "exact spot (Alley beside a body, Vista del Rey)",
+     "approx": false,
+     "line": [],
+     "conf": "medium",
+     "notes": "One guide puts the marker between the College St and Shooting Range FT points.",
+     "precision": "spot",
+     "pointName": "Alley beside a body, Vista del Rey",
+     "place": "",
+     "sameSpotAs": [],
+     "before_game": [
+      -992.74,
+      -709.76
+     ],
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "general single item token holding Items.mq007_skippy"
+     },
+     "kind": "no_job",
+     "note": "Skippy lies next to a body in an alley in Vista del Rey; climb the boxes and the fence to reach it. Picking it up starts the Side Job Machine Gun, and if you hand it back to Regina, she later lets you pick it up again.",
+     "start": null,
+     "drop": null
+    },
+    "location": "Vista Del Rey, Heywood",
+    "howToGet": "Machine Gun: next to a body in an alley in Vista del Rey; picking it up starts the job.",
+    "requires": [
+     {
+      "id": "mq007_smartgun",
+      "name": "Machine Gun",
+      "state": "active"
+     }
+    ],
+    "missable": true,
+    "missableNote": "If you hand it back to Regina, it waits in a case at her place instead.",
+    "areaGate": null
+   },
+   {
+    "tab": "Regina's case",
+    "loc": {
+     "act": "Side Job",
+     "job": "Side Job: Machine Gun",
+     "oneAndDone": true,
+     "district": "Watson",
+     "subdistrict": "Kabuki",
+     "spot": "Alley beside a dead body; climb boxes and a fence to reach it.",
+     "ft": "College St",
+     "x": -1146.81,
+     "y": 1580.65,
+     "prec": "exact spot (Case at Regina's place)",
+     "approx": false,
+     "line": [],
+     "conf": "medium",
+     "notes": "One guide puts the marker between the College St and Shooting Range FT points.",
+     "precision": "spot",
+     "pointName": "Case at Regina's place",
+     "place": "Regina's place",
+     "sameSpotAs": [],
+     "before_game": [
+      -992.74,
+      -709.76
+     ],
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "mq007 case holding LootTables.mq007_loot_skippy_post_quest"
+     },
+     "kind": "no_job",
+     "note": "If you return Skippy to Regina at the end of Machine Gun, the game puts it in a case at her place in Kabuki afterwards; pick it up there.",
+     "start": null,
+     "drop": null
+    },
+    "location": "Regina's place, Kabuki, Watson",
+    "howToGet": "Handed Skippy back to Regina in Machine Gun? It waits in a case at her place in Kabuki, and you can pick it up again.",
+    "requires": [
+     {
+      "id": "mq007_smartgun",
+      "name": "Machine Gun",
+      "state": "done"
+     }
+    ],
+    "missable": false,
+    "missableNote": "",
+    "areaGate": ""
+   }
   ]
  },
  {
@@ -442,9 +549,9 @@
    "subdistrict": "Little China",
    "spot": "Wilson's gun shop in the Megabuilding H10 atrium, handed to V by Wilson for free",
    "ft": "",
-   "x": -1397.306,
-   "y": 1278.068,
-   "prec": "the building (Megabuilding H10: Atrium)",
+   "x": -1447.0,
+   "y": 1318.0,
+   "prec": "the building (Wilson at his 2nd Amendment shop, Megabuilding H10)",
    "approx": false,
    "line": [
     "Side Job: The Gun — starts: Wilson, his shop in Megabuilding H10 (Little China)"
@@ -452,11 +559,17 @@
    "conf": "medium",
    "notes": "Wiki may class The Gun as a minor job. Prerequisite beyond early Act 1 not checked.",
    "precision": "building",
-   "pointName": "Megabuilding H10: Atrium",
+   "pointName": "Wilson at his 2nd Amendment shop, Megabuilding H10",
    "place": "2nd Amendment (Megabuilding H10)",
-   "sameSpotAs": [
-    "Lexington x-MOD2"
+   "sameSpotAs": [],
+   "before_game": [
+    -1397.31,
+    1278.07
    ],
+   "game": {
+    "source": "the job objective's map pin",
+    "ref": "The Gun: Collect your gun from Wilson (#q001_mp_wilson_gives_gun)"
+   },
    "kind": "guaranteed",
    "note": "During the Side Job The Gun, Wilson gives you Dying Night for free when you collect your gun at his 2nd Amendment shop in Megabuilding H10."
   },
@@ -559,13 +672,14 @@
    {
     "id": "sq026_02_maiko",
     "name": "Ex-Factor",
-    "state": "active"
+    "state": "active",
+    "fact": "sq026_02_done"
    }
   ],
   "unlockSummary": "",
   "phase": "Act 2",
-  "missable": false,
-  "missableNote": "",
+  "missable": true,
+  "missableNote": "Only during Ex-Factor at Clouds; if you leave it, it turns up in Judy's apartment.",
   "choiceDependent": "",
   "dlc": "Base",
   "playstyle": "High-risk high-damage pistol.",
@@ -607,7 +721,9 @@
    },
    "kind": "missable",
    "note": "During Ex-Factor, Death and Taxes lies in Maiko's office at Clouds; take it when you go into the office. If you miss it, Maiko later leaves it at Judy's apartment.",
-   "missHow": "leave Maiko's office without it (a copy turns up at Judy's apartment later)"
+   "missHow": "leave Maiko's office without it (a copy turns up at Judy's apartment later)",
+   "start": null,
+   "drop": null
   },
   "items": [
    "0ec92f0a1b",
@@ -628,7 +744,107 @@
      "job": "sq026"
     }
    ]
-  }
+  },
+  "areaGate": null,
+  "occ": [
+   {
+    "tab": "Clouds (Ex-Factor)",
+    "loc": {
+     "act": "Side Job",
+     "job": "Side Job: Ex-Factor",
+     "oneAndDone": true,
+     "district": "Westbrook",
+     "subdistrict": "Japantown",
+     "spot": "Maiko's office at Clouds; backup copy is later left at Judy's apartment",
+     "ft": "Clouds (Japantown)",
+     "x": -651.93,
+     "y": 800.49,
+     "prec": "exact spot (Maiko's office, Clouds, Japantown)",
+     "approx": false,
+     "line": [],
+     "conf": "medium",
+     "notes": "Clouds is in Japantown; fast travel name not verified.",
+     "precision": "spot",
+     "pointName": "Maiko's office, Clouds, Japantown",
+     "place": "Clouds",
+     "sameSpotAs": [],
+     "before_game": [
+      -647.81,
+      792.4
+     ],
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "general single item token holding Items.Preset_Nue_Maiko"
+     },
+     "kind": "missable",
+     "note": "During Ex-Factor, Death and Taxes lies in Maiko's office at Clouds; take it when you go into the office. If you miss it, Maiko later leaves it at Judy's apartment.",
+     "missHow": "leave Maiko's office without it (a copy turns up at Judy's apartment later)",
+     "start": null,
+     "drop": null
+    },
+    "location": "Clouds, Japantown, Westbrook",
+    "howToGet": "Ex-Factor: in Maiko's office at Clouds. If missed, Maiko later leaves it at Judy's apartment.",
+    "requires": [
+     {
+      "id": "sq026_02_maiko",
+      "name": "Ex-Factor",
+      "state": "active",
+      "fact": "sq026_02_done"
+     }
+    ],
+    "missable": true,
+    "missableNote": "Only during Ex-Factor at Clouds; if you leave it, it turns up in Judy's apartment.",
+    "areaGate": null
+   },
+   {
+    "tab": "Judy's apartment",
+    "loc": {
+     "act": "Side Job",
+     "job": "Side Job: Ex-Factor",
+     "oneAndDone": true,
+     "district": "Watson",
+     "subdistrict": "Kabuki",
+     "spot": "Maiko's office at Clouds; backup copy is later left at Judy's apartment",
+     "ft": "Clouds (Japantown)",
+     "x": -900.71,
+     "y": 1853.29,
+     "prec": "exact spot (Judy's apartment)",
+     "approx": false,
+     "line": [],
+     "conf": "medium",
+     "notes": "Clouds is in Japantown; fast travel name not verified.",
+     "precision": "spot",
+     "pointName": "Judy's apartment",
+     "place": "Judy's apartment",
+     "sameSpotAs": [],
+     "before_game": [
+      -647.81,
+      792.4
+     ],
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "general single item token holding Items.Preset_Nue_Maiko"
+     },
+     "kind": "no_job",
+     "note": "If you leave Death and Taxes at Clouds, the game takes it away from there once Ex-Factor is done and puts it in Judy's apartment in Kabuki instead. Pick it up the next time you're there.",
+     "start": null,
+     "drop": null
+    },
+    "location": "Judy's apartment, Kabuki, Watson",
+    "howToGet": "Missed it at Clouds? Once Ex-Factor is done and V doesn't have it, the game moves it to Judy's apartment in Kabuki.",
+    "requires": [
+     {
+      "id": "sq026_02_maiko",
+      "name": "Ex-Factor",
+      "state": "done",
+      "fact": "sq026_02_done"
+     }
+    ],
+    "missable": false,
+    "missableNote": "",
+    "areaGate": ""
+   }
+  ]
  },
  {
   "id": "la-chingona-dorada",
@@ -684,12 +900,20 @@
    "pointName": "Collect the package from Mama Welles (near V's H10 Apartment)",
    "place": "El Coyote Cojo",
    "sameSpotAs": [],
+   "before_game": [
+    -1259.24,
+    -991.62
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "sq018 jackies gun holding Items.Preset_Nue_Jackie"
+   },
    "kind": "missable",
    "note": "Only if Jackie's body was sent home to his family. During Heroes, after the ofrenda at El Coyote Cojo, wait 24 hours, then come back to the bar and take it from the offering table.",
    "missHow": "Jackie's body was not sent home to his family",
    "drop": {
-    "x": -1259.242,
-    "y": -991.616,
+    "x": -1246.16,
+    "y": -1006.08,
     "label": "Offering table, El Coyote Cojo, Heywood"
    },
    "start": {
@@ -752,9 +976,9 @@
    "subdistrict": "Kabuki",
    "spot": "Private room next to Judy's den at Lizzie's Bar (patch 1.5+ location)",
    "ft": "",
-   "x": -1188.916,
-   "y": 1566.193,
-   "prec": "the building (Room next to Judy's den, Lizzie's Bar, Kabuki)",
+   "x": -1189.6,
+   "y": 1580.79,
+   "prec": "exact spot (Room next to Judy's den, Lizzie's Bar, Kabuki)",
    "approx": false,
    "line": [
     "Main Job: Playing for Time — starts: Johnny Silverhand (Municipal Landfill)",
@@ -762,10 +986,18 @@
    ],
    "conf": "medium",
    "notes": "Input listed The Space in Between as the job, but the weapon page says Automatic Love, and that job's locations include Lizzie's Bar. Herold Lowe sells it if missed.",
-   "precision": "building",
+   "precision": "spot",
    "pointName": "Room next to Judy's den, Lizzie's Bar, Kabuki",
    "place": "Lizzie's Bar",
    "sameSpotAs": [],
+   "before_game": [
+    -1188.92,
+    1566.19
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "q105 mox gun token holding Items.Preset_Omaha_Suzie"
+   },
    "kind": "missable",
    "note": "During Automatic Love, Lizzie lies in a private room next to Judy's den at Lizzie's Bar. Pick it up while the job takes you to the bar.",
    "missHow": "leave Lizzie's Bar without picking it up"
@@ -1023,19 +1255,20 @@
   "manufacturer": "Arasaka",
   "effect": "4-round bursts that lock onto 4 targets, with a bigger magazine and bonus Electrical damage and Shock.",
   "stats": "Pistol · 40 dmg/hit · 7.8 shots/s · 40 rds",
-  "howToGet": "Arasaka Estate: on a desk, any time in Act 2. Another copy sits behind a locked door (code 2906) during Play It Safe.",
-  "location": "Arasaka Estate, North Oak, Westbrook",
+  "howToGet": "Play It Safe: behind a keypad-locked door (code 2906) at the parade in Japantown, during the job.",
+  "location": "Parade area, Japantown, Westbrook",
   "requires": [
    {
-    "id": "q101",
-    "name": "Love Like Fire",
-    "state": "open"
+    "id": "q112_03_dashi_parade",
+    "name": "Play It Safe",
+    "state": "active",
+    "fact": "q112_safehouse_call_done"
    }
   ],
   "unlockSummary": "",
   "phase": "Act 3",
-  "missable": false,
-  "missableNote": "Only during the mission.",
+  "missable": true,
+  "missableNote": "Only during Play It Safe; the Arasaka Estate copy stays.",
   "choiceDependent": "",
   "dlc": "Base",
   "playstyle": "Multi-target smart pistol.",
@@ -1052,27 +1285,122 @@
    "job": "",
    "oneAndDone": true,
    "district": "Westbrook",
-   "subdistrict": "North Oak",
+   "subdistrict": "Japantown",
    "spot": "Desk inside Arasaka Estate (a second copy is behind a keypad-locked door during Play It Safe)",
    "ft": "",
-   "x": 485.984,
-   "y": 1224.233,
-   "prec": "the building (Desk in the Arasaka Estate, North Oak)",
+   "x": -486.45,
+   "y": 774.83,
+   "prec": "exact spot (Behind the code-2906 door, parade area)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Job attribution taken from the provided data; floor and room not verified. Estate is only reachable during story missions. Corrected 2026-11-08 from the precise-spot pass: Main Job: Love Like Fire did not fit; it's on a desk in the Arasaka Estate in Act 2 (another copy behind a code-2906 door during",
-   "precision": "building",
-   "pointName": "Desk in the Arasaka Estate, North Oak",
-   "place": "Arasaka Estate",
+   "precision": "spot",
+   "pointName": "Behind the code-2906 door, parade area",
+   "place": "Parade area",
    "sameSpotAs": [],
-   "kind": "no_job",
-   "note": "Genjiroh lies on a desk inside the Arasaka Estate in North Oak, any time in Act 2. Another copy sits behind a keypad-locked door (code 2906) during the Main Job Play It Safe."
+   "kind": "missable",
+   "note": "During Play It Safe, a copy sits behind a keypad-locked door (code 2906) in the parade area in Japantown. If you skip it, the Arasaka Estate copy is still there.",
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "general single item token holding Items.Preset_Yukimura_Kiji"
+   },
+   "start": null,
+   "drop": null
   },
-  "areaGate": "Westbrook",
+  "areaGate": "",
   "items": [
    "014b809f1a",
    "95a82d0b24"
+  ],
+  "occ": [
+   {
+    "tab": "Play It Safe",
+    "loc": {
+     "act": "Main Job",
+     "job": "",
+     "oneAndDone": true,
+     "district": "Westbrook",
+     "subdistrict": "Japantown",
+     "spot": "Desk inside Arasaka Estate (a second copy is behind a keypad-locked door during Play It Safe)",
+     "ft": "",
+     "x": -486.45,
+     "y": 774.83,
+     "prec": "exact spot (Behind the code-2906 door, parade area)",
+     "approx": false,
+     "line": [],
+     "conf": "low",
+     "notes": "Job attribution taken from the provided data; floor and room not verified. Estate is only reachable during story missions. Corrected 2026-11-08 from the precise-spot pass: Main Job: Love Like Fire did not fit; it's on a desk in the Arasaka Estate in Act 2 (another copy behind a code-2906 door during",
+     "precision": "spot",
+     "pointName": "Behind the code-2906 door, parade area",
+     "place": "Parade area",
+     "sameSpotAs": [],
+     "kind": "missable",
+     "note": "During Play It Safe, a copy sits behind a keypad-locked door (code 2906) in the parade area in Japantown. If you skip it, the Arasaka Estate copy is still there.",
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "general single item token holding Items.Preset_Yukimura_Kiji"
+     },
+     "start": null,
+     "drop": null
+    },
+    "location": "Parade area, Japantown, Westbrook",
+    "howToGet": "Play It Safe: behind a keypad-locked door (code 2906) at the parade in Japantown, during the job.",
+    "requires": [
+     {
+      "id": "q112_03_dashi_parade",
+      "name": "Play It Safe",
+      "state": "active",
+      "fact": "q112_safehouse_call_done"
+     }
+    ],
+    "missable": true,
+    "missableNote": "Only during Play It Safe; the Arasaka Estate copy stays.",
+    "areaGate": ""
+   },
+   {
+    "tab": "Arasaka Estate",
+    "loc": {
+     "act": "Main Job",
+     "job": "",
+     "oneAndDone": true,
+     "district": "Westbrook",
+     "subdistrict": "North Oak",
+     "spot": "Desk inside Arasaka Estate (a second copy is behind a keypad-locked door during Play It Safe)",
+     "ft": "",
+     "x": 290.35,
+     "y": 1037.45,
+     "prec": "exact spot (Desk inside the Arasaka Estate mansion)",
+     "approx": false,
+     "line": [],
+     "conf": "low",
+     "notes": "Job attribution taken from the provided data; floor and room not verified. Estate is only reachable during story missions. Corrected 2026-11-08 from the precise-spot pass: Main Job: Love Like Fire did not fit; it's on a desk in the Arasaka Estate in Act 2 (another copy behind a code-2906 door during",
+     "precision": "spot",
+     "pointName": "Desk inside the Arasaka Estate mansion",
+     "place": "Arasaka Estate",
+     "sameSpotAs": [],
+     "kind": "no_job",
+     "note": "Genjiroh lies on a desk inside the Arasaka Estate's mansion in North Oak. You can take it any time from Act 2.",
+     "game": {
+      "source": "the item placed in the world",
+      "ref": "general single item token holding Items.Preset_Yukimura_Kiji"
+     },
+     "start": null,
+     "drop": null
+    },
+    "location": "Arasaka Estate, North Oak, Westbrook",
+    "howToGet": "Arasaka Estate (North Oak): on a desk inside the mansion, any time from Act 2.",
+    "requires": [
+     {
+      "id": "q101",
+      "name": "Love Like Fire",
+      "state": "open"
+     }
+    ],
+    "missable": false,
+    "missableNote": "Only during the mission.",
+    "areaGate": "Westbrook"
+   }
   ]
  },
  {
@@ -1941,8 +2269,8 @@
    "place": "",
    "sameSpotAs": [],
    "before_game": [
-    431.28,
-    -2137.46
+    503.98,
+    -2119.62
    ],
    "game": {
     "source": "the job objective's map pin",
@@ -2248,8 +2576,8 @@
    "place": "Memorial Park",
    "sameSpotAs": [],
    "before_game": [
-    -1333.29,
-    -86.13
+    -1461.26,
+    -121.14
    ],
    "game": {
     "source": "a placed spot next to it",
@@ -2306,9 +2634,9 @@
    "subdistrict": "Kabuki",
    "spot": "Kitchen table in Judy's apartment; if Judy is not romanced it is there right after Pyramid Song, if romanced she texts after a few in-game days to say it is left for V",
    "ft": "",
-   "x": -898.022,
-   "y": 1860.76,
-   "prec": "exact spot (WA-KB Judy's Apartment)",
+   "x": -905.54,
+   "y": 1860.17,
+   "prec": "exact spot (Where the weapon itself lies)",
    "approx": false,
    "line": [
     "Side Job: Both Sides, Now — starts: Judy Alvarez, Judy's apartment (Northside/Kabuki)",
@@ -2320,9 +2648,17 @@
    "conf": "medium",
    "notes": "Wiki says Kabuki for the apartment; Judy's apartment is also labelled Northside on the side jobs table. Pyramid Song is the last of Judy's jobs in the wiki list.",
    "precision": "spot",
-   "pointName": "WA-KB Judy's Apartment",
+   "pointName": "Where the weapon itself lies",
    "place": "Judy's apartment",
    "sameSpotAs": [],
+   "before_game": [
+    -898.02,
+    1860.76
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "q105 mox shotgun token holding Items.Preset_Carnage_Mox"
+   },
    "kind": "guaranteed",
    "note": "After the Side Job Pyramid Song, Judy leaves Mox for you on the kitchen table in her apartment in Kabuki and texts you about the gift. Go there and take it; the message can take some in-game days to arrive."
   },
@@ -2879,8 +3215,8 @@
    "place": "",
    "sameSpotAs": [],
    "before_game": [
-    -966.77,
-    -1772.52
+    -983.2,
+    -1593.88
    ],
    "game": {
     "source": "the job objective's map pin",
@@ -2959,15 +3295,15 @@
     -365.63
    ],
    "game": {
-    "source": "the job's loot container or pickup",
-    "ref": "#sq004_ent_sniper (Riders on the Storm)"
+    "source": "the item placed in the world",
+    "ref": "sq004 panam sniper loot holding Items.Preset_Grad_Panam"
    },
    "kind": "guaranteed",
    "note": "At the end of the Side Job Riders on the Storm, after the night sheltering at the farmhouse with Panam and Saul, Panam offers you her sniper rifle in the morning. Take it when the job tells you to.",
    "drop": {
     "x": 1849.09,
     "y": -1067.78,
-    "label": "The loot container or pickup the job uses"
+    "label": "Where the game places it (sq004 panam sniper loot)"
    },
    "start": {
     "x": 3456.24,
@@ -3450,9 +3786,9 @@
    "subdistrict": "Japantown",
    "spot": "Coffee table inside Fingers' clinic, Jig-Jig Street",
    "ft": "",
-   "x": -588.386,
-   "y": 798.65,
-   "prec": "the building (Coffee table in Fingers' clinic, Jig-Jig Street, Japantown)",
+   "x": -563.97,
+   "y": 800.87,
+   "prec": "exact spot (Coffee table in Fingers' clinic, Jig-Jig Street, Japantown)",
    "approx": false,
    "line": [
     "Main Job: Automatic Love — starts: Goro Takemura (Kabuki, Lizzie's Bar then Japantown)",
@@ -3460,10 +3796,18 @@
    ],
    "conf": "medium",
    "notes": "Fast travel name unverified.",
-   "precision": "building",
+   "precision": "spot",
    "pointName": "Coffee table in Fingers' clinic, Jig-Jig Street, Japantown",
    "place": "Fingers M.D.",
    "sameSpotAs": [],
+   "before_game": [
+    -588.39,
+    798.65
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "q105 fingers cane token holding Items.Preset_Cane_Fingers"
+   },
    "kind": "missable",
    "note": "During the Main Job The Space in Between, Cottonmouth lies on a coffee table inside Fingers' clinic on Jig-Jig Street. Pick it up while you are in the clinic.",
    "missHow": "finish the job without picking it up"
@@ -3621,8 +3965,8 @@
    "subdistrict": "Kabuki",
    "spot": "On the bed in room 6 (ground floor) of the No-Tell Motel after the meeting with Meredith Stout",
    "ft": "",
-   "x": -1202.041,
-   "y": 1333.736,
+   "x": -1202.32,
+   "y": 1336.45,
    "prec": "exact spot (Bed in room 6, No-Tell Motel, Kabuki)",
    "approx": false,
    "line": [
@@ -3635,6 +3979,14 @@
    "pointName": "Bed in room 6, No-Tell Motel, Kabuki",
    "place": "No-Tell Motel",
    "sameSpotAs": [],
+   "before_game": [
+    -1202.04,
+    1333.74
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "q003 dildo token holding Items.Preset_Dildo_Stout"
+   },
    "kind": "missable",
    "note": "The Side Job Venus in Furs only happens if you sided with Meredith Stout in The Pickup. Spend the night with her at the No-Tell Motel and accept her offer; afterwards she leaves Sir John Phallustiff on the bed in room 6 for you to take.",
    "missHow": "side against Meredith in The Pickup or turn down her offer"
@@ -3701,19 +4053,27 @@
    "subdistrict": "Northside",
    "spot": "Picked up from the contact Dennis at the Northside drop-off point where V delivers the fugitive surgeon (job starts at Afterlife, Little China; pickup is after payment)",
    "ft": "",
-   "x": -1288.788,
-   "y": 2576.414,
-   "prec": "rough area only (Northside)",
-   "approx": true,
+   "x": -1341.93,
+   "y": 2018.39,
+   "prec": "exact spot (Where the weapon itself lies)",
+   "approx": false,
    "line": [
     "Side Job: Big in Japan — starts: Dennis Cranmer, Afterlife (Little China); appears after meeting Takemura"
    ],
    "conf": "medium",
    "notes": "Wiki classes Big in Japan as a Minor Job; in-game it shows as a side job. Exact drop-off building in Northside not confirmed.",
-   "precision": "area",
-   "pointName": "Northside",
+   "precision": "spot",
+   "pointName": "Where the weapon itself lies",
    "place": "Northside",
    "sameSpotAs": [],
+   "before_game": [
+    -1288.79,
+    2576.41
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "mq038 katana token holding Items.Preset_Katana_Surgeon"
+   },
    "kind": "guaranteed",
    "note": "At the end of Big in Japan, after you deliver the body to the drop-off in Northside, get in Dennis' car and talk to him; he hands you the Scalpel after paying you."
   },
@@ -3837,8 +4197,8 @@
    "subdistrict": "Japantown",
    "spot": "Display stand in Hiromi Sato's apartment/office, Megabuilding H8 (also dropped by Hiromi; grab it from the stand before the dialogue starts)",
    "ft": "",
-   "x": -696.468,
-   "y": 835.331,
+   "x": -695.28,
+   "y": 839.99,
    "prec": "exact spot (Display stand in Hiromi's penthouse office, Megabuilding H8)",
    "approx": false,
    "line": [
@@ -3853,6 +4213,14 @@
    "pointName": "Display stand in Hiromi's penthouse office, Megabuilding H8",
    "place": "Megabuilding H8",
    "sameSpotAs": [],
+   "before_game": [
+    -696.47,
+    835.33
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "sq026 lt katana holding LootTables.sq026_lt_katana_hiromi"
+   },
    "kind": "missable",
    "note": "During Pisces, when you get into Hiromi's penthouse office in Megabuilding H8 for the meeting with the Tyger Claw bosses, take the Tsumetogi from its display stand before the talk starts. Hiromi Sato also drops it when defeated.",
    "missHow": "leave the penthouse without taking it from the stand or from Hiromi"
@@ -3935,12 +4303,20 @@
    "pointName": "Enter the Totentanz (near Pershing St)",
    "place": "Denny's mansion",
    "sameSpotAs": [],
+   "before_game": [
+    511.83,
+    1247.97
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "sq011 bat token holding Items.Preset_Baseball_Bat_Denny"
+   },
    "kind": "missable",
    "note": "Late in Second Conflict, at Denny's mansion, Denny throws the bat into her pool after the argument. Dive in and loot it from the bottom before you leave.",
    "missHow": "leave the mansion without diving for it",
    "drop": {
-    "x": 511.83,
-    "y": 1247.967,
+    "x": 492.72,
+    "y": 1319.8,
     "label": "Bottom of the pool at Denny's mansion, North Oak"
    },
    "start": {
@@ -4012,12 +4388,20 @@
    "pointName": "Find a way inside the lab (near Metro: Glen North)",
    "place": "Edgewood Farm",
    "sameSpotAs": [],
+   "before_game": [
+    2411.34,
+    -1360.85
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "sq021 take peter pan weapon holding Items.sq021_peter_pan_baton"
+   },
    "kind": "missable",
    "note": "During The Hunt, at Edgewood Farm, go into the house to the right of the barn: a switch under the computer table opens a hidden room with the Tinker Bell. Take it then, because the cops seal the house after that part of the job.",
    "missHow": "leave the farm without opening the hidden room; the house is sealed afterwards",
    "drop": {
-    "x": 2411.341,
-    "y": -1360.854,
+    "x": 2414.85,
+    "y": -1361.09,
     "label": "Hidden room in the Edgewood Farm house, Rocky Ridge"
    },
    "start": {
@@ -4563,17 +4947,25 @@
    "subdistrict": "Charter Hill",
    "spot": "Forge inside the Electric Corporation power plant",
    "ft": "",
-   "x": 5.029,
-   "y": -510.123,
-   "prec": "the building (Forge in the old power plant's sub-levels)",
+   "x": 62.3,
+   "y": -493.16,
+   "prec": "exact spot (Forge in the old power plant's sub-levels)",
    "approx": false,
    "line": [],
    "conf": "low",
    "notes": "Job type and plant location from memory/provided data. Disasterpiece may be a Side Job for Takemura-related lines; verify. Corrected 2026-11-08 from the precise-spot pass: The power plant's coordinate points are coded Santo Domingo / Arroyo.",
-   "precision": "building",
+   "precision": "spot",
    "pointName": "Forge in the old power plant's sub-levels",
    "place": "Electric Corporation power plant",
    "sameSpotAs": [],
+   "before_game": [
+    5.03,
+    -510.12
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "q105 thermal katana token holding Items.Preset_Katana_E3"
+   },
    "kind": "missable",
    "note": "During Disasterpiece, while you and Judy make your way through the sub-levels of the old power plant to find Evelyn, the Errata sits in a forge. Take it before you leave the plant.",
    "missHow": "leave the power plant without taking it from the forge"
@@ -4712,12 +5104,20 @@
    "pointName": "Lead Myers through the subway tunnels (near Chimera boss fight 2)",
    "place": "Kress Street hideout",
    "sameSpotAs": [],
+   "before_game": [
+    -2229.3,
+    -2563.0
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "q302 loot myers rifle holding Items.Preset_Kyubi_Myers"
+   },
    "kind": "missable",
    "note": "At the end of Lucretia My Reflection, once Myers and Reed have left the Kress Street hideout, the Hawk is left leaning against the wall by the entrance. Pick it up there; it stays in the hideout.",
    "missHow": "never picking it up from the hideout (it stays there)",
    "drop": {
-    "x": -2229.3,
-    "y": -2563.0,
+    "x": -2236.61,
+    "y": -2561.48,
     "label": "By the entrance of the Kress Street hideout, Dogtown"
    },
    "start": {
@@ -4999,12 +5399,20 @@
    "pointName": "Meet Songbird between 11:00 PM and 1:00 AM (near Somi's special spot)",
    "place": "Alex's safehouse (The Moth)",
    "sameSpotAs": [],
+   "before_game": [
+    -2439.0,
+    -2661.5
+   ],
+   "game": {
+    "source": "the item placed in the world",
+    "ref": "q304 alex weapon case holding LootTables.q304_osprey_prototype_loot"
+   },
    "kind": "missable",
    "note": "During Birds with Broken Wings, when you go to Alex's safehouse for the briefing, loot the NDI Osprey from the weapon case in the weapons room. If you miss it, come back later through the safehouse's back entrance, where a camera scans you and opens the door.",
    "missHow": "skip the weapon case (the back entrance gives a second chance)",
    "drop": {
-    "x": -2439.0,
-    "y": -2661.5,
+    "x": -2417.27,
+    "y": -2659.5,
     "label": "Weapon case in Alex's safehouse, The Moth"
    },
    "start": {
@@ -5551,7 +5959,7 @@
   "manufacturer": "Midnight Arms / Militech",
   "effect": "Rounds carry Blackwall energy and are deadly against low-Health enemies.",
   "stats": "SMG · 80 dmg/hit · 6 shots/s · 50 rds",
-  "howToGet": "Somewhat Damaged: Crafting Spec in the Cynosure maintenance room (Sector 2). Unlocking it needs the Cerberus component and the job This Corrosion.",
+  "howToGet": "Somewhat Damaged (Reed path): Crafting Spec in the engineering repair bay of Cynosure's outer bunker, behind the door under the big ventilation fan (signposted Maintenance). Unlocking it needs the Cerberus component and the job This Corrosion.",
   "location": "Cynosure facility, Terra Cognita, Dogtown",
   "requires": [
    {
@@ -5583,9 +5991,9 @@
    "subdistrict": "Terra Cognita",
    "spot": "Cynosure maintenance room (Sector 2); needs the Cerberus component and the job This Corrosion.",
    "ft": "",
-   "x": -2113.2,
-   "y": -2230.46,
-   "prec": "exact spot (Maintenance room, Cynosure Sector 2)",
+   "x": -2142.51,
+   "y": -2376.39,
+   "prec": "exact spot (Engineering repair bay, Cynosure outer bunker)",
    "approx": false,
    "line": [
     "Main Job: This Corrosion — starts: Dogtown",
@@ -5594,7 +6002,7 @@
    "conf": "low",
    "notes": "Searches could not confirm; subdistrict is a guess.",
    "precision": "spot",
-   "pointName": "Maintenance room, Cynosure Sector 2",
+   "pointName": "Engineering repair bay, Cynosure outer bunker",
    "place": "Cynosure facility",
    "sameSpotAs": [],
    "before_game": [
@@ -5603,10 +6011,10 @@
    ],
    "game": {
     "source": "the item placed in the world",
-    "ref": "document file holding LootTables.ep1_q305_haunted_deck_recipe"
+    "ref": "q305 ent bunker recipe token ererbus holding LootTables.ep1_q305_haunted_gun_recipe"
    },
    "kind": "missable",
-   "note": "During Somewhat Damaged (Reed path only), the Erebus crafting spec is in the Cynosure maintenance room in Sector 2, close to where you destroy the firewall device to disable a subsystem. Unlocking it needs the Cerberus component and the job This Corrosion, and the component gives either the Erebus spec or the Canto deck, not both.",
+   "note": "During Somewhat Damaged (Reed path only), the Erebus Crafting Spec is in the engineering repair bay of Cynosure's outer bunker: the door just below the big ventilation fan, where the sign points straight on to Maintenance (Storage is to the left). Unlocking the spec needs the Cerberus component and the job This Corrosion, and it's either Erebus or the Canto deck, not both. Players without Technical Ability 20 report a way in: just in front of the door there's a hole you can drop into; from there, scan the door and switch off the keypad inside it remotely.",
    "missHow": "choose the Canto deck instead, or skip the Reed path"
   },
   "items": [
@@ -7917,8 +8325,8 @@
    "subdistrict": "",
    "spot": "Paco and Babs leave it in their tent in front of the Black Sapphire (only if you help Paco).",
    "ft": "",
-   "x": -1826.62,
-   "y": -2399.28,
+   "x": -1825.49,
+   "y": -2400.59,
    "prec": "exact spot (Paco and Babs's tent in front of the Black Sapphire, Dogtown)",
    "approx": false,
    "line": [
@@ -7935,8 +8343,8 @@
     -2315.73
    ],
    "game": {
-    "source": "the job's loot container or pickup",
-    "ref": "#mq301_loot_paco_reward (Balls to the Wall)"
+    "source": "the item placed in the world",
+    "ref": "mq301 paco gun token holding Items.Preset_Umbra_Bebe (position from its prefab's other nodes)"
    },
    "kind": "missable",
    "note": "During Side Job: Balls to the Wall, choose to help Paco. After you message your contacts to find help for Paco and Babs, the pair leave the rifle in their tent in front of the Black Sapphire; loot it there. If you kill Paco before you start the job, loot it from his body instead.",
